@@ -66,3 +66,24 @@ The trace run applies 13,535 blocks starting immediately after slot `205977556`.
 The standalone runs use GHC 9.6.7, `-O2`, `cardano-crypto-class-2.6.0.0` and `+RTS -T -s -A32m`. The analyser uses its release plan with `cardano-crypto-class-2.6.0.1`. The reference contains the original index code with the timing harness added. Each executable loads the snapshot once, advances through 12,511 blocks and reuses that root for five passes. Trace decoding, warmup, CSV writing and explicit collections between passes are outside the update timers. The updated executable also runs a sixth untimed pass to measure memory before flush. The file-backed variants need about 1.6 GB of temporary disk space each and run sequentially.
 
 Inspect `.work/measurements/report/summary.json`. To repeat the checks on existing results add `--report-only` to the last command. Omit `combined` from the replay modes and the `--combined` argument to measure only the standalone indexes. These commands never write the published results.
+
+## Replay with compaction and recovery
+
+Use the same mainnet fixture and a POSIX machine. The `storage` profile builds the [checkpoint implementation](https://github.com/jtranq/cardano-ledger/tree/3ef3f4cdfd0f52208d2363b839cd540194f9f859/experimental/commitments) and the [release-compatible analyser](https://github.com/jtranq/ouroboros-consensus/tree/0f2f84b03d215f72a69bce1e6c2a31d957f57e72). Keep the earlier builds in their original directories. Allow 5 GB of additional space for the two stores and traces, plus build files and any swap. Use a fresh local run directory. The stores retain their final checkpoints.
+
+```sh
+scripts/build.sh .work/storage storage
+runs=.work/storage-runs
+binary=.work/storage/db-analyser
+python3 scripts/replay.py "$binary" .work --modes trace --output "$runs"
+python3 scripts/check_roots.py .work "$runs"
+python3 scripts/replay.py "$binary" .work --modes persistent control resume incremental restart --output "$runs"
+python3 scripts/storage.py "$runs"
+python3 -m unittest discover -s scripts
+```
+
+The trace uses the same pinned net changes as the earlier index comparison. If you already have `.work/measurements/deltas.bin`, create the run directory and copy that file into it in place of running `--modes trace`. The Python implementation checks the trace digest, reads the packed ledger snapshot, builds its own tree and applies all 322,776 changes. Run it separately from the timing runs to avoid competition for RAM.
+
+The two long runs enable synchronous and incremental compaction respectively. The control leaves the feature disabled. The `resume` and `restart` runs reopen the previous checkpoint from each store and replay the last interval. They take the expected root from the corresponding experiment log. This tests restart consistency. A real consumer would need to authenticate that value independently. An incorrect root, block hash, network or slot prevents recovery.
+
+The report under `$runs/report` checks every UTxO root against the independent implementation. It also checks the combined hashes, the last 1,024 blocks against the published audit and every replayed block against the original run. Checkpoints must agree across both strategies. The analyser still needs a ledger snapshot and immutable blocks on restart. The benchmark does not run a block producer or measure network synchronization.

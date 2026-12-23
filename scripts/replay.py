@@ -9,20 +9,36 @@ import subprocess
 import time
 
 START = "206226640"
-MODES = ["baseline", "transactions", "utxo", "stake", "combined", "audit", "trace"]
+MODES = ["baseline", "transactions", "utxo", "stake", "combined", "audit", "trace",
+         "persistent", "control", "resume", "incremental", "restart"]
 
 
 def command(binary, work, out, mode):
     env = {k: v for k, v in os.environ.items() if not k.startswith("CARDANO_COMMITMENT_")}
     timer = ["/usr/bin/time", "-l" if platform.system() == "Darwin" else "-v"]
     args = timer + [str(binary), "--config", "config/mainnet-config.json", "--db", "db", "--in-mem"]
-    start_slot, count = ("205977556", "13535") if mode == "trace" else (START, "1024")
+    start_slot, count = START, "1024"
+    if mode in ("trace", "persistent", "control", "incremental"):
+        start_slot, count = "205977556", "13535"
+    policy = "incremental" if mode in ("incremental", "restart") else "persistent"
+    if mode in ("resume", "restart"):
+        # Replay the last checkpoint interval against the previous published root.
+        log = (out / f"{policy}.log").read_text().splitlines()
+        checkpoints = [line.split(",") for line in log if line.startswith("checkpoint,")]
+        if len(checkpoints) < 2 or checkpoints[-1][1] != "206246905":
+            raise ValueError(f"Run {policy} before {mode}")
+        start_slot, count = checkpoints[-2][1], checkpoints[-1][4]
+        env["CARDANO_COMMITMENT_RESUME"] = checkpoints[-2][3]
     args.extend(["--analyse-from", start_slot, "--num-blocks-to-process", count,
                  "--benchmark-ledger-ops", "--out-file", str(out / f"{mode}.csv")])
     if mode == "trace":
         env["CARDANO_COMMITMENT_BENCH"] = "trace"
         env["CARDANO_COMMITMENT_TRACE"] = str(out / "deltas.bin")
-    elif mode != "baseline":
+    elif mode in ("persistent", "resume", "incremental", "restart"):
+        env["CARDANO_COMMITMENT_BENCH"] = policy
+        env["CARDANO_COMMITMENT_STORE"] = str(out / ("store" if policy == "persistent" else "incremental-store"))
+        env["CARDANO_COMMITMENT_CSV"] = str(out / f"{mode}.roots.csv")
+    elif mode not in ("baseline", "control"):
         env["CARDANO_COMMITMENT_BENCH"] = "combined" if mode == "audit" else mode
         env["CARDANO_COMMITMENT_CSV"] = str(out / f"{mode}.roots.csv")
     if mode == "audit":
@@ -52,5 +68,8 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True, parents=True)
     if not (work / "db/ledger/205977556/meta").is_file():
         raise SystemExit("Expected the disposable mainnet fixture")
+    for policy, name in (("persistent", "store"), ("incremental", "incremental-store")):
+        if policy in args.modes and (out / name).exists():
+            raise SystemExit("Use a fresh output directory for a new store")
     for mode in args.modes:
         command(args.binary.resolve(), work, out, mode)

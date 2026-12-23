@@ -1,0 +1,753 @@
+{
+  "blocks": 13535,
+  "changes": 322776,
+  "control": {
+    "ledgerUs": {
+      "mean": 5809.795,
+      "p50": 2816,
+      "p95": 18641,
+      "p99": 34708,
+      "max": 3705360,
+      "sum": 78635581
+    },
+    "process": {
+      "process_seconds": 134.791,
+      "peakRssBytes": 4539482112,
+      "peakFootprintBytes": 10089930288,
+      "maxResidencyBytes": 6976056448,
+      "allocatedBytes": 220950450096
+    }
+  },
+  "persistent": {
+    "ledgerUs": {
+      "mean": 7149.246,
+      "p50": 3525,
+      "p95": 22750,
+      "p99": 44045,
+      "max": 5481101,
+      "sum": 96765050
+    },
+    "process": {
+      "initial_index_ns": 32815083000,
+      "initial_cache_ns": 4493000,
+      "initial_entries": 10741092,
+      "final_entries": 10734520,
+      "process_seconds": 247.688,
+      "peakRssBytes": 3033776128,
+      "peakFootprintBytes": 15081417744,
+      "maxResidencyBytes": 13537279224,
+      "allocatedBytes": 266685875280
+    },
+    "ns": {
+      "mean": 2371640.488,
+      "p50": 915000,
+      "p95": 5520000,
+      "p99": 12517000,
+      "max": 7190609000,
+      "sum": 32100154000
+    },
+    "utxoNs": {
+      "mean": 2322272.553,
+      "p50": 870000,
+      "p95": 5422000,
+      "p99": 12402000,
+      "max": 7190146000,
+      "sum": 31431959000
+    },
+    "hookWithFinalFlushNs": 39527314000,
+    "ordinaryHookNs": {
+      "mean": 1672905.09,
+      "p50": 913500.0,
+      "p95": 5468000,
+      "p99": 11919000,
+      "max": 170017000,
+      "sum": 22614331000
+    },
+    "normalCheckpointNs": {
+      "mean": 137847937.5,
+      "p50": 117739000.0,
+      "p95": 380049000,
+      "p99": 380049000,
+      "max": 380049000,
+      "sum": 2205567000
+    },
+    "compactionCheckpointNs": {
+      "mean": 7297838500,
+      "p50": 7297838500.0,
+      "p95": 7427160000,
+      "p99": 7427160000,
+      "max": 7427160000,
+      "sum": 14595677000
+    },
+    "appendedBytes": 279925206,
+    "compactedBytes": 1417319706,
+    "manifestBytes": 56625354,
+    "peakBytes": 1583075229,
+    "checkpoints": [
+      {
+        "slot": 205977556,
+        "block": "bca43e36f86f266ac51f0666c3973c253ce5699c99f2c3aeb1db7d4840504e8a",
+        "root": "730a59fba093a5150f708ebb9a370873ef6687220a7a3017953651b4c29e2307",
+        "blocks": 0,
+        "pendingBytes": 0,
+        "appendedBytes": 0,
+        "activeBytes": 709079448,
+        "retainedBytes": 712225301,
+        "peakBytes": 712225301,
+        "compacted": false,
+        "ns": 188269000
+      },
+      {
+        "slot": 205995561,
+        "block": "830a7e547b5c53ebcabfae938f689b88c4ba25ce34e3895f625ad63778c2913f",
+        "root": "6717c12cfc1629f85abb0c216dc1c98be64eada7ba5a0d87ce9c99ad98dc8340",
+        "blocks": 868,
+        "pendingBytes": 33588456,
+        "appendedBytes": 14785980,
+        "activeBytes": 723865428,
+        "retainedBytes": 730157134,
+        "peakBytes": 730157134,
+        "compacted": false,
+        "ns": 117141000
+      },
+      {
+        "slot": 206014855,
+        "block": "ee65eba8da22c165d82590f54e860bc9372d652869600113d8ece514804b1ce2",
+        "root": "68d64eb1cbe2a3a48b0242c85e202ae509791696143dc778f4425999165e40db",
+        "blocks": 1024,
+        "pendingBytes": 29099466,
+        "appendedBytes": 12737604,
+        "activeBytes": 736603032,
+        "retainedBytes": 742894738,
+        "peakBytes": 746040591,
+        "compacted": false,
+        "ns": 100453000
+      },
+      {
+        "slot": 206029207,
+        "block": "aee975980fd6f71e19421a3b2cd029b3f63bbee0ae97c51014ee26c942145de5",
+        "root": "e8d120e61986fc9b030980cebccf37384d2fb7f47b421d128b95e7a805267acf",
+        "blocks": 713,
+        "pendingBytes": 33566346,
+        "appendedBytes": 16269528,
+        "activeBytes": 752872560,
+        "retainedBytes": 759164266,
+        "peakBytes": 762310119,
+        "compacted": false,
+        "ns": 113045000
+      },
+      {
+        "slot": 206040528,
+        "block": "0239c43c51443e00bbc73d91be8eee9dd191684a93135bd3a2ef11144f2c3ca7",
+        "root": "d201622bccfe0f44282bbd9fd045535769fb553753c2639b326fe3df626bc272",
+        "blocks": 574,
+        "pendingBytes": 33557898,
+        "appendedBytes": 17113998,
+        "activeBytes": 769986558,
+        "retainedBytes": 776278264,
+        "peakBytes": 779424117,
+        "compacted": false,
+        "ns": 105724000
+      },
+      {
+        "slot": 206052280,
+        "block": "0f8f8a921da5dc4d08caff89db6a2c45db3cea12ddc37ee884d8bc44e75446af",
+        "root": "1173176f2c89f74e8dd8658dfccbe3c2989486c27fb8b5777f38aea7eda38a70",
+        "blocks": 617,
+        "pendingBytes": 33725274,
+        "appendedBytes": 15040608,
+        "activeBytes": 785027166,
+        "retainedBytes": 791318872,
+        "peakBytes": 794464725,
+        "compacted": false,
+        "ns": 118337000
+      },
+      {
+        "slot": 206065544,
+        "block": "3c12eb69517758cb6a61141b8e1c25f6a5c0efa38442192bc7d72ce65311e00c",
+        "root": "41a3a8bd274112cc02352ade1162c1724159a56a0886f228fc488b6e597a5ab3",
+        "blocks": 688,
+        "pendingBytes": 33571890,
+        "appendedBytes": 16344042,
+        "activeBytes": 801371208,
+        "retainedBytes": 807662914,
+        "peakBytes": 810808767,
+        "compacted": false,
+        "ns": 147812000
+      },
+      {
+        "slot": 206079204,
+        "block": "14a469afb89ee50962afcf4d5141831ae8f4e18885df0338961d9f2acd6f0895",
+        "root": "d48419ef1465027da5b59ebf389e981e86e98060a21e3405819ed894eb92176a",
+        "blocks": 669,
+        "pendingBytes": 33560934,
+        "appendedBytes": 15341304,
+        "activeBytes": 816712512,
+        "retainedBytes": 823004218,
+        "peakBytes": 826150071,
+        "compacted": false,
+        "ns": 128196000
+      },
+      {
+        "slot": 206094607,
+        "block": "9babedcc5a3c72ff0a82390a97f572ad84c2c356208015933e1e98236830abeb",
+        "root": "663854d830c424ea8ecb4a24299a00a3711a43f56934aa60f1613c4df44b4a8c",
+        "blocks": 797,
+        "pendingBytes": 33597960,
+        "appendedBytes": 14324904,
+        "activeBytes": 831037416,
+        "retainedBytes": 837329122,
+        "peakBytes": 840474975,
+        "compacted": false,
+        "ns": 142749000
+      },
+      {
+        "slot": 206107121,
+        "block": "904d6a7f614bfdf8546f272485473e27dee2f559bbf557f472b5a55a51a9a6f9",
+        "root": "4e37c06fc1e2d3a33708a45333bb21cbdae2f215b99dca41873d24ea7f6c03b4",
+        "blocks": 661,
+        "pendingBytes": 33796158,
+        "appendedBytes": 18690342,
+        "activeBytes": 708841386,
+        "retainedBytes": 1564860850,
+        "peakBytes": 1568006703,
+        "compacted": true,
+        "ns": 7168517000
+      },
+      {
+        "slot": 206124726,
+        "block": "49324fd9b4f920b99d16afb0283865dc01612c36aba5f05a1c2d36a47dc9d722",
+        "root": "d205665bda734a0f2ed712b9584184a4447857c48c71b59c44ee19c34753eaac",
+        "blocks": 888,
+        "pendingBytes": 33584760,
+        "appendedBytes": 15068526,
+        "activeBytes": 723909912,
+        "retainedBytes": 730201618,
+        "peakBytes": 1583075229,
+        "compacted": false,
+        "ns": 380049000
+      },
+      {
+        "slot": 206141113,
+        "block": "335ae24665c437f4023ef27173228acd4e5a3bbb922a2382c38de320ec1b036c",
+        "root": "f449dcb4e8e75db2ce3198e66b04828c3dced9d257f0003bdd1ee1de4940ee87",
+        "blocks": 800,
+        "pendingBytes": 33579480,
+        "appendedBytes": 15476274,
+        "activeBytes": 739386186,
+        "retainedBytes": 745677892,
+        "peakBytes": 748823745,
+        "compacted": false,
+        "ns": 84615000
+      },
+      {
+        "slot": 206158839,
+        "block": "0588536aee75780d56d1f21e21f7345f218ab405880adf43ab15f80d9beea205",
+        "root": "4c422c706047436bf08eaf798692d22f192ee949d4a3d06d5404c32619459c5a",
+        "blocks": 839,
+        "pendingBytes": 33614526,
+        "appendedBytes": 17529468,
+        "activeBytes": 756915654,
+        "retainedBytes": 763207360,
+        "peakBytes": 766353213,
+        "compacted": false,
+        "ns": 78813000
+      },
+      {
+        "slot": 206179725,
+        "block": "af6e6b09162be24831b97e2377ebe146e27ec7ece618ea97d44ca68df39d88d5",
+        "root": "cc406a58ff959c1201e96af34ed6801c44a8840effbec4c006a5ea7d9807c485",
+        "blocks": 1024,
+        "pendingBytes": 25662846,
+        "appendedBytes": 13636128,
+        "activeBytes": 770551782,
+        "retainedBytes": 776843488,
+        "peakBytes": 779989341,
+        "compacted": false,
+        "ns": 95901000
+      },
+      {
+        "slot": 206200167,
+        "block": "8885ae51ed7de4d82deee372f37ca8fe8e6d05f74107bd7adbe7de8629c63e3f",
+        "root": "675bebbbe892e6da51893f0468c0a5e0c0b5df3d5d207c4f922e3819572f4cbc",
+        "blocks": 1024,
+        "pendingBytes": 30230112,
+        "appendedBytes": 17305530,
+        "activeBytes": 787857312,
+        "retainedBytes": 794149018,
+        "peakBytes": 797294871,
+        "compacted": false,
+        "ns": 132514000
+      },
+      {
+        "slot": 206211361,
+        "block": "3745972cbc66b39b09f3eaa4c65a25af55fb03a0a3f1762608f5a32f156917a2",
+        "root": "f4b3c058ccc7330d68524ba66368410a2d7f918e309c76b2c7cba5d98ccfdbae",
+        "blocks": 560,
+        "pendingBytes": 33562056,
+        "appendedBytes": 15760866,
+        "activeBytes": 803618178,
+        "retainedBytes": 809909884,
+        "peakBytes": 813055737,
+        "compacted": false,
+        "ns": 113095000
+      },
+      {
+        "slot": 206225992,
+        "block": "fd3afbc9475107196823a34b7fce1df7047166b317815c1d96a31ae5961ed59c",
+        "root": "fb120d5db6b51811ca51ebd1c5f7eb9a6047cac644e7cf3bf0558cc853d3263c",
+        "blocks": 737,
+        "pendingBytes": 33565950,
+        "appendedBytes": 17278932,
+        "activeBytes": 820897110,
+        "retainedBytes": 827188816,
+        "peakBytes": 830334669,
+        "compacted": false,
+        "ns": 125695000
+      },
+      {
+        "slot": 206240345,
+        "block": "d1dd178a867a650978be1cb2e455dbcf886ff06de6fed07a7f6d413cf0d008e4",
+        "root": "697eaa11dc80f162e44a6469860e7629be23bcd084f5b173cae494a0336c78b6",
+        "blocks": 735,
+        "pendingBytes": 33561264,
+        "appendedBytes": 18859236,
+        "activeBytes": 839756346,
+        "retainedBytes": 846048052,
+        "peakBytes": 849193905,
+        "compacted": false,
+        "ns": 221428000
+      },
+      {
+        "slot": 206246905,
+        "block": "851c07d3a926a2d56404a80eba34e33fa85b277626422fe63562956faad16f93",
+        "root": "100d7dda104ea12622cd808f39f29b701c19ae538836b3ce5179c34bed7fe80d",
+        "blocks": 317,
+        "pendingBytes": 13851288,
+        "appendedBytes": 8361936,
+        "activeBytes": 708478320,
+        "retainedBytes": 1562888308,
+        "peakBytes": 1566034161,
+        "compacted": true,
+        "ns": 7427160000
+      }
+    ],
+    "bytesWrittenAfterSeed": 1753870266,
+    "copyWindow": {
+      "firstSlot": 206107137,
+      "lastSlot": 206117671,
+      "hookNs": {
+        "mean": 1641179.688,
+        "p50": 1025000.0,
+        "p95": 4816000,
+        "p99": 10707000,
+        "max": 32613000,
+        "sum": 840284000
+      }
+    }
+  },
+  "resume": {
+    "ledgerUs": {
+      "mean": 6811.29,
+      "p50": 3410,
+      "p95": 26537,
+      "p99": 58938,
+      "max": 83320,
+      "sum": 2159179
+    },
+    "process": {
+      "recovery_ns": 6856855000,
+      "initial_cache_ns": 7232000,
+      "initial_entries": 10734931,
+      "final_entries": 10734520,
+      "process_seconds": 100.128,
+      "peakRssBytes": 3537387520,
+      "peakFootprintBytes": 10112802376,
+      "maxResidencyBytes": 7318651328,
+      "allocatedBytes": 119078539904
+    },
+    "blocks": 317,
+    "startSlot": 206240345,
+    "checkpoints": [
+      {
+        "slot": 206246905,
+        "block": "851c07d3a926a2d56404a80eba34e33fa85b277626422fe63562956faad16f93",
+        "root": "100d7dda104ea12622cd808f39f29b701c19ae538836b3ce5179c34bed7fe80d",
+        "blocks": 317,
+        "pendingBytes": 13851288,
+        "appendedBytes": 8361936,
+        "activeBytes": 708478320,
+        "retainedBytes": 1571250244,
+        "peakBytes": 2282874417,
+        "compacted": true,
+        "ns": 4927389000
+      }
+    ]
+  },
+  "incremental": {
+    "ledgerUs": {
+      "mean": 7431.232,
+      "p50": 3730,
+      "p95": 24074,
+      "p99": 46394,
+      "max": 5161300,
+      "sum": 100581719
+    },
+    "process": {
+      "initial_index_ns": 34338420000,
+      "initial_cache_ns": 7688000,
+      "initial_entries": 10741092,
+      "final_entries": 10734520,
+      "process_seconds": 244.066,
+      "peakRssBytes": 4321247232,
+      "peakFootprintBytes": 15387847936,
+      "maxResidencyBytes": 14087330624,
+      "allocatedBytes": 263563217240
+    },
+    "ns": {
+      "mean": 2443235.464,
+      "p50": 967000,
+      "p95": 10297000,
+      "p99": 22635000,
+      "max": 292038000,
+      "sum": 33069192000
+    },
+    "utxoNs": {
+      "mean": 2394951.385,
+      "p50": 924000,
+      "p95": 10157000,
+      "p99": 22546000,
+      "max": 291932000,
+      "sum": 32415667000
+    },
+    "hookWithFinalFlushNs": 33155507000,
+    "ordinaryHookNs": {
+      "mean": 2258859.817,
+      "p50": 966000.0,
+      "p95": 10017000,
+      "p99": 21422000,
+      "max": 191471000,
+      "sum": 30535267000
+    },
+    "normalCheckpointNs": {
+      "mean": 139575470.588,
+      "p50": 125829000,
+      "p95": 264626000,
+      "p99": 264626000,
+      "max": 264626000,
+      "sum": 2372783000
+    },
+    "compactionCheckpointNs": {
+      "mean": 138529000,
+      "p50": 138529000,
+      "p95": 138529000,
+      "p99": 138529000,
+      "max": 138529000,
+      "sum": 138529000
+    },
+    "appendedBytes": 264856680,
+    "compactedBytes": 723909912,
+    "manifestBytes": 56625354,
+    "peakBytes": 1598551503,
+    "checkpoints": [
+      {
+        "slot": 205977556,
+        "block": "bca43e36f86f266ac51f0666c3973c253ce5699c99f2c3aeb1db7d4840504e8a",
+        "root": "730a59fba093a5150f708ebb9a370873ef6687220a7a3017953651b4c29e2307",
+        "blocks": 0,
+        "pendingBytes": 0,
+        "appendedBytes": 0,
+        "activeBytes": 709079448,
+        "retainedBytes": 712225301,
+        "peakBytes": 712225301,
+        "compacted": false,
+        "ns": 266333000
+      },
+      {
+        "slot": 205995561,
+        "block": "830a7e547b5c53ebcabfae938f689b88c4ba25ce34e3895f625ad63778c2913f",
+        "root": "6717c12cfc1629f85abb0c216dc1c98be64eada7ba5a0d87ce9c99ad98dc8340",
+        "blocks": 868,
+        "pendingBytes": 33588456,
+        "appendedBytes": 14785980,
+        "activeBytes": 723865428,
+        "retainedBytes": 730157134,
+        "peakBytes": 730157134,
+        "compacted": false,
+        "ns": 105244000
+      },
+      {
+        "slot": 206014855,
+        "block": "ee65eba8da22c165d82590f54e860bc9372d652869600113d8ece514804b1ce2",
+        "root": "68d64eb1cbe2a3a48b0242c85e202ae509791696143dc778f4425999165e40db",
+        "blocks": 1024,
+        "pendingBytes": 29099466,
+        "appendedBytes": 12737604,
+        "activeBytes": 736603032,
+        "retainedBytes": 742894738,
+        "peakBytes": 746040591,
+        "compacted": false,
+        "ns": 115432000
+      },
+      {
+        "slot": 206029207,
+        "block": "aee975980fd6f71e19421a3b2cd029b3f63bbee0ae97c51014ee26c942145de5",
+        "root": "e8d120e61986fc9b030980cebccf37384d2fb7f47b421d128b95e7a805267acf",
+        "blocks": 713,
+        "pendingBytes": 33566346,
+        "appendedBytes": 16269528,
+        "activeBytes": 752872560,
+        "retainedBytes": 759164266,
+        "peakBytes": 762310119,
+        "compacted": false,
+        "ns": 117561000
+      },
+      {
+        "slot": 206040528,
+        "block": "0239c43c51443e00bbc73d91be8eee9dd191684a93135bd3a2ef11144f2c3ca7",
+        "root": "d201622bccfe0f44282bbd9fd045535769fb553753c2639b326fe3df626bc272",
+        "blocks": 574,
+        "pendingBytes": 33557898,
+        "appendedBytes": 17113998,
+        "activeBytes": 769986558,
+        "retainedBytes": 776278264,
+        "peakBytes": 779424117,
+        "compacted": false,
+        "ns": 135469000
+      },
+      {
+        "slot": 206052280,
+        "block": "0f8f8a921da5dc4d08caff89db6a2c45db3cea12ddc37ee884d8bc44e75446af",
+        "root": "1173176f2c89f74e8dd8658dfccbe3c2989486c27fb8b5777f38aea7eda38a70",
+        "blocks": 617,
+        "pendingBytes": 33725274,
+        "appendedBytes": 15040608,
+        "activeBytes": 785027166,
+        "retainedBytes": 791318872,
+        "peakBytes": 794464725,
+        "compacted": false,
+        "ns": 126125000
+      },
+      {
+        "slot": 206065544,
+        "block": "3c12eb69517758cb6a61141b8e1c25f6a5c0efa38442192bc7d72ce65311e00c",
+        "root": "41a3a8bd274112cc02352ade1162c1724159a56a0886f228fc488b6e597a5ab3",
+        "blocks": 688,
+        "pendingBytes": 33571890,
+        "appendedBytes": 16344042,
+        "activeBytes": 801371208,
+        "retainedBytes": 807662914,
+        "peakBytes": 810808767,
+        "compacted": false,
+        "ns": 165234000
+      },
+      {
+        "slot": 206079204,
+        "block": "14a469afb89ee50962afcf4d5141831ae8f4e18885df0338961d9f2acd6f0895",
+        "root": "d48419ef1465027da5b59ebf389e981e86e98060a21e3405819ed894eb92176a",
+        "blocks": 669,
+        "pendingBytes": 33560934,
+        "appendedBytes": 15341304,
+        "activeBytes": 816712512,
+        "retainedBytes": 823004218,
+        "peakBytes": 826150071,
+        "compacted": false,
+        "ns": 118660000
+      },
+      {
+        "slot": 206094607,
+        "block": "9babedcc5a3c72ff0a82390a97f572ad84c2c356208015933e1e98236830abeb",
+        "root": "663854d830c424ea8ecb4a24299a00a3711a43f56934aa60f1613c4df44b4a8c",
+        "blocks": 797,
+        "pendingBytes": 33597960,
+        "appendedBytes": 14324904,
+        "activeBytes": 831037416,
+        "retainedBytes": 837329122,
+        "peakBytes": 840474975,
+        "compacted": false,
+        "ns": 157595000
+      },
+      {
+        "slot": 206107121,
+        "block": "904d6a7f614bfdf8546f272485473e27dee2f559bbf557f472b5a55a51a9a6f9",
+        "root": "4e37c06fc1e2d3a33708a45333bb21cbdae2f215b99dca41873d24ea7f6c03b4",
+        "blocks": 661,
+        "pendingBytes": 33796158,
+        "appendedBytes": 18690342,
+        "activeBytes": 849727758,
+        "retainedBytes": 856019464,
+        "peakBytes": 859165317,
+        "compacted": false,
+        "ns": 264626000
+      },
+      {
+        "slot": 206124726,
+        "block": "49324fd9b4f920b99d16afb0283865dc01612c36aba5f05a1c2d36a47dc9d722",
+        "root": "d205665bda734a0f2ed712b9584184a4447857c48c71b59c44ee19c34753eaac",
+        "blocks": 888,
+        "pendingBytes": 33584760,
+        "appendedBytes": 0,
+        "activeBytes": 723909912,
+        "retainedBytes": 1579929376,
+        "peakBytes": 1583075229,
+        "compacted": true,
+        "ns": 138529000
+      },
+      {
+        "slot": 206141113,
+        "block": "335ae24665c437f4023ef27173228acd4e5a3bbb922a2382c38de320ec1b036c",
+        "root": "f449dcb4e8e75db2ce3198e66b04828c3dced9d257f0003bdd1ee1de4940ee87",
+        "blocks": 800,
+        "pendingBytes": 33579480,
+        "appendedBytes": 15476274,
+        "activeBytes": 739386186,
+        "retainedBytes": 745677892,
+        "peakBytes": 1598551503,
+        "compacted": false,
+        "ns": 226118000
+      },
+      {
+        "slot": 206158839,
+        "block": "0588536aee75780d56d1f21e21f7345f218ab405880adf43ab15f80d9beea205",
+        "root": "4c422c706047436bf08eaf798692d22f192ee949d4a3d06d5404c32619459c5a",
+        "blocks": 839,
+        "pendingBytes": 33614526,
+        "appendedBytes": 17529468,
+        "activeBytes": 756915654,
+        "retainedBytes": 763207360,
+        "peakBytes": 766353213,
+        "compacted": false,
+        "ns": 138722000
+      },
+      {
+        "slot": 206179725,
+        "block": "af6e6b09162be24831b97e2377ebe146e27ec7ece618ea97d44ca68df39d88d5",
+        "root": "cc406a58ff959c1201e96af34ed6801c44a8840effbec4c006a5ea7d9807c485",
+        "blocks": 1024,
+        "pendingBytes": 25662846,
+        "appendedBytes": 13636128,
+        "activeBytes": 770551782,
+        "retainedBytes": 776843488,
+        "peakBytes": 779989341,
+        "compacted": false,
+        "ns": 107233000
+      },
+      {
+        "slot": 206200167,
+        "block": "8885ae51ed7de4d82deee372f37ca8fe8e6d05f74107bd7adbe7de8629c63e3f",
+        "root": "675bebbbe892e6da51893f0468c0a5e0c0b5df3d5d207c4f922e3819572f4cbc",
+        "blocks": 1024,
+        "pendingBytes": 30230112,
+        "appendedBytes": 17305530,
+        "activeBytes": 787857312,
+        "retainedBytes": 794149018,
+        "peakBytes": 797294871,
+        "compacted": false,
+        "ns": 125829000
+      },
+      {
+        "slot": 206211361,
+        "block": "3745972cbc66b39b09f3eaa4c65a25af55fb03a0a3f1762608f5a32f156917a2",
+        "root": "f4b3c058ccc7330d68524ba66368410a2d7f918e309c76b2c7cba5d98ccfdbae",
+        "blocks": 560,
+        "pendingBytes": 33562056,
+        "appendedBytes": 15760866,
+        "activeBytes": 803618178,
+        "retainedBytes": 809909884,
+        "peakBytes": 813055737,
+        "compacted": false,
+        "ns": 118333000
+      },
+      {
+        "slot": 206225992,
+        "block": "fd3afbc9475107196823a34b7fce1df7047166b317815c1d96a31ae5961ed59c",
+        "root": "fb120d5db6b51811ca51ebd1c5f7eb9a6047cac644e7cf3bf0558cc853d3263c",
+        "blocks": 737,
+        "pendingBytes": 33565950,
+        "appendedBytes": 17278932,
+        "activeBytes": 820897110,
+        "retainedBytes": 827188816,
+        "peakBytes": 830334669,
+        "compacted": false,
+        "ns": 143300000
+      },
+      {
+        "slot": 206240345,
+        "block": "d1dd178a867a650978be1cb2e455dbcf886ff06de6fed07a7f6d413cf0d008e4",
+        "root": "697eaa11dc80f162e44a6469860e7629be23bcd084f5b173cae494a0336c78b6",
+        "blocks": 735,
+        "pendingBytes": 33561264,
+        "appendedBytes": 18859236,
+        "activeBytes": 839756346,
+        "retainedBytes": 846048052,
+        "peakBytes": 849193905,
+        "compacted": false,
+        "ns": 120987000
+      },
+      {
+        "slot": 206246905,
+        "block": "851c07d3a926a2d56404a80eba34e33fa85b277626422fe63562956faad16f93",
+        "root": "100d7dda104ea12622cd808f39f29b701c19ae538836b3ce5179c34bed7fe80d",
+        "blocks": 317,
+        "pendingBytes": 13851288,
+        "appendedBytes": 8361936,
+        "activeBytes": 848118282,
+        "retainedBytes": 854409988,
+        "peakBytes": 857555841,
+        "compacted": false,
+        "ns": 86315000
+      }
+    ],
+    "bytesWrittenAfterSeed": 1045391946,
+    "copyWindow": {
+      "firstSlot": 206107137,
+      "lastSlot": 206117671,
+      "hookNs": {
+        "mean": 17120951.172,
+        "p50": 14606000.0,
+        "p95": 31907000,
+        "p99": 40736000,
+        "max": 52665000,
+        "sum": 8765927000
+      }
+    }
+  },
+  "restart": {
+    "ledgerUs": {
+      "mean": 6986.407,
+      "p50": 3301,
+      "p95": 28753,
+      "p99": 65043,
+      "max": 66558,
+      "sum": 2214691
+    },
+    "process": {
+      "recovery_ns": 5415927000,
+      "initial_cache_ns": 8988000,
+      "initial_entries": 10734931,
+      "final_entries": 10734520,
+      "process_seconds": 81.476,
+      "peakRssBytes": 4425220096,
+      "peakFootprintBytes": 10090765848,
+      "maxResidencyBytes": 6845703528,
+      "allocatedBytes": 115961668128
+    },
+    "blocks": 317,
+    "startSlot": 206240345,
+    "checkpoints": [
+      {
+        "slot": 206246905,
+        "block": "851c07d3a926a2d56404a80eba34e33fa85b277626422fe63562956faad16f93",
+        "root": "100d7dda104ea12622cd808f39f29b701c19ae538836b3ce5179c34bed7fe80d",
+        "blocks": 317,
+        "pendingBytes": 13851288,
+        "appendedBytes": 8361936,
+        "activeBytes": 856480218,
+        "retainedBytes": 862771924,
+        "peakBytes": 865917777,
+        "compacted": false,
+        "ns": 75101000
+      }
+    ]
+  }
+}

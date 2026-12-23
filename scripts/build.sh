@@ -16,7 +16,11 @@ case "$profile" in
     ledger=a375d8923e56546cf3e84c4f1dc19b35272509fd
     consensus=136c1d6a1373d41c01db97896c536a61914b2cee
     ;;
-  *) echo "Expected original or updates" >&2; exit 1 ;;
+  storage)
+    ledger=3ef3f4cdfd0f52208d2363b839cd540194f9f859
+    consensus=0f2f84b03d215f72a69bce1e6c2a31d957f57e72
+    ;;
+  *) echo "Expected original, updates or storage" >&2; exit 1 ;;
 esac
 
 checkout() {

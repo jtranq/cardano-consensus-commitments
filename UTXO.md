@@ -44,7 +44,7 @@ There were 16,058 bucket updates but only 10,308 distinct buckets. Buffered mode
 
 Both disk modes wrote a 709 MB initial file. Advancing to the measurement window using direct writes grew it to 1.23 GB. The buffered run batches only the measured window. File growth counts appended bytes, excluding filesystem overhead. Flush drains the application buffer. It does not guarantee persistence through a crash.
 
-These are temporary files. A production design would need to reclaim obsolete versions while keeping any buckets still needed for rollback. It would also need a way to restore or rebuild the offsets after restart. The first follow-up should bound pending bytes, measure incremental reclamation and test recovery and fork switches on a longer replay.
+These are temporary files. A production design would need to reclaim obsolete versions while keeping any buckets still needed for rollback. It would also need a way to restore or rebuild the offsets after restart. The [follow-up replay](STORAGE.md) tests byte-triggered checkpoints, incremental compaction and restart on a longer mainnet window.
 
 ## Correctness and scope
 

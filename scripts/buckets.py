@@ -11,7 +11,7 @@ import mmap
 from verify import digest
 
 
-def histogram(path):
+def histogram(path, bodies=None):
     counts = array("I", [0]) * (1 << 22)
     with path.open("rb") as file, mmap.mmap(file.fileno(), 0, access=mmap.ACCESS_READ) as data:
         # The v1 table file is a single indefinite map of packed byte strings.
@@ -33,6 +33,8 @@ def histogram(path):
             counts[prefix] += 1
             if current != prefix >> 4:
                 leaves[current] = digest(8, records)
+                if bodies is not None:
+                    bodies[current] = bytes(records)
                 records.clear()
                 current = prefix >> 4
             i += 36
@@ -52,6 +54,8 @@ def histogram(path):
         if i != len(data)-1:
             raise ValueError("truncated file")
         leaves[current] = digest(8, records)
+        if bodies is not None:
+            bodies[current] = bytes(records)
     while len(leaves) > 1:
         leaves = [digest(9, l, r) for l, r in zip(leaves[::2], leaves[1::2])]
     return counts, leaves[0].hex()
