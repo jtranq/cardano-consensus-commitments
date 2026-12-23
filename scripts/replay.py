@@ -9,16 +9,20 @@ import subprocess
 import time
 
 START = "206226640"
-MODES = ["baseline", "transactions", "utxo", "stake", "combined", "audit"]
+MODES = ["baseline", "transactions", "utxo", "stake", "combined", "audit", "trace"]
 
 
 def command(binary, work, out, mode):
     env = {k: v for k, v in os.environ.items() if not k.startswith("CARDANO_COMMITMENT_")}
     timer = ["/usr/bin/time", "-l" if platform.system() == "Darwin" else "-v"]
     args = timer + [str(binary), "--config", "config/mainnet-config.json", "--db", "db", "--in-mem"]
-    args.extend(["--analyse-from", START, "--num-blocks-to-process", "1024",
+    start_slot, count = ("205977556", "13535") if mode == "trace" else (START, "1024")
+    args.extend(["--analyse-from", start_slot, "--num-blocks-to-process", count,
                  "--benchmark-ledger-ops", "--out-file", str(out / f"{mode}.csv")])
-    if mode != "baseline":
+    if mode == "trace":
+        env["CARDANO_COMMITMENT_BENCH"] = "trace"
+        env["CARDANO_COMMITMENT_TRACE"] = str(out / "deltas.bin")
+    elif mode != "baseline":
         env["CARDANO_COMMITMENT_BENCH"] = "combined" if mode == "audit" else mode
         env["CARDANO_COMMITMENT_CSV"] = str(out / f"{mode}.roots.csv")
     if mode == "audit":

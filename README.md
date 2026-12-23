@@ -30,6 +30,8 @@ This version covers ordered transaction IDs, unspent outputs and active pool wei
 
 The [first benchmark](BENCHMARKS.md) covers 1,024 mainnet blocks across epochs 674 and 675. See the [format and trust assumptions](FORMAT.md) and [reproduction instructions](REPRODUCE.md).
 
+The [UTxO comparison](UTXO.md) measures the cost of updating sorted buckets in memory or storing their contents on disk. All four variants produced the same roots for every block.
+
 To check the published pool, transaction and output proofs against the final replay root, run the following with Python 3.
 
 ```sh

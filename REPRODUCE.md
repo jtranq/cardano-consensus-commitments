@@ -50,3 +50,19 @@ python scripts/verify.py results/example.json --root "$root"
 python scripts/test_verify.py
 python scripts/proof_cost.py results/example.json --root "$root"
 ```
+
+## Compare UTxO indexes
+
+Use the same configuration and fixture as above. Keep the original build intact. Use a second directory for the [updated ledger package](https://github.com/jtranq/cardano-ledger/tree/a375d8923e56546cf3e84c4f1dc19b35272509fd/experimental/commitments), the [control](https://github.com/jtranq/cardano-ledger/tree/857c0d77adedaa9fb4f44b39489dcc0b877b42f7/experimental/commitments) and the [release adapter](https://github.com/jtranq/ouroboros-consensus/tree/136c1d6a1373d41c01db97896c536a61914b2cee). The [newer consensus branch](https://github.com/jtranq/ouroboros-consensus/tree/d9524bb0d198fc08dcb1d0ad63ac13c2964171a8) also supports trace capture. It uses a different snapshot format.
+
+```sh
+scripts/build.sh .work/updates updates
+python3 scripts/replay.py .work/updates/db-analyser .work --modes trace combined --output .work/measurements
+python3 scripts/updates.py .work/updates .work .work/measurements --combined .work/measurements
+```
+
+The trace run applies 13,535 blocks starting immediately after slot `205977556`. The combined run is separate. It starts measuring after slot `206226640` and uses the packed in-memory index. The comparison checks the SHA-256 digest of the 38 MB trace before replay. It also compares the measured slots and change counts with the original audit.
+
+The standalone runs use GHC 9.6.7, `-O2`, `cardano-crypto-class-2.6.0.0` and `+RTS -T -s -A32m`. The analyser uses its release plan with `cardano-crypto-class-2.6.0.1`. The reference contains the original index code with the timing harness added. Each executable loads the snapshot once, advances through 12,511 blocks and reuses that root for five passes. Trace decoding, warmup, CSV writing and explicit collections between passes are outside the update timers. The updated executable also runs a sixth untimed pass to measure memory before flush. The file-backed variants need about 1.6 GB of temporary disk space each and run sequentially.
+
+Inspect `.work/measurements/report/summary.json`. To repeat the checks on existing results add `--report-only` to the last command. Omit `combined` from the replay modes and the `--combined` argument to measure only the standalone indexes. These commands never write the published results.

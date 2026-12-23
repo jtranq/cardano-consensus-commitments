@@ -1,0 +1,369 @@
+{
+  "workload": {
+    "traceSha256": "6a750c3f3e59ea4af2e1e9619654f8a2685ecd9669baf10b5fc2a623d1ec1e5e",
+    "traceBytes": 38049532,
+    "blocks": 1024,
+    "changes": 30987,
+    "deletes": 17719,
+    "bucketUpdates": 16058,
+    "distinctBuckets": 10308
+  },
+  "reference": {
+    "live_bytes": 755881936,
+    "window_live_bytes": 762277064,
+    "peakRssBytes": 2325397504,
+    "peakFootprintBytes": 2322663464,
+    "passes": [
+      {
+        "updateNs": {
+          "mean": 379767.578,
+          "p50": 223000.0,
+          "p95": 1409000,
+          "p99": 2355000,
+          "max": 3977000,
+          "sum": 388882000
+        },
+        "finishNs": 0,
+        "totalNs": 388882000,
+        "allocatedBytes": 1012496904
+      },
+      {
+        "updateNs": {
+          "mean": 399772.461,
+          "p50": 229000.0,
+          "p95": 1463000,
+          "p99": 2361000,
+          "max": 4153000,
+          "sum": 409367000
+        },
+        "finishNs": 0,
+        "totalNs": 409367000,
+        "allocatedBytes": 1012496296
+      },
+      {
+        "updateNs": {
+          "mean": 396498.047,
+          "p50": 224000.0,
+          "p95": 1462000,
+          "p99": 2421000,
+          "max": 4202000,
+          "sum": 406014000
+        },
+        "finishNs": 0,
+        "totalNs": 406014000,
+        "allocatedBytes": 1012496296
+      },
+      {
+        "updateNs": {
+          "mean": 396190.43,
+          "p50": 230000.0,
+          "p95": 1447000,
+          "p99": 2437000,
+          "max": 3769000,
+          "sum": 405699000
+        },
+        "finishNs": 0,
+        "totalNs": 405699000,
+        "allocatedBytes": 1012496296
+      },
+      {
+        "updateNs": {
+          "mean": 394275.391,
+          "p50": 230500.0,
+          "p95": 1430000,
+          "p99": 2327000,
+          "max": 4152000,
+          "sum": 403738000
+        },
+        "finishNs": 0,
+        "totalNs": 403738000,
+        "allocatedBytes": 1012496296
+      }
+    ],
+    "medianTotalNs": 405699000,
+    "medianAllocatedBytes": 1012496296
+  },
+  "packed": {
+    "live_bytes": 762173320,
+    "window_live_bytes": 768568448,
+    "held_bytes": 797109248,
+    "peakRssBytes": 2369519616,
+    "peakFootprintBytes": 2366736448,
+    "passes": [
+      {
+        "updateNs": {
+          "mean": 292398.438,
+          "p50": 167000.0,
+          "p95": 920000,
+          "p99": 2561000,
+          "max": 3537000,
+          "sum": 299416000
+        },
+        "finishNs": 0,
+        "totalNs": 299416000,
+        "allocatedBytes": 510267456
+      },
+      {
+        "updateNs": {
+          "mean": 289984.375,
+          "p50": 166000.0,
+          "p95": 912000,
+          "p99": 2707000,
+          "max": 3491000,
+          "sum": 296944000
+        },
+        "finishNs": 0,
+        "totalNs": 296944000,
+        "allocatedBytes": 510273320
+      },
+      {
+        "updateNs": {
+          "mean": 287300.781,
+          "p50": 166500.0,
+          "p95": 926000,
+          "p99": 2453000,
+          "max": 3621000,
+          "sum": 294196000
+        },
+        "finishNs": 0,
+        "totalNs": 294196000,
+        "allocatedBytes": 510273320
+      },
+      {
+        "updateNs": {
+          "mean": 288860.352,
+          "p50": 165000.0,
+          "p95": 951000,
+          "p99": 2576000,
+          "max": 3677000,
+          "sum": 295793000
+        },
+        "finishNs": 0,
+        "totalNs": 295793000,
+        "allocatedBytes": 510273320
+      },
+      {
+        "updateNs": {
+          "mean": 287308.594,
+          "p50": 163500.0,
+          "p95": 947000,
+          "p99": 2488000,
+          "max": 4478000,
+          "sum": 294204000
+        },
+        "finishNs": 1000,
+        "totalNs": 294205000,
+        "allocatedBytes": 510273320
+      }
+    ],
+    "medianTotalNs": 295793000,
+    "medianAllocatedBytes": 510273320
+  },
+  "direct": {
+    "live_bytes": 52493168,
+    "window_live_bytes": 59027488,
+    "held_bytes": 58073384,
+    "peakRssBytes": 341065728,
+    "peakFootprintBytes": 333644424,
+    "initialFileBytes": 709079448,
+    "warmFileBytes": 1231968012,
+    "appendedBytes": [
+      46388100,
+      46388100,
+      46388100,
+      46388100,
+      46388100
+    ],
+    "passes": [
+      {
+        "updateNs": {
+          "mean": 765044.922,
+          "p50": 420500.0,
+          "p95": 2564000,
+          "p99": 5938000,
+          "max": 12652000,
+          "sum": 783406000
+        },
+        "finishNs": 4000,
+        "totalNs": 783410000,
+        "allocatedBytes": 634452272
+      },
+      {
+        "updateNs": {
+          "mean": 563695.312,
+          "p50": 320000.0,
+          "p95": 1901000,
+          "p99": 3177000,
+          "max": 10025000,
+          "sum": 577224000
+        },
+        "finishNs": 4000,
+        "totalNs": 577228000,
+        "allocatedBytes": 634455096
+      },
+      {
+        "updateNs": {
+          "mean": 566031.25,
+          "p50": 307500.0,
+          "p95": 1784000,
+          "p99": 3709000,
+          "max": 14761000,
+          "sum": 579616000
+        },
+        "finishNs": 4000,
+        "totalNs": 579620000,
+        "allocatedBytes": 634455096
+      },
+      {
+        "updateNs": {
+          "mean": 532623.047,
+          "p50": 298000.0,
+          "p95": 1795000,
+          "p99": 3503000,
+          "max": 11525000,
+          "sum": 545406000
+        },
+        "finishNs": 4000,
+        "totalNs": 545410000,
+        "allocatedBytes": 634455096
+      },
+      {
+        "updateNs": {
+          "mean": 547198.242,
+          "p50": 296500.0,
+          "p95": 1757000,
+          "p99": 3910000,
+          "max": 13405000,
+          "sum": 560331000
+        },
+        "finishNs": 3000,
+        "totalNs": 560334000,
+        "allocatedBytes": 634455096
+      }
+    ],
+    "medianTotalNs": 577228000,
+    "medianAllocatedBytes": 634455096
+  },
+  "buffered": {
+    "live_bytes": 52493456,
+    "window_live_bytes": 59027776,
+    "held_bytes": 87678392,
+    "peakRssBytes": 337575936,
+    "peakFootprintBytes": 333628040,
+    "initialFileBytes": 709079448,
+    "warmFileBytes": 1231968012,
+    "appendedBytes": [
+      24772374,
+      24772374,
+      24772374,
+      24772374,
+      24772374
+    ],
+    "passes": [
+      {
+        "updateNs": {
+          "mean": 615884.766,
+          "p50": 351000.0,
+          "p95": 2209000,
+          "p99": 3565000,
+          "max": 7668000,
+          "sum": 630666000
+        },
+        "finishNs": 57919000,
+        "totalNs": 688585000,
+        "allocatedBytes": 635140200
+      },
+      {
+        "updateNs": {
+          "mean": 394534.18,
+          "p50": 224500.0,
+          "p95": 1422000,
+          "p99": 2700000,
+          "max": 4456000,
+          "sum": 404003000
+        },
+        "finishNs": 66923000,
+        "totalNs": 470926000,
+        "allocatedBytes": 635139128
+      },
+      {
+        "updateNs": {
+          "mean": 389875,
+          "p50": 219000.0,
+          "p95": 1393000,
+          "p99": 2795000,
+          "max": 4428000,
+          "sum": 399232000
+        },
+        "finishNs": 54807000,
+        "totalNs": 454039000,
+        "allocatedBytes": 635139128
+      },
+      {
+        "updateNs": {
+          "mean": 405387.695,
+          "p50": 233000.0,
+          "p95": 1446000,
+          "p99": 2739000,
+          "max": 5010000,
+          "sum": 415117000
+        },
+        "finishNs": 39386000,
+        "totalNs": 454503000,
+        "allocatedBytes": 635139128
+      },
+      {
+        "updateNs": {
+          "mean": 389201.172,
+          "p50": 224500.0,
+          "p95": 1368000,
+          "p99": 2684000,
+          "max": 4110000,
+          "sum": 398542000
+        },
+        "finishNs": 46752000,
+        "totalNs": 445294000,
+        "allocatedBytes": 635139128
+      }
+    ],
+    "medianTotalNs": 454503000,
+    "medianAllocatedBytes": 635139128
+  },
+  "combined": {
+    "ledgerUs": {
+      "mean": 20075.68,
+      "p50": 6807.0,
+      "p95": 42711,
+      "p99": 87824,
+      "max": 7498609,
+      "sum": 20557496
+    },
+    "hookNs": {
+      "mean": 3548829.102,
+      "p50": 1581000.0,
+      "p95": 14186000,
+      "p99": 25450000,
+      "max": 61050000,
+      "sum": 3634001000
+    },
+    "utxoNs": {
+      "mean": 3472362.305,
+      "p50": 1515500.0,
+      "p95": 13811000,
+      "p99": 25309000,
+      "max": 60925000,
+      "sum": 3555699000
+    },
+    "process": {
+      "initial_index_ns": 40530819000,
+      "initial_cache_ns": 5909000,
+      "initial_entries": 10738971,
+      "final_entries": 10734520,
+      "process_seconds": 151.159,
+      "peakRssBytes": 3802660864,
+      "peakFootprintBytes": 15772626464,
+      "maxResidencyBytes": 11759565904,
+      "allocatedBytes": 148412375600
+    }
+  }
+}

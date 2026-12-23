@@ -9,12 +9,21 @@ cd "$work"
 work=$PWD
 ledger=4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb
 consensus=99d6c1cea40313237b0c44112fdc46fb60d07b2d
+profile=${2:-original}
+case "$profile" in
+  original) ;;
+  updates)
+    ledger=a375d8923e56546cf3e84c4f1dc19b35272509fd
+    consensus=136c1d6a1373d41c01db97896c536a61914b2cee
+    ;;
+  *) echo "Expected original or updates" >&2; exit 1 ;;
+esac
 
 checkout() {
-  local project=$1 revision=$2
+  local project=${3:-$1} revision=$2
   if [[ ! -d "$project" ]]; then
     git init -q "$project"
-    git -C "$project" fetch --depth 1 "https://github.com/jtranq/$project.git" "$revision"
+    git -C "$project" fetch --depth 1 "https://github.com/jtranq/$1.git" "$revision"
     git -C "$project" checkout --detach FETCH_HEAD
   fi
   if [[ $(git -C "$project" rev-parse HEAD) != "$revision" ]] || [[ -n $(git -C "$project" status --porcelain --untracked-files=no) ]]; then
@@ -25,6 +34,9 @@ checkout() {
 
 checkout cardano-ledger "$ledger"
 checkout ouroboros-consensus "$consensus"
+if [[ $profile == updates ]]; then
+  checkout cardano-ledger 857c0d77adedaa9fb4f44b39489dcc0b877b42f7 reference
+fi
 cd ouroboros-consensus
 cat > cabal.project.commitments <<'PROJECT'
 import: cabal.project
@@ -50,3 +62,21 @@ for tool in db-analyser commitment-index; do
   ln -sf "$(cabal list-bin "${opts[@]}" "exe:$tool")" "$work/$tool"
 done
 cabal test -j"${JOBS:-4}" "${opts[@]}" cardano-commitment-poc:commitment-tests
+
+# Keep the isolated benchmarks on identical crypto and compiler versions.
+# Only the trace producer needs the consensus dependency graph.
+if [[ $profile == updates ]]; then
+  for package in reference cardano-ledger; do
+    project="cabal.project.$package"
+    {
+      sed -n '/^repository cardano-haskell-packages/,/^$/p' cabal.project
+      sed -n '/^index-state:/,/^packages:/ { /^packages:/!p; }' cabal.project.commitments
+      echo "packages: ../$package/experimental/commitments"
+      echo "constraints: cardano-crypto-class == 2.6.0.0"
+    } > "$project"
+    isolated=(--project-file="$project" --builddir="dist-$package" --disable-documentation
+              --disable-library-profiling --disable-executable-profiling)
+    cabal build -j"${JOBS:-4}" "${isolated[@]}" exe:commitment-index
+    ln -sf "$(cabal list-bin "${isolated[@]}" exe:commitment-index)" "$work/index-$package"
+  done
+fi

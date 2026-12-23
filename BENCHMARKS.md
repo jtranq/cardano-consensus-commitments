@@ -1,6 +1,6 @@
 # First mainnet replay
 
-A light client could check the sample pool’s weight with a 473-byte path to a trusted root. The expensive part for the node was maintaining the UTxO tree. It accounted for 98.2% of the measured commitment time. The next experiment should compare a transaction and stake commitment with a more memory-efficient UTxO index before proposing that all nodes maintain the full tree.
+A light client could check the sample pool’s weight with a 473-byte path to a trusted root. The expensive part for the node was maintaining the UTxO tree. It accounted for 98.2% of the measured commitment time. A [follow-up experiment](UTXO.md) compares faster in-memory updates and two ways of storing UTxO buckets on disk.
 
 ## Block processing
 
