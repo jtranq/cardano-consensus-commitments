@@ -1,5 +1,11 @@
 # Cardano Consensus Commitments
 
+There is a strong argument for consolidating transaction, ledger state and consensus state commitments under a single hierarchical Merkle root in each Cardano block header.
+
+In [preliminary benchmarks](STORAGE.md) across 13,535 mainnet blocks, maintaining the UTxO commitment accounted for approximately 98% of the time spent computing and maintaining all three commitments. The UTxO index also required additional memory and storage. The computational cost of transaction and epoch stake distribution commitments was comparatively negligible.
+
+**Given the implications for node operators across the network, we believe the UTxO commitment warrants separate consideration and should not be a prerequisite for introducing the other two commitments.** A hierarchical commitment structure could accommodate all three while allowing their adoption to proceed independently.
+
 A light client should be able to [verify a pool’s share of active stake](https://github.com/cardano-foundation/CIPs/pull/1377) without replaying the ledger or trusting the node that supplies the answer.
 
 This research project explores a tentative Cardano Improvement Proposal (CIP) for a single hierarchical Merkle commitment in each block header. Full nodes would validate the root. A light client with an authenticated header could verify a proof from any of the three subtrees.
