@@ -1,0 +1,10 @@
+{
+  "live_bytes": 755879528,
+  "entries": 10741092,
+  "peakRssBytes": 2011217920,
+  "peakFootprintBytes": 2011072312,
+  "maxResidencyBytes": 760041976,
+  "allocatedBytes": 33744957192,
+  "root": "730a59fba093a5150f708ebb9a370873ef6687220a7a3017953651b4c29e2307",
+  "elapsedSeconds": 54.685
+}

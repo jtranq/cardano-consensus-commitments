@@ -58,7 +58,7 @@ if __name__ == "__main__":
     print("First and last blocks", reference[0], reference[-1])
     if args.compare:
         with args.compare.open() as f:
-            actual = [(int(r["slot"]), r["root"]) for r in csv.DictReader(f)]
+            actual = [(int(r["slot"]), r["txRoot"]) for r in csv.DictReader(f)]
         if actual != [(s, h) for s, _, h in reference]:
             raise ValueError("transaction subtree mismatch")
         print("All transaction roots matched")

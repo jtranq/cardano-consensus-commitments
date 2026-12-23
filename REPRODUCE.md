@@ -1,0 +1,52 @@
+# Reproducing the mainnet comparison
+
+Use a disposable directory. The scripts download roughly 1.5 GB and expand a partial database. The audit exports a flat index during replay. Building the Haskell dependencies from scratch requires additional space and time.
+
+## Build and acquire the fixture
+
+The reference build used GHC 9.6.7, Cabal 3.12.1.0, Python 3.11.8, `cbor2` 5.6.5, [Cardano libsodium with VRF support](https://github.com/input-output-hk/libsodium/tree/dbb48cce5429cb6585c9034f002568964f1ce567), libsecp256k1 0.6.0 and BLST 0.3.14. Use the [consensus build prerequisites](https://github.com/IntersectMBO/ouroboros-consensus/blob/88ae3dbc203891130b77247d9efd0f5606da1533/CONTRIBUTING.md) with the native libraries visible to `pkg-config`. Also install Git, Bash, curl, shasum, zstd, tar and GNU or macOS `/usr/bin/time`. The system copy of libsodium may lack `crypto_vrf_ietfdraft03_verify`. The measured build used libsodium 1.0.20 plus the pinned VRF static archive. To use that layout, set `VRF_ARCHIVE` to the absolute path of the built `libsodium.a`. For a separate VRF build set `DO_NOT_UPDATE_CONFIG_SCRIPTS=1` when running `./autogen.sh` and point `PKG_CONFIG_PATH` at that installation before dependency resolution. Run the following commands from the root of this repository.
+
+```sh
+mkdir -p .work
+python3 -m venv .work/venv
+. .work/venv/bin/activate
+python -m pip install cbor2==5.6.5
+scripts/build.sh
+scripts/fixtures.sh
+```
+
+The build script pins both forks and the Haskell package indexes. It includes just the experimental package from the ledger fork. The rest of the ledger dependencies come from the consensus release plan. The benchmark is built with `-fcommitment-bench`. Leaving `CARDANO_COMMITMENT_BENCH` unset selects the baseline.
+
+The fixture is a mainnet snapshot from [epoch 674](https://aggregator.release-mainnet.api.mithril.network/aggregator/artifact/cardano-database/e5537675e997a156e9745c3b9f9dfcecab03cba1031fc487123a37a2837fbd69), immutable chunks `09535` through `09554` and the [11.2.4 mainnet configuration](https://github.com/IntersectMBO/cardano-node/tree/11.2.4/configuration/cardano). Mithril hosts the benchmark input. The proof verifier has no dependency on Mithril. The [checksums](fixtures.sha256) identify the exact files used. They establish reproducibility, not chain authenticity. If an archive expires, put a matching copy in the indicated directory before running `scripts/fixtures.sh`.
+
+## Replay and check
+
+```sh
+/usr/bin/time -l .work/commitment-index .work/db/ledger/205977556/tables +RTS -T -s -A32m -RTS
+python scripts/buckets.py .work/db/ledger/205977556/tables
+python scripts/replay.py .work/db-analyser .work --modes audit baseline combined
+python scripts/transactions.py .work/db/immutable --compare .work/runs/audit.roots.csv
+python scripts/stake.py .work/db/ledger/205977556/state --compare .work/runs/audit.roots.csv
+python scripts/report.py .work/runs .work/report
+```
+
+Use `/usr/bin/time -v` on Linux. The first two commands independently compute the snapshot UTxO root. The three modes run sequentially. The replay driver asks the analyser to start at slot `206226640`. The expected warning about the missing snapshot at that exact slot means the analyser will reapply blocks from the older snapshot. It then measures 1,024 fully applied blocks in one pass.
+
+For each block the analyser records the existing ledger timings, then times the three components and the combined digest before pushing the ledger state. The runtime settings are `-N1 -T -s -A64m -F2 -xn`. Startup, the initial index, audit checks, index export and final scan are outside the component timers. The ledger and commitment timers share a process and a garbage collector.
+
+The audit compares cached stake to fresh stake on every block. It keeps the previous tree for a sample block, reapplies the net change, exports the final index and checks the final root against a full scan of the ledger tables. This rollback check covers the commitment index. It does not exercise a node chain switch.
+
+The report recomputes the digest at every slot. It compares the combined and audit traces and checks the three sample claims. The two optional Python checks independently derive transaction and active stake roots from the original block and snapshot bytes. Files ending in `.csv.gz` contain the raw traces. The ledger timings are tab-separated microseconds. The commitment traces use comma-separated nanoseconds.
+
+For independent process runs add `--modes baseline transactions utxo stake combined` to the replay command. Each process starts from the same downloaded checkpoint. The `baseline` run disables the hook. Compare process logs for total time and memory. The timings in the ledger CSV exclude the hook in every mode. Use `--output` to select a fresh results directory.
+
+## Check the published proof
+
+Use the root from the matching slot in the replay trace. This tests consistency with replay. A real client would need an independent authenticated source for that root.
+
+```sh
+root=2f623c6390784db86a6af953b012319bec51f3b6d66702b5829d640984336fa3
+python scripts/verify.py results/example.json --root "$root"
+python scripts/test_verify.py
+python scripts/proof_cost.py results/example.json --root "$root"
+```

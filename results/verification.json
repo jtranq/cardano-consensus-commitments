@@ -1,0 +1,38 @@
+{
+  "tx": {
+    "verifyNs": {
+      "mean": 8967.406,
+      "p50": 8333.0,
+      "p95": 10250,
+      "p99": 10416,
+      "max": 49458,
+      "sum": 89674061
+    },
+    "repetitions": 10000,
+    "pathAndSiblingRootsBytes": 281
+  },
+  "output": {
+    "verifyNs": {
+      "mean": 21270.13,
+      "p50": 19916.0,
+      "p95": 24334,
+      "p99": 24708,
+      "max": 66250,
+      "sum": 212701305
+    },
+    "repetitions": 10000,
+    "pathAndSiblingRootsBytes": 3280
+  },
+  "stake": {
+    "verifyNs": {
+      "mean": 13497.331,
+      "p50": 12917.0,
+      "p95": 16041,
+      "p99": 16416,
+      "max": 58583,
+      "sum": 134973314
+    },
+    "repetitions": 10000,
+    "pathAndSiblingRootsBytes": 473
+  }
+}

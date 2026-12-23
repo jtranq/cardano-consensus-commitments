@@ -1,0 +1,188 @@
+{
+  "baseline": {
+    "gcUs": 1695699,
+    "ledgerUs": {
+      "max": 3704101,
+      "mean": 10456.118,
+      "p50": 3167.5,
+      "p95": 23659,
+      "p99": 47757,
+      "sum": 10707065
+    },
+    "process": {
+      "allocatedBytes": 120543405392,
+      "maxResidencyBytes": 7613018144,
+      "peakFootprintBytes": 10253409984,
+      "peakRssBytes": 3531194368,
+      "process_seconds": 94.722
+    }
+  },
+  "boundaryLedgerUs": 6755503,
+  "changes": {
+    "boundary": 99,
+    "max": 222,
+    "mean": 30.261,
+    "p50": 17.0,
+    "p95": 108,
+    "p99": 168,
+    "sum": 30987
+  },
+  "combineNs": {
+    "boundary": 22000,
+    "max": 2410000,
+    "mean": 16319.336,
+    "p50": 12000.0,
+    "p95": 29000,
+    "p99": 60000,
+    "sum": 16711000
+  },
+  "combined": {
+    "boundaryLedgerUs": 6792686,
+    "combineNs": {
+      "boundary": 92000,
+      "max": 217000,
+      "mean": 10211.914,
+      "p50": 9000.0,
+      "p95": 18000,
+      "p99": 56000,
+      "sum": 10457000
+    },
+    "gcUs": 1786956,
+    "ledgerUs": {
+      "max": 6792686,
+      "mean": 20525.924,
+      "p50": 6814.5,
+      "p95": 50160,
+      "p99": 98293,
+      "sum": 21018546
+    },
+    "ns": {
+      "boundary": 73716000,
+      "max": 80418000,
+      "mean": 4754314.453,
+      "p50": 1918500.0,
+      "p95": 18298000,
+      "p99": 40635000,
+      "sum": 4868418000
+    },
+    "process": {
+      "allocatedBytes": 148624498240,
+      "final_entries": 10734520,
+      "initial_cache_ns": 8324000,
+      "initial_entries": 10738971,
+      "initial_index_ns": 37031686000,
+      "maxResidencyBytes": 11675689072,
+      "peakFootprintBytes": 16409440208,
+      "peakRssBytes": 4612866048,
+      "process_seconds": 151.862
+    },
+    "relativeTimePct": 23.162,
+    "stakeNs": {
+      "boundary": 24182000,
+      "max": 24182000,
+      "mean": 59650.391,
+      "p50": 32000.0,
+      "p95": 77000,
+      "p99": 121000,
+      "sum": 61082000
+    },
+    "txNs": {
+      "boundary": 35000,
+      "max": 249000,
+      "mean": 14626.953,
+      "p50": 12000.0,
+      "p95": 35000,
+      "p99": 76000,
+      "sum": 14978000
+    },
+    "utxoNs": {
+      "boundary": 49407000,
+      "max": 80302000,
+      "mean": 4669825.195,
+      "p50": 1862000.0,
+      "p95": 18211000,
+      "p99": 40550000,
+      "sum": 4781901000
+    }
+  },
+  "gcUs": 4449586,
+  "indexBytes": 708478320,
+  "ledgerUs": {
+    "max": 6755503,
+    "mean": 37552.575,
+    "p50": 13946.5,
+    "p95": 109631,
+    "p99": 231762,
+    "sum": 38453837
+  },
+  "ns": {
+    "boundary": 88913000,
+    "max": 172584000,
+    "mean": 10283083.984,
+    "p50": 4509000.0,
+    "p95": 38875000,
+    "p99": 88785000,
+    "sum": 10529878000
+  },
+  "process": {
+    "allocatedBytes": 187724349592,
+    "export_ns": 36720347000,
+    "final_entries": 10734520,
+    "final_rebuild_ns": 132428087000,
+    "initial_cache_ns": 9413000,
+    "initial_entries": 10738971,
+    "initial_index_ns": 49665246000,
+    "maxResidencyBytes": 21984045848,
+    "output_generate_ns": 13000,
+    "output_verify_ns": 36000,
+    "peakFootprintBytes": 24662656736,
+    "peakRssBytes": 3388899328,
+    "pool_generate_ns": 979000,
+    "pool_verify_ns": 67000,
+    "process_seconds": 402.181,
+    "reapply_ns": 0,
+    "tx_generate_ns": 12000,
+    "tx_verify_ns": 20000
+  },
+  "proofs": {
+    "output": 3216,
+    "stake": 409,
+    "tx": 217
+  },
+  "relativeTimePct": 27.383,
+  "stakeNs": {
+    "boundary": 28644000,
+    "max": 28644000,
+    "mean": 84458.984,
+    "p50": 42000.0,
+    "p95": 109000,
+    "p99": 245000,
+    "sum": 86486000
+  },
+  "txNs": {
+    "boundary": 407000,
+    "max": 407000,
+    "mean": 18360.352,
+    "p50": 14000.0,
+    "p95": 45000,
+    "p99": 89000,
+    "sum": 18801000
+  },
+  "utxoNs": {
+    "boundary": 59840000,
+    "max": 172370000,
+    "mean": 10163945.312,
+    "p50": 4439500.0,
+    "p95": 38781000,
+    "p99": 83628000,
+    "sum": 10407880000
+  },
+  "workload": {
+    "blockBytes": 7491285,
+    "blocks": 1024,
+    "boundary": 206236815,
+    "firstSlot": 206226644,
+    "lastSlot": 206246905,
+    "transactions": 4887
+  }
+}

@@ -22,4 +22,16 @@ Each subtree could be maintained independently.
 - The **ledger state subtree** would update incrementally as nodes apply transactions and process epoch transitions.
 - The **consensus state subtree** would update as its inputs change. Nodes could reuse the active stake distribution throughout the epoch it governs.
 
-The research will measure the additional processing time, memory and storage required to maintain these commitments on mainnet workloads.
+## First prototype
+
+The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.
+
+This version covers ordered transaction IDs, unspent outputs and active pool weights. It computes the commitment offline. Current Cardano headers do not authenticate these roots. The diagram includes longer-term research goals.
+
+The [first benchmark](BENCHMARKS.md) covers 1,024 mainnet blocks across epochs 674 and 675. See the [format and trust assumptions](FORMAT.md) and [reproduction instructions](REPRODUCE.md).
+
+To check the published pool, transaction and output proofs against the final replay root, run the following with Python 3.
+
+```sh
+python3 scripts/verify.py results/example.json --root 2f623c6390784db86a6af953b012319bec51f3b6d66702b5829d640984336fa3
+```

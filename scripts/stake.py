@@ -103,7 +103,7 @@ if __name__ == "__main__":
     reference = measure(args.state)
     if args.compare:
         with args.compare.open() as f:
-            actual = [r["root"] for r in csv.DictReader(f)]
+            actual = [r["stakeRoot"] for r in csv.DictReader(f)]
         if actual != [reference[674]["root"]]*512 + [reference[675]["root"]]*512:
             raise ValueError("stake roots differ")
     print(json.dumps(reference, indent=2))
