@@ -61,16 +61,16 @@ def distribution(data, fields=11):
 
 
 def snapshot(path, epoch):
-    if epoch not in (672, 674):
+    if epoch not in (639, 672, 674):
         raise ValueError("unsupported snapshot")
     with path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as data:
         # The outer snapshot version and current era are specific to this file.
-        expect(data, b"\x82\x01\x82\x87" if epoch == 672 else b"\x82\x01\x83\x87")
+        expect(data, b"\x82\x01\x82\x87" if epoch in (639, 672) else b"\x82\x01\x83\x87")
         for _ in range(6):
             skip(data)
         expect(data, b"\x82")
         skip(data)  # Era start
-        expect(data, b"\x82\x02\x84" if epoch == 672 else b"\x82\x02\x83")
+        expect(data, b"\x82\x02\x84" if epoch in (639, 672) else b"\x82\x02\x83")
         skip(data)  # Tip
         expect(data, b"\x87" + cbor2.dumps(epoch))
         skip(data)
@@ -79,7 +79,7 @@ def snapshot(path, epoch):
         skip(data)  # Chain accounts
         skip(data)  # LedgerState
         expect(data, b"\x84")  # SnapShots
-        if epoch == 672:
+        if epoch in (639, 672):
             mark = distribution(data, 10)
             active = distribution(data, 10)
         else:
@@ -89,7 +89,7 @@ def snapshot(path, epoch):
             skip(data)
             expect(data, b"\x82")  # SetSnapShot
             active = distribution(data)
-        for _ in range(4 if epoch == 672 else 5):  # Newer snapshots include the committee
+        for _ in range(4 if epoch in (639, 672) else 5):  # Newer snapshots include the committee
             skip(data)
         current, total = cbor2.load(data)
         if {k: v[1] for k, v in current.items()} != active or sum(active.values()) != total:

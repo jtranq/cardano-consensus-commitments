@@ -1,0 +1,92 @@
+"""Replay a complete sequence of Conway epochs in matched fresh processes."""
+
+import argparse
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import time
+
+from archive import FIRST, END, audit
+
+START = 191116786
+INITIAL = "dc0ddf012ab72b81a89f2a4c2f8047e4bb829b2e49ad61e00eca10ff446c4f55"
+FINAL = "005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e"
+
+
+def replay(binary, work, prefix, enabled, count):
+    snapshot = work / "full/db/ledger" / str(START)
+    for filename in ("state", "tables", "meta"):
+        if not (snapshot / filename).is_file():
+            raise FileNotFoundError(snapshot / filename)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CARDANO_COMMITMENT_")}
+    mode = "readiness-on" if enabled else "readiness-off"
+    env.update(CARDANO_COMMITMENT_BENCH=mode, CARDANO_COMMITMENT_OUTPUT=str(prefix))
+    args = [
+        "/usr/bin/time",
+        "-l" if platform.system() == "Darwin" else "-v",
+        str(binary),
+        "--config",
+        "config-11.1/mainnet-config.json",
+        "--db",
+        "db",
+        "--in-mem",
+        "--analyse-from",
+        str(START),
+        "--num-blocks-to-process",
+        str(count),
+        "--benchmark-ledger-ops",
+        "--out-file",
+        str(prefix.with_suffix(".csv")),
+        "+RTS",
+        "-N1",
+        "-T",
+        "-s",
+        "-A64m",
+        "-F2",
+        "-xn",
+        "-RTS",
+    ]
+    print(f"Starting {prefix.name} over {count} blocks", flush=True)
+    with prefix.with_suffix(".log").open("x") as log:
+        start = time.monotonic()
+        result = subprocess.run(
+            args, cwd=work / "full", stdout=log, stderr=subprocess.STDOUT, env=env
+        )
+        elapsed = time.monotonic() - start
+        print(f"process_seconds={elapsed:.6f}", file=log)
+    if result.returncode or prefix.with_suffix(".samples").stat().st_size != 120 * count:
+        raise RuntimeError(f"incomplete ledger replay, inspect {prefix.name}.log")
+    print(f"Finished {prefix.name} in {elapsed:.2f} s", flush=True)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("binary", type=Path)
+    cli.add_argument("work", type=Path)
+    cli.add_argument("output", type=Path)
+    cli.add_argument("--rounds", type=int, default=1)
+    cli.add_argument("--smoke", action="store_true", help="check 128 blocks only")
+    args = cli.parse_args()
+    source = args.work.resolve()
+    out = args.output.resolve()
+    epochs = audit(source, FIRST, END)
+    if epochs[0]["ancestor"] != INITIAL or epochs[-1]["tip"] != FINAL:
+        raise ValueError("unexpected mainnet window")
+    count = sum(r["blocks"] for r in epochs)
+    if args.rounds < 1 or count != 638103:
+        cli.error("invalid round or block count")
+    out.mkdir(parents=True, exist_ok=False)
+    for i in range(args.rounds):
+        for enabled in [True, False] if i % 2 == 0 else [False, True]:
+            label = "on" if enabled else "off"
+            if shutil.disk_usage(out).free < 2**31:
+                raise RuntimeError("insufficient disk space for run and swap")
+            replay(
+                args.binary.resolve(),
+                source,
+                out / f"{i}-{label}",
+                enabled,
+                128 if args.smoke else count,
+            )
