@@ -10,15 +10,20 @@ import time
 
 START = "206226640"
 MODES = ["baseline", "transactions", "utxo", "stake", "combined", "audit", "trace",
-         "persistent", "control", "resume", "incremental", "restart"]
+         "persistent", "control", "resume", "incremental", "restart",
+         "pair-off", "pair-tx", "pair-stake", "pair-both", "pair-check"]
 
 
 def command(binary, work, out, mode):
     env = {k: v for k, v in os.environ.items() if not k.startswith("CARDANO_COMMITMENT_")}
     timer = ["/usr/bin/time", "-l" if platform.system() == "Darwin" else "-v"]
-    args = timer + [str(binary), "--config", "config/mainnet-config.json", "--db", "db", "--in-mem"]
+    pair = mode.startswith("pair-") and mode != "pair-check"
+    config = "config-11.1" if pair else "config"
+    args = timer + [str(binary), "--config", f"{config}/mainnet-config.json", "--db", "db", "--in-mem"]
     start_slot, count = START, "1024"
-    if mode in ("trace", "persistent", "control", "incremental"):
+    if pair:
+        start_slot, count = "205199980", "51770"
+    if mode in ("trace", "persistent", "control", "incremental", "pair-check"):
         start_slot, count = "205977556", "13535"
     policy = "incremental" if mode in ("incremental", "restart") else "persistent"
     if mode in ("resume", "restart"):
@@ -38,8 +43,8 @@ def command(binary, work, out, mode):
         env["CARDANO_COMMITMENT_BENCH"] = policy
         env["CARDANO_COMMITMENT_STORE"] = str(out / ("store" if policy == "persistent" else "incremental-store"))
         env["CARDANO_COMMITMENT_CSV"] = str(out / f"{mode}.roots.csv")
-    elif mode not in ("baseline", "control"):
-        env["CARDANO_COMMITMENT_BENCH"] = "combined" if mode == "audit" else mode
+    elif mode not in ("baseline", "control", "pair-off"):
+        env["CARDANO_COMMITMENT_BENCH"] = {"audit": "combined", "pair-check": "pair-both"}.get(mode, mode)
         env["CARDANO_COMMITMENT_CSV"] = str(out / f"{mode}.roots.csv")
     if mode == "audit":
         env["CARDANO_COMMITMENT_AUDIT"] = str(out)
@@ -66,8 +71,10 @@ if __name__ == "__main__":
     work = args.work.resolve()
     out = (args.output or work / "runs").resolve()
     out.mkdir(exist_ok=True, parents=True)
-    if not (work / "db/ledger/205977556/meta").is_file():
-        raise SystemExit("Expected the disposable mainnet fixture")
+    for mode in args.modes:
+        snapshot = "205199980" if mode.startswith("pair-") and mode != "pair-check" else "205977556"
+        if not (work / "db/ledger" / snapshot / "meta").is_file():
+            raise SystemExit(f"Expected the disposable fixture for slot {snapshot}")
     for policy, name in (("persistent", "store"), ("incremental", "incremental-store")):
         if policy in args.modes and (out / name).exists():
             raise SystemExit("Use a fresh output directory for a new store")

@@ -28,6 +28,14 @@ Each subtree could be maintained independently.
 - The **ledger state subtree** would update incrementally as nodes apply transactions and process epoch transitions.
 - The **consensus state subtree** would update as its inputs change. Nodes could reuse the active stake distribution throughout the epoch it governs.
 
+## Transaction and stake prototype
+
+The [second experiment](PAIR.md) places an ordered transaction trie and the active stake distribution under one root. It compares four configurations on 51,770 mainnet blocks spanning three epoch boundaries. It uses [CIP-0178](https://cips.cardano.org/cip/CIP-0178) as the starting point for the trie. The node encoding and the shared parent are research choices.
+
+Computing both commitments took 2.55 seconds alongside 326.47 seconds of ledger work. Median transaction and stake proofs were 456 and 441 bytes. Whole-process timing varied too much to estimate a synchronization penalty.
+
+Current Cardano headers do not authenticate this root. The [replay instructions](REPRODUCE.md#transaction-and-stake-comparison) cover the independent reference, inclusion proofs and rollback measurements.
+
 ## First prototype
 
 The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.

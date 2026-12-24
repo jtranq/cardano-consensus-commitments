@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-check the two active stake roots from the pinned Conway checkpoint."""
+"""Cross-check active stake roots from the pinned Conway checkpoints."""
 
 import argparse
 import csv
@@ -51,44 +51,55 @@ def expect(data, encoded):
         raise ValueError(f"unexpected snapshot structure near {data.tell()}")
 
 
-def distribution(data):
+def distribution(data, fields=11):
     expect(data, b"\x82")
     skip(data)  # Individual delegators
     pools = cbor2.load(data)
-    if any(len(k) != 28 or len(v) != 11 for k, v in pools.items()):
+    if any(len(k) != 28 or len(v) != fields for k, v in pools.items()):
         raise ValueError("unexpected pool record")
-    return {k: v[0] for k, v in pools.items() if v[9] > 0}
+    return {k: v[0] for k, v in pools.items() if v[fields-2] > 0}
 
 
-def measure(path):
+def snapshot(path, epoch):
+    if epoch not in (672, 674):
+        raise ValueError("unsupported snapshot")
     with path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as data:
         # The outer snapshot version and current era are specific to this file.
-        expect(data, b"\x82\x01\x83\x87")
+        expect(data, b"\x82\x01\x82\x87" if epoch == 672 else b"\x82\x01\x83\x87")
         for _ in range(6):
             skip(data)
         expect(data, b"\x82")
         skip(data)  # Era start
-        expect(data, b"\x82\x02\x83")
+        expect(data, b"\x82\x02\x84" if epoch == 672 else b"\x82\x02\x83")
         skip(data)  # Tip
-        expect(data, b"\x87\x19\x02\xa2")  # NewEpochState, 674
+        expect(data, b"\x87" + cbor2.dumps(epoch))
         skip(data)
         skip(data)
         expect(data, b"\x84")
         skip(data)  # Chain accounts
         skip(data)  # LedgerState
-        expect(data, b"\x84\x83")  # SnapShots, MarkSnapShot
-        mark = distribution(data)
-        skip(data)
-        skip(data)
-        expect(data, b"\x82")  # SetSnapShot
-        active = distribution(data)
-        for _ in range(5):  # Committee, go, fee, non-myopic state and rewards
+        expect(data, b"\x84")  # SnapShots
+        if epoch == 672:
+            mark = distribution(data, 10)
+            active = distribution(data, 10)
+        else:
+            expect(data, b"\x83")  # MarkSnapShot
+            mark = distribution(data)
+            skip(data)
+            skip(data)
+            expect(data, b"\x82")  # SetSnapShot
+            active = distribution(data)
+        for _ in range(4 if epoch == 672 else 5):  # Newer snapshots include the committee
             skip(data)
         current, total = cbor2.load(data)
         if {k: v[1] for k, v in current.items()} != active or sum(active.values()) != total:
             raise ValueError("set snapshot disagrees with active distribution")
+    return {epoch: active, epoch+1: mark}
+
+
+def measure(path):
     result = {}
-    for epoch, weights in ((674, active), (675, mark)):
+    for epoch, weights in snapshot(path, 674).items():
         total = sum(weights.values())
         root = rows(4, [k + u64(v) for k, v in sorted(weights.items())], total)
         result[epoch] = dict(root=root.hex(), total=total, pools=len(weights))

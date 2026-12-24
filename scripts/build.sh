@@ -20,7 +20,15 @@ case "$profile" in
     ledger=3ef3f4cdfd0f52208d2363b839cd540194f9f859
     consensus=0f2f84b03d215f72a69bce1e6c2a31d957f57e72
     ;;
-  *) echo "Expected original, updates or storage" >&2; exit 1 ;;
+  pair|pair-check)
+    ledger=ea75106906023027ca5a15cee87ac2d133967891
+    if [[ $profile == pair ]]; then
+      consensus=c062c2ee68624a6302ebd224c1a244177267d5c0
+    else
+      consensus=b37109df4831b4841c149f1fedf0a296e5cc2faa
+    fi
+    ;;
+  *) echo "Expected original, updates, storage, pair or pair-check" >&2; exit 1 ;;
 esac
 
 checkout() {
@@ -61,8 +69,12 @@ if [[ -n ${VRF_ARCHIVE:-} ]]; then
   opts+=("--ghc-option=-optl$VRF_ARCHIVE")
 fi
 cabal update --project-file=cabal.project.commitments
-cabal build -j"${JOBS:-4}" "${opts[@]}" exe:db-analyser exe:commitment-index
-for tool in db-analyser commitment-index; do
+bench=commitment-index
+if [[ $profile == pair || $profile == pair-check ]]; then
+  bench=commitment-pair
+fi
+cabal build -j"${JOBS:-4}" "${opts[@]}" exe:db-analyser "exe:$bench"
+for tool in db-analyser "$bench"; do
   ln -sf "$(cabal list-bin "${opts[@]}" "exe:$tool")" "$work/$tool"
 done
 cabal test -j"${JOBS:-4}" "${opts[@]}" cardano-commitment-poc:commitment-tests

@@ -1,6 +1,6 @@
 # Reproducing the mainnet comparison
 
-Use a disposable directory. The scripts download roughly 1.5 GB and expand a partial database. The audit exports a flat index during replay. Building the Haskell dependencies from scratch requires additional space and time.
+Use a disposable directory. For the two-subtree prototype see the [transaction and stake comparison](#transaction-and-stake-comparison). The original benchmark scripts download roughly 1.5 GB and expand a partial database. The audit exports a flat index during replay. Building the Haskell dependencies from scratch requires additional space and time.
 
 ## Build and acquire the fixture
 
@@ -18,6 +18,36 @@ scripts/fixtures.sh
 The build script pins both forks and the Haskell package indexes. It includes just the experimental package from the ledger fork. The rest of the ledger dependencies come from the consensus release plan. The benchmark is built with `-fcommitment-bench`. Leaving `CARDANO_COMMITMENT_BENCH` unset selects the baseline.
 
 The fixture is a mainnet snapshot from [epoch 674](https://aggregator.release-mainnet.api.mithril.network/aggregator/artifact/cardano-database/e5537675e997a156e9745c3b9f9dfcecab03cba1031fc487123a37a2837fbd69), immutable chunks `09535` through `09554` and the [11.2.4 mainnet configuration](https://github.com/IntersectMBO/cardano-node/tree/11.2.4/configuration/cardano). Mithril hosts the benchmark input. The proof verifier has no dependency on Mithril. The [checksums](fixtures.sha256) identify the exact files used. They establish reproducibility, not chain authenticity. If an archive expires, put a matching copy in the indicated directory before running `scripts/fixtures.sh`.
+
+## Transaction and stake comparison
+
+Use the toolchain and native dependencies above. The instructions below use independent directories to avoid mixing snapshot formats. The fixture script refuses to overwrite an existing database. The analyser can delete unreadable snapshots. Only run it on the disposable copies. Allow about 3 GB for the downloaded archives, another 7 GB for the two partial databases and additional space for builds, trace files and swap.
+
+```sh
+scripts/build.sh .work/pair pair
+scripts/fixtures.sh .work/pair pair
+python3 scripts/pair_input.py .work/pair/db .work/pair/check/db .work/pair/runs
+python3 scripts/pair_bench.py .work/pair/commitment-pair .work/pair/runs
+python3 scripts/replay.py .work/pair/db-analyser .work/pair --modes pair-both pair-off pair-tx pair-stake
+python3 scripts/pair_report.py .work/pair/runs .work/pair/report
+python3 -m unittest discover -s scripts
+```
+
+The pair profile pins the [ledger experiment](https://github.com/jtranq/cardano-ledger/tree/ea75106906023027ca5a15cee87ac2d133967891/experimental/commitments) and the [Consensus 4.1 replay adapter](https://github.com/jtranq/ouroboros-consensus/tree/c062c2ee68624a6302ebd224c1a244177267d5c0). The earlier snapshot requires the four-field Shelley ledger state decoder. The two checkpoint archives are `mainnet-e672-i9502` and `mainnet-e674-i9537` from the [Mithril mainnet storage bucket](https://storage.googleapis.com/cdn.aggregator.release-mainnet.api.mithril.network/cardano-database/). The replay starts at slot `205199980` and uses immutable chunks from `09498` through `09548`. The [input manifest](pair.sha256) pins both ancillary files, the chunks and both mainnet configurations. Consensus 4.1 uses the flat configuration from node 11.1.0. Consensus 5.5 uses the 11.2.4 configuration. If a URL expires, supply the matching file under `downloads/` before running the fixture script.
+
+The Python reader uses the exact transaction body bytes and decodes only the needed snapshot fields. It compares the set snapshot to the active pool distribution and checks the total. It takes the following epoch's weights from the mark snapshot. The later checkpoint is an independent input to this reference calculation. The longer ledger replay only loads the first checkpoint.
+
+The isolated reader takes a trusted binary trace with prefix `CCP1`, 32-bit network magic and 32-bit epoch count. Each epoch record carries the epoch and total as 64-bit values, a 32-bit count and sorted pairs of 28-byte pool IDs and 64-bit amounts. Block records follow until EOF. Each has a 64-bit slot and epoch, 32-bit transaction count and ordered 32-byte IDs. All integers are unsigned big-endian. To measure just these inputs use the first four commands and add `--trace-only` to the report command.
+
+To repeat the independent check on the last 13,535 blocks, build the [5.5 adapter](https://github.com/jtranq/ouroboros-consensus/tree/b37109df4831b4841c149f1fedf0a296e5cc2faa) in a separate checkout. Start it from slot `205977556`. The report checks its roots against the same reference when the optional file is present.
+
+```sh
+scripts/build.sh .work/pair-check pair-check
+python3 scripts/replay.py .work/pair-check/db-analyser .work/pair/check --output .work/pair/runs --modes pair-check
+python3 scripts/pair_report.py .work/pair/runs .work/pair/report
+```
+
+Compare the trace and reference SHA-256 digests, epoch roots and example block roots in the generated `summary.json` with the [published report](results/pair/summary.json). Timing and memory will vary. The current [Consensus 6 adapter](https://github.com/jtranq/ouroboros-consensus/tree/bcd9171cc7e525ddbbb748e5929921270ee15f99) was build-checked separately.
 
 ## Replay and check
 

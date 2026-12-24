@@ -1,0 +1,865 @@
+{
+  "blocks": 51770,
+  "first": 205200008,
+  "last": 206246905,
+  "empty": 7579,
+  "transactions": 297109,
+  "maxTransactions": 212,
+  "epochs": {
+    "672": {
+      "pools": 2813,
+      "total": 21552250500840743,
+      "root": "6e8f22e19a5b908477d7837f2744d070c33ec770328f482511d390041df23aa9",
+      "blocks": 8453
+    },
+    "673": {
+      "pools": 2811,
+      "total": 21402341635974938,
+      "root": "01cc1f6cf1ebb0b96dd4c5b44aa97e9c949a027f9f538e8f9a44f0371a901c6d",
+      "blocks": 21254
+    },
+    "674": {
+      "pools": 2809,
+      "total": 21501579609117111,
+      "root": "6110e56d28cbffd22159d2374f8ad39829b68a8b0d81b60749e1a636b1ae5d9c",
+      "blocks": 21551
+    },
+    "675": {
+      "pools": 2807,
+      "total": 21453228727117140,
+      "root": "2573a53557241984b0589b196600774f5e34ab9593d7d9d787a78382715c3b3c",
+      "blocks": 512
+    }
+  },
+  "eventsSha256": "b99537e61d5207c882a7382ec66edc55564a36222873cf1e716a478a815dcaa6",
+  "referenceSha256": "1e1bc86cac93e751bef1e93872d0e54ac1a7daabfa2cc1b2473d8b2e24749259",
+  "examples": [
+    {
+      "slot": "205200008",
+      "epoch": "672",
+      "transactions": "9",
+      "root": "67f57b7393b5ee10417906dbc4ce8d61125d9eb83b968de6a456755b1cf1c097",
+      "txRoot": "9330e88f7f3135654a40682ed3a51c3ab0ea62952d9d50f7658dc4f7f49d4e71",
+      "stakeRoot": "6e8f22e19a5b908477d7837f2744d070c33ec770328f482511d390041df23aa9"
+    },
+    {
+      "slot": "205372845",
+      "epoch": "673",
+      "transactions": "41",
+      "root": "346f7e202e1cc56788029b6ddfcacc9881755ac26e8beff608fcca96cc1f392f",
+      "txRoot": "c42d7f3d75dd060a626e7a5a7f3b0b0f4e1e2e620f0a4ec8ab0480e139a566a9",
+      "stakeRoot": "01cc1f6cf1ebb0b96dd4c5b44aa97e9c949a027f9f538e8f9a44f0371a901c6d"
+    },
+    {
+      "slot": "205804807",
+      "epoch": "674",
+      "transactions": "0",
+      "root": "e92a433a6d67d4742025eefde7f75aba8dca0cd4419d629c8beb36ac0cf5ce8e",
+      "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+      "stakeRoot": "6110e56d28cbffd22159d2374f8ad39829b68a8b0d81b60749e1a636b1ae5d9c"
+    },
+    {
+      "slot": "206236815",
+      "epoch": "675",
+      "transactions": "15",
+      "root": "441983e332b1a4b758faf2560ebf4c0ff6f3e546ee18de1cf517da790d73f477",
+      "txRoot": "740cd18c0de4bb45965dc3cc4ad1708173ad291ae82732eaa0fc3eaf0d5682e1",
+      "stakeRoot": "2573a53557241984b0589b196600774f5e34ab9593d7d9d787a78382715c3b3c"
+    },
+    {
+      "slot": "206246905",
+      "epoch": "675",
+      "transactions": "37",
+      "root": "41e6d7be7e6d300f04d3728c3be4ef7a6dd2b18a28119300aaf652642ba9f439",
+      "txRoot": "4e2737633212ce5dfeb55a7d3586175d022d38affe2235224dbc3cdfe5ace795",
+      "stakeRoot": "2573a53557241984b0589b196600774f5e34ab9593d7d9d787a78382715c3b3c"
+    }
+  ],
+  "retainedHeap": {
+    "baseline": 33251936,
+    "with_one_epoch": 33430960,
+    "with_two_epochs": 33623456,
+    "with_largest_trie": 33803976,
+    "peakRssBytes": 93356032,
+    "peakFootprintBytes": 86098400,
+    "maxResidencyBytes": 33803976,
+    "allocatedBytes": 111991976
+  },
+  "isolated": {
+    "Off": {
+      "medianLoopNs": 5915000.0,
+      "medianAllocated": 13255528.0,
+      "medianRss": 93290496.0,
+      "samples": [
+        {
+          "loopNs": 5629000,
+          "initialNs": 78000,
+          "allocated": 13255528,
+          "peakRss": 93274112,
+          "blockNs": {
+            "mean": 49.102,
+            "p50": 0.0,
+            "p95": 0,
+            "p99": 1000,
+            "max": 14000,
+            "sum": 2542000
+          }
+        },
+        {
+          "loopNs": 6088000,
+          "initialNs": 22000,
+          "allocated": 13254064,
+          "peakRss": 93290496,
+          "blockNs": {
+            "mean": 53.023,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 10000,
+            "sum": 2745000
+          }
+        },
+        {
+          "loopNs": 5353000,
+          "initialNs": 20000,
+          "allocated": 13255528,
+          "peakRss": 93274112,
+          "blockNs": {
+            "mean": 50.029,
+            "p50": 0.0,
+            "p95": 0,
+            "p99": 1000,
+            "max": 22000,
+            "sum": 2590000
+          }
+        },
+        {
+          "loopNs": 6449000,
+          "initialNs": 26000,
+          "allocated": 13255528,
+          "peakRss": 93290496,
+          "blockNs": {
+            "mean": 54.027,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 11000,
+            "sum": 2797000
+          }
+        },
+        {
+          "loopNs": 6142000,
+          "initialNs": 34000,
+          "allocated": 13255528,
+          "peakRss": 93290496,
+          "blockNs": {
+            "mean": 52.192,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 6000,
+            "sum": 2702000
+          }
+        },
+        {
+          "loopNs": 5642000,
+          "initialNs": 21000,
+          "allocated": 13254064,
+          "peakRss": 93306880,
+          "blockNs": {
+            "mean": 49.334,
+            "p50": 0.0,
+            "p95": 0,
+            "p99": 1000,
+            "max": 13000,
+            "sum": 2554000
+          }
+        },
+        {
+          "loopNs": 5742000,
+          "initialNs": 26000,
+          "allocated": 13255528,
+          "peakRss": 93274112,
+          "blockNs": {
+            "mean": 49.314,
+            "p50": 0.0,
+            "p95": 0,
+            "p99": 1000,
+            "max": 10000,
+            "sum": 2553000
+          }
+        },
+        {
+          "loopNs": 6201000,
+          "initialNs": 27000,
+          "allocated": 13255528,
+          "peakRss": 93290496,
+          "blockNs": {
+            "mean": 49.314,
+            "p50": 0.0,
+            "p95": 0,
+            "p99": 1000,
+            "max": 4000,
+            "sum": 2553000
+          }
+        }
+      ]
+    },
+    "Tx": {
+      "medianLoopNs": 324730000.0,
+      "medianAllocated": 847498900.0,
+      "medianRss": 214073344.0,
+      "samples": [
+        {
+          "loopNs": 314841000,
+          "initialNs": 22000,
+          "allocated": 847497256,
+          "peakRss": 214073344,
+          "blockNs": {
+            "mean": 6031.447,
+            "p50": 4000.0,
+            "p95": 16000,
+            "p99": 41000,
+            "max": 15704000,
+            "sum": 312248000
+          }
+        },
+        {
+          "loopNs": 318130000,
+          "initialNs": 21000,
+          "allocated": 847497256,
+          "peakRss": 214089728,
+          "blockNs": {
+            "mean": 6093.703,
+            "p50": 4000.0,
+            "p95": 16000,
+            "p99": 41000,
+            "max": 16644000,
+            "sum": 315471000
+          }
+        },
+        {
+          "loopNs": 310218000,
+          "initialNs": 21000,
+          "allocated": 847500544,
+          "peakRss": 214073344,
+          "blockNs": {
+            "mean": 5943.848,
+            "p50": 4000.0,
+            "p95": 16000,
+            "p99": 40000,
+            "max": 15818000,
+            "sum": 307713000
+          }
+        },
+        {
+          "loopNs": 327935000,
+          "initialNs": 31000,
+          "allocated": 847503312,
+          "peakRss": 214073344,
+          "blockNs": {
+            "mean": 6284.45,
+            "p50": 4000.0,
+            "p95": 17000,
+            "p99": 43000,
+            "max": 17010000,
+            "sum": 325346000
+          }
+        },
+        {
+          "loopNs": 331869000,
+          "initialNs": 27000,
+          "allocated": 847503312,
+          "peakRss": 214089728,
+          "blockNs": {
+            "mean": 6359.262,
+            "p50": 4000.0,
+            "p95": 17000,
+            "p99": 43000,
+            "max": 15986000,
+            "sum": 329219000
+          }
+        },
+        {
+          "loopNs": 321525000,
+          "initialNs": 23000,
+          "allocated": 847497256,
+          "peakRss": 214073344,
+          "blockNs": {
+            "mean": 6160.788,
+            "p50": 4000.0,
+            "p95": 17000,
+            "p99": 41000,
+            "max": 17435000,
+            "sum": 318944000
+          }
+        },
+        {
+          "loopNs": 335026000,
+          "initialNs": 35000,
+          "allocated": 847503312,
+          "peakRss": 214073344,
+          "blockNs": {
+            "mean": 6419.741,
+            "p50": 4000.0,
+            "p95": 17000,
+            "p99": 43000,
+            "max": 16676000,
+            "sum": 332350000
+          }
+        },
+        {
+          "loopNs": 339422000,
+          "initialNs": 28000,
+          "allocated": 847496344,
+          "peakRss": 214073344,
+          "blockNs": {
+            "mean": 6504.713,
+            "p50": 4000.0,
+            "p95": 17000,
+            "p99": 44000,
+            "max": 16923000,
+            "sum": 336749000
+          }
+        }
+      ]
+    },
+    "Stake": {
+      "medianLoopNs": 18550000.0,
+      "medianAllocated": 59579928.0,
+      "medianRss": 96583680.0,
+      "samples": [
+        {
+          "loopNs": 19063000,
+          "initialNs": 3464000,
+          "allocated": 59580168,
+          "peakRss": 96583680,
+          "blockNs": {
+            "mean": 321.963,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 5131000,
+            "sum": 16668000
+          }
+        },
+        {
+          "loopNs": 17949000,
+          "initialNs": 3592000,
+          "allocated": 59579928,
+          "peakRss": 96583680,
+          "blockNs": {
+            "mean": 299.73,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 4396000,
+            "sum": 15517000
+          }
+        },
+        {
+          "loopNs": 17393000,
+          "initialNs": 3314000,
+          "allocated": 59580096,
+          "peakRss": 96583680,
+          "blockNs": {
+            "mean": 290.902,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 4137000,
+            "sum": 15060000
+          }
+        },
+        {
+          "loopNs": 22081000,
+          "initialNs": 4103000,
+          "allocated": 59579928,
+          "peakRss": 96583680,
+          "blockNs": {
+            "mean": 372.764,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 5636000,
+            "sum": 19298000
+          }
+        },
+        {
+          "loopNs": 17264000,
+          "initialNs": 3415000,
+          "allocated": 59580096,
+          "peakRss": 96583680,
+          "blockNs": {
+            "mean": 286.962,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 4149000,
+            "sum": 14856000
+          }
+        },
+        {
+          "loopNs": 18573000,
+          "initialNs": 3517000,
+          "allocated": 59579608,
+          "peakRss": 96600064,
+          "blockNs": {
+            "mean": 310.914,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 4340000,
+            "sum": 16096000
+          }
+        },
+        {
+          "loopNs": 19017000,
+          "initialNs": 3781000,
+          "allocated": 59579928,
+          "peakRss": 96583680,
+          "blockNs": {
+            "mean": 317.655,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 4241000,
+            "sum": 16445000
+          }
+        },
+        {
+          "loopNs": 18527000,
+          "initialNs": 3561000,
+          "allocated": 59579928,
+          "peakRss": 96583680,
+          "blockNs": {
+            "mean": 309.001,
+            "p50": 0.0,
+            "p95": 1000,
+            "p99": 1000,
+            "max": 4516000,
+            "sum": 15997000
+          }
+        }
+      ]
+    },
+    "Both": {
+      "medianLoopNs": 378363500.0,
+      "medianAllocated": 1088849812.0,
+      "medianRss": 234029056.0,
+      "samples": [
+        {
+          "loopNs": 367555000,
+          "initialNs": 3357000,
+          "allocated": 1088853864,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 7052.482,
+            "p50": 4000.0,
+            "p95": 17000,
+            "p99": 42000,
+            "max": 15602000,
+            "sum": 365107000
+          }
+        },
+        {
+          "loopNs": 376111000,
+          "initialNs": 3605000,
+          "allocated": 1088850216,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 7216.863,
+            "p50": 5000.0,
+            "p95": 17000,
+            "p99": 43000,
+            "max": 17080000,
+            "sum": 373617000
+          }
+        },
+        {
+          "loopNs": 369138000,
+          "initialNs": 3421000,
+          "allocated": 1088851968,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 7079.081,
+            "p50": 4000.0,
+            "p95": 17000,
+            "p99": 42000,
+            "max": 15648000,
+            "sum": 366484000
+          }
+        },
+        {
+          "loopNs": 386331000,
+          "initialNs": 3597000,
+          "allocated": 1088849408,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 7411.416,
+            "p50": 5000.0,
+            "p95": 18000,
+            "p99": 43000,
+            "max": 15967000,
+            "sum": 383689000
+          }
+        },
+        {
+          "loopNs": 357773000,
+          "initialNs": 3371000,
+          "allocated": 1088847200,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 6863.203,
+            "p50": 4000.0,
+            "p95": 16000,
+            "p99": 41000,
+            "max": 14928000,
+            "sum": 355308000
+          }
+        },
+        {
+          "loopNs": 404331000,
+          "initialNs": 3608000,
+          "allocated": 1088850400,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 7760.479,
+            "p50": 5000.0,
+            "p95": 19000,
+            "p99": 47000,
+            "max": 15894000,
+            "sum": 401760000
+          }
+        },
+        {
+          "loopNs": 402823000,
+          "initialNs": 3476000,
+          "allocated": 1088849136,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 7728.318,
+            "p50": 5000.0,
+            "p95": 18000,
+            "p99": 45000,
+            "max": 16989000,
+            "sum": 400095000
+          }
+        },
+        {
+          "loopNs": 380616000,
+          "initialNs": 3628000,
+          "allocated": 1088849136,
+          "peakRss": 234029056,
+          "blockNs": {
+            "mean": 7302.859,
+            "p50": 5000.0,
+            "p95": 17000,
+            "p99": 43000,
+            "max": 15865000,
+            "sum": 378069000
+          }
+        }
+      ]
+    }
+  },
+  "proofs": {
+    "pool": {
+      "count": 11240,
+      "bytes": {
+        "mean": 429.427,
+        "p50": 441.0,
+        "p95": 441,
+        "p99": 441,
+        "max": 441,
+        "sum": 4826760
+      },
+      "openNs": {
+        "mean": 1498.132,
+        "p50": 1000.0,
+        "p95": 2000,
+        "p99": 2000,
+        "max": 4834000,
+        "sum": 16839000
+      },
+      "verifyNs": {
+        "mean": 7895.73,
+        "p50": 7000.0,
+        "p95": 8000,
+        "p99": 9000,
+        "max": 12728000,
+        "sum": 88748000
+      }
+    },
+    "tx": {
+      "count": 297109,
+      "bytes": {
+        "mean": 487.142,
+        "p50": 456,
+        "p95": 871,
+        "p99": 1234,
+        "max": 1465,
+        "sum": 144734238
+      },
+      "openNs": {
+        "mean": 50.251,
+        "p50": 0,
+        "p95": 0,
+        "p99": 1000,
+        "max": 17000,
+        "sum": 14930000
+      },
+      "verifyNs": {
+        "mean": 3580.619,
+        "p50": 3000,
+        "p95": 5000,
+        "p99": 7000,
+        "max": 59000,
+        "sum": 1063834000
+      }
+    }
+  },
+  "reapplyNs": {
+    "205372845": {
+      "mean": 3517250,
+      "p50": 3554000.0,
+      "p95": 3722000,
+      "p99": 3742000,
+      "max": 3742000,
+      "sum": 70345000
+    },
+    "205804807": {
+      "mean": 4021250,
+      "p50": 3942500.0,
+      "p95": 4358000,
+      "p99": 4432000,
+      "max": 4432000,
+      "sum": 80425000
+    },
+    "206236815": {
+      "mean": 3799200,
+      "p50": 3793000.0,
+      "p95": 4000000,
+      "p99": 4169000,
+      "max": 4169000,
+      "sum": 75984000
+    }
+  },
+  "crossReleaseBlocks": 13535,
+  "validated": {
+    "Off": {
+      "process": {
+        "process_seconds": 456.196,
+        "peakRssBytes": 4787617792,
+        "peakFootprintBytes": 17572672232,
+        "maxResidencyBytes": 10497737768,
+        "allocatedBytes": 667161352288,
+        "cpuSeconds": 431.23
+      },
+      "ledgerUs": {
+        "mean": 6284.581,
+        "p50": 3206.0,
+        "p95": 20010,
+        "p99": 37099,
+        "max": 6381583,
+        "sum": 325352745
+      },
+      "gcUs": 26238449,
+      "hookNs": {
+        "mean": 0,
+        "p50": 0.0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "ledgerAndHookNs": {
+        "mean": 6284580.742,
+        "p50": 3206000.0,
+        "p95": 20010000,
+        "p99": 37099000,
+        "max": 6381583000,
+        "sum": 325352745000
+      },
+      "boundaries": [
+        {
+          "slot": 205372845,
+          "ledgerUs": 3902487,
+          "hookNs": 0
+        },
+        {
+          "slot": 205804807,
+          "ledgerUs": 4421418,
+          "hookNs": 0
+        },
+        {
+          "slot": 206236815,
+          "ledgerUs": 6381583,
+          "hookNs": 0
+        }
+      ],
+      "hookPctOfLedger": 0.0
+    },
+    "Tx": {
+      "process": {
+        "process_seconds": 449.795,
+        "peakRssBytes": 4505026560,
+        "peakFootprintBytes": 13319481136,
+        "maxResidencyBytes": 12398016256,
+        "allocatedBytes": 671366742480,
+        "cpuSeconds": 445.93
+      },
+      "ledgerUs": {
+        "mean": 6355.977,
+        "p50": 3186.0,
+        "p95": 20105,
+        "p99": 36792,
+        "max": 5788489,
+        "sum": 329048953
+      },
+      "gcUs": 31834155,
+      "hookNs": {
+        "mean": 15518.563,
+        "p50": 12000.0,
+        "p95": 40000,
+        "p99": 75000,
+        "max": 4351000,
+        "sum": 803396000
+      },
+      "ledgerAndHookNs": {
+        "mean": 6371496.021,
+        "p50": 3200500.0,
+        "p95": 20154000,
+        "p99": 36843000,
+        "max": 5788570000,
+        "sum": 329852349000
+      },
+      "boundaries": [
+        {
+          "slot": 205372845,
+          "ledgerUs": 3875469,
+          "hookNs": 88000
+        },
+        {
+          "slot": 205804807,
+          "ledgerUs": 5025841,
+          "hookNs": 4000
+        },
+        {
+          "slot": 206236815,
+          "ledgerUs": 5788489,
+          "hookNs": 81000
+        }
+      ],
+      "hookPctOfLedger": 0.24415698414332898
+    },
+    "Stake": {
+      "process": {
+        "initial_stake_ns": 5415000,
+        "process_seconds": 473.445,
+        "peakRssBytes": 4939005952,
+        "peakFootprintBytes": 17066979712,
+        "maxResidencyBytes": 12429146128,
+        "allocatedBytes": 670488556312,
+        "cpuSeconds": 446.37
+      },
+      "ledgerUs": {
+        "mean": 6371.822,
+        "p50": 3249.5,
+        "p95": 20287,
+        "p99": 37143,
+        "max": 6046831,
+        "sum": 329869236
+      },
+      "gcUs": 27954134,
+      "hookNs": {
+        "mean": 27591.211,
+        "p50": 22000.0,
+        "p95": 58000,
+        "p99": 94000,
+        "max": 10516000,
+        "sum": 1428397000
+      },
+      "ledgerAndHookNs": {
+        "mean": 6399413.425,
+        "p50": 3273000.0,
+        "p95": 20343000,
+        "p99": 37205000,
+        "max": 6057347000,
+        "sum": 331297633000
+      },
+      "boundaries": [
+        {
+          "slot": 205372845,
+          "ledgerUs": 4156264,
+          "hookNs": 4423000
+        },
+        {
+          "slot": 205804807,
+          "ledgerUs": 4869269,
+          "hookNs": 4752000
+        },
+        {
+          "slot": 206236815,
+          "ledgerUs": 6046831,
+          "hookNs": 10516000
+        }
+      ],
+      "hookPctOfLedger": 0.43301916156861625
+    },
+    "Both": {
+      "process": {
+        "initial_stake_ns": 4124000,
+        "process_seconds": 428.776,
+        "peakRssBytes": 4165681152,
+        "peakFootprintBytes": 13465200504,
+        "maxResidencyBytes": 12350679712,
+        "allocatedBytes": 671608031768,
+        "cpuSeconds": 429.43
+      },
+      "ledgerUs": {
+        "mean": 6306.164,
+        "p50": 3176.5,
+        "p95": 20112,
+        "p99": 36660,
+        "max": 5717336,
+        "sum": 326470098
+      },
+      "gcUs": 31049951,
+      "hookNs": {
+        "mean": 49207.572,
+        "p50": 38000.0,
+        "p95": 106000,
+        "p99": 182000,
+        "max": 20264000,
+        "sum": 2547476000
+      },
+      "ledgerAndHookNs": {
+        "mean": 6355371.335,
+        "p50": 3220500.0,
+        "p95": 20212000,
+        "p99": 36818000,
+        "max": 5722495000,
+        "sum": 329017574000
+      },
+      "boundaries": [
+        {
+          "slot": 205372845,
+          "ledgerUs": 3873422,
+          "hookNs": 20264000
+        },
+        {
+          "slot": 205804807,
+          "ledgerUs": 4641028,
+          "hookNs": 4527000
+        },
+        {
+          "slot": 206236815,
+          "ledgerUs": 5717336,
+          "hookNs": 5159000
+        }
+      ],
+      "hookPctOfLedger": 0.7803091356930336
+    }
+  }
+}
