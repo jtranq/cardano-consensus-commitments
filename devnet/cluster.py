@@ -4,6 +4,7 @@ from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 from hashlib import blake2b
 import json
+import os
 import signal
 import socket
 import subprocess
@@ -150,7 +151,7 @@ def events(log):
 
 
 @contextmanager
-def node(binary, seed, root, name, port, peers, pool=None):
+def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usage=None):
     folder = root / name
     folder.mkdir(exist_ok=True)
     sock = folder / "node.socket"
@@ -188,7 +189,7 @@ def node(binary, seed, root, name, port, peers, pool=None):
             "--shelley-operational-certificate",
             keys / "opcert.cert",
         ]
-    args += ["+RTS", "-N2", "-M128m", "-T", "-s", "-RTS"]
+    args += ["+RTS", "-N2", f"-M{heap_mib}m", "-T", "-s", "-RTS"]
     log = folder / "events.jsonl"
     with log.open("a") as out, (folder / "stderr").open("a") as err:
         process = subprocess.Popen(args, cwd=folder, stdout=out, stderr=err)
@@ -205,8 +206,21 @@ def node(binary, seed, root, name, port, peers, pool=None):
             if process.poll() is None:
                 process.send_signal(signal.SIGINT)
                 try:
-                    process.wait(timeout=20)
-                except subprocess.TimeoutExpired:
+                    if usage is None:
+                        process.wait(timeout=20)
+                    else:
+                        # wait4 attributes the high-water mark to this node
+                        # alone. RUSAGE_CHILDREN would include the CLI and peers.
+                        def collect():
+                            pid, status, stats = os.wait4(process.pid, os.WNOHANG)
+                            if not pid:
+                                return False
+                            process.returncode = os.waitstatus_to_exitcode(status)
+                            usage[name] = stats
+                            return True
+
+                        wait_for(collect, 20, f"{name} shutdown")
+                except (subprocess.TimeoutExpired, TimeoutError):
                     process.kill()
                     process.wait()
                     raise

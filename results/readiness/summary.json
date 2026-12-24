@@ -1,0 +1,51 @@
+{
+  "firstEpoch": 640,
+  "lastEpoch": 669,
+  "blocks": 638103,
+  "transactions": 5570192,
+  "blockBytes": 5637384934,
+  "runs": [
+    {
+      "on": {
+        "replayNs": 12879089592000,
+        "processSeconds": 12939.241191,
+        "allocatedBytes": 7453399769096,
+        "maximumResidency": 16185906272,
+        "peakRss": 7258128384,
+        "faults": 19636,
+        "instructions": 36713779008021,
+        "peakFootprint": 23791354992,
+        "p99ValidationNs": 108652000,
+        "p99HookNs": 550000,
+        "maxHookNs": 149826000,
+        "hookNs": 53906785000,
+        "medianHookNs": 51000
+      },
+      "off": {
+        "replayNs": 7241274903000,
+        "processSeconds": 7298.367626,
+        "allocatedBytes": 7432195922008,
+        "maximumResidency": 18389215528,
+        "peakRss": 7380582400,
+        "faults": 2046,
+        "instructions": 29523449286123,
+        "peakFootprint": 23237378776,
+        "p99ValidationNs": 61454000,
+        "p99HookNs": 1000,
+        "maxHookNs": 78000,
+        "hookNs": 103862000,
+        "medianHookNs": 0
+      },
+      "delta": {
+        "replayPercent": 77.85665873096877,
+        "processPercent": 77.28952354913889,
+        "validationP99DeltaMs": 47.198,
+        "peakRssPercent": -1.6591375770020533,
+        "peakFootprintPercent": 2.38398754584212,
+        "maximumResidencyPercent": -11.981529351511334,
+        "allocatedBytesPercent": 0.2852972030138736,
+        "instructionsPercent": 24.35463977197845
+      }
+    }
+  ]
+}

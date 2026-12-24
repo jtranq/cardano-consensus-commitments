@@ -38,6 +38,8 @@ The [private network experiment](DEVNET.md) adds this root to the signed Praos h
 
 Current mainnet headers do not authenticate this root. The [replay instructions](REPRODUCE.md#transaction-and-stake-comparison) cover the independent reference, inclusion proofs and rollback measurements.
 
+The [readiness experiment](READINESS.md) extends the comparison to 30 consecutive mainnet epochs and a three-node test network. The proposed performance thresholds remain unproven.
+
 ## First prototype
 
 The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.

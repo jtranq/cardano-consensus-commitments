@@ -1,0 +1,183 @@
+"""Exercise a real chain switch where two branches have different active stake."""
+
+import argparse
+from pathlib import Path
+import shutil
+import tempfile
+
+import cbor2
+
+from workload import digest
+from cluster import (
+    MAGIC,
+    PAYMENT,
+    configure,
+    generate,
+    node,
+    ports,
+    prepare_payments,
+    query,
+    read,
+    submit,
+    wait_for,
+    write,
+)
+from measure import blocks, combine, distribution, trie
+from scenarios import find_event, has_tip
+
+K = 120
+EPOCH = K * 20
+
+
+def split_stake(seed):
+    # With all pools online there would be more than k blocks in one epoch.
+    # Leave most stake offline to keep a two-epoch fork within rollback range.
+    path = seed / "shelley-genesis.json"
+    genesis = read(path)
+    extra = genesis["extraConfig"]
+    weights = {}
+    for i, share in enumerate((12, 18, 970), start=1):
+        key = read(seed / f"pools-keys/pool{i}/cold.vkey")
+        weights[digest(cbor2.loads(bytes.fromhex(key["cborHex"])), 28).hex()] = share
+    delegated = extra["stakeCredentials"]["data"]
+    funds = extra["initialFunds"]["data"]
+    if set(delegated.values()) != set(weights):
+        raise ValueError("not all three pools have delegated stake")
+    for pool, share in weights.items():
+        addresses = sorted(a for a in funds if len(a) == 114 and delegated[a[-56:]] == pool)
+        if not addresses:
+            raise ValueError("missing pool funds")
+        q, rem = divmod(share * 800_000_000_000, len(addresses))
+        for i, a in enumerate(addresses):
+            funds[a] = q + int(i < rem)
+    genesis["protocolParams"]["rho"] = 0
+    write(path, genesis)
+
+
+def snapshot(cli, log):
+    return query(cli, log, MAGIC, "stake-snapshot", "--all-stake-pools")
+
+
+def check_chain(folder, common, txs, first_root, final_root, tip):
+    chain = sorted(blocks(folder), key=lambda entry: entry[1][0])
+    observed = []
+    parent = None
+    after = None
+    for height, (key, body, _, ids) in enumerate(chain):
+        slot = body[1]
+        epoch = slot // EPOCH
+        if body[0] != height or body[2] != parent or epoch > 2:
+            raise ValueError("invalid branch")
+        observed.extend((epoch, tx.hex()) for tx in ids)
+        stake = first_root if epoch < 2 else final_root
+        if body[10:] != [combine(MAGIC, slot, epoch, trie(ids), stake)]:
+            raise ValueError(f"unexpected stake or transaction root at {slot}")
+        if parent == bytes.fromhex(common):
+            after = key
+        parent = bytes.fromhex(key)
+    if not after or observed != txs or tip["hash"] != parent.hex() or epoch != 2:
+        raise ValueError("branch contents or boundary differ")
+    return after
+
+
+def run(binary, cli, work):
+    work.mkdir(mode=0o700)
+    root = work / "fork"
+    seed = work / "seed"
+    generate(cli, seed, pools=3)
+    split_stake(seed)
+    ((payment, txid),) = prepare_payments(cli, seed, 1)
+    configure(seed, root, MAGIC, k=K, slot=0.02)
+    a, b = ports(2)
+
+    def reached(log, slot, height):
+        tip = has_tip(cli, log, height)
+        return tip if tip and tip["slot"] >= slot else None
+
+    with node(binary, seed, root, "short", a, [], 1) as log:
+        wait_for(lambda: has_tip(cli, log, 1), 40, "common prefix")
+        initial = snapshot(cli, log)
+    common, prefix, *_ = max(blocks(root / "short/db"), key=lambda entry: entry[1][0])
+    shutil.copytree(root / "short/db", root / "long/db")
+    with node(binary, seed, root, "long", b, [], 2) as long:
+        with node(binary, seed, root, "short", a, [], 1) as short:
+            submit(cli, short, MAGIC, payment)
+            losing = wait_for(lambda: reached(short, 2 * EPOCH, 1), 125, "stake rotation")
+            paid = snapshot(cli, short)
+        winning = wait_for(
+            lambda: reached(long, 2 * EPOCH, losing["block"] + 4),
+            32,
+            "longer competing branch",
+        )
+        unpaid = snapshot(cli, long)
+
+    # Shutdown may have allowed another block before the chain was frozen.
+    def frozen(name, tip):
+        db = root / name / "db"
+        key, body, *_ = max(blocks(db), key=lambda entry: entry[1][0])
+        if body[1] // EPOCH != tip["epoch"] or body[0] < tip["block"]:
+            raise ValueError("unexpected last block")
+        return dict(hash=key, block=body[0], slot=body[1])
+
+    losing = frozen("short", losing)
+    winning = frozen("long", winning)
+    initial_root, paid_root, unpaid_root = map(distribution, (initial, paid, unpaid))
+    change = paid["total"]["stakeSet"] - unpaid["total"]["stakeSet"]
+    if change != PAYMENT or initial_root != unpaid_root or paid_root == unpaid_root:
+        raise ValueError("the branches did not develop the expected stake difference")
+    short_child = check_chain(
+        root / "short/db", common, [(0, txid)], initial_root, paid_root, losing
+    )
+    long_child = check_chain(root / "long/db", common, [], initial_root, unpaid_root, winning)
+    depth = losing["block"] - prefix[0]
+    if short_child == long_child or not 1 <= depth <= K or winning["block"] <= losing["block"]:
+        raise ValueError("no rollbackable fork")
+
+    def recovered(log):
+        tip = wait_for(lambda: has_tip(cli, log, winning["block"]), 40, "winning tip")
+        if (
+            tip["hash"] != winning["hash"]
+            or distribution(snapshot(cli, log)) != unpaid_root
+            or find_event(log, "InvalidBlock")
+        ):
+            raise ValueError("tip or active stake did not recover")
+
+    with node(binary, seed, root, "long", b, []) as long:
+        with node(binary, seed, root, "short", a, [b]) as short:
+            wait_for(
+                lambda: find_event(short, "TraceAddBlockEvent.SwitchedToAFork"),
+                40,
+                "fork switch",
+            )
+            recovered(short)
+    with node(binary, seed, root, "short", a, []) as short:
+        recovered(short)
+    return dict(
+        commonSlot=prefix[1],
+        epochLength=EPOCH,
+        rollbackBlocks=depth,
+        removedPayment=txid,
+        activeStakeDifference=change,
+        discardedStakeRoot=paid_root.hex(),
+        recoveredStakeRoot=unpaid_root.hex(),
+        discarded=losing,
+        recovered=winning,
+        matchedAfterRestart=True,
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ("binary", "cli", "output"):
+        parser.add_argument(arg, type=Path)
+    parser.add_argument("--work", type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as temp:
+        result = run(
+            args.binary.resolve(),
+            args.cli.resolve(),
+            (args.work or Path(temp) / "divergence").resolve(),
+        )
+        args.output.mkdir(exist_ok=True, parents=True)
+        write(args.output / "divergence.json", result)
+        print(result)

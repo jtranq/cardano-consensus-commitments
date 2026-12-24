@@ -1,0 +1,99 @@
+# Testing the cost of transaction and stake commitments
+
+A node that validates every block needs to reconstruct the commitment even if nobody asks it for a proof. We propose four performance requirements for the two-subtree [header experiment](DEVNET.md). Synchronization should take less than 1% longer. The increase in p99 latency should stay below 1 ms for both forging and validation. Peak memory should rise by less than 2%. Validation should need no additional persistent database.
+
+**The proposal has not established mainnet readiness.** The private network changes the signed Praos header and the block validity rule. The historical mainnet experiment leaves headers and ledger rules unchanged. A deployment would require a protocol upgrade. These experiments exclude the UTxO commitment and historical proof serving.
+
+## Mainnet results
+
+**The first pair failed the proposed performance criteria.** The two implementations agreed on every transaction, stake and combined root across all 638,103 blocks. The two Haskell runs also produced byte-identical stake inputs. The independent balance checks covered 80,486 positive pool entries. The ledger included another 4,506 zero balances.
+
+| Measurement | Control | Enabled | Observed change |
+| --- | ---: | ---: | ---: |
+| Offline full replay | 7,241.27 s | 12,879.09 s | +77.86% |
+| Validation p99 | 61.454 ms | 108.652 ms | +47.198 ms |
+| Process peak footprint | 23.237 GB | 23.791 GB | +2.38% |
+| Peak resident set | 7.381 GB | 7.258 GB | −1.66% |
+| Cumulative heap allocation | 7.432 TB | 7.453 TB | +0.29% |
+| Page faults | 2,046 | 19,636 | 9.6 times as many |
+
+The [paired measurements](results/readiness/summary.json) used one Apple M5 with 16 GB RAM. We ran the enabled process first. Both peak footprints exceeded physical memory and swap use varied. The observed wall time difference was 5,638 seconds. The directly timed computation occupied only 53.91 seconds, or 0.42% of the enabled loop. That interval excludes indirect costs such as extra garbage collection. One sequential pair under different memory pressure cannot establish how much of the difference the implementation caused. A repeat on an otherwise idle host with enough memory for both runs and reversed execution order is necessary.
+
+The direct computation took 51 µs at the median and 550 µs at p99. The slowest sample took 149.83 ms. The first block of each epoch rebuilt the stake tree and reached 62.51 ms. In epoch 660 the direct p99 reached 3.111 ms. These costs can be obscured by a pooled percentile. The [enabled](results/readiness/0-on.csv) and [control](results/readiness/0-off.csv) records retain each epoch separately.
+
+## What the mainnet replay measures
+
+The [instrumented analyser](https://github.com/jtranq/ouroboros-consensus/commit/a43139976e67d25f3bfd546e3a8c8a13abc79b33) starts from the final block of epoch 639 at slot `191116786`. It fully validates headers and applies blocks through the end of epoch 669 at slot `204076791`. No later snapshot is injected. The input includes 638,103 consecutive blocks and 5,570,192 transactions. Epoch 660 alone has 1,780,896 transactions.
+
+The control and enabled processes use the same executable. Both emit ledger timings, the active pool balances at each boundary and fixed-width samples for every block. The control writes zeros in place of the three hashes. The enabled process builds the stake tree on the first block of each epoch and hashes ordered transaction IDs on every block. The replay clock includes trace output and garbage collection. It excludes loading the initial snapshot. Whole-process time includes startup and shutdown.
+
+The validation measurement adds the time to compute the commitments to the time to validate each block before taking the nearest-rank 99th percentile. Historical headers contain no new field. This measures the cost of the computation during local ledger replay. It omits block download and the cost of checking an extended header. We report live node measurements separately. A difference between two p99s does not bound the worst individual block.
+
+The [Python decoder](readiness/archive.py) checks the index, block CRCs, header hashes, parent links, heights and body hashes. It hashes original CBOR transaction bodies and builds the transaction trie independently of Haskell. It checks the epoch counts against [Koios](https://api.koios.rest/api/v1/epoch_info?_epoch_no=640). The [report](readiness/readiness_report.py) requires both processes to agree on all stake inputs. It compares the first active distribution to the mark snapshot decoded directly from the epoch 639 checkpoint. It compares every positive pool balance to the [public distribution for two epochs earlier](https://aggregator.release-mainnet.api.mithril.network/aggregator/artifact/cardano-stake-distribution/epoch/638). That archive omits zero balances. The stake tree includes them. After the initial checkpoint the Python stake calculation uses rows exported by the ledger. This independently tests the commitment algorithm, with one implementation of the full ledger transition.
+
+The [input hashes](readiness/inputs.sha256) identify the [Amaru checkpoint](https://pub-b844360df4774bb092a2bb2043b888e5.r2.dev/mainnet/index.json), mainnet configuration and immutable archives. Historical public files supply benchmark inputs and cross-checks. The on-chain rule has no dependency on Koios, Amaru or Mithril. Pinning a downloaded file identifies the experiment and does not authenticate a checkpoint for a light client.
+
+## Reproduce the replay
+
+Use the Haskell prerequisites in [the build instructions](REPRODUCE.md), GHC 9.6.7 and Python 3.11. Use a fresh data directory with room for the compressed archives, expanded database and temporary files. Allow ample RAM for the in-memory ledger. The two full runs take hours on a laptop.
+
+```sh
+python3 -m pip install cbor2==5.6.5 zstandard==0.25.0 bech32==1.2.0 cryptography==44.0.2
+python3 -m unittest discover -s scripts
+python3 -m unittest discover -s devnet
+python3 -m unittest discover -s readiness
+build="$PWD/.work/readiness-build"
+data="$PWD/.work/mainnet"
+out="$PWD/.work/results"
+bash scripts/build.sh "$build" readiness
+python3 readiness/fixtures.py "$data"
+python3 readiness/archive.py "$data" --keep-from 8844
+python3 readiness/replay_mainnet.py "$build/db-analyser" "$data" "$data/measure"
+python3 readiness/readiness_report.py "$data" "$data/measure" "$out"
+python3 readiness/traffic.py "$data" "$data/measure/0-on.pools" "$out"
+```
+
+For a quick check use `--smoke` with a separate output directory. This checks 128 blocks per process and cannot produce a full report. To reverse the execution order in a second pair pass `--rounds 2` to both replay and report commands. Each epoch's `sequenceSha256` covers the ordered concatenation of its 8-byte big-endian slots and 32-byte combined roots.
+
+## Computing the root without building proofs
+
+For validation the node needs only the root. A [second Haskell routine](https://github.com/jtranq/cardano-ledger/commit/a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee) hashes ordered children directly. It shares the first 512 encoded indices across blocks. Longer lists use the same encoding without growing the shared table. The existing proof builder still supplies inclusion paths.
+
+Four passes over the same decoded transaction IDs and active distributions reproduced every combined root in both modes. The median total time in the block loops fell from **6.515 s to 4.657 s** across 638,103 blocks. Cumulative allocation fell from 20.11 GB to 10.77 GB. In epoch 660 the median of the four p99 measurements fell from 397 µs to 228.5 µs. See [the per-epoch measurements](results/readiness/root-cost.csv).
+
+This isolated test starts a fresh process per epoch and mode. It alternates order and excludes decoding, the initial stake build, ledger validation and sample output. The loops use precomputed IDs. These savings cannot be subtracted directly from the full replay. A preliminary run was interrupted by host sleep and was repeated in full. The live node and paired replay use the original routine.
+
+After the full report above, run the following commands to repeat the comparison. The driver checks each epoch against the previously verified sequence digest.
+
+```sh
+roots="$PWD/.work/root-build"
+bash scripts/build.sh "$roots" root-only
+python3 readiness/root_cost.py "$roots/commitment-pair" "$data" "$data/measure/0-on.pools" "$out"
+```
+
+## Private network design
+
+The live trials are in progress. The [workload](results/readiness/traffic.csv) samples 1,024 mainnet blocks stratified by transaction count. A producer accepts 8,919 signed transfers over a local submission connection. Their metadata approximates the sampled block sizes. The first transfer of each nonempty batch moves 100 ADA from an enterprise address to delegated stake. The test checks their exact order on disk and the change in active stake two epochs later. The block producer decides packing. The transfers do not simulate Plutus execution or the full mainnet UTxO set.
+
+The [genesis weights](results/readiness/weights.json) assign every epoch 640 pool balance to a disposable test identity. Only the largest pool signs blocks. Each 14,000-slot epoch uses 10 ms slots with a security parameter of 700 and an active slot coefficient of 0.99. This compresses time to exercise multiple stake rotations. All three processes share one machine. Two separate relays fetch from the producer over bidirectional TCP proxies. The configured RTTs of 90.84 and 209.39 ms approximate US to Europe and US to Asia Pacific delays using [published regional measurements](https://leios.cardano-scaling.org/benchmarks/leios-40k260k-200B-2026-10-22.html). Each direction has its own ordered queue and a 100 Mbit/s serialization rate. This models latency and bandwidth without independent hosts, packet loss or competing network traffic.
+
+Forging starts at the mempool snapshot trace and ends at the forged block trace. The validation interval runs from the start of the ledger database push to the valid candidate event for the same hash. Batches can omit an intermediate valid candidate event. The report counts unmatched observations and never imputes a zero. Relay latency from forging includes network transport. Peak RSS comes from each child process. The pooled comparison uses the highest observed RSS per role. Database sizes include regular files after shutdown. A separate cold sync test times the first connection data to acceptance of the frozen tip. It requires the same tip and active stake after rebuilding from block files alone and after syncing a new peer without a ledger snapshot.
+
+## Reproduce the private network
+
+Build the test binaries and obtain the matching stock node and CLI as described in [the private network instructions](DEVNET.md). The checked-in demand and weights allow running this test independently of the mainnet replay. Use a short private path for node sockets and generated keys. Keep the work directory out of source control.
+
+```sh
+nodebuild="$PWD/.work/header-test"
+cli="$(command -v cardano-cli)"
+lab=$(mktemp -d /tmp/cc-lab-XXXXXXXX)
+net="$PWD/.work/network-results"
+bash devnet/build.sh "$nodebuild"
+python3 readiness/testnet.py "$nodebuild/honest" "$cli" results/readiness "$net" --work "$lab/trials"
+python3 readiness/catchup.py "$nodebuild/honest" "$cli" "$lab/trials" "$net"
+python3 readiness/network_report.py "$net"
+python3 devnet/scenarios.py "$nodebuild/honest" "$cli" "$(command -v cardano-node)" "$nodebuild/incompatible" "$net"
+python3 readiness/divergence.py "$nodebuild/honest" "$cli" "$net"
+```
+
+The original scenarios exercise signed invalid commitments, a missing field, snapshot restart and a fork switch. The additional test places a payment only on a losing branch. It requires both branches to cross two epoch boundaries and produce different active stake roots. After switching and restarting without peers the node must still report the winning tip and stake root.

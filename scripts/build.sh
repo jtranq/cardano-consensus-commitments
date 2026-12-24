@@ -20,6 +20,10 @@ case "$profile" in
     ledger=3ef3f4cdfd0f52208d2363b839cd540194f9f859
     consensus=0f2f84b03d215f72a69bce1e6c2a31d957f57e72
     ;;
+  root-only)
+    ledger=a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee
+    consensus=a43139976e67d25f3bfd546e3a8c8a13abc79b33
+    ;;
   pair|pair-check|readiness)
     ledger=ea75106906023027ca5a15cee87ac2d133967891
     if [[ $profile == readiness ]]; then
@@ -30,7 +34,7 @@ case "$profile" in
       consensus=b37109df4831b4841c149f1fedf0a296e5cc2faa
     fi
     ;;
-  *) echo "Expected original, updates, storage, pair, pair-check or readiness" >&2; exit 1 ;;
+  *) echo "Expected original, updates, storage, pair, pair-check, readiness or root-only" >&2; exit 1 ;;
 esac
 
 checkout() {
@@ -69,6 +73,20 @@ opts=(--project-file=cabal.project.commitments --disable-benchmarks --disable-do
       --disable-library-profiling --disable-executable-profiling --enable-optimization=1)
 if [[ -n ${VRF_ARCHIVE:-} ]]; then
   opts+=("--ghc-option=-optl$VRF_ARCHIVE")
+fi
+if [[ $profile == root-only ]]; then
+  {
+    sed -n '/^repository cardano-haskell-packages/,/^$/p' cabal.project
+    sed -n '/^index-state:/,/^packages:/ { /^packages:/!p; }' cabal.project.commitments
+    echo "packages: ../cardano-ledger/experimental/commitments"
+    echo "constraints: cardano-crypto-class == 2.6.0.0"
+  } > cabal.project.roots
+  opts[0]=--project-file=cabal.project.roots
+  cabal update --project-file=cabal.project.roots
+  cabal build -j"${JOBS:-4}" "${opts[@]}" exe:commitment-pair
+  cabal test -j"${JOBS:-4}" "${opts[@]}" cardano-commitment-poc:commitment-tests
+  ln -sf "$(cabal list-bin "${opts[@]}" exe:commitment-pair)" "$work/commitment-pair"
+  exit 0
 fi
 cabal update --project-file=cabal.project.commitments
 bench=commitment-index
