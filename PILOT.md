@@ -62,3 +62,9 @@ python3 readiness/pilot.py "$build/db-analyser" "$data" "$run" --deadline "$REPL
 ```
 
 Verify `results/pilot.json` has `verified` set to `true` before interpreting the comparison. That flag covers data checks and successful completion only. Retain the entire run directory privately, including raw samples, ledger timing files, pool exports and logs. Publish the machine description, checksums and sanitized reports. A second analyst can regenerate the paired report from the raw files with `python3 readiness/readiness_report.py "$data" "$run" "$run/recheck" --rounds 2`.
+
+## Reviewing the timings
+
+The [timing exporter](readiness/pilot_timings.py) joins the four raw logs on epoch, slot and transaction count. It keeps the ledger time in microseconds and the commitment timer in nanoseconds for each block. Compute validation time in nanoseconds as `1000 * ledgerUs + hookNs` before taking the percentile. The control includes the timer overhead. The elapsed replay and peak RSS measurements come from separate process counters.
+
+Run `python3 readiness/pilot_timings.py "$run/results" --export-from "$run"` after a successful pilot. Run the same command without `--export-from` to check a published timing archive against the epoch and process reports. This checks the arithmetic and consistency of the published data. Verifying the commitments themselves requires the mainnet inputs and analyser output.
