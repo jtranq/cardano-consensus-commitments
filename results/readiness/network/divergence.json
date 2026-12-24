@@ -1,0 +1,62 @@
+[
+  {
+    "commonSlot": 66,
+    "epochLength": 2400,
+    "rollbackBlocks": 63,
+    "removedPayment": "3022964704ac7fff5d234a0d8a0a2449d150487f7eeb45d6aa9a6e1f9355c137",
+    "activeStakeDifference": 100000000,
+    "discardedStakeRoot": "0abb113c76f62ea693b19743094b46044f86ca4ab73a69ef82d52c1d38fb103c",
+    "recoveredStakeRoot": "685e6e51ebcd95b8ae9eb0e035fc591ca8ff7d6d2c3a753225b998ba905f4919",
+    "discarded": {
+      "hash": "2385f7b9c482a30645f43d7c47a7e238ca0aa83e356becc203281389b76d8163",
+      "block": 64,
+      "slot": 4848
+    },
+    "recovered": {
+      "hash": "e89782d4b3db5eeeec665b59210ba0bdf52c6ce58bd5f7268e1c401efbf6aa80",
+      "block": 675,
+      "slot": 4854
+    },
+    "matchedAfterRestart": true
+  },
+  {
+    "commonSlot": 107,
+    "epochLength": 2400,
+    "rollbackBlocks": 54,
+    "removedPayment": "717572da10439847437a4ab6b38e6dee9ded0f9f5f8987b1bc29a75311f5c19b",
+    "activeStakeDifference": 100000000,
+    "discardedStakeRoot": "13ed394ac18b26effe9b3ee49f94d827179bde49ae85959f38e5bb11b570055d",
+    "recoveredStakeRoot": "5ccad2e2fd2dc7ad03425229261a963737d84ec3e20a2f5a03f2a6d80d940969",
+    "discarded": {
+      "hash": "a75bbd38ab5544954bd3ec0e95e3f9129b99bee573966598474b081f81a5c142",
+      "block": 55,
+      "slot": 4808
+    },
+    "recovered": {
+      "hash": "cd3bb2c59192eae92ec04ef4510d67603faa20506af36cb337cbcfd303877563",
+      "block": 651,
+      "slot": 4816
+    },
+    "matchedAfterRestart": true
+  },
+  {
+    "commonSlot": 155,
+    "epochLength": 2400,
+    "rollbackBlocks": 66,
+    "removedPayment": "d2e256bdd7a32272080d4b8741a9a5f359938ca84b020504c28a2b4496b4cb32",
+    "activeStakeDifference": 100000000,
+    "discardedStakeRoot": "596a44ecee703bce27b361d28e5c6757bdeb3a20dcb018980c2f68cacd8061e6",
+    "recoveredStakeRoot": "18bad70e717228f778441dfcd63fc127afcab3694becfc19989bc61be2c445c5",
+    "discarded": {
+      "hash": "b3c7cd308bbc92a5a0ae507f4751cdfd430b78d31be36943587a6731a97ce4bc",
+      "block": 67,
+      "slot": 4824
+    },
+    "recovered": {
+      "hash": "d296fa2894bf88d4d17a22298fa923e0791b65a13656ec6a180d335bd8df4d43",
+      "block": 730,
+      "slot": 4811
+    },
+    "matchedAfterRestart": true
+  }
+]

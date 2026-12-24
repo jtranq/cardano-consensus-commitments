@@ -30,13 +30,14 @@ EPOCH = K * 20
 
 
 def split_stake(seed):
-    # With all pools online there would be more than k blocks in one epoch.
-    # Leave most stake offline to keep a two-epoch fork within rollback range.
+    # The losing branch must stay within k blocks. The winner also has
+    # to overtake it within the header forecast horizon at the fork point.
+    # Otherwise ChainSync correctly disconnects with CandidateTooSparse.
     path = seed / "shelley-genesis.json"
     genesis = read(path)
     extra = genesis["extraConfig"]
     weights = {}
-    for i, share in enumerate((12, 18, 970), start=1):
+    for i, share in enumerate((20, 225, 755), start=1):
         key = read(seed / f"pools-keys/pool{i}/cold.vkey")
         weights[digest(cbor2.loads(bytes.fromhex(key["cborHex"])), 28).hex()] = share
     delegated = extra["stakeCredentials"]["data"]
@@ -171,13 +172,17 @@ if __name__ == "__main__":
     for arg in ("binary", "cli", "output"):
         parser.add_argument(arg, type=Path)
     parser.add_argument("--work", type=Path)
+    parser.add_argument("--rounds", type=int, default=3)
     args = parser.parse_args()
+    if args.rounds < 1:
+        parser.error("expected a positive number of rounds")
+    results = []
     with tempfile.TemporaryDirectory() as temp:
-        result = run(
-            args.binary.resolve(),
-            args.cli.resolve(),
-            (args.work or Path(temp) / "divergence").resolve(),
-        )
+        work = (args.work or Path(temp) / "divergence").resolve()
+        work.mkdir(mode=0o700)
+        for i in range(args.rounds):
+            result = run(args.binary.resolve(), args.cli.resolve(), work / str(i))
+            print(i, result, flush=True)
+            results.append(result)
         args.output.mkdir(exist_ok=True, parents=True)
-        write(args.output / "divergence.json", result)
-        print(result)
+        write(args.output / "divergence.json", results)

@@ -105,6 +105,18 @@ The [genesis weights](results/readiness/weights.json) assign every epoch 640 poo
 
 Forging starts at the mempool snapshot trace and ends at the forged block trace. The validation interval runs from the start of the ledger database push to the valid candidate event for the same hash. Batches can omit an intermediate valid candidate event. The report counts unmatched observations and never imputes a zero. Relay latency from forging includes network transport. Peak RSS comes from each child process. The pooled comparison uses the highest observed RSS per role. Database sizes include regular files after shutdown. A separate cold sync test times the first connection data to acceptance of the frozen tip. It requires the same tip and active stake after rebuilding from block files alone and after syncing a new peer without a ledger snapshot.
 
+## Rejection and recovery
+
+The [negative tests](results/readiness/network/scenarios.json) used one stock producer that omitted the root and a second producer that signed a root for the wrong network. The validator rejected both first blocks with `InvalidCommitment` and adopted neither. A separate relay restarted at height 35, recovered from its ledger snapshot and caught up to height 47. The first two-producer scenario rolled back 13 blocks across the boundary at slot 800.
+
+For the [different-stake tests](results/readiness/network/divergence.json), a 100 ADA payment appeared only on the branch that would lose. The producers remained disconnected for two epoch boundaries so the difference entered active stake. A checker reconstructed both signed chains using the stake snapshots from their respective nodes. The three runs used fresh keys and rolled back 63, 54 and 66 blocks. Each losing node reported the winning tip and stake root after switching. All three recovered both values again after restarting without peers.
+
+Two preliminary setups failed to exercise this switch. With 1.2% and 1.8% of stake online, ChainSync reported `CandidateTooSparse`. The candidate needed to overtake the incumbent before the [forecast horizon](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/MiniProtocol/ChainSync/Client.hs#L1822-L1858). At 0.6% and 10%, the losing producer logged `TraceNoLedgerView` after a 721-slot gap. The final configuration used 2% and 22.5% with the rest offline. It kept the losing branch within the 120-block rollback limit. These are deliberately constructed recovery tests. They do not establish how often a deep fork would occur on mainnet.
+
+## Deployment assessment
+
+The current evidence supports further testing. It does not establish the proposed performance bounds. The next comparison should run the root-only routine inside the node. Repeat the full ledger runs in alternating order with sufficient memory to avoid paging. Use independent hosts for the network trials and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Measure the first block of an epoch separately so the rare stake rebuild remains visible.
+
 ## Reproduce the private network
 
 Build the test binaries and obtain the matching stock node and CLI as described in [the private network instructions](DEVNET.md). The checked-in demand and weights allow running this test independently of the mainnet replay. Use a short private path for node sockets and generated keys. Keep the work directory out of source control.
@@ -122,5 +134,3 @@ python3 readiness/network_report.py "$net"
 python3 devnet/scenarios.py "$nodebuild/honest" "$cli" "$(command -v cardano-node)" "$nodebuild/incompatible" "$net"
 python3 readiness/divergence.py "$nodebuild/honest" "$cli" "$net"
 ```
-
-The original scenarios exercise signed invalid commitments, a missing field, snapshot restart and a fork switch. The additional test places a payment only on a losing branch. It requires both branches to cross two epoch boundaries and produce different active stake roots. After switching and restarting without peers the node must still report the winning tip and stake root.

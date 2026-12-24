@@ -60,3 +60,25 @@ class Evidence(unittest.TestCase):
             path.write_text(json.dumps(trials))
             with self.assertRaisesRegex(ValueError, "retained chain"):
                 report(folder, 2, 2)
+
+    def test_rejection_and_recovery_records(self):
+        cases = json.loads((DATA / "network/scenarios.json").read_text())
+        for name in ("wrong", "missing"):
+            result = cases[name]
+            self.assertEqual(result["error"], "InvalidCommitment")
+            self.assertEqual((result["rejectedHeight"], result["adopted"]), (0, 0))
+            self.assertNotEqual(result["supplied"], result["expected"])
+        self.assertTrue(cases["restart"]["replayFromSnapshot"])
+        self.assertGreater(cases["restart"]["after"], cases["restart"]["before"])
+        self.assertTrue(cases["fork"]["switched"])
+        runs = json.loads((DATA / "network/divergence.json").read_text())
+        self.assertEqual(len({r["removedPayment"] for r in runs}), 3)
+        for case in runs:
+            self.assertTrue(case["matchedAfterRestart"])
+            self.assertEqual(case["activeStakeDifference"], 100_000_000)
+            self.assertNotEqual(case["recoveredStakeRoot"], case["discardedStakeRoot"])
+            self.assertTrue(0 < case["rollbackBlocks"] <= 120)
+            self.assertGreater(case["recovered"]["block"], case["discarded"]["block"])
+            self.assertLess(case["commonSlot"], case["epochLength"])
+            for point in ("discarded", "recovered"):
+                self.assertEqual(case[point]["slot"] // case["epochLength"], 2)
