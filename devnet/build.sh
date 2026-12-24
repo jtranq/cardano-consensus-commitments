@@ -30,7 +30,11 @@ case ${2:-original} in
     checkout consensus jtranq/ouroboros-consensus f0b2ba6905ef0bb30825745efe5f187d77b09e4a
     checkout pair jtranq/cardano-ledger a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee
     ;;
-  *) echo "Expected original or root-only" >&2; exit 1 ;;
+  precompute|trace)
+    checkout consensus jtranq/ouroboros-consensus 190331c15fd401472fcbb68a40034fde99bc68dd
+    checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688
+    ;;
+  *) echo "Expected original, root-only, precompute or trace" >&2; exit 1 ;;
 esac
 
 # The standalone v1 library predates the protocol package pinned by this node.
@@ -39,6 +43,9 @@ if [[ ! -e commitments ]]; then
 fi
 [[ commitments -ef pair/experimental/commitments ]] || exit 1
 cp "$here/cabal.project" cabal.project
+if [[ ${2:-original} == trace ]]; then
+  printf '\npackage ouroboros-consensus\n  flags: +commitment-trace\n' >>cabal.project
+fi
 cp cabal.project cabal.devtests
 cat >>cabal.devtests <<'END'
 package cardano-protocol

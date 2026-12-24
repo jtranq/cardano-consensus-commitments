@@ -3,6 +3,7 @@
 import argparse
 from contextlib import ExitStack, closing
 import csv
+import gzip
 import json
 from pathlib import Path
 import platform
@@ -27,6 +28,18 @@ from measure import blocks, combine, distribution, micros, resources, times, tri
 
 PUSH = "UpdateLedgerDbTraceEvent.StartedPushingBlockToTheLedgerDb"
 ROLES = ("producer", "relay", "edge")
+TX_ONLY, STAKE_ONLY = 20261226, 20261227
+MODES = {CONTROL: "off", TX_ONLY: "tx", STAKE_ONLY: "stake", MAGIC: "on"}
+
+
+def header_fields(magic, slot, epoch, ids, stake):
+    if magic not in MODES:
+        raise ValueError("unknown private network")
+    if magic == CONTROL:
+        return []
+    tx = bytes(32) if magic == STAKE_ONLY else trie(ids)
+    pools = bytes(32) if magic == TX_ONLY else stake
+    return [combine(magic, slot, epoch, tx, pools)]
 
 
 def next_adoption(log):
@@ -101,7 +114,6 @@ def check(root, magic, weights, batches, snapshots, end, trial):
     ):
         raise ValueError("missing stake rotation")
     expected = [p.txid for batch in batches for p in batch]
-    enabled = magic == MAGIC
     producer = logs["producer"]
     deposits = {batch[0].txid for batch in batches if batch}
     initial_payments = 0
@@ -115,8 +127,7 @@ def check(root, magic, weights, batches, snapshots, end, trial):
         epoch = slot // EPOCH
         if height != len(samples) or parent != previous:
             raise ValueError(f"disconnected chain at slot {slot}")
-        expected_root = combine(magic, slot, epoch, trie(ids), active[epoch])
-        if body[10:] != ([expected_root] if enabled else []):
+        if body[10:] != header_fields(magic, slot, epoch, ids, active[epoch]):
             raise ValueError(f"wrong signed commitment at slot {slot}")
         if epoch == 0:
             initial_payments += sum(tx in deposits for tx in ids)
@@ -125,7 +136,7 @@ def check(root, magic, weights, batches, snapshots, end, trial):
         forged = producer["TraceForgedBlock"][key]
         row = dict(
             trial=trial,
-            mode="on" if enabled else "off",
+            mode=MODES[magic],
             height=height,
             slot=slot,
             epoch=epoch,
@@ -155,7 +166,7 @@ def check(root, magic, weights, batches, snapshots, end, trial):
     return samples
 
 
-def trial(binary, cli, seed, byron, root, weights, batches, magic, index):
+def trial(binary, cli, seed, byron, root, weights, batches, magic, index, trace=False):
     start = network(seed, byron, root, magic)
     print("trial", index, magic, flush=True)
     usage = {}
@@ -174,6 +185,8 @@ def trial(binary, cli, seed, byron, root, weights, batches, magic, index):
                     1 if i == 0 else None,
                     heap_mib=512,
                     usage=usage,
+                    ipc=trace,
+                    eventlog=trace,
                 )
             )
 
@@ -201,6 +214,14 @@ def trial(binary, cli, seed, byron, root, weights, batches, magic, index):
             raise ValueError("unused link")
         stats.pop("firstReadNs")
         print(role, stats, flush=True)
+    if trace:
+        from phases import summarize
+
+        for resource in resources_by_role:
+            role = resource["role"]
+            spans, stats = summarize(root / role / "node.eventlog", samples, role)
+            resource.update(stats)
+            write(root / role / "phases.json", spans)
     return dict(
         samples=samples,
         resources=resources_by_role,
@@ -208,31 +229,38 @@ def trial(binary, cli, seed, byron, root, weights, batches, magic, index):
     )
 
 
-def run(binary, cli, fixture, output, work, count, rounds):
+def run(binary, cli, fixture, output, work, count, rounds, isolate=False, trace=False):
     work.mkdir(mode=0o700)
     output.mkdir(parents=True, exist_ok=False)
     seed = work / "seed"
     control = work / "control"
     generate(cli, seed)
     generate(cli, control, magic=CONTROL)
+    seeds = {CONTROL: control, MAGIC: seed}
+    if isolate:
+        for magic in (TX_ONLY, STAKE_ONLY):
+            seeds[magic] = work / MODES[magic]
+            generate(cli, seeds[magic], magic=magic)
     weights = read(fixture / "weights.json")
     details = populate(seed, weights)
     batches = transfers(cli, seed, details, fixture / "traffic.csv", count)
     if len(batches) != count:
         raise ValueError("insufficient demand rows")
+    order = list(MODES) if isolate else [CONTROL, MAGIC]
     for i in range(rounds):
-        for magic in [CONTROL, MAGIC] if i % 2 == 0 else [MAGIC, CONTROL]:
+        for magic in order if i % 2 == 0 else reversed(order):
             root = work / f"{i}-{magic}"
             result = trial(
                 binary,
                 cli,
                 seed,
-                control if magic == CONTROL else seed,
+                seeds[magic],
                 root,
                 weights,
                 batches,
                 magic,
                 i,
+                trace,
             )
             mode = result["samples"][0]["mode"]
             for label in ("samples", "resources"):
@@ -242,6 +270,10 @@ def run(binary, cli, fixture, output, work, count, rounds):
                     writer.writeheader()
                     writer.writerows(data)
             write(output / f"{i}-{mode}-links.json", result["links"])
+            if trace:
+                phases = {r: read(root / r / "phases.json") for r in ROLES}
+                encoded = json.dumps(phases, separators=(",", ":")).encode()
+                (output / f"{i}-{mode}-phases.json.gz").write_bytes(gzip.compress(encoded, mtime=0))
             print("checked", len(result["samples"]), "blocks", flush=True)
 
 
@@ -252,6 +284,12 @@ if __name__ == "__main__":
     parser.add_argument("--work", type=Path)
     parser.add_argument("--rounds", type=int, default=2)
     parser.add_argument("--blocks", type=int, default=1024)
+    parser.add_argument(
+        "--isolate", action="store_true", help="include tx-only and stake-only networks"
+    )
+    parser.add_argument(
+        "--trace", action="store_true", help="record commitment events from a trace build"
+    )
     args = parser.parse_args()
     if args.rounds < 1 or args.blocks < 1:
         parser.error("expected positive blocks and rounds")
@@ -264,4 +302,6 @@ if __name__ == "__main__":
             (args.work or Path(tmp) / "network").resolve(),
             args.blocks,
             args.rounds,
+            args.isolate,
+            args.trace,
         )

@@ -154,7 +154,7 @@ def events(log):
 
 
 @contextmanager
-def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usage=None, ipc=False):
+def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usage=None, ipc=False, eventlog=False):
     folder = root / name
     folder.mkdir(exist_ok=True)
     sock = folder / "node.socket"
@@ -194,7 +194,10 @@ def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usag
         ]
     if ipc:
         args += ["--shutdown-ipc", "0"]
-    args += ["+RTS", "-N2", f"-M{heap_mib}m", "-T", "-s", "-RTS"]
+    args += ["+RTS", "-N2", f"-M{heap_mib}m", "-T", "-s"]
+    if eventlog:
+        args += ["-l-agu", "-olnode.eventlog"]
+    args += ["-RTS"]
     log = folder / "events.jsonl"
     with log.open("a") as out, (folder / "stderr").open("a") as err:
         process = subprocess.Popen(

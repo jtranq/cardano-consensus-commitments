@@ -6,8 +6,8 @@ from pathlib import Path
 from hashlib import sha256
 
 from network_report import load, ROLES
-from testnet import CONTROL, MAGIC, read, write
-from measure import blocks, combine, distribution, trie, u64
+from testnet import CONTROL, MAGIC, MODES, header_fields, read, write
+from measure import blocks, distribution, u64
 
 
 def inventory(db, epoch_length):
@@ -49,13 +49,13 @@ def chain(root, samples, magic, length):
                 int(row[k]) for k in ("height", "slot", "epoch", "txs", "headerBytes", "bodyBytes")
             ):
                 raise ValueError("unexpected block or measured size")
-            expected = combine(magic, slot, epoch, trie(ids), stakes[epoch])
-            if body[10:] != ([expected] if magic == MAGIC else []):
+            expected = header_fields(magic, slot, epoch, ids, stakes[epoch])
+            if body[10:] != expected:
                 raise ValueError("invalid commitment in retained block")
             parent = bytes.fromhex(key)
             digest.update(parent)
-            if role == "producer" and magic == MAGIC:
-                root_digest.update(u64(slot) + expected)
+            if role == "producer" and expected:
+                root_digest.update(u64(slot) + expected[0])
         header_hashes[role] = digest.hexdigest()
         tips[role] = parent.hex()
     if len(set(header_hashes.values())) != 1:
@@ -69,17 +69,18 @@ def chain(root, samples, magic, length):
         measuredBlocks=len(samples),
         tip=tips["edge"],
         headerSequenceSha256=header_hashes["edge"],
-        commitmentSequenceSha256=root_digest.hexdigest() if magic == MAGIC else None,
+        commitmentSequenceSha256=root_digest.hexdigest() if magic != CONTROL else None,
         stakeRoots={e: v.hex() for e, v in stakes.items()},
         activeStake={e: s["total"]["stakeSet"] for e, s in snapshots.items()},
     )
 
 
-def audit(work, output, rounds):
+def audit(work, output, rounds, isolate=False):
     rows = []
     checked = []
     for i in range(rounds):
-        for mode, magic in (("on", MAGIC), ("off", CONTROL)):
+        for magic in MODES if isolate else (MAGIC, CONTROL):
+            mode = MODES[magic]
             root = work / f"{i}-{magic}"
             length = read(root / "shelley-genesis.json")["epochLength"]
             samples = load(output / f"{i}-{mode}-samples.csv")
@@ -105,5 +106,6 @@ if __name__ == "__main__":
     cli.add_argument("work", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--rounds", type=int, default=2)
+    cli.add_argument("--isolate", action="store_true")
     args = cli.parse_args()
-    audit(args.work, args.output, args.rounds)
+    audit(args.work, args.output, args.rounds, args.isolate)
