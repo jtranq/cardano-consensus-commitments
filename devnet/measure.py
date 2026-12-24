@@ -167,9 +167,9 @@ def summary(samples):
     return result
 
 
-def resources(root, trial, mode):
+def resources(root, trial, mode, roles=("producer", "relay", "edge")):
     """Report whole runs including startup, shutdown and any trailing blocks."""
-    for role in ("producer", "relay", "edge"):
+    for role in roles:
         stderr = (root / role / "stderr").read_text()
 
         def extract(pattern):

@@ -26,16 +26,23 @@ def digest(data, length=32):
 
 
 def populate(seed, weights):
-    """Use the observed weights on disposable identities. Only the largest pool is online."""
+    """Assign the largest weights to the signing pools in key order."""
     genesis = read(seed / "shelley-genesis.json")
     if len(weights) < 2 or weights != sorted(weights, reverse=True) or min(weights) < 0:
         raise ValueError("expected observed weights in descending order")
     extra = genesis["extraConfig"]
     pools = extra["stakePools"]["data"]
-    ((online, params),) = pools.items()
+    signers = []
+    for index in range(1, len(pools) + 1):
+        key = read(seed / "pools-keys" / f"pool{index}" / "cold.vkey")
+        signers.append(digest(cbor2.loads(bytes.fromhex(key["cborHex"])), 28).hex())
+    if not signers or len(signers) > len(weights) or set(signers) != set(pools):
+        raise ValueError("unexpected signing pool identities")
+    online = signers[0]
+    params = pools[online]
     funds = extra["initialFunds"]["data"]
     creds = extra["stakeCredentials"]["data"]
-    base = next(address for address in funds if len(address) == 114)
+    base = next(a for a in funds if len(a) == 114 and creds[a[-56:]] == online)
     recipient = base[-56:]
     (source,) = (x for x in funds if len(x) == 58)
     extra["initialFunds"]["data"] = {source: funds[source]}
@@ -45,18 +52,19 @@ def populate(seed, weights):
         if i == 0:
             pool, credential, address = online, recipient, base
         else:
-            pool = digest(b"pool" + suffix, 28).hex()
+            pool = signers[i] if i < len(signers) else digest(b"pool" + suffix, 28).hex()
             credential = digest(b"stake" + suffix, 28).hex()
             address = "00" + digest(b"payment" + suffix, 28).hex() + credential
-            pools[pool] = {
-                **params,
-                "poolId": pool,
-                "vrf": digest(b"vrf" + suffix).hex(),
-                "accountAddress": {
-                    "credential": {"keyHash": credential},
-                    "network": "Testnet",
-                },
-            }
+            if i >= len(signers):
+                pools[pool] = {
+                    **params,
+                    "poolId": pool,
+                    "vrf": digest(b"vrf" + suffix).hex(),
+                    "accountAddress": {
+                        "credential": {"keyHash": credential},
+                        "network": "Testnet",
+                    },
+                }
         extra["stakeCredentials"]["data"][credential] = pool
         if value:
             extra["initialFunds"]["data"][address] = value
@@ -68,8 +76,8 @@ def populate(seed, weights):
     return source, base, funds[source]
 
 
-def network(seed, control, root, magic):
-    start = configure(seed, root, magic, k=K, slot=SLOT, byron_seed=control)
+def network(seed, control, root, magic, *, k=K, slot=SLOT, start=None):
+    start = configure(seed, root, magic, k=k, slot=slot, byron_seed=control, start=start)
     genesis = read(root / "shelley-genesis.json")
     # With only one real signing pool a small fraction of slots have a
     # producer. Compress time and raise f so the test can span epochs.

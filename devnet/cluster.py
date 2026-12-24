@@ -24,7 +24,9 @@ def write(path, value):
 
 
 def command(*args, **kwargs):
-    run = subprocess.run([str(a) for a in args], capture_output=True, text=True, timeout=60, **kwargs)
+    run = subprocess.run(
+        [str(a) for a in args], capture_output=True, text=True, timeout=60, **kwargs
+    )
     if run.returncode:
         raise RuntimeError(f"{args[0]} failed: {run.stderr[-1400:]} {run.stdout[-400:]}")
     return run.stdout.strip()
@@ -72,9 +74,10 @@ def ports(n):
         return [s.getsockname()[1] for s in sockets]
 
 
-def configure(seed, root, magic, k=5, slot=0.2, byron_seed=None):
+def configure(seed, root, magic, k=5, slot=0.2, byron_seed=None, start=None):
     root.mkdir(mode=0o700)
-    start = int(time.time()) + 5
+    if start is None:
+        start = int(time.time()) + 5
     genesis = read(seed / "shelley-genesis.json")
     genesis.update(
         systemStart=datetime.fromtimestamp(start, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -151,7 +154,7 @@ def events(log):
 
 
 @contextmanager
-def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usage=None):
+def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usage=None, ipc=False):
     folder = root / name
     folder.mkdir(exist_ok=True)
     sock = folder / "node.socket"
@@ -189,10 +192,14 @@ def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usag
             "--shelley-operational-certificate",
             keys / "opcert.cert",
         ]
+    if ipc:
+        args += ["--shutdown-ipc", "0"]
     args += ["+RTS", "-N2", f"-M{heap_mib}m", "-T", "-s", "-RTS"]
     log = folder / "events.jsonl"
     with log.open("a") as out, (folder / "stderr").open("a") as err:
-        process = subprocess.Popen(args, cwd=folder, stdout=out, stderr=err)
+        process = subprocess.Popen(
+            args, cwd=folder, stdout=out, stderr=err, stdin=subprocess.PIPE if ipc else None
+        )
         try:
 
             def ready():
@@ -204,7 +211,10 @@ def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usag
             yield log
         finally:
             if process.poll() is None:
-                process.send_signal(signal.SIGINT)
+                if ipc:
+                    process.stdin.close()
+                else:
+                    process.send_signal(signal.SIGINT)
                 try:
                     if usage is None:
                         process.wait(timeout=20)
