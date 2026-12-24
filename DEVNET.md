@@ -87,3 +87,7 @@ python3 devnet/replay.py "$build/honest" "$(command -v cardano-cli)" /tmp/cc-run
 ```
 
 The validator binary had a different SHA-256 checksum on a second local build. We have not established bit-for-bit build reproducibility. The rebuilt validator reproduced all four tips and active distributions and rejected both incompatible producers. Replay covered 473 stored blocks including one catch-up block per trial outside the timing window.
+
+## Optimized private network build
+
+Run `bash devnet/build.sh "$PWD/.work/wan-build" root-only` in a fresh build directory to use the [optimized consensus fork](https://github.com/jtranq/ouroboros-consensus/commit/f0b2ba6905ef0bb30825745efe5f187d77b09e4a). Forging and validation compute the same transaction root without retaining paths for inclusion proofs. The original build remains available for reproducing the earlier experiments.

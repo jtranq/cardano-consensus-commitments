@@ -21,8 +21,17 @@ checkout() {
 
 checkout node IntersectMBO/cardano-node 206291115de9cc2c6661827e60748468062f421b
 checkout ledger jtranq/cardano-ledger 4d36cc26f1bd9542db73623119b2f80476ee0d35
-checkout consensus jtranq/ouroboros-consensus b534566f5cb636fba9852e0e12ad8f34114e3585
-checkout pair jtranq/cardano-ledger ea75106906023027ca5a15cee87ac2d133967891
+case ${2:-original} in
+  original)
+    checkout consensus jtranq/ouroboros-consensus b534566f5cb636fba9852e0e12ad8f34114e3585
+    checkout pair jtranq/cardano-ledger ea75106906023027ca5a15cee87ac2d133967891
+    ;;
+  root-only)
+    checkout consensus jtranq/ouroboros-consensus f0b2ba6905ef0bb30825745efe5f187d77b09e4a
+    checkout pair jtranq/cardano-ledger a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee
+    ;;
+  *) echo "Expected original or root-only" >&2; exit 1 ;;
+esac
 
 # The standalone v1 library predates the protocol package pinned by this node.
 if [[ ! -e commitments ]]; then
