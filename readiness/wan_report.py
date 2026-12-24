@@ -2,13 +2,16 @@
 
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import gzip
 import json
 from pathlib import Path
 from statistics import median
 
 import cbor2
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
+from workload import digest
 from wan import SITES, MAGIC, combine, trie
 from wan_sync import compare_sync, matched_prefix, ORDER
 from cluster import read, write, PAYMENT
@@ -17,6 +20,45 @@ from vectors import rows, u64
 from readiness_report import change, percentile
 
 NODES = ("producer", "relay")
+
+
+def check_payments(raw, batches):
+    """Check the disposable workload without assuming the exported IDs are correct."""
+    previous = balance = address = None
+    seen = set()
+    for payments, ids in zip(cbor2.loads(raw), batches, strict=True):
+        for i, (encoded, expected) in enumerate(zip(payments, ids, strict=True)):
+            stream = BytesIO(encoded)
+            if stream.read(1) != b"\x84":
+                raise ValueError("unexpected payment format")
+            body = cbor2.load(stream)
+            txid = h(encoded[1 : stream.tell()])
+            if txid.hex() != expected or txid in seen:
+                raise ValueError("wrong payment ID")
+            seen.add(txid)
+            witnesses = cbor2.load(stream)
+            ((public, signature),) = witnesses[0]
+            Ed25519PublicKey.from_public_bytes(public).verify(signature, txid)
+            if cbor2.load(stream) is not True:
+                raise ValueError("payment marked invalid")
+            offset = stream.tell()
+            aux = cbor2.load(stream)
+            if stream.read() or body.get(7) != (None if aux is None else h(encoded[offset:])):
+                raise ValueError("invalid payment metadata")
+            ((parent, index),) = body[0]
+            change, *deposits = body[1]
+            if previous is not None and (parent != previous or change[0] != address):
+                raise ValueError("broken payment chain")
+            if index != 0 or change[0][1:] != digest(public, 28) or body[2] != 1_000_000:
+                raise ValueError("unexpected payment input, signer or fee")
+            amounts = [output[1] for output in deposits]
+            if amounts != ([PAYMENT] if i == 0 else []):
+                raise ValueError("unexpected stake deposit")
+            if balance is not None and balance != change[1] + body[2] + sum(amounts):
+                raise ValueError("unexpected payment balance")
+            previous, balance, address = txid, change[1], change[0]
+    if len(batches) != 1024 or len(seen) != 8919:
+        raise ValueError("expected the full demand trace")
 
 
 def check_headers(records, weights, expected):
@@ -47,7 +89,11 @@ def check_headers(records, weights, expected):
             raise ValueError("wrong header hash")
         if (body[0], body[1], body[2]) != (i, block["slot"], previous) or body[1] <= slot:
             raise ValueError("header sequence mismatch")
-        if (block["height"], block["headerBytes"], block["bodyBytes"]) != (i, len(raw), body[6]):
+        if (block["height"], block["headerBytes"], block["bodyBytes"]) != (
+            i,
+            len(raw),
+            body[6],
+        ):
             raise ValueError("inconsistent block metadata")
         slot = body[1]
         epoch = slot // source["epochSlots"]
@@ -75,7 +121,12 @@ def check_headers(records, weights, expected):
             for k in ("chain", "mode", "start", "duration", "count", "epochSlots")
         ):
             raise ValueError("inconsistent sites")
-        if (item["tip"]["hash"], item["tip"]["block"], item["tip"]["slot"], item["stake"]) != (
+        if (
+            item["tip"]["hash"],
+            item["tip"]["block"],
+            item["tip"]["slot"],
+            item["stake"],
+        ) != (
             chain[-1],
             len(chain) - 1,
             slot,
@@ -111,6 +162,25 @@ def duration(trace, key):
     return end - start if start is not None and end is not None else None
 
 
+def epoch_forges(trace, epoch_slots):
+    """Separate the first local forge of each epoch, including genesis and losing forks."""
+    first, later = {}, []
+    if set(trace["slots"]) != set(trace["forged"]):
+        raise ValueError("incomplete forge slot map")
+    for key, slot in sorted(trace["slots"].items(), key=lambda item: item[1]):
+        start = trace["snapshots"].get(str(slot))
+        elapsed = trace["forged"][key] - start if start is not None else None
+        epoch = slot // epoch_slots
+        if epoch in first:
+            later.append(elapsed)
+        else:
+            first[epoch] = dict(slot=slot, elapsedUs=elapsed)
+    return dict(
+        first=list(first.values()),
+        later=timing(later) if any(x is not None for x in later) else None,
+    )
+
+
 def summarize(records, weights, expected):
     count = check_headers(records, weights, expected)
     source = records["c"]
@@ -130,6 +200,7 @@ def summarize(records, weights, expected):
             forge.append(None if start is None else when - start)
         reported[site] = dict(
             forge=timing(forge),
+            exploratoryEpochForges=epoch_forges(trace, source["epochSlots"]),
             leaders=trace["leaders"],
             forged=len(forge),
             offChain=len(set(trace["forged"]) - main),
@@ -140,6 +211,7 @@ def summarize(records, weights, expected):
             },
             peakRss={name: usage["peakRss"] for name, usage in record["resources"].items()},
             linkBytes=record["links"],
+            dbGroups={name: usage["dbGroups"] for name, usage in record["resources"].items()},
         )
     for key in chain:
         site, when = producers[key]
@@ -184,6 +256,10 @@ def comparison(off, on):
         x, y = off["sites"][site], on["sites"][site]
         result[site] = dict(
             forgeP99DeltaUs=y["forge"]["p99Us"] - x["forge"]["p99Us"],
+            laterForgeP99DeltaUs=(
+                y["exploratoryEpochForges"]["later"]["p99Us"]
+                - x["exploratoryEpochForges"]["later"]["p99Us"]
+            ),
             validationP99DeltaUs={
                 r: y["validation"][r]["p99Us"] - x["validation"][r]["p99Us"] for r in NODES
             },
@@ -206,9 +282,33 @@ def load(path):
         return json.load(f)
 
 
+def rehearsal(records, batches):
+    """Record the final relay tips without counting it as a timed trial."""
+    if any(records[s]["count"] != 48 or records[s]["mode"] != "on" for s in SITES):
+        raise ValueError("unexpected rehearsal")
+    chains = {s: records[s]["chain"] for s in SITES}
+    shared = 0
+    for hashes in zip(*chains.values()):
+        if len(set(hashes)) != 1:
+            break
+        shared += 1
+    for site, chain in chains.items():
+        if records[site]["tip"]["hash"] != chain[-1]:
+            raise ValueError("incorrect rehearsal tip")
+    return dict(
+        agreed=len({chain[-1] for chain in chains.values()}) == 1,
+        commonBlocks=shared,
+        blocks={s: len(chain) for s, chain in chains.items()},
+        tips={s: chain[-1] for s, chain in chains.items()},
+        expectedPayments=sum(map(len, batches[:48])),
+        paymentsAtC=sum(len(b["txids"]) for b in records["c"]["blocks"]),
+    )
+
+
 def report(folder):
     weights = read(folder.parent / "weights.json")
     batches = load(folder / "ids.json.gz")
+    check_payments(gzip.decompress((folder / "payments.cbor.gz").read_bytes()), batches)
     trials = {}
     for path in sorted(folder.glob("*-sites.json.gz")):
         records = load(path)
@@ -225,6 +325,8 @@ def report(folder):
     ):
         raise ValueError("wrong replay order")
     summary = dict(trials=trials, pairs=pairs)
+    if (folder / "rehearsal.json.gz").exists():
+        summary["rehearsal"] = rehearsal(load(folder / "rehearsal.json.gz"), batches)
     if (folder / "matched.json").exists():
         schedule = matched_prefix(
             {name: load(folder / f"{name}-sites.json.gz")["c"] for name in ORDER}
@@ -244,9 +346,14 @@ def pack(folder, inputs, fixture):
         (folder / name).write_bytes(gzip.compress(raw, mtime=0))
 
     batches = read(fixture / "ids.json")
-    if len(batches) != 1024 or sum(map(len, batches)) != 8919:
-        raise ValueError("expected the full demand trace")
+    payments = (fixture / "payments.cbor").read_bytes()
+    check_payments(payments, batches)
+    (folder / "payments.cbor.gz").write_bytes(gzip.compress(payments, mtime=0))
     save("ids.json.gz", batches)
+    if (inputs / "smoke-on").exists():
+        smoke = {s: read(inputs / "smoke-on" / s / "worker.json") for s in SITES}
+        rehearsal(smoke, batches)
+        save("rehearsal.json.gz", smoke)
     sources = {}
     for name in (*ORDER, "stock"):
         if name == "stock" and not (inputs / name).exists():

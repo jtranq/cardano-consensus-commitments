@@ -1,0 +1,1978 @@
+{
+  "trials": {
+    "0-off": {
+      "mode": "off",
+      "start": 1798145765,
+      "blocks": 829,
+      "transactions": 8919,
+      "tip": "e3919115b6a5b8abda4519058e24b6de5214662cc1fac1a5ea48dff96d58c221",
+      "chainSha256": "11d45e015ced70e72cf30831dbca15ff3c53a094e8b14b07882876996e3a6191",
+      "epochs": 4,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428721770431788,
+        21536300043751634
+      ],
+      "bodyBytes": 8457853,
+      "headerBytes": 706085,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 438,
+            "missing": 0,
+            "medianUs": 113.0,
+            "p99Us": 394,
+            "maxUs": 1520
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 17,
+                "elapsedUs": 118
+              },
+              {
+                "slot": 4000,
+                "elapsedUs": 138
+              },
+              {
+                "slot": 8021,
+                "elapsedUs": 168
+              },
+              {
+                "slot": 12038,
+                "elapsedUs": 267
+              }
+            ],
+            "later": {
+              "observed": 434,
+              "missing": 0,
+              "medianUs": 112.5,
+              "p99Us": 394,
+              "maxUs": 1520
+            }
+          },
+          "leaders": 438,
+          "forged": 438,
+          "offChain": 93,
+          "switches": {
+            "producer": 97,
+            "relay": 98
+          },
+          "validation": {
+            "producer": {
+              "observed": 772,
+              "missing": 57,
+              "medianUs": 732.0,
+              "p99Us": 19326,
+              "maxUs": 65921
+            },
+            "relay": {
+              "observed": 772,
+              "missing": 57,
+              "medianUs": 917.5,
+              "p99Us": 23350,
+              "maxUs": 70054
+            }
+          },
+          "peakRss": {
+            "producer": 350076928,
+            "relay": 362639360
+          },
+          "linkBytes": {
+            "b": 9561988,
+            "c": 7115425
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 362,
+            "missing": 0,
+            "medianUs": 353.5,
+            "p99Us": 671,
+            "maxUs": 1466
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 30,
+                "elapsedUs": 385
+              },
+              {
+                "slot": 4004,
+                "elapsedUs": 118
+              },
+              {
+                "slot": 8071,
+                "elapsedUs": 404
+              },
+              {
+                "slot": 12079,
+                "elapsedUs": 427
+              }
+            ],
+            "later": {
+              "observed": 358,
+              "missing": 0,
+              "medianUs": 353.0,
+              "p99Us": 671,
+              "maxUs": 1466
+            }
+          },
+          "leaders": 362,
+          "forged": 362,
+          "offChain": 79,
+          "switches": {
+            "producer": 112,
+            "relay": 113
+          },
+          "validation": {
+            "producer": {
+              "observed": 769,
+              "missing": 60,
+              "medianUs": 2645,
+              "p99Us": 29661,
+              "maxUs": 61908
+            },
+            "relay": {
+              "observed": 771,
+              "missing": 58,
+              "medianUs": 2863,
+              "p99Us": 28567,
+              "maxUs": 77711
+            }
+          },
+          "peakRss": {
+            "observer": 311578624,
+            "producer": 351973376,
+            "resumed": 356335616,
+            "cold0": 355909632,
+            "cold1": 353886208,
+            "relay": 363532288
+          },
+          "linkBytes": {
+            "a": 8601489,
+            "c": 6979638
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 299,
+            "missing": 0,
+            "medianUs": 230,
+            "p99Us": 936,
+            "maxUs": 35294
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 23,
+                "elapsedUs": 246
+              },
+              {
+                "slot": 4046,
+                "elapsedUs": 194
+              },
+              {
+                "slot": 8013,
+                "elapsedUs": 288
+              },
+              {
+                "slot": 12066,
+                "elapsedUs": 250
+              }
+            ],
+            "later": {
+              "observed": 295,
+              "missing": 0,
+              "medianUs": 229,
+              "p99Us": 936,
+              "maxUs": 35294
+            }
+          },
+          "leaders": 299,
+          "forged": 299,
+          "offChain": 98,
+          "switches": {
+            "producer": 122,
+            "relay": 125
+          },
+          "validation": {
+            "producer": {
+              "observed": 768,
+              "missing": 61,
+              "medianUs": 2358.0,
+              "p99Us": 67668,
+              "maxUs": 166826
+            },
+            "relay": {
+              "observed": 771,
+              "missing": 58,
+              "medianUs": 2446,
+              "p99Us": 77787,
+              "maxUs": 151091
+            }
+          },
+          "peakRss": {
+            "producer": 342437888,
+            "relay": 352862208
+          },
+          "linkBytes": {
+            "a": 8301745,
+            "b": 4154929
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 302,
+          "medianUs": 662930.5,
+          "p99Us": 1352472
+        },
+        "ac": {
+          "samples": 303,
+          "medianUs": 757854,
+          "p99Us": 1505298
+        },
+        "ba": {
+          "samples": 253,
+          "medianUs": 492761,
+          "p99Us": 1070090
+        },
+        "bc": {
+          "samples": 267,
+          "medianUs": 328550,
+          "p99Us": 914627
+        },
+        "ca": {
+          "samples": 175,
+          "medianUs": 702223,
+          "p99Us": 3381085
+        },
+        "cb": {
+          "samples": 189,
+          "medianUs": 359941,
+          "p99Us": 1961095
+        }
+      },
+      "interruptedHeight": 288,
+      "syncUs": {
+        "resumed": 7651022,
+        "cold0": 10041961,
+        "cold1": 9732026
+      }
+    },
+    "0-on": {
+      "mode": "on",
+      "start": 1798147090,
+      "blocks": 749,
+      "transactions": 8919,
+      "tip": "c6a1051b6ccbbdf099095ec6d977ef130e576f2e21828329b339ec2163c9e01c",
+      "chainSha256": "3fea5c02fcbaf394280b2d16cfd9bf7e582af48699fd34913b3cda4ed3487a96",
+      "epochs": 4,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428721570431788,
+        21524174471176101
+      ],
+      "bodyBytes": 8457797,
+      "headerBytes": 663440,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 397,
+            "missing": 0,
+            "medianUs": 135,
+            "p99Us": 546,
+            "maxUs": 3387
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 20,
+                "elapsedUs": 3387
+              },
+              {
+                "slot": 4062,
+                "elapsedUs": 114
+              },
+              {
+                "slot": 8017,
+                "elapsedUs": 2655
+              },
+              {
+                "slot": 12014,
+                "elapsedUs": 122
+              }
+            ],
+            "later": {
+              "observed": 393,
+              "missing": 0,
+              "medianUs": 135,
+              "p99Us": 475,
+              "maxUs": 682
+            }
+          },
+          "leaders": 397,
+          "forged": 397,
+          "offChain": 102,
+          "switches": {
+            "producer": 111,
+            "relay": 113
+          },
+          "validation": {
+            "producer": {
+              "observed": 694,
+              "missing": 55,
+              "medianUs": 764.0,
+              "p99Us": 21678,
+              "maxUs": 57433
+            },
+            "relay": {
+              "observed": 695,
+              "missing": 54,
+              "medianUs": 933,
+              "p99Us": 23696,
+              "maxUs": 59259
+            }
+          },
+          "peakRss": {
+            "producer": 360869888,
+            "relay": 365060096
+          },
+          "linkBytes": {
+            "b": 9623334,
+            "c": 7590074
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 339,
+            "missing": 0,
+            "medianUs": 368,
+            "p99Us": 2668,
+            "maxUs": 7538
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 6,
+                "elapsedUs": 2962
+              },
+              {
+                "slot": 4014,
+                "elapsedUs": 5846
+              },
+              {
+                "slot": 8124,
+                "elapsedUs": 111
+              },
+              {
+                "slot": 12002,
+                "elapsedUs": 2668
+              }
+            ],
+            "later": {
+              "observed": 335,
+              "missing": 0,
+              "medianUs": 368,
+              "p99Us": 810,
+              "maxUs": 7538
+            }
+          },
+          "leaders": 339,
+          "forged": 339,
+          "offChain": 70,
+          "switches": {
+            "producer": 107,
+            "relay": 112
+          },
+          "validation": {
+            "producer": {
+              "observed": 716,
+              "missing": 33,
+              "medianUs": 2676.5,
+              "p99Us": 25562,
+              "maxUs": 50803
+            },
+            "relay": {
+              "observed": 714,
+              "missing": 35,
+              "medianUs": 3069.0,
+              "p99Us": 37258,
+              "maxUs": 52055
+            }
+          },
+          "peakRss": {
+            "observer": 307728384,
+            "producer": 352194560,
+            "resumed": 361611264,
+            "cold0": 350494720,
+            "cold1": 371027968,
+            "relay": 363053056
+          },
+          "linkBytes": {
+            "a": 8474958,
+            "c": 6635778
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 276,
+            "missing": 0,
+            "medianUs": 250.5,
+            "p99Us": 7172,
+            "maxUs": 10033
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 5,
+                "elapsedUs": 10033
+              },
+              {
+                "slot": 4032,
+                "elapsedUs": 366
+              },
+              {
+                "slot": 8021,
+                "elapsedUs": 9026
+              },
+              {
+                "slot": 12004,
+                "elapsedUs": 7172
+              }
+            ],
+            "later": {
+              "observed": 272,
+              "missing": 0,
+              "medianUs": 250.0,
+              "p99Us": 765,
+              "maxUs": 3114
+            }
+          },
+          "leaders": 276,
+          "forged": 276,
+          "offChain": 91,
+          "switches": {
+            "producer": 125,
+            "relay": 128
+          },
+          "validation": {
+            "producer": {
+              "observed": 691,
+              "missing": 58,
+              "medianUs": 2396,
+              "p99Us": 79360,
+              "maxUs": 135133
+            },
+            "relay": {
+              "observed": 694,
+              "missing": 55,
+              "medianUs": 2635.5,
+              "p99Us": 80694,
+              "maxUs": 147942
+            }
+          },
+          "peakRss": {
+            "producer": 345366528,
+            "relay": 358137856
+          },
+          "linkBytes": {
+            "a": 8729999,
+            "b": 3850578
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 268,
+          "medianUs": 595834.0,
+          "p99Us": 1389800
+        },
+        "ac": {
+          "samples": 259,
+          "medianUs": 749313,
+          "p99Us": 1619442
+        },
+        "ba": {
+          "samples": 241,
+          "medianUs": 504508,
+          "p99Us": 1108468
+        },
+        "bc": {
+          "samples": 250,
+          "medianUs": 331267.5,
+          "p99Us": 906268
+        },
+        "ca": {
+          "samples": 159,
+          "medianUs": 701446,
+          "p99Us": 1145172
+        },
+        "cb": {
+          "samples": 179,
+          "medianUs": 347895,
+          "p99Us": 595596
+        }
+      },
+      "interruptedHeight": 259,
+      "syncUs": {
+        "resumed": 7141670,
+        "cold0": 9735284,
+        "cold1": 10406225
+      }
+    },
+    "1-off": {
+      "mode": "off",
+      "start": 1798149755,
+      "blocks": 783,
+      "transactions": 8919,
+      "tip": "de82853e68b8b72ae3c35f582207374537099d29d154ecb44e0c2a104a538d7a",
+      "chainSha256": "c69aee29ace4849416d9bb7475a8e6cbb268e9d83a2769c0e24192facd51c568",
+      "epochs": 4,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428721970431788,
+        21532609405380442
+      ],
+      "bodyBytes": 8457687,
+      "headerBytes": 666935,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 356,
+            "missing": 0,
+            "medianUs": 113.0,
+            "p99Us": 369,
+            "maxUs": 4094
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 43,
+                "elapsedUs": 126
+              },
+              {
+                "slot": 4010,
+                "elapsedUs": 100
+              },
+              {
+                "slot": 8071,
+                "elapsedUs": 148
+              },
+              {
+                "slot": 12035,
+                "elapsedUs": 148
+              }
+            ],
+            "later": {
+              "observed": 352,
+              "missing": 0,
+              "medianUs": 112.5,
+              "p99Us": 369,
+              "maxUs": 4094
+            }
+          },
+          "leaders": 356,
+          "forged": 356,
+          "offChain": 98,
+          "switches": {
+            "producer": 112,
+            "relay": 111
+          },
+          "validation": {
+            "producer": {
+              "observed": 728,
+              "missing": 55,
+              "medianUs": 744.5,
+              "p99Us": 19420,
+              "maxUs": 46882
+            },
+            "relay": {
+              "observed": 730,
+              "missing": 53,
+              "medianUs": 862.0,
+              "p99Us": 17976,
+              "maxUs": 46967
+            }
+          },
+          "peakRss": {
+            "producer": 379793408,
+            "relay": 382885888
+          },
+          "linkBytes": {
+            "b": 10457232,
+            "c": 7781291
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 336,
+            "missing": 0,
+            "medianUs": 346.0,
+            "p99Us": 775,
+            "maxUs": 19776
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 29,
+                "elapsedUs": 412
+              },
+              {
+                "slot": 4052,
+                "elapsedUs": 136
+              },
+              {
+                "slot": 8079,
+                "elapsedUs": 108
+              },
+              {
+                "slot": 12057,
+                "elapsedUs": 468
+              }
+            ],
+            "later": {
+              "observed": 332,
+              "missing": 0,
+              "medianUs": 346.0,
+              "p99Us": 775,
+              "maxUs": 19776
+            }
+          },
+          "leaders": 336,
+          "forged": 336,
+          "offChain": 61,
+          "switches": {
+            "producer": 89,
+            "relay": 93
+          },
+          "validation": {
+            "producer": {
+              "observed": 756,
+              "missing": 27,
+              "medianUs": 2698.5,
+              "p99Us": 28377,
+              "maxUs": 59812
+            },
+            "relay": {
+              "observed": 754,
+              "missing": 29,
+              "medianUs": 3485.5,
+              "p99Us": 32682,
+              "maxUs": 67334
+            }
+          },
+          "peakRss": {
+            "observer": 318562304,
+            "producer": 378748928,
+            "resumed": 354607104,
+            "cold0": 364204032,
+            "cold1": 371163136,
+            "relay": 387158016
+          },
+          "linkBytes": {
+            "a": 7779329,
+            "c": 7315400
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 313,
+            "missing": 0,
+            "medianUs": 230,
+            "p99Us": 625,
+            "maxUs": 1589
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 36,
+                "elapsedUs": 336
+              },
+              {
+                "slot": 4114,
+                "elapsedUs": 252
+              },
+              {
+                "slot": 8013,
+                "elapsedUs": 322
+              },
+              {
+                "slot": 12005,
+                "elapsedUs": 203
+              }
+            ],
+            "later": {
+              "observed": 309,
+              "missing": 0,
+              "medianUs": 230,
+              "p99Us": 625,
+              "maxUs": 1589
+            }
+          },
+          "leaders": 313,
+          "forged": 313,
+          "offChain": 63,
+          "switches": {
+            "producer": 96,
+            "relay": 98
+          },
+          "validation": {
+            "producer": {
+              "observed": 744,
+              "missing": 39,
+              "medianUs": 2420.5,
+              "p99Us": 63585,
+              "maxUs": 141328
+            },
+            "relay": {
+              "observed": 744,
+              "missing": 39,
+              "medianUs": 2612.0,
+              "p99Us": 71133,
+              "maxUs": 141691
+            }
+          },
+          "peakRss": {
+            "producer": 362795008,
+            "relay": 378298368
+          },
+          "linkBytes": {
+            "a": 7707292,
+            "b": 4632404
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 243,
+          "medianUs": 588150,
+          "p99Us": 1074238
+        },
+        "ac": {
+          "samples": 233,
+          "medianUs": 742892,
+          "p99Us": 1322547
+        },
+        "ba": {
+          "samples": 256,
+          "medianUs": 509655.0,
+          "p99Us": 1149318
+        },
+        "bc": {
+          "samples": 262,
+          "medianUs": 329921.5,
+          "p99Us": 739649
+        },
+        "ca": {
+          "samples": 217,
+          "medianUs": 677643,
+          "p99Us": 1268382
+        },
+        "cb": {
+          "samples": 238,
+          "medianUs": 354739.5,
+          "p99Us": 864833
+        }
+      },
+      "interruptedHeight": 277,
+      "syncUs": {
+        "resumed": 6107292,
+        "cold0": 9615122,
+        "cold1": 10036150
+      }
+    },
+    "1-on": {
+      "mode": "on",
+      "start": 1798148421,
+      "blocks": 784,
+      "transactions": 8919,
+      "tip": "44abce763678f048d75e3dbf0b5dfe9f3f091737dfcb62ce5a8346fbbeb6877a",
+      "chainSha256": "157a1942036186f03c871525ae5b8a425b9834ae4d5f486bb0cbaf2f22916859",
+      "epochs": 4,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428721870431788,
+        21531555363611152
+      ],
+      "bodyBytes": 8457905,
+      "headerBytes": 694423,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 397,
+            "missing": 0,
+            "medianUs": 126,
+            "p99Us": 2518,
+            "maxUs": 10255
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 50,
+                "elapsedUs": 5860
+              },
+              {
+                "slot": 4114,
+                "elapsedUs": 583
+              },
+              {
+                "slot": 8047,
+                "elapsedUs": 204
+              },
+              {
+                "slot": 12007,
+                "elapsedUs": 2518
+              }
+            ],
+            "later": {
+              "observed": 393,
+              "missing": 0,
+              "medianUs": 126,
+              "p99Us": 458,
+              "maxUs": 10255
+            }
+          },
+          "leaders": 397,
+          "forged": 397,
+          "offChain": 79,
+          "switches": {
+            "producer": 87,
+            "relay": 86
+          },
+          "validation": {
+            "producer": {
+              "observed": 743,
+              "missing": 41,
+              "medianUs": 700,
+              "p99Us": 18232,
+              "maxUs": 52851
+            },
+            "relay": {
+              "observed": 743,
+              "missing": 41,
+              "medianUs": 873,
+              "p99Us": 18316,
+              "maxUs": 64846
+            }
+          },
+          "peakRss": {
+            "producer": 370454528,
+            "relay": 385859584
+          },
+          "linkBytes": {
+            "b": 9768692,
+            "c": 7569635
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 333,
+            "missing": 0,
+            "medianUs": 377,
+            "p99Us": 1297,
+            "maxUs": 2788
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 76,
+                "elapsedUs": 272
+              },
+              {
+                "slot": 4092,
+                "elapsedUs": 173
+              },
+              {
+                "slot": 8010,
+                "elapsedUs": 2584
+              },
+              {
+                "slot": 12001,
+                "elapsedUs": 2788
+              }
+            ],
+            "later": {
+              "observed": 329,
+              "missing": 0,
+              "medianUs": 377,
+              "p99Us": 791,
+              "maxUs": 1422
+            }
+          },
+          "leaders": 333,
+          "forged": 333,
+          "offChain": 66,
+          "switches": {
+            "producer": 102,
+            "relay": 102
+          },
+          "validation": {
+            "producer": {
+              "observed": 743,
+              "missing": 41,
+              "medianUs": 2682,
+              "p99Us": 28637,
+              "maxUs": 47535
+            },
+            "relay": {
+              "observed": 743,
+              "missing": 41,
+              "medianUs": 3006,
+              "p99Us": 39402,
+              "maxUs": 72062
+            }
+          },
+          "peakRss": {
+            "observer": 309317632,
+            "producer": 366583808,
+            "resumed": 376836096,
+            "cold0": 375529472,
+            "cold1": 372322304,
+            "relay": 387448832
+          },
+          "linkBytes": {
+            "a": 7953021,
+            "c": 6687893
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 273,
+            "missing": 0,
+            "medianUs": 244,
+            "p99Us": 1420,
+            "maxUs": 10538
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 101,
+                "elapsedUs": 239
+              },
+              {
+                "slot": 4028,
+                "elapsedUs": 10538
+              },
+              {
+                "slot": 8020,
+                "elapsedUs": 235
+              },
+              {
+                "slot": 12017,
+                "elapsedUs": 272
+              }
+            ],
+            "later": {
+              "observed": 269,
+              "missing": 0,
+              "medianUs": 244,
+              "p99Us": 1315,
+              "maxUs": 1441
+            }
+          },
+          "leaders": 273,
+          "forged": 273,
+          "offChain": 74,
+          "switches": {
+            "producer": 95,
+            "relay": 98
+          },
+          "validation": {
+            "producer": {
+              "observed": 747,
+              "missing": 37,
+              "medianUs": 2180,
+              "p99Us": 72708,
+              "maxUs": 131432
+            },
+            "relay": {
+              "observed": 746,
+              "missing": 38,
+              "medianUs": 2318.0,
+              "p99Us": 63072,
+              "maxUs": 133421
+            }
+          },
+          "peakRss": {
+            "producer": 367374336,
+            "relay": 370561024
+          },
+          "linkBytes": {
+            "a": 7844395,
+            "b": 3800587
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 288,
+          "medianUs": 594104.5,
+          "p99Us": 1556554
+        },
+        "ac": {
+          "samples": 287,
+          "medianUs": 755804,
+          "p99Us": 1982532
+        },
+        "ba": {
+          "samples": 249,
+          "medianUs": 511584,
+          "p99Us": 1248618
+        },
+        "bc": {
+          "samples": 261,
+          "medianUs": 329015,
+          "p99Us": 687626
+        },
+        "ca": {
+          "samples": 176,
+          "medianUs": 734597.0,
+          "p99Us": 2135014
+        },
+        "cb": {
+          "samples": 188,
+          "medianUs": 347267.5,
+          "p99Us": 854566
+        }
+      },
+      "interruptedHeight": 287,
+      "syncUs": {
+        "resumed": 6527300,
+        "cold0": 9973621,
+        "cold1": 9495375
+      }
+    },
+    "stock": {
+      "mode": "stock",
+      "start": 1798151094,
+      "blocks": 828,
+      "transactions": 8919,
+      "tip": "c2b4b91e3e5401fa70f89692469bbc44204083c9961a9291c873bb31fce01258",
+      "chainSha256": "2013d9ab66298f5c0fc3d533fa581766e16f1683728881d8d40a501e11e5df56",
+      "epochs": 4,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428721770431788,
+        21532609501810390
+      ],
+      "bodyBytes": 8458159,
+      "headerBytes": 705251,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 393,
+            "missing": 0,
+            "medianUs": 107,
+            "p99Us": 389,
+            "maxUs": 603
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 21,
+                "elapsedUs": 105
+              },
+              {
+                "slot": 4033,
+                "elapsedUs": 154
+              },
+              {
+                "slot": 8005,
+                "elapsedUs": 104
+              },
+              {
+                "slot": 12015,
+                "elapsedUs": 148
+              }
+            ],
+            "later": {
+              "observed": 389,
+              "missing": 0,
+              "medianUs": 107,
+              "p99Us": 389,
+              "maxUs": 603
+            }
+          },
+          "leaders": 393,
+          "forged": 393,
+          "offChain": 80,
+          "switches": {
+            "producer": 83,
+            "relay": 83
+          },
+          "validation": {
+            "producer": {
+              "observed": 786,
+              "missing": 42,
+              "medianUs": 681.0,
+              "p99Us": 21316,
+              "maxUs": 57840
+            },
+            "relay": {
+              "observed": 786,
+              "missing": 42,
+              "medianUs": 808.0,
+              "p99Us": 20860,
+              "maxUs": 55301
+            }
+          },
+          "peakRss": {
+            "producer": 301252608,
+            "relay": 313188352
+          },
+          "linkBytes": {
+            "b": 9882185,
+            "c": 7880237
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 349,
+            "missing": 0,
+            "medianUs": 348,
+            "p99Us": 739,
+            "maxUs": 1128
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 22,
+                "elapsedUs": 359
+              },
+              {
+                "slot": 4100,
+                "elapsedUs": 165
+              },
+              {
+                "slot": 8069,
+                "elapsedUs": 152
+              },
+              {
+                "slot": 12063,
+                "elapsedUs": 486
+              }
+            ],
+            "later": {
+              "observed": 345,
+              "missing": 0,
+              "medianUs": 348,
+              "p99Us": 739,
+              "maxUs": 1128
+            }
+          },
+          "leaders": 349,
+          "forged": 349,
+          "offChain": 88,
+          "switches": {
+            "producer": 114,
+            "relay": 117
+          },
+          "validation": {
+            "producer": {
+              "observed": 797,
+              "missing": 31,
+              "medianUs": 2710,
+              "p99Us": 28126,
+              "maxUs": 51173
+            },
+            "relay": {
+              "observed": 799,
+              "missing": 29,
+              "medianUs": 3251,
+              "p99Us": 31706,
+              "maxUs": 55259
+            }
+          },
+          "peakRss": {
+            "observer": 261083136,
+            "producer": 302440448,
+            "resumed": 309456896,
+            "cold0": 302555136,
+            "cold1": 310808576,
+            "relay": 313171968
+          },
+          "linkBytes": {
+            "a": 7873350,
+            "c": 6950866
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 334,
+            "missing": 0,
+            "medianUs": 222.0,
+            "p99Us": 540,
+            "maxUs": 650
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 99,
+                "elapsedUs": 227
+              },
+              {
+                "slot": 4050,
+                "elapsedUs": 216
+              },
+              {
+                "slot": 8036,
+                "elapsedUs": 462
+              },
+              {
+                "slot": 12121,
+                "elapsedUs": 249
+              }
+            ],
+            "later": {
+              "observed": 330,
+              "missing": 0,
+              "medianUs": 221.5,
+              "p99Us": 540,
+              "maxUs": 650
+            }
+          },
+          "leaders": 334,
+          "forged": 334,
+          "offChain": 80,
+          "switches": {
+            "producer": 105,
+            "relay": 105
+          },
+          "validation": {
+            "producer": {
+              "observed": 781,
+              "missing": 47,
+              "medianUs": 2288,
+              "p99Us": 71529,
+              "maxUs": 150404
+            },
+            "relay": {
+              "observed": 782,
+              "missing": 46,
+              "medianUs": 2399.0,
+              "p99Us": 74060,
+              "maxUs": 154721
+            }
+          },
+          "peakRss": {
+            "producer": 294203392,
+            "relay": 305958912
+          },
+          "linkBytes": {
+            "a": 7816682,
+            "b": 4350360
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 290,
+          "medianUs": 580830.5,
+          "p99Us": 1060871
+        },
+        "ac": {
+          "samples": 273,
+          "medianUs": 715875,
+          "p99Us": 1282831
+        },
+        "ba": {
+          "samples": 247,
+          "medianUs": 510688,
+          "p99Us": 1267129
+        },
+        "bc": {
+          "samples": 255,
+          "medianUs": 325192,
+          "p99Us": 696456
+        },
+        "ca": {
+          "samples": 227,
+          "medianUs": 721821,
+          "p99Us": 1697302
+        },
+        "cb": {
+          "samples": 248,
+          "medianUs": 352765.0,
+          "p99Us": 706386
+        }
+      },
+      "interruptedHeight": 273,
+      "syncUs": {
+        "resumed": 6450409,
+        "cold0": 8900216,
+        "cold1": 9227588
+      }
+    }
+  },
+  "pairs": [
+    {
+      "sites": {
+        "a": {
+          "forgeP99DeltaUs": 152,
+          "laterForgeP99DeltaUs": 81,
+          "validationP99DeltaUs": {
+            "producer": 2352,
+            "relay": 346
+          },
+          "peakRssPercent": {
+            "producer": 3.08302522581551,
+            "relay": 0.6675326142203648
+          }
+        },
+        "b": {
+          "forgeP99DeltaUs": 1997,
+          "laterForgeP99DeltaUs": 139,
+          "validationP99DeltaUs": {
+            "producer": -4099,
+            "relay": 8691
+          },
+          "peakRssPercent": {
+            "observer": -1.2357202013961008,
+            "producer": 0.06284111670991842,
+            "resumed": 1.4805278403604762,
+            "cold0": -1.5214289002439811,
+            "cold1": 4.843862126438112,
+            "relay": -0.13182652980744314
+          }
+        },
+        "c": {
+          "forgeP99DeltaUs": 6236,
+          "laterForgeP99DeltaUs": -171,
+          "validationP99DeltaUs": {
+            "producer": 11692,
+            "relay": 2907
+          },
+          "peakRssPercent": {
+            "producer": 0.8552324677344114,
+            "relay": 1.4951014533129035
+          }
+        }
+      },
+      "coldElapsedPercent": 1.858613541113383,
+      "resumedElapsedPercent": -6.657306697066091,
+      "blockCountPercent": -9.650180940892641
+    },
+    {
+      "sites": {
+        "a": {
+          "forgeP99DeltaUs": 2149,
+          "laterForgeP99DeltaUs": 89,
+          "validationP99DeltaUs": {
+            "producer": -1188,
+            "relay": 340
+          },
+          "peakRssPercent": {
+            "producer": -2.4589368333638904,
+            "relay": 0.7766533301953401
+          }
+        },
+        "b": {
+          "forgeP99DeltaUs": 522,
+          "laterForgeP99DeltaUs": 16,
+          "validationP99DeltaUs": {
+            "producer": 260,
+            "relay": 6720
+          },
+          "peakRssPercent": {
+            "observer": -2.901998097050428,
+            "producer": -3.211921962192326,
+            "resumed": 6.268625684385612,
+            "cold0": 3.109641575851637,
+            "cold1": 0.3123068773726494,
+            "relay": 0.07511558278054613
+          }
+        },
+        "c": {
+          "forgeP99DeltaUs": 795,
+          "laterForgeP99DeltaUs": 690,
+          "validationP99DeltaUs": {
+            "producer": 9123,
+            "relay": -8061
+          },
+          "peakRssPercent": {
+            "producer": 1.2622356700123063,
+            "relay": -2.045301977089153
+          }
+        }
+      },
+      "coldElapsedPercent": -0.9275531884144701,
+      "resumedElapsedPercent": 6.877156029218842,
+      "blockCountPercent": 0.1277139208173691
+    }
+  ],
+  "rehearsal": {
+    "agreed": false,
+    "commonBlocks": 30,
+    "blocks": {
+      "a": 49,
+      "b": 49,
+      "c": 37
+    },
+    "tips": {
+      "a": "7df989b1b8375fcb8c1b94d9095baff11098dc76e77a15cf4e2693c3057a5879",
+      "b": "7df989b1b8375fcb8c1b94d9095baff11098dc76e77a15cf4e2693c3057a5879",
+      "c": "db0f4b741d6e56fcba3172c60c3abb89e3a8d6891bb0ca03af98a25915505310"
+    },
+    "expectedPayments": 707,
+    "paymentsAtC": 222
+  },
+  "matched": {
+    "schedule": {
+      "count": 749,
+      "transactions": 8919,
+      "tips": {
+        "0-off": {
+          "hash": "2fad2d563cc9d344aa9967a19e162f5f1c90df0903273fc288d69dcb65a5ffbd",
+          "stake": "8fb82f8b322b50a4c06fc3a58b34cd54815946d249ef577108a62f0338508567",
+          "epoch": 3,
+          "magic": 20261225
+        },
+        "0-on": {
+          "hash": "c6a1051b6ccbbdf099095ec6d977ef130e576f2e21828329b339ec2163c9e01c",
+          "stake": "9f36afa81b6055723899676ededc5c18edfd7419dd60ac189f6a49bc7e43ab96",
+          "epoch": 3,
+          "magic": 20261224
+        },
+        "1-on": {
+          "hash": "2fb50faca9ed6840044b5ffd5024314f02f94105ad7045091688548768d74f6b",
+          "stake": "f29b5bd2e623d3944b46f44d294e7a1d51ee41f8d960e5755d002f5969d93959",
+          "epoch": 3,
+          "magic": 20261224
+        },
+        "1-off": {
+          "hash": "d14d8a89c538495023ea2be212a45f585bad39e406b9a0f155cafaa5bbbea741",
+          "stake": "f8badcb5072341a1d70a9ad98559fe89cd6d25537d8c6e946949bf5897b8fe08",
+          "epoch": 3,
+          "magic": 20261225
+        }
+      }
+    },
+    "measurements": {
+      "0-off": {
+        "medianUs": 9315101.5,
+        "medianRss": 353230848.0,
+        "maxRss": 358830080,
+        "medianBytes": 9805653.0
+      },
+      "0-on": {
+        "medianUs": 9639304.5,
+        "medianRss": 359010304.0,
+        "maxRss": 389283840,
+        "medianBytes": 9858418.5
+      },
+      "1-on": {
+        "medianUs": 9211238.0,
+        "medianRss": 357562368.0,
+        "maxRss": 362954752,
+        "medianBytes": 9858270.0
+      },
+      "1-off": {
+        "medianUs": 8864431.5,
+        "medianRss": 344225792.0,
+        "maxRss": 371363840,
+        "medianBytes": 9807311.0
+      }
+    },
+    "percent": [
+      {
+        "medianUs": 3.480402226427699,
+        "medianRss": 1.6361696699830701,
+        "maxRss": 8.486958506934537,
+        "medianBytes": 0.5381130660038653
+      },
+      {
+        "medianUs": 3.9123377511575335,
+        "medianRss": 3.8743686004795364,
+        "maxRss": -2.2643798599238956,
+        "medianBytes": 0.519602162101314
+      }
+    ]
+  }
+}

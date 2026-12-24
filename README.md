@@ -40,7 +40,7 @@ Current mainnet headers do not authenticate this root. The [replay instructions]
 
 The [Linux replay](PILOT.md) matched all 638,103 commitments across 30 consecutive mainnet epochs. Computing the transaction and stake roots added 0.20% and 0.45% to full replay time in two paired trials. Validation p99 rose by about 0.16 ms in each. Peak RSS rose by 0.76% in one pair and fell by 4.25% in the other.
 
-**The prototype has yet to establish mainnet readiness.** Offline replay excludes network synchronization and forging. In the [three-node experiment](READINESS.md), forging p99 increased by 0.525 ms. The longer link exceeded the relay memory target and one pair exceeded the validation target.
+**The prototype has yet to establish mainnet readiness.** In the [seven-node pilot](WAN.md) across Japan, Canada and Italy, the independent verifier reproduced all 1,533 signed commitments. At equal block counts, median cold synchronization took 3.48% and 3.91% longer. Both pairs exceeded the proposed latency and memory limits on some nodes.
 
 ## First prototype
 

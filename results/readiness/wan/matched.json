@@ -1,0 +1,898 @@
+[
+  {
+    "role": "cold-0",
+    "elapsedUs": 9886949,
+    "bytes": 9806470,
+    "tip": "2fad2d563cc9d344aa9967a19e162f5f1c90df0903273fc288d69dcb65a5ffbd",
+    "stake": "8fb82f8b322b50a4c06fc3a58b34cd54815946d249ef577108a62f0338508567",
+    "resource": {
+      "role": "cold-0",
+      "allocatedBytes": 7615375440,
+      "maxResidencyBytes": 65127112,
+      "memoryMiB": 220,
+      "cpuSeconds": 6.332,
+      "peakRss": 354779136,
+      "inBlocks": 0,
+      "outBlocks": 102080,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 7608771,
+          "ledger": 14374187,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097785
+        },
+        "snapshots": [
+          {
+            "slot": 6990,
+            "epoch": 1,
+            "stateBytes": 5930791,
+            "tableBytes": 343515
+          },
+          {
+            "slot": 9276,
+            "epoch": 2,
+            "stateBytes": 7739429,
+            "tableBytes": 360315
+          }
+        ]
+      },
+      "dbBytes": 31080751,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-off",
+    "repeat": 0,
+    "blocks": 749
+  },
+  {
+    "role": "cold-0",
+    "elapsedUs": 9523497,
+    "bytes": 9858409,
+    "tip": "c6a1051b6ccbbdf099095ec6d977ef130e576f2e21828329b339ec2163c9e01c",
+    "stake": "9f36afa81b6055723899676ededc5c18edfd7419dd60ac189f6a49bc7e43ab96",
+    "resource": {
+      "role": "cold-0",
+      "allocatedBytes": 7539133376,
+      "maxResidencyBytes": 63508192,
+      "memoryMiB": 214,
+      "cpuSeconds": 6.231,
+      "peakRss": 348254208,
+      "inBlocks": 0,
+      "outBlocks": 94048,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8444423,
+          "ledger": 11062700,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123484
+        },
+        "snapshots": [
+          {
+            "slot": 11546,
+            "epoch": 2,
+            "stateBytes": 5931356,
+            "tableBytes": 377412
+          },
+          {
+            "slot": 8189,
+            "epoch": 2,
+            "stateBytes": 4401372,
+            "tableBytes": 352422
+          }
+        ]
+      },
+      "dbBytes": 28630615,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-on",
+    "repeat": 0,
+    "blocks": 749
+  },
+  {
+    "role": "cold-0",
+    "elapsedUs": 9231151,
+    "bytes": 9858633,
+    "tip": "2fb50faca9ed6840044b5ffd5024314f02f94105ad7045091688548768d74f6b",
+    "stake": "f29b5bd2e623d3944b46f44d294e7a1d51ee41f8d960e5755d002f5969d93959",
+    "resource": {
+      "role": "cold-0",
+      "allocatedBytes": 7481863352,
+      "maxResidencyBytes": 65745392,
+      "memoryMiB": 217,
+      "cpuSeconds": 5.898,
+      "peakRss": 351907840,
+      "inBlocks": 0,
+      "outBlocks": 96256,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8203836,
+          "ledger": 12580503,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123460
+        },
+        "snapshots": [
+          {
+            "slot": 10772,
+            "epoch": 2,
+            "stateBytes": 5930920,
+            "tableBytes": 371847
+          },
+          {
+            "slot": 7478,
+            "epoch": 1,
+            "stateBytes": 5930952,
+            "tableBytes": 346647
+          }
+        ]
+      },
+      "dbBytes": 29907807,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-on",
+    "repeat": 0,
+    "blocks": 749
+  },
+  {
+    "role": "cold-0",
+    "elapsedUs": 8915868,
+    "bytes": 9807174,
+    "tip": "d14d8a89c538495023ea2be212a45f585bad39e406b9a0f155cafaa5bbbea741",
+    "stake": "f8badcb5072341a1d70a9ad98559fe89cd6d25537d8c6e946949bf5897b8fe08",
+    "resource": {
+      "role": "cold-0",
+      "allocatedBytes": 7181604936,
+      "maxResidencyBytes": 63628248,
+      "memoryMiB": 206,
+      "cpuSeconds": 5.815,
+      "peakRss": 340205568,
+      "inBlocks": 0,
+      "outBlocks": 80848,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8167321,
+          "ledger": 11020269,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097799
+        },
+        "snapshots": [
+          {
+            "slot": 5850,
+            "epoch": 1,
+            "stateBytes": 5931124,
+            "tableBytes": 335010
+          },
+          {
+            "slot": 8234,
+            "epoch": 2,
+            "stateBytes": 4401452,
+            "tableBytes": 352545
+          }
+        ]
+      },
+      "dbBytes": 28285397,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-off",
+    "repeat": 0,
+    "blocks": 749
+  },
+  {
+    "role": "cold-1",
+    "elapsedUs": 9468417,
+    "bytes": 9806096,
+    "tip": "d14d8a89c538495023ea2be212a45f585bad39e406b9a0f155cafaa5bbbea741",
+    "stake": "f8badcb5072341a1d70a9ad98559fe89cd6d25537d8c6e946949bf5897b8fe08",
+    "resource": {
+      "role": "cold-1",
+      "allocatedBytes": 7635509512,
+      "maxResidencyBytes": 74388976,
+      "memoryMiB": 236,
+      "cpuSeconds": 6.136,
+      "peakRss": 371363840,
+      "inBlocks": 0,
+      "outBlocks": 99688,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8167321,
+          "ledger": 12577447,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097799
+        },
+        "snapshots": [
+          {
+            "slot": 10279,
+            "epoch": 2,
+            "stateBytes": 5931436,
+            "tableBytes": 367245
+          },
+          {
+            "slot": 7591,
+            "epoch": 1,
+            "stateBytes": 5931124,
+            "tableBytes": 347505
+          }
+        ]
+      },
+      "dbBytes": 29842575,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-off",
+    "repeat": 1,
+    "blocks": 749
+  },
+  {
+    "role": "cold-1",
+    "elapsedUs": 9406170,
+    "bytes": 9856286,
+    "tip": "2fb50faca9ed6840044b5ffd5024314f02f94105ad7045091688548768d74f6b",
+    "stake": "f29b5bd2e623d3944b46f44d294e7a1d51ee41f8d960e5755d002f5969d93959",
+    "resource": {
+      "role": "cold-1",
+      "allocatedBytes": 7495845896,
+      "maxResidencyBytes": 72003288,
+      "memoryMiB": 228,
+      "cpuSeconds": 6.067,
+      "peakRss": 362954752,
+      "inBlocks": 0,
+      "outBlocks": 96280,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8203836,
+          "ledger": 12580607,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123460
+        },
+        "snapshots": [
+          {
+            "slot": 10837,
+            "epoch": 2,
+            "stateBytes": 5930919,
+            "tableBytes": 372267
+          },
+          {
+            "slot": 7362,
+            "epoch": 1,
+            "stateBytes": 5930952,
+            "tableBytes": 346332
+          }
+        ]
+      },
+      "dbBytes": 29907911,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-on",
+    "repeat": 1,
+    "blocks": 749
+  },
+  {
+    "role": "cold-1",
+    "elapsedUs": 9694937,
+    "bytes": 9858786,
+    "tip": "c6a1051b6ccbbdf099095ec6d977ef130e576f2e21828329b339ec2163c9e01c",
+    "stake": "9f36afa81b6055723899676ededc5c18edfd7419dd60ac189f6a49bc7e43ab96",
+    "resource": {
+      "role": "cold-1",
+      "allocatedBytes": 7625181808,
+      "maxResidencyBytes": 72364488,
+      "memoryMiB": 223,
+      "cpuSeconds": 6.21,
+      "peakRss": 358014976,
+      "inBlocks": 0,
+      "outBlocks": 96776,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8444423,
+          "ledger": 12575017,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123484
+        },
+        "snapshots": [
+          {
+            "slot": 10028,
+            "epoch": 2,
+            "stateBytes": 5931351,
+            "tableBytes": 366072
+          },
+          {
+            "slot": 7350,
+            "epoch": 1,
+            "stateBytes": 5931124,
+            "tableBytes": 346332
+          }
+        ]
+      },
+      "dbBytes": 30142932,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-on",
+    "repeat": 1,
+    "blocks": 749
+  },
+  {
+    "role": "cold-1",
+    "elapsedUs": 9236047,
+    "bytes": 9805060,
+    "tip": "2fad2d563cc9d344aa9967a19e162f5f1c90df0903273fc288d69dcb65a5ffbd",
+    "stake": "8fb82f8b322b50a4c06fc3a58b34cd54815946d249ef577108a62f0338508567",
+    "resource": {
+      "role": "cold-1",
+      "allocatedBytes": 7409364496,
+      "maxResidencyBytes": 63865064,
+      "memoryMiB": 215,
+      "cpuSeconds": 5.742,
+      "peakRss": 349655040,
+      "inBlocks": 0,
+      "outBlocks": 95272,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 7608771,
+          "ledger": 12574763,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097785
+        },
+        "snapshots": [
+          {
+            "slot": 7687,
+            "epoch": 1,
+            "stateBytes": 5930792,
+            "tableBytes": 348240
+          },
+          {
+            "slot": 9837,
+            "epoch": 2,
+            "stateBytes": 5930763,
+            "tableBytes": 364830
+          }
+        ]
+      },
+      "dbBytes": 29281327,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-off",
+    "repeat": 1,
+    "blocks": 749
+  },
+  {
+    "role": "cold-2",
+    "elapsedUs": 9394156,
+    "bytes": 9805537,
+    "tip": "2fad2d563cc9d344aa9967a19e162f5f1c90df0903273fc288d69dcb65a5ffbd",
+    "stake": "8fb82f8b322b50a4c06fc3a58b34cd54815946d249ef577108a62f0338508567",
+    "resource": {
+      "role": "cold-2",
+      "allocatedBytes": 7605711992,
+      "maxResidencyBytes": 64648528,
+      "memoryMiB": 217,
+      "cpuSeconds": 6.125,
+      "peakRss": 351682560,
+      "inBlocks": 0,
+      "outBlocks": 102616,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 7608771,
+          "ledger": 14376322,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097785
+        },
+        "snapshots": [
+          {
+            "slot": 7358,
+            "epoch": 1,
+            "stateBytes": 5930792,
+            "tableBytes": 346140
+          },
+          {
+            "slot": 9358,
+            "epoch": 2,
+            "stateBytes": 7738309,
+            "tableBytes": 360945
+          }
+        ]
+      },
+      "dbBytes": 31082886,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-off",
+    "repeat": 2,
+    "blocks": 749
+  },
+  {
+    "role": "cold-2",
+    "elapsedUs": 9817409,
+    "bytes": 9856213,
+    "tip": "c6a1051b6ccbbdf099095ec6d977ef130e576f2e21828329b339ec2163c9e01c",
+    "stake": "9f36afa81b6055723899676ededc5c18edfd7419dd60ac189f6a49bc7e43ab96",
+    "resource": {
+      "role": "cold-2",
+      "allocatedBytes": 7808939456,
+      "maxResidencyBytes": 79222752,
+      "memoryMiB": 253,
+      "cpuSeconds": 6.526,
+      "peakRss": 389283840,
+      "inBlocks": 0,
+      "outBlocks": 103792,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8444423,
+          "ledger": 14376833,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123484
+        },
+        "snapshots": [
+          {
+            "slot": 6998,
+            "epoch": 1,
+            "stateBytes": 5931123,
+            "tableBytes": 343917
+          },
+          {
+            "slot": 9036,
+            "epoch": 2,
+            "stateBytes": 7742829,
+            "tableBytes": 358827
+          }
+        ]
+      },
+      "dbBytes": 31944748,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-on",
+    "repeat": 2,
+    "blocks": 749
+  },
+  {
+    "role": "cold-2",
+    "elapsedUs": 8982526,
+    "bytes": 9858196,
+    "tip": "2fb50faca9ed6840044b5ffd5024314f02f94105ad7045091688548768d74f6b",
+    "stake": "f29b5bd2e623d3944b46f44d294e7a1d51ee41f8d960e5755d002f5969d93959",
+    "resource": {
+      "role": "cold-2",
+      "allocatedBytes": 7203682168,
+      "maxResidencyBytes": 65412816,
+      "memoryMiB": 223,
+      "cpuSeconds": 6.016,
+      "peakRss": 358416384,
+      "inBlocks": 0,
+      "outBlocks": 83952,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8203836,
+          "ledger": 12545569,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123460
+        },
+        "snapshots": [
+          {
+            "slot": 5662,
+            "epoch": 1,
+            "stateBytes": 5930951,
+            "tableBytes": 333312
+          },
+          {
+            "slot": 7903,
+            "epoch": 1,
+            "stateBytes": 5930952,
+            "tableBytes": 350217
+          }
+        ]
+      },
+      "dbBytes": 29872873,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-on",
+    "repeat": 2,
+    "blocks": 749
+  },
+  {
+    "role": "cold-2",
+    "elapsedUs": 8792881,
+    "bytes": 9807448,
+    "tip": "d14d8a89c538495023ea2be212a45f585bad39e406b9a0f155cafaa5bbbea741",
+    "stake": "f8badcb5072341a1d70a9ad98559fe89cd6d25537d8c6e946949bf5897b8fe08",
+    "resource": {
+      "role": "cold-2",
+      "allocatedBytes": 7213617912,
+      "maxResidencyBytes": 64082296,
+      "memoryMiB": 211,
+      "cpuSeconds": 5.819,
+      "peakRss": 345214976,
+      "inBlocks": 0,
+      "outBlocks": 80872,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8167321,
+          "ledger": 11026149,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097799
+        },
+        "snapshots": [
+          {
+            "slot": 6394,
+            "epoch": 1,
+            "stateBytes": 5931124,
+            "tableBytes": 339315
+          },
+          {
+            "slot": 8433,
+            "epoch": 2,
+            "stateBytes": 4401452,
+            "tableBytes": 354120
+          }
+        ]
+      },
+      "dbBytes": 28291277,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-off",
+    "repeat": 2,
+    "blocks": 749
+  },
+  {
+    "role": "cold-3",
+    "elapsedUs": 8812995,
+    "bytes": 9807772,
+    "tip": "d14d8a89c538495023ea2be212a45f585bad39e406b9a0f155cafaa5bbbea741",
+    "stake": "f8badcb5072341a1d70a9ad98559fe89cd6d25537d8c6e946949bf5897b8fe08",
+    "resource": {
+      "role": "cold-3",
+      "allocatedBytes": 7209365136,
+      "maxResidencyBytes": 63888904,
+      "memoryMiB": 209,
+      "cpuSeconds": 5.918,
+      "peakRss": 343236608,
+      "inBlocks": 0,
+      "outBlocks": 80872,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8167321,
+          "ledger": 11022789,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097799
+        },
+        "snapshots": [
+          {
+            "slot": 6079,
+            "epoch": 1,
+            "stateBytes": 5931124,
+            "tableBytes": 337005
+          },
+          {
+            "slot": 8347,
+            "epoch": 2,
+            "stateBytes": 4401452,
+            "tableBytes": 353070
+          }
+        ]
+      },
+      "dbBytes": 28287917,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-off",
+    "repeat": 3,
+    "blocks": 749
+  },
+  {
+    "role": "cold-3",
+    "elapsedUs": 9191325,
+    "bytes": 9858344,
+    "tip": "2fb50faca9ed6840044b5ffd5024314f02f94105ad7045091688548768d74f6b",
+    "stake": "f29b5bd2e623d3944b46f44d294e7a1d51ee41f8d960e5755d002f5969d93959",
+    "resource": {
+      "role": "cold-3",
+      "allocatedBytes": 7241088312,
+      "maxResidencyBytes": 66422296,
+      "memoryMiB": 222,
+      "cpuSeconds": 5.976,
+      "peakRss": 356708352,
+      "inBlocks": 0,
+      "outBlocks": 84168,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8203836,
+          "ledger": 12545675,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123460
+        },
+        "snapshots": [
+          {
+            "slot": 5797,
+            "epoch": 1,
+            "stateBytes": 5930951,
+            "tableBytes": 334677
+          },
+          {
+            "slot": 7745,
+            "epoch": 1,
+            "stateBytes": 5930952,
+            "tableBytes": 348957
+          }
+        ]
+      },
+      "dbBytes": 29872979,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "1-on",
+    "repeat": 3,
+    "blocks": 749
+  },
+  {
+    "role": "cold-3",
+    "elapsedUs": 9583672,
+    "bytes": 9858428,
+    "tip": "c6a1051b6ccbbdf099095ec6d977ef130e576f2e21828329b339ec2163c9e01c",
+    "stake": "9f36afa81b6055723899676ededc5c18edfd7419dd60ac189f6a49bc7e43ab96",
+    "resource": {
+      "role": "cold-3",
+      "allocatedBytes": 7629781904,
+      "maxResidencyBytes": 66469032,
+      "memoryMiB": 225,
+      "cpuSeconds": 6.555,
+      "peakRss": 360005632,
+      "inBlocks": 0,
+      "outBlocks": 97016,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 8444423,
+          "ledger": 12584051,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9123484
+        },
+        "snapshots": [
+          {
+            "slot": 10799,
+            "epoch": 2,
+            "stateBytes": 5931355,
+            "tableBytes": 372162
+          },
+          {
+            "slot": 7779,
+            "epoch": 1,
+            "stateBytes": 5931124,
+            "tableBytes": 349272
+          }
+        ]
+      },
+      "dbBytes": 30151966,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-on",
+    "repeat": 3,
+    "blocks": 749
+  },
+  {
+    "role": "cold-3",
+    "elapsedUs": 8775168,
+    "bytes": 9805769,
+    "tip": "2fad2d563cc9d344aa9967a19e162f5f1c90df0903273fc288d69dcb65a5ffbd",
+    "stake": "8fb82f8b322b50a4c06fc3a58b34cd54815946d249ef577108a62f0338508567",
+    "resource": {
+      "role": "cold-3",
+      "allocatedBytes": 7512139272,
+      "maxResidencyBytes": 64334120,
+      "memoryMiB": 224,
+      "cpuSeconds": 6.092,
+      "peakRss": 358830080,
+      "inBlocks": 0,
+      "outBlocks": 98536,
+      "majorFaults": 0,
+      "storage": {
+        "bytes": {
+          "clean": 0,
+          "gsm": 0,
+          "immutable": 7608771,
+          "ledger": 14374457,
+          "lock": 0,
+          "protocolMagicId": 8,
+          "volatile": 9097785
+        },
+        "snapshots": [
+          {
+            "slot": 7294,
+            "epoch": 1,
+            "stateBytes": 5930792,
+            "tableBytes": 345825
+          },
+          {
+            "slot": 9554,
+            "epoch": 2,
+            "stateBytes": 7735287,
+            "tableBytes": 362415
+          }
+        ]
+      },
+      "dbBytes": 31081021,
+      "dbGroups": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "trial": "0-off",
+    "repeat": 3,
+    "blocks": 749
+  }
+]

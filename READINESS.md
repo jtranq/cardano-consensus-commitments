@@ -4,6 +4,8 @@ A node that validates every block needs to reconstruct the commitment even if no
 
 **The proposal has not established mainnet readiness.** The private network changes the signed Praos header and the block validity rule. The historical mainnet experiment leaves headers and ledger rules unchanged. A deployment would require a protocol upgrade. These experiments exclude the UTxO commitment and historical proof serving.
 
+The [three-host pilot](WAN.md) measured live forging, validation and synchronization with the optimized signed-header build. It missed the proposed bounds. Median synchronization time rose 3.48% and 3.91% across two pairs. The earlier single-host network results below use a different workload.
+
 ## Mainnet results
 
 The [optimized Linux replay](PILOT.md) repeated this workload twice in opposite orders. Both pairs met the three offline targets on that host. Elapsed time increased by 0.20% and 0.45%. Validation p99 increased by 0.159 ms and 0.157 ms. Peak RSS changed by +0.76% and −4.25%. There was no swap activity. The earlier Mac run below used a different root implementation and remains part of the evidence.
@@ -119,7 +121,7 @@ Two preliminary setups failed to exercise this switch. With 1.2% and 1.8% of sta
 
 ## Deployment assessment
 
-The current evidence supports further testing. It does not establish the proposed performance bounds. The [Linux pilot](PILOT.md) covers two pairs on one host. Repeat the optimized replay on independently allocated hosts and representative operator hardware. Test the signed-header node with the root-only routine. Use independent hosts for the network trials and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Measure the first block of an epoch separately so the rare stake rebuild remains visible.
+The current evidence supports further testing. It does not establish the proposed performance bounds. The [Linux pilot](PILOT.md) covers two pairs on one host. Repeat the optimized replay on independently allocated hosts and representative operator hardware. Repeat the three-host comparison over longer chains and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Measure the first block of an epoch separately so the rare stake rebuild remains visible.
 
 ## Reproduce the private network
 

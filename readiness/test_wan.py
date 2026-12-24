@@ -5,15 +5,20 @@ import tempfile
 import unittest
 
 import cbor2
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from wan_report import duration, timing
+from wan_report import check_payments, duration, timing, epoch_forges, rehearsal
 from wan_sync import compare_sync, h, matched_prefix, ORDER, prefix
 
 
 class DistributedPilot(unittest.TestCase):
     def setUp(self):
         self.traces = {
-            name: dict(blocks=[dict(hash=name, epoch=0, txids=["payment"])], stakeRoots=["weights"])
+            name: dict(
+                blocks=[dict(hash=name, epoch=0, txids=["payment"])],
+                stakeRoots=["weights"],
+            )
             for name in ORDER
         }
 
@@ -53,6 +58,52 @@ class DistributedPilot(unittest.TestCase):
             bad[key] = None
             with self.assertRaisesRegex(ValueError, "sync sample"):
                 compare_sync(schedule, [bad, *samples[1:]], 2)
+
+    def test_check_payment_id_and_signature(self):
+        key = Ed25519PrivateKey.generate()
+        public = key.public_key().public_bytes_raw()
+        body = {2: 123}
+        txid = h(cbor2.dumps(body))
+        wrong_signature = key.sign(b"wrong")
+        encoded = cbor2.dumps([body, {0: [[public, wrong_signature]]}, True, None])
+        payments = cbor2.dumps([[encoded]])
+        with self.assertRaisesRegex(ValueError, "wrong payment ID"):
+            check_payments(payments, [["wrong"]])
+        with self.assertRaises(InvalidSignature):
+            check_payments(payments, [[txid.hex()]])
+
+    def test_first_local_forge_uses_slot_order(self):
+        trace = dict(
+            slots={"b": 8, "a": 3, "c": 10, "d": 14},
+            forged={"a": 70, "b": 84, "c": 110, "d": 144},
+            snapshots={"8": 80, "10": 101, "14": 140},
+        )
+        result = epoch_forges(trace, 10)
+        self.assertEqual(
+            result["first"], [dict(slot=3, elapsedUs=None), dict(slot=10, elapsedUs=9)]
+        )
+        self.assertEqual(result["later"]["observed"], 2)
+        self.assertEqual(result["later"]["p99Us"], 4)
+        del trace["slots"]["a"]
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            epoch_forges(trace, 10)
+
+    def test_rehearsal_is_separate(self):
+        sites = {
+            s: dict(
+                mode="on",
+                count=48,
+                chain=["x", s],
+                tip=dict(hash=s),
+                blocks=[dict(txids=[])],
+            )
+            for s in "abc"
+        }
+        self.assertEqual(rehearsal(sites, [])["commonBlocks"], 1)
+        self.assertFalse(rehearsal(sites, [])["agreed"])
+        sites["c"]["tip"]["hash"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "tip"):
+            rehearsal(sites, [])
 
     def test_missing_intervals(self):
         trace = dict(push={"a": 1, "b": 2}, valid={"b": 7})
