@@ -1,0 +1,193 @@
+"""Run a time-limited Linux pilot with matched inputs, diagnostics and binary."""
+
+import argparse
+import csv
+from datetime import datetime, timezone
+from hashlib import file_digest
+import json
+from pathlib import Path
+import platform
+import os
+import shutil
+import time
+
+from archive import FIRST, END, audit
+from readiness_report import SAMPLE, process, report
+from replay_mainnet import FINAL, INITIAL, replay
+
+ROOT = Path(__file__).resolve().parents[1]
+REFERENCE = ROOT / "results/readiness/0-on.csv"
+ORDER = ("0-off", "0-on", "1-on", "1-off")
+PROCS = Path("/proc")
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return file_digest(f, "sha256").hexdigest()
+
+
+def counters(proc=PROCS):
+    vm = dict(line.split() for line in (proc / "vmstat").read_text().splitlines())
+    cpu = list(map(int, (proc / "stat").read_text().splitlines()[0].split()[1:9]))
+    memory = {
+        s.split(":")[0]: int(s.split()[1]) * 1024
+        for s in (proc / "meminfo").read_text().splitlines()
+        if s.startswith(("MemAvailable:", "MemTotal:", "SwapTotal:", "SwapFree:"))
+    }
+    return dict(
+        timeUtc=datetime.now(timezone.utc).isoformat(),
+        cpuTicks=sum(cpu),
+        stealTicks=cpu[7],
+        swapInPages=int(vm["pswpin"]),
+        swapOutPages=int(vm["pswpout"]),
+        majorFaults=int(vm["pgmajfault"]),
+        **memory,
+    )
+
+
+def window(before, after):
+    fields = ("cpuTicks", "stealTicks", "swapInPages", "swapOutPages", "majorFaults")
+    change = {k: after[k] - before[k] for k in fields}
+    if min(change.values()) < 0 or not change["cpuTicks"]:
+        raise ValueError("invalid Linux counter interval")
+    return dict(
+        stealPercent=100 * change["stealTicks"] / change["cpuTicks"],
+        pagingObserved=bool(change["swapInPages"] or change["swapOutPages"]),
+        **change,
+    )
+
+
+def write(path, data):
+    tmp = path.with_suffix(".part")
+    tmp.write_text(json.dumps(data, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def verify_smoke(directory, count):
+    def roots(mode):
+        p = directory / f"warmup-{mode}.samples"
+        if p.stat().st_size != count * SAMPLE.size:
+            raise ValueError("wrong warmup sample count")
+        return [
+            (s, e, tx, stake, root)
+            for s, e, _, tx, stake, root in SAMPLE.iter_unpack(p.read_bytes())
+        ]
+
+    if roots("original") != roots("root") or digest(directory / "warmup-original.pools") != digest(
+        directory / "warmup-root.pools"
+    ):
+        raise ValueError("optimized warmup disagrees with original")
+
+
+def compare_reference(output, reference=REFERENCE):
+    def rows(path):
+        with path.open() as f:
+            return [
+                tuple(
+                    row[k]
+                    for k in (
+                        "epoch",
+                        "firstSlot",
+                        "lastSlot",
+                        "blocks",
+                        "transactions",
+                        "tip",
+                        "stakeRoot",
+                        "sequenceSha256",
+                    )
+                )
+                for row in csv.DictReader(f)
+            ]
+
+    expected = rows(reference)
+    if len(expected) != END - FIRST or any(
+        rows(output / f"{i}-on.csv") != expected for i in range(2)
+    ):
+        raise ValueError("optimized replay disagrees with the published epoch commitments")
+
+
+def run(binary, work, directory, deadline):
+    if platform.system() != "Linux" or not shutil.which("timeout"):
+        raise RuntimeError("use Linux with GNU timeout")
+    if deadline <= time.time():
+        raise TimeoutError("deadline passed")
+    epochs = audit(work, FIRST, END)
+    count = sum(x["blocks"] for x in epochs)
+    if (epochs[0]["ancestor"], epochs[-1]["tip"], count) != (INITIAL, FINAL, 638103):
+        raise ValueError("unexpected ledger window")
+    if counters()["MemAvailable"] < 40 * 2**30:
+        raise RuntimeError("insufficient free memory for the dedicated 64 GiB trial")
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+    results = directory / "results"
+    results.mkdir()
+    cpu = next(
+        (
+            s.split(":", 1)[1].strip()
+            for s in (PROCS / "cpuinfo").read_text().splitlines()
+            if s.startswith("model name")
+        ),
+        platform.machine(),
+    )
+    metadata = dict(
+        binarySha256=digest(binary),
+        referenceSha256=digest(REFERENCE),
+        inputsSha256=digest(ROOT / "readiness/inputs.sha256"),
+        cpu=cpu,
+        availableCpus=len(os.sched_getaffinity(0)),
+        pageBytes=os.sysconf("SC_PAGE_SIZE"),
+        kernel=platform.release(),
+        architecture=platform.machine(),
+        deadlineUtc=datetime.fromtimestamp(deadline, timezone.utc).isoformat(),
+        order=ORDER,
+        samples={},
+        verified=False,
+    )
+    manifest = results / "pilot.json"
+    write(manifest, metadata)
+    for label in ("warmup-original", "warmup-root", *ORDER):
+        seconds = int(deadline - time.time())
+        if seconds < 60 or shutil.disk_usage(directory).free < 3 * 2**30:
+            raise RuntimeError("time or disk budget exhausted")
+        if digest(binary) != metadata["binarySha256"]:
+            raise ValueError("binary changed")
+        warmup = label.startswith("warmup")
+        sample = dict(before=counters(), complete=False)
+        metadata["samples"][label] = sample
+        write(manifest, metadata)
+        try:
+            replay(
+                binary,
+                work,
+                directory / label,
+                not label.endswith("-off"),
+                128 if warmup else count,
+                root_only=label != "warmup-original",
+                timeout=seconds,
+            )
+            sample["complete"] = True
+        finally:
+            sample["after"] = counters()
+            sample["host"] = window(sample["before"], sample["after"])
+            write(manifest, metadata)
+        if not warmup:
+            sample["process"] = process(directory / f"{label}.log")
+            write(manifest, metadata)
+        if label == "warmup-root":
+            verify_smoke(directory, 128)
+        if not warmup and sample["host"]["pagingObserved"]:
+            raise RuntimeError("swap activity during measured replay, retain diagnostics")
+    report(work, directory, results, 2)
+    compare_reference(results)
+    metadata["verified"] = True
+    write(manifest, metadata)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for arg in ("binary", "work", "output"):
+        cli.add_argument(arg, type=Path)
+    cli.add_argument(
+        "--deadline", required=True, type=int, help="absolute Unix time to stop ledger work"
+    )
+    args = cli.parse_args()
+    run(args.binary.resolve(), args.work.resolve(), args.output.resolve(), args.deadline)

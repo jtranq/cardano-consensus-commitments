@@ -115,7 +115,7 @@ Two preliminary setups failed to exercise this switch. With 1.2% and 1.8% of sta
 
 ## Deployment assessment
 
-The current evidence supports further testing. It does not establish the proposed performance bounds. The next comparison should run the root-only routine inside the node. Repeat the full ledger runs in alternating order with sufficient memory to avoid paging. Use independent hosts for the network trials and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Measure the first block of an epoch separately so the rare stake rebuild remains visible.
+The current evidence supports further testing. It does not establish the proposed performance bounds. The [Linux pilot protocol](PILOT.md) specifies the optimized replay comparison. The signed-header node should also be tested with the root-only routine. Repeat the full ledger runs in alternating order with sufficient memory to avoid paging. Use independent hosts for the network trials and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Measure the first block of an epoch separately so the rare stake rebuild remains visible.
 
 ## Reproduce the private network
 

@@ -15,13 +15,16 @@ INITIAL = "dc0ddf012ab72b81a89f2a4c2f8047e4bb829b2e49ad61e00eca10ff446c4f55"
 FINAL = "005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e"
 
 
-def replay(binary, work, prefix, enabled, count):
+def replay(binary, work, prefix, enabled, count, *, root_only=False, timeout=None):
     snapshot = work / "full/db/ledger" / str(START)
     for filename in ("state", "tables", "meta"):
         if not (snapshot / filename).is_file():
             raise FileNotFoundError(snapshot / filename)
     env = {k: v for k, v in os.environ.items() if not k.startswith("CARDANO_COMMITMENT_")}
-    mode = "readiness-on" if enabled else "readiness-off"
+    env["LC_ALL"] = "C"
+    mode = "readiness-off"
+    if enabled:
+        mode = "readiness-root" if root_only else "readiness-on"
     env.update(CARDANO_COMMITMENT_BENCH=mode, CARDANO_COMMITMENT_OUTPUT=str(prefix))
     args = [
         "/usr/bin/time",
@@ -48,8 +51,13 @@ def replay(binary, work, prefix, enabled, count):
         "-xn",
         "-RTS",
     ]
+    if timeout is not None:
+        if timeout <= 0:
+            raise TimeoutError("replay time budget exhausted")
+        args = ["timeout", "--kill-after=30s", str(timeout), *args]
     print(f"Starting {prefix.name} over {count} blocks", flush=True)
     with prefix.with_suffix(".log").open("x") as log:
+        print(f"commitment_mode={mode}", file=log, flush=True)
         start = time.monotonic()
         result = subprocess.run(
             args, cwd=work / "full", stdout=log, stderr=subprocess.STDOUT, env=env
@@ -67,6 +75,9 @@ if __name__ == "__main__":
     cli.add_argument("work", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--rounds", type=int, default=1)
+    cli.add_argument(
+        "--root-only", action="store_true", help="use the optimized transaction digest"
+    )
     cli.add_argument("--smoke", action="store_true", help="check 128 blocks only")
     args = cli.parse_args()
     source = args.work.resolve()
@@ -89,4 +100,5 @@ if __name__ == "__main__":
                 out / f"{i}-{label}",
                 enabled,
                 128 if args.smoke else count,
+                root_only=args.root_only,
             )
