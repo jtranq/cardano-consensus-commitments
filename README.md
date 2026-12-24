@@ -38,7 +38,9 @@ The [private network experiment](DEVNET.md) adds this root to the signed Praos h
 
 Current mainnet headers do not authenticate this root. The [replay instructions](REPRODUCE.md#transaction-and-stake-comparison) cover the independent reference, inclusion proofs and rollback measurements.
 
-The [readiness experiment](READINESS.md) matched all 638,103 roots across 30 consecutive mainnet epochs. The three-node test network measured a 0.525 ms increase in forging p99. **The prototype did not meet all proposed performance targets.** The longer link exceeded the relay memory target and one pair exceeded the validation target. Memory pressure affected the mainnet replay.
+The [Linux replay](PILOT.md) matched all 638,103 commitments across 30 consecutive mainnet epochs. Computing the transaction and stake roots added 0.20% and 0.45% to full replay time in two paired trials. Validation p99 rose by about 0.16 ms in each. Peak RSS rose by 0.76% in one pair and fell by 4.25% in the other.
+
+**The prototype has yet to establish mainnet readiness.** Offline replay excludes network synchronization and forging. In the [three-node experiment](READINESS.md), forging p99 increased by 0.525 ms. The longer link exceeded the relay memory target and one pair exceeded the validation target.
 
 ## First prototype
 

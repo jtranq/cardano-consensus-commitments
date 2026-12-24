@@ -1,0 +1,40 @@
+Research, ledger and consensus commits in build order
+c12f55335414bb140e407d9e05333c18a5805f17
+a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee
+d8de23fc89876306626142939ebb77d56ca8e942
+
+The Glorious Glasgow Haskell Compilation System, version 9.6.7
+cabal-install version 3.12.1.0
+compiled using version 3.12.1.0 of the Cabal library
+Python 3.12.3
+bech32==1.2.0
+cbor2==5.6.5
+cffi==2.1.1
+cryptography==44.0.2
+pycparser==3.12
+zstandard==0.25.0
+
+libsodium 1.0.18
+libsecp256k1 0.6.0
+libblst 0.3.14
+
+Linux 6.8.0-151-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+CPU CORE    MAXMHZ
+  0    0 4800.0000
+  1    0 4800.0000
+  2    1 4800.0000
+  3    1 4800.0000
+  4    2 4800.0000
+  5    2 4800.0000
+  6    3 4800.0000
+  7    3 4800.0000
+  8    4 4900.0000
+  9    4 4900.0000
+ 10    5 4900.0000
+ 11    5 4900.0000
+ 12    6 4800.0000
+ 13    6 4800.0000
+ 14    7 4800.0000
+ 15    7 4800.0000
+CPU governor powersave

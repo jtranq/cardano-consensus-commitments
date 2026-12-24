@@ -1,0 +1,77 @@
+{
+  "firstEpoch": 640,
+  "lastEpoch": 669,
+  "blocks": 638103,
+  "transactions": 5570192,
+  "blockBytes": 5637384934,
+  "runs": [
+    {
+      "on": {
+        "replayNs": 2554509376966,
+        "processSeconds": 2585.32195,
+        "allocatedBytes": 7427516028408,
+        "maximumResidency": 15601053976,
+        "peakRss": 16811294720,
+        "p99ValidationNs": 22626434,
+        "p99HookNs": 216330,
+        "maxHookNs": 35463108,
+        "hookNs": 20771268165,
+        "medianHookNs": 24169
+      },
+      "off": {
+        "replayNs": 2549473063836,
+        "processSeconds": 2580.276629,
+        "allocatedBytes": 7415258272680,
+        "maximumResidency": 15942893112,
+        "peakRss": 16684933120,
+        "p99ValidationNs": 22467127,
+        "p99HookNs": 279,
+        "maxHookNs": 13606,
+        "hookNs": 52583853,
+        "medianHookNs": 65
+      },
+      "delta": {
+        "replayPercent": 0.19754329635561002,
+        "processPercent": 0.19553411224576334,
+        "validationP99DeltaMs": 0.159307,
+        "peakRssPercent": 0.7573395655301254,
+        "maximumResidencyPercent": -2.1441474492650414,
+        "allocatedBytesPercent": 0.1653045015729417
+      }
+    },
+    {
+      "on": {
+        "replayNs": 2559132579817,
+        "processSeconds": 2590.001405,
+        "allocatedBytes": 7427514395000,
+        "maximumResidency": 15592809856,
+        "peakRss": 16490549248,
+        "p99ValidationNs": 22679971,
+        "p99HookNs": 217570,
+        "maxHookNs": 5133776,
+        "hookNs": 20994792452,
+        "medianHookNs": 24465
+      },
+      "off": {
+        "replayNs": 2547573200462,
+        "processSeconds": 2578.469273,
+        "allocatedBytes": 7415258200888,
+        "maximumResidency": 16356779048,
+        "peakRss": 17222234112,
+        "p99ValidationNs": 22523070,
+        "p99HookNs": 272,
+        "maxHookNs": 13540,
+        "hookNs": 54602870,
+        "medianHookNs": 70
+      },
+      "delta": {
+        "replayPercent": 0.45374081313556436,
+        "processPercent": 0.44724721449103805,
+        "validationP99DeltaMs": 0.156901,
+        "peakRssPercent": -4.24848982566194,
+        "maximumResidencyPercent": -4.670657895164349,
+        "allocatedBytesPercent": 0.1652834436774202
+      }
+    }
+  ]
+}

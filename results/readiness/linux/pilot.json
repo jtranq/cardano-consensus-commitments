@@ -1,0 +1,264 @@
+{
+  "binarySha256": "e8f03d8de9cab3dae31b3b35143eacdc02aa91ca2cbbe7bad8deca534dca863b",
+  "referenceSha256": "0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044",
+  "inputsSha256": "5969561b30aba682809cce1753ade80ea80cab7c35a573860574309526fe8dad",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+  "availableCpus": 8,
+  "pageBytes": 4096,
+  "kernel": "6.8.0-151-generic",
+  "architecture": "x86_64",
+  "deadlineUtc": "2026-12-25T13:49:16+00:00",
+  "order": [
+    "0-off",
+    "0-on",
+    "1-on",
+    "1-off"
+  ],
+  "samples": {
+    "warmup-original": {
+      "before": {
+        "timeUtc": "2026-12-24T17:08:54.832739+00:00",
+        "cpuTicks": 3125217872,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150428,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129032765440,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "complete": true,
+      "after": {
+        "timeUtc": "2026-12-24T17:09:28.975069+00:00",
+        "cpuTicks": 3125272383,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150429,
+        "MemTotal": 134725906432,
+        "MemAvailable": 128602705920,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 54511,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 1
+      }
+    },
+    "warmup-root": {
+      "before": {
+        "timeUtc": "2026-12-24T17:09:29.069079+00:00",
+        "cpuTicks": 3125272532,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150429,
+        "MemTotal": 134725906432,
+        "MemAvailable": 128602705920,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "complete": true,
+      "after": {
+        "timeUtc": "2026-12-24T17:10:02.315057+00:00",
+        "cpuTicks": 3125325655,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150429,
+        "MemTotal": 134725906432,
+        "MemAvailable": 128602058752,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 53123,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      }
+    },
+    "0-off": {
+      "before": {
+        "timeUtc": "2026-12-24T17:10:02.409575+00:00",
+        "cpuTicks": 3125325805,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150429,
+        "MemTotal": 134725906432,
+        "MemAvailable": 128602066944,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "complete": true,
+      "after": {
+        "timeUtc": "2026-12-24T17:53:02.686835+00:00",
+        "cpuTicks": 3129450204,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150440,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129833091072,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 4124399,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 11
+      },
+      "process": {
+        "replayNs": 2549473063836,
+        "processSeconds": 2580.276629,
+        "allocatedBytes": 7415258272680,
+        "maximumResidency": 15942893112,
+        "peakRss": 16684933120
+      }
+    },
+    "0-on": {
+      "before": {
+        "timeUtc": "2026-12-24T17:53:02.781233+00:00",
+        "cpuTicks": 3129450354,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150440,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129833091072,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "complete": true,
+      "after": {
+        "timeUtc": "2026-12-24T18:36:08.103795+00:00",
+        "cpuTicks": 3133582857,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150441,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129852264448,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 4132503,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 1
+      },
+      "process": {
+        "replayNs": 2554509376966,
+        "processSeconds": 2585.32195,
+        "allocatedBytes": 7427516028408,
+        "maximumResidency": 15601053976,
+        "peakRss": 16811294720
+      }
+    },
+    "1-on": {
+      "before": {
+        "timeUtc": "2026-12-24T18:36:08.198107+00:00",
+        "cpuTicks": 3133583007,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150441,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129852665856,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "complete": true,
+      "after": {
+        "timeUtc": "2026-12-24T19:19:18.200125+00:00",
+        "cpuTicks": 3137722564,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150441,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129832910848,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 4139557,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      },
+      "process": {
+        "replayNs": 2559132579817,
+        "processSeconds": 2590.001405,
+        "allocatedBytes": 7427514395000,
+        "maximumResidency": 15592809856,
+        "peakRss": 16490549248
+      }
+    },
+    "1-off": {
+      "before": {
+        "timeUtc": "2026-12-24T19:19:18.293751+00:00",
+        "cpuTicks": 3137722714,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150441,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129832914944,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "complete": true,
+      "after": {
+        "timeUtc": "2026-12-24T20:02:16.763643+00:00",
+        "cpuTicks": 3141844205,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 150445,
+        "MemTotal": 134725906432,
+        "MemAvailable": 129838923776,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8589930496
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 4121491,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 4
+      },
+      "process": {
+        "replayNs": 2547573200462,
+        "processSeconds": 2578.469273,
+        "allocatedBytes": 7415258200888,
+        "maximumResidency": 16356779048,
+        "peakRss": 17222234112
+      }
+    }
+  },
+  "verified": true
+}

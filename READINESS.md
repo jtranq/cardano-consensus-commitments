@@ -6,6 +6,10 @@ A node that validates every block needs to reconstruct the commitment even if no
 
 ## Mainnet results
 
+The [optimized Linux replay](PILOT.md) repeated this workload twice in opposite orders. Both pairs met the three offline targets on that host. Elapsed time increased by 0.20% and 0.45%. Validation p99 increased by 0.159 ms and 0.157 ms. Peak RSS changed by +0.76% and −4.25%. There was no swap activity. The earlier Mac run below used a different root implementation and remains part of the evidence.
+
+### First comparison on the Mac
+
 **The first pair failed the proposed performance criteria.** The two implementations agreed on every transaction, stake and combined root across all 638,103 blocks. The two Haskell runs also produced byte-identical stake inputs. The independent balance checks covered 80,486 positive pool entries. The ledger included another 4,506 zero balances.
 
 | Measurement | Control | Enabled | Observed change |
@@ -115,7 +119,7 @@ Two preliminary setups failed to exercise this switch. With 1.2% and 1.8% of sta
 
 ## Deployment assessment
 
-The current evidence supports further testing. It does not establish the proposed performance bounds. The [Linux pilot protocol](PILOT.md) specifies the optimized replay comparison. The signed-header node should also be tested with the root-only routine. Repeat the full ledger runs in alternating order with sufficient memory to avoid paging. Use independent hosts for the network trials and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Measure the first block of an epoch separately so the rare stake rebuild remains visible.
+The current evidence supports further testing. It does not establish the proposed performance bounds. The [Linux pilot](PILOT.md) covers two pairs on one host. Repeat the optimized replay on independently allocated hosts and representative operator hardware. Test the signed-header node with the root-only routine. Use independent hosts for the network trials and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Measure the first block of an epoch separately so the rare stake rebuild remains visible.
 
 ## Reproduce the private network
 
