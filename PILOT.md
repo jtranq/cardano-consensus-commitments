@@ -37,6 +37,14 @@ For a confirmatory study, fix a new sample size from independent pilot runs befo
 
 Independently test a production-like signed-header build against an unmodified node and the instrumented control. Use separate producers and relays with measured delays and contention. Include real script workloads, full-size stake and UTxO state, block download, epoch crossings, restarts, invalid roots and competing chains. Measure header bytes, network traffic and database growth at matching snapshot epochs. The absence of a new database does not imply zero additional storage.
 
+## Linux container trial
+
+The original design specifies a dedicated 64 GiB machine. For the first Linux run we use one verified Vast.ai host in Japan with an Intel Core i7-12700. The offer allocates the entire GPU capacity of this machine. The experiment uses only the CPU. The Ubuntu 24.04 container has a 215 GiB writable filesystem and a 129,335,558,144 byte memory limit. The host has swap configured. The container has a swap limit of zero. The existing stop rule still applies to any host swap activity during a measured interval.
+
+Run all six processes with `taskset -c 0,2,4,6,8,10,12,14` on this host. That selects one logical CPU per physical core. Check the topology with `lscpu -e=CPU,CORE,MAXMHZ` before choosing a mask on another machine. The analyser still uses one GHC capability. Capture the cgroup CPU and memory counters before and after the experiment. Leave the host frequency governor unchanged.
+
+This is a separate pilot on a larger machine. CPU affinity limits where the processes run but does not exclude host activity on those cores. Shared host counters, frequency variation and container storage can all affect the result. This trial cannot establish performance on the originally specified machine. Keep the same input manifest, binary comparison, process order, thresholds and rejection conditions as the [original protocol](https://github.com/jtranq/cardano-consensus-commitments/blob/c12f55335414bb140e407d9e05333c18a5805f17/PILOT.md).
+
 ## Reproduce the pilot
 
 Use the [native build prerequisites](REPRODUCE.md#build-and-acquire-the-fixture) and [Python dependencies](READINESS.md#reproduce-the-replay). Install GNU time and GNU coreutils. Run in a new directory under the research repository. The command below requires an absolute Unix timestamp in `REPLAY_STOP_AT`. Leave time for report generation, copying results and removing any rented server. The deadline stops replay processes only. It does not destroy a machine or stop provider billing.
