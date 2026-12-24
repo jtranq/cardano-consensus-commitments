@@ -1,0 +1,4 @@
+trial,mode,role,allocatedBytes,maxResidencyBytes,memoryMiB,cpuSeconds,dbEntries,dbBytes,peakRss
+1,off,producer,36337039960,82675744,282,75.878,clean immutable ledger lock protocolMagicId volatile,21955422,419004416
+1,off,relay,21911337968,87852936,292,24.539,clean gsm immutable ledger lock protocolMagicId volatile,21955422,429375488
+1,off,edge,22285691768,87685752,289,25.337,clean gsm immutable ledger lock protocolMagicId volatile,21951890,426180608

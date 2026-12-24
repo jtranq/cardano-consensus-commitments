@@ -71,9 +71,35 @@ bash scripts/build.sh "$roots" root-only
 python3 readiness/root_cost.py "$roots/commitment-pair" "$data" "$data/measure/0-on.pools" "$out"
 ```
 
+## Private network results
+
+One producer and two relays ran on the same 16 GB Apple M5. We ran control then enabled and reversed the order in the second pair. Each process used two GHC capabilities and a 512 MiB heap limit. Each trial included 8,919 signed transfers in 1,026 measured blocks. Every node stored the [same measured chain](results/readiness/network/chains.json) as its two peers. Python reproduced all 2,052 signed commitments. All 2,052 control headers omitted the extra field.
+
+| Live measurement | Control | Enabled | Observed change |
+| --- | ---: | ---: | ---: |
+| Forging p99 | 0.843 ms | 1.368 ms | +0.525 ms |
+| Producer validation p99 | 22.339 ms | 22.336 ms | −0.003 ms |
+| 90.84 ms link validation p99 | 29.146 ms | 27.791 ms | −1.355 ms |
+| 209.39 ms link validation p99 | 32.111 ms | 32.924 ms | +0.813 ms |
+| Producer peak RSS | 419.00 MB | 418.04 MB | −0.23% |
+| 90.84 ms link peak RSS | 429.38 MB | 432.62 MB | +0.76% |
+| 209.39 ms link peak RSS | 426.18 MB | 436.73 MB | +2.48% |
+
+All 12,312 validation intervals were observed. Pooling both pairs hides a miss on the longer link. The p99 validation difference was +0.920 ms in the first pair and +1.080 ms in the second. Peak RSS on that relay rose 7.75% and 2.25% respectively. See the [per-trial and pooled results](results/readiness/network/network.json) and [block-level timings](results/readiness/network). The slowest enabled forge took 10.769 ms. These samples cannot establish a stable sub-millisecond effect.
+
+The two modes carried about 8.46 MB of body data per trial against a target of 8.48 MB. Transactions per block at p99 were 115 in control and 114 with commitments. The maximum was 334 in control and 331 with commitments. Leadership, packing and the exact boundary slots varied. The machine changed power source during the trials. These four runs cannot substitute for repeated measurements on independently hosted nodes under a representative mix of script and payment traffic.
+
+## Synchronization and storage
+
+Sixteen [fresh-peer syncs](results/readiness/network/catchup.json) recovered the expected tip and stake. Each link had four observations per mode. Median time on the 90.84 ms link rose from 4.3974 s to 4.3985 s (+0.03%). On the 209.39 ms link it rose from 9.1332 s to 9.1460 s (+0.14%). Peak peer RSS on the longer link rose from 404.19 MB to 425.21 MB (+5.20%). One enabled chain included a trailing block beyond the measured window. These small samples cover about 1,026 blocks each. **They do not establish less than 1% additional mainnet synchronization time.**
+
+The [database audit](results/readiness/network/database.json) found the same file groups in both modes. The [transition encoder](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs#L852-L861) omits the cached root. A node needs no new persistent database for validation. Each extended header is 34 bytes longer than the encoding of that same header without the field. That is 69,768 bytes across the measured enabled blocks. At the same encoding the historical 30-epoch window would have added 21.70 MB of raw header data before duplication, indexes and transport.
+
+After shutdown the enabled databases occupied 22.22 to 22.26 MB per node versus 21.95 to 21.96 MB in control. All retained enabled snapshots came from epoch 1 and all controls from epoch 0. The snapshot size difference alone was about 0.22 MB per node. These directory totals do not isolate the cost per block.
+
 ## Private network design
 
-The live trials are in progress. The [workload](results/readiness/traffic.csv) samples 1,024 mainnet blocks stratified by transaction count. A producer accepts 8,919 signed transfers over a local submission connection. Their metadata approximates the sampled block sizes. The first transfer of each nonempty batch moves 100 ADA from an enterprise address to delegated stake. The test checks their exact order on disk and the change in active stake two epochs later. The block producer decides packing. The transfers do not simulate Plutus execution or the full mainnet UTxO set.
+The [workload](results/readiness/traffic.csv) samples 1,024 mainnet blocks stratified by transaction count. A producer accepts 8,919 signed transfers over a local submission connection. Their metadata approximates the sampled block sizes. The first transfer of each nonempty batch moves 100 ADA from an enterprise address to delegated stake. The test checks their exact order on disk and the change in active stake two epochs later. The block producer decides packing. The transfers do not simulate Plutus execution or the full mainnet UTxO set.
 
 The [genesis weights](results/readiness/weights.json) assign every epoch 640 pool balance to a disposable test identity. Only the largest pool signs blocks. Each 14,000-slot epoch uses 10 ms slots with a security parameter of 700 and an active slot coefficient of 0.99. This compresses time to exercise multiple stake rotations. All three processes share one machine. Two separate relays fetch from the producer over bidirectional TCP proxies. The configured RTTs of 90.84 and 209.39 ms approximate US to Europe and US to Asia Pacific delays using [published regional measurements](https://leios.cardano-scaling.org/benchmarks/leios-40k260k-200B-2026-10-22.html). Each direction has its own ordered queue and a 100 Mbit/s serialization rate. This models latency and bandwidth without independent hosts, packet loss or competing network traffic.
 
@@ -90,6 +116,7 @@ lab=$(mktemp -d /tmp/cc-lab-XXXXXXXX)
 net="$PWD/.work/network-results"
 bash devnet/build.sh "$nodebuild"
 python3 readiness/testnet.py "$nodebuild/honest" "$cli" results/readiness "$net" --work "$lab/trials"
+python3 readiness/audit_network.py "$lab/trials" "$net"
 python3 readiness/catchup.py "$nodebuild/honest" "$cli" "$lab/trials" "$net"
 python3 readiness/network_report.py "$net"
 python3 devnet/scenarios.py "$nodebuild/honest" "$cli" "$(command -v cardano-node)" "$nodebuild/incompatible" "$net"

@@ -57,3 +57,38 @@ class Measurement(unittest.TestCase):
             self.assertEqual(tag.tag, 259)
             self.assertLessEqual(max(map(len, tag.value[0][0])), 64)
             self.assertLess(len(cbor2.dumps(tag)), 15000)
+
+
+class RetainedHeaders(unittest.TestCase):
+    def test_three_stores_must_agree(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from cluster import MAGIC, write
+        from measure import combine, distribution, trie
+        from audit_network import chain, ROLES
+
+        snapshot = {"total": {"stakeSet": 1}, "pools": {"ab" * 28: {"stakeSet": 1}}}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "snapshots.json", {0: snapshot})
+            expected = combine(MAGIC, 3, 0, trie([]), distribution(snapshot))
+            body = [0, 3, None, 0, 0, 0, 4, 0, 0, 0, expected]
+
+            def save(role, signature):
+                disk = root / role / "db/volatile"
+                disk.mkdir(parents=True, exist_ok=True)
+                header = [body, signature]
+                (disk / "blocks-0.dat").write_bytes(cbor2.dumps([7, [header, [], [], {}, []]]))
+                return len(cbor2.dumps(header))
+
+            for role in ROLES:
+                width = save(role, b"a")
+            samples = [dict(height=0, slot=3, epoch=0, txs=0, headerBytes=width, bodyBytes=4)]
+            self.assertEqual(chain(root, samples, MAGIC, 100)["measuredBlocks"], 1)
+            save("relay", b"b")
+            with self.assertRaisesRegex(ValueError, "different measured"):
+                chain(root, samples, MAGIC, 100)
+            body[-1] = bytes(32)
+            save("relay", b"a")
+            with self.assertRaisesRegex(ValueError, "invalid commitment"):
+                chain(root, samples, MAGIC, 100)

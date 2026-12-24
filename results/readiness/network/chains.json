@@ -1,0 +1,92 @@
+[
+  {
+    "trial": 0,
+    "mode": "on",
+    "frozenTip": "2f17198e73d882d422e5bacf214636eaabb31bac7c6a0230251dcf1eb2d99651",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "72129eae09d1a081264ed5570d6aa5acbdaf79356695a85bf9f62a353f66ed11",
+    "measuredBlocks": 1026,
+    "tip": "2f17198e73d882d422e5bacf214636eaabb31bac7c6a0230251dcf1eb2d99651",
+    "headerSequenceSha256": "67ca3b47aaee0aab37262b9a8d8f656174d38c2391c9948979b9df2989454598",
+    "commitmentSequenceSha256": "775681cadf671ad8ac06e584e1c0ccb08867f540e6a53060d22891e0c169101e",
+    "stakeRoots": {
+      "0": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "1": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "2": "5faebbb601c83892f20343ee3bc97d120d7beca3c90e8e43c47439bdd299af22",
+      "3": "72129eae09d1a081264ed5570d6aa5acbdaf79356695a85bf9f62a353f66ed11"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428721270431788,
+      "3": 21476955746883863
+    }
+  },
+  {
+    "trial": 0,
+    "mode": "off",
+    "frozenTip": "ed46a4aff2da39f92d8b49e22cab7d42253ab64171d50e0fa502b5c5066129f0",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "57fc034b0faf0afab250de54fe82dd303f3c326a75114e92d023b5faefe17fb2",
+    "measuredBlocks": 1026,
+    "tip": "ed46a4aff2da39f92d8b49e22cab7d42253ab64171d50e0fa502b5c5066129f0",
+    "headerSequenceSha256": "f89fded2d0e54b87fdba392d0da3d026b631d6d2ab38394d771b7538cfbdf8a4",
+    "commitmentSequenceSha256": null,
+    "stakeRoots": {
+      "0": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "1": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "2": "57fc034b0faf0afab250de54fe82dd303f3c326a75114e92d023b5faefe17fb2"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428722570431788
+    }
+  },
+  {
+    "trial": 1,
+    "mode": "on",
+    "frozenTip": "90141e42a9c1a73c9771ff0584de70e7133703ababcc55f3f3ae73792b8c8b6c",
+    "frozenBlocks": 1027,
+    "frozenStakeRoot": "07220f154effa2de3f563494a8f1c61211e7ea30a5f42979ab847665f0f78762",
+    "measuredBlocks": 1026,
+    "tip": "601d9c42b25601aa74de61e229226bd237770499421b0d47cc187316683775d0",
+    "headerSequenceSha256": "edb34c35d050a01ad80ffcfeccf1d1b4f9bbb4e3cd49194f0e78c926454ed068",
+    "commitmentSequenceSha256": "6ef4cbe6e7bf81d7cfd4ddd914beb14b153bbb3cf82beb14c2a34948ad0ffe48",
+    "stakeRoots": {
+      "0": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "1": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "2": "dc6695a9885982899d10dcd6131d421d6fea35e10522d4022135968a55b8997b",
+      "3": "07220f154effa2de3f563494a8f1c61211e7ea30a5f42979ab847665f0f78762"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428720570431788,
+      "3": 21475745984630929
+    }
+  },
+  {
+    "trial": 1,
+    "mode": "off",
+    "frozenTip": "796a8435f9b6622a7f9d386c0f37834e248c53ec1ab4f4966dff33ea98cbb9fe",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "201a24f9645961e97f5f4a277767521e91128d6880860ce95aada56a0a7eb787",
+    "measuredBlocks": 1026,
+    "tip": "796a8435f9b6622a7f9d386c0f37834e248c53ec1ab4f4966dff33ea98cbb9fe",
+    "headerSequenceSha256": "90edbeade0bb1786d3d5ff213670baa22de802d1d3a14118c7c4fde56f35bad5",
+    "commitmentSequenceSha256": null,
+    "stakeRoots": {
+      "0": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "1": "3e3fb395664f1f707c7d79200e8906195800262abba8224c95f375b1ae625362",
+      "2": "74a79665326d7aaa353d639c85b8bc0eb585a30dcae858508827bf8031c82951",
+      "3": "201a24f9645961e97f5f4a277767521e91128d6880860ce95aada56a0a7eb787"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428725370431788,
+      "3": 21483738037739841
+    }
+  }
+]

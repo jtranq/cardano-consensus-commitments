@@ -1,0 +1,575 @@
+{
+  "trials": [
+    {
+      "on": {
+        "blocks": 1026,
+        "transactions": 8919,
+        "txP99": 114,
+        "txMax": 284,
+        "bodyBytes": 8457598,
+        "headerBytes": 909395,
+        "timings": {
+          "forge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 298.0,
+            "p99Us": 1095,
+            "maxUs": 10769
+          },
+          "adoption": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3353.0,
+            "p99Us": 20900,
+            "maxUs": 46592
+          },
+          "relay": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 150663.0,
+            "p99Us": 302905,
+            "maxUs": 993142
+          },
+          "edge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 359245.0,
+            "p99Us": 760394,
+            "maxUs": 2283507
+          },
+          "producerValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 2375.0,
+            "p99Us": 19422,
+            "maxUs": 46321
+          },
+          "relayValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 2422.0,
+            "p99Us": 26763,
+            "maxUs": 49188
+          },
+          "edgeValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 2640.5,
+            "p99Us": 34099,
+            "maxUs": 54221
+          }
+        },
+        "processes": {
+          "producer": {
+            "peakRss": 409632768,
+            "maxResidencyBytes": 83074384,
+            "dbBytes": 22224600
+          },
+          "relay": {
+            "peakRss": 426278912,
+            "maxResidencyBytes": 88532176,
+            "dbBytes": 22224600
+          },
+          "edge": {
+            "peakRss": 436731904,
+            "maxResidencyBytes": 88692232,
+            "dbBytes": 22224600
+          }
+        }
+      },
+      "off": {
+        "blocks": 1026,
+        "transactions": 8919,
+        "txP99": 115,
+        "txMax": 334,
+        "bodyBytes": 8457698,
+        "headerBytes": 874515,
+        "timings": {
+          "forge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 308.0,
+            "p99Us": 810,
+            "maxUs": 1410
+          },
+          "adoption": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 4065.0,
+            "p99Us": 21205,
+            "maxUs": 56316
+          },
+          "relay": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 152646.5,
+            "p99Us": 318385,
+            "maxUs": 686081
+          },
+          "edge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 355537.0,
+            "p99Us": 754194,
+            "maxUs": 1869624
+          },
+          "producerValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3014.0,
+            "p99Us": 20461,
+            "maxUs": 54857
+          },
+          "relayValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3079.5,
+            "p99Us": 29146,
+            "maxUs": 82793
+          },
+          "edgeValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3220.5,
+            "p99Us": 33179,
+            "maxUs": 56409
+          }
+        },
+        "processes": {
+          "producer": {
+            "peakRss": 408584192,
+            "maxResidencyBytes": 82355840,
+            "dbBytes": 21962472
+          },
+          "relay": {
+            "peakRss": 409419776,
+            "maxResidencyBytes": 86379928,
+            "dbBytes": 21958402
+          },
+          "edge": {
+            "peakRss": 405307392,
+            "maxResidencyBytes": 78492832,
+            "dbBytes": 21958402
+          }
+        }
+      },
+      "delta": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 285,
+          "adoption": -305,
+          "relay": -15480,
+          "edge": 6200,
+          "producerValidation": -1039,
+          "relayValidation": -2383,
+          "edgeValidation": 920
+        },
+        "peakRssPercent": {
+          "producer": 0.2566364584168738,
+          "relay": 4.117811837208372,
+          "edge": 7.753254102999434
+        }
+      }
+    },
+    {
+      "on": {
+        "blocks": 1026,
+        "transactions": 8919,
+        "txP99": 114,
+        "txMax": 331,
+        "bodyBytes": 8457648,
+        "headerBytes": 909390,
+        "timings": {
+          "forge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 345.5,
+            "p99Us": 1395,
+            "maxUs": 8865
+          },
+          "adoption": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3832.5,
+            "p99Us": 23768,
+            "maxUs": 76806
+          },
+          "relay": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 150715.5,
+            "p99Us": 304599,
+            "maxUs": 337539
+          },
+          "edge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 351504.0,
+            "p99Us": 730068,
+            "maxUs": 1627256
+          },
+          "producerValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 2833.0,
+            "p99Us": 22650,
+            "maxUs": 76291
+          },
+          "relayValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3105.5,
+            "p99Us": 27791,
+            "maxUs": 64981
+          },
+          "edgeValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3014.0,
+            "p99Us": 32617,
+            "maxUs": 63446
+          }
+        },
+        "processes": {
+          "producer": {
+            "peakRss": 418037760,
+            "maxResidencyBytes": 82813184,
+            "dbBytes": 22260132
+          },
+          "relay": {
+            "peakRss": 432619520,
+            "maxResidencyBytes": 88823896,
+            "dbBytes": 22231583
+          },
+          "edge": {
+            "peakRss": 435765248,
+            "maxResidencyBytes": 88661552,
+            "dbBytes": 22228256
+          }
+        }
+      },
+      "off": {
+        "blocks": 1026,
+        "transactions": 8919,
+        "txP99": 114,
+        "txMax": 331,
+        "bodyBytes": 8457745,
+        "headerBytes": 874489,
+        "timings": {
+          "forge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 285.0,
+            "p99Us": 844,
+            "maxUs": 1438
+          },
+          "adoption": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 3586.5,
+            "p99Us": 29562,
+            "maxUs": 68938
+          },
+          "relay": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 152269.5,
+            "p99Us": 310458,
+            "maxUs": 1010199
+          },
+          "edge": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 369812.5,
+            "p99Us": 758914,
+            "maxUs": 2183436
+          },
+          "producerValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 2535.0,
+            "p99Us": 24665,
+            "maxUs": 68329
+          },
+          "relayValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 2849.5,
+            "p99Us": 27668,
+            "maxUs": 72710
+          },
+          "edgeValidation": {
+            "observed": 1026,
+            "missing": 0,
+            "medianUs": 2775.0,
+            "p99Us": 31537,
+            "maxUs": 71987
+          }
+        },
+        "processes": {
+          "producer": {
+            "peakRss": 419004416,
+            "maxResidencyBytes": 82675744,
+            "dbBytes": 21955422
+          },
+          "relay": {
+            "peakRss": 429375488,
+            "maxResidencyBytes": 87852936,
+            "dbBytes": 21955422
+          },
+          "edge": {
+            "peakRss": 426180608,
+            "maxResidencyBytes": 87685752,
+            "dbBytes": 21951890
+          }
+        }
+      },
+      "delta": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 551,
+          "adoption": -5794,
+          "relay": -5859,
+          "edge": -28846,
+          "producerValidation": -2015,
+          "relayValidation": 123,
+          "edgeValidation": 1080
+        },
+        "peakRssPercent": {
+          "producer": -0.2307030577930711,
+          "relay": 0.7555233334605258,
+          "edge": 2.2489620175303706
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "on": {
+      "blocks": 2052,
+      "transactions": 17838,
+      "txP99": 114,
+      "txMax": 331,
+      "bodyBytes": 16915246,
+      "headerBytes": 1818785,
+      "timings": {
+        "forge": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 320.5,
+          "p99Us": 1368,
+          "maxUs": 10769
+        },
+        "adoption": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 3636.0,
+          "p99Us": 23188,
+          "maxUs": 76806
+        },
+        "relay": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 150695.0,
+          "p99Us": 304599,
+          "maxUs": 993142
+        },
+        "edge": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 355493.0,
+          "p99Us": 749706,
+          "maxUs": 2283507
+        },
+        "producerValidation": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 2629.5,
+          "p99Us": 22336,
+          "maxUs": 76291
+        },
+        "relayValidation": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 2775.5,
+          "p99Us": 27791,
+          "maxUs": 64981
+        },
+        "edgeValidation": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 2850.0,
+          "p99Us": 32924,
+          "maxUs": 63446
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 418037760,
+          "maxResidencyBytes": 83074384,
+          "dbBytes": 22260132
+        },
+        "relay": {
+          "peakRss": 432619520,
+          "maxResidencyBytes": 88823896,
+          "dbBytes": 22231583
+        },
+        "edge": {
+          "peakRss": 436731904,
+          "maxResidencyBytes": 88692232,
+          "dbBytes": 22228256
+        }
+      }
+    },
+    "off": {
+      "blocks": 2052,
+      "transactions": 17838,
+      "txP99": 115,
+      "txMax": 334,
+      "bodyBytes": 16915443,
+      "headerBytes": 1749004,
+      "timings": {
+        "forge": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 298.0,
+          "p99Us": 843,
+          "maxUs": 1438
+        },
+        "adoption": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 3806.5,
+          "p99Us": 25102,
+          "maxUs": 68938
+        },
+        "relay": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 152468.5,
+          "p99Us": 312104,
+          "maxUs": 1010199
+        },
+        "edge": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 362112.5,
+          "p99Us": 757052,
+          "maxUs": 2183436
+        },
+        "producerValidation": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 2757.5,
+          "p99Us": 22339,
+          "maxUs": 68329
+        },
+        "relayValidation": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 2950.5,
+          "p99Us": 29146,
+          "maxUs": 82793
+        },
+        "edgeValidation": {
+          "observed": 2052,
+          "missing": 0,
+          "medianUs": 3009.0,
+          "p99Us": 32111,
+          "maxUs": 71987
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 419004416,
+          "maxResidencyBytes": 82675744,
+          "dbBytes": 21962472
+        },
+        "relay": {
+          "peakRss": 429375488,
+          "maxResidencyBytes": 87852936,
+          "dbBytes": 21958402
+        },
+        "edge": {
+          "peakRss": 426180608,
+          "maxResidencyBytes": 87685752,
+          "dbBytes": 21958402
+        }
+      }
+    },
+    "delta": {
+      "headerBytesAdded": 69768,
+      "p99DeltaUs": {
+        "forge": 525,
+        "adoption": -1914,
+        "relay": -7505,
+        "edge": -7346,
+        "producerValidation": -3,
+        "relayValidation": -1355,
+        "edgeValidation": 813
+      },
+      "peakRssPercent": {
+        "producer": -0.2307030577930711,
+        "relay": 0.7555233334605258,
+        "edge": 2.4757804090419806
+      }
+    }
+  },
+  "catchup": {
+    "relay": {
+      "on": {
+        "runs": 4,
+        "blocks": [
+          1026,
+          1026,
+          1027,
+          1027
+        ],
+        "medianUs": 4398519.0,
+        "peakRss": 379109376
+      },
+      "off": {
+        "runs": 4,
+        "blocks": [
+          1026,
+          1026,
+          1026,
+          1026
+        ],
+        "medianUs": 4397363.0,
+        "peakRss": 385335296
+      },
+      "delta": {
+        "medianTimePercent": 0.02628848243822491,
+        "peakRssPercent": -1.615714953867086
+      }
+    },
+    "edge": {
+      "on": {
+        "runs": 4,
+        "blocks": [
+          1026,
+          1026,
+          1027,
+          1027
+        ],
+        "medianUs": 9145954.5,
+        "peakRss": 425213952
+      },
+      "off": {
+        "runs": 4,
+        "blocks": [
+          1026,
+          1026,
+          1026,
+          1026
+        ],
+        "medianUs": 9133225.0,
+        "peakRss": 404193280
+      },
+      "delta": {
+        "medianTimePercent": 0.13937574077064782,
+        "peakRssPercent": 5.20064856100527
+      }
+    }
+  }
+}

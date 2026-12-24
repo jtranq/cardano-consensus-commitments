@@ -136,6 +136,15 @@ def report(folder, rounds, repeats):
     if repeats:
         measurements = json.loads((folder / "catchup.json").read_text())
         summary["catchup"] = sync_comparison(measurements, rounds, repeats)
+        chains = json.loads((folder / "chains.json").read_text())
+        frozen = {(r["trial"], r["mode"]): r for r in chains}
+        for sample in measurements:
+            chain = frozen[sample["trial"], sample["mode"]]
+            if (sample["tip"], sample["blocks"]) != (chain["frozenTip"], chain["frozenBlocks"]) or (
+                chain["frozenStakeRoot"] is not None
+                and chain["frozenStakeRoot"] != sample["stakeRoot"]
+            ):
+                raise ValueError("synchronization disagrees with the retained chain")
     (folder / "network.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
