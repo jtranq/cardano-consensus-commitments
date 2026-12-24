@@ -34,7 +34,9 @@ The [second experiment](PAIR.md) places an ordered transaction trie and the acti
 
 Computing both commitments took 2.55 seconds alongside 326.47 seconds of ledger work. Median transaction and stake proofs were 456 and 441 bytes. Whole-process timing varied too much to estimate a synchronization penalty.
 
-Current Cardano headers do not authenticate this root. The [replay instructions](REPRODUCE.md#transaction-and-stake-comparison) cover the independent reference, inclusion proofs and rollback measurements.
+The [private network experiment](DEVNET.md) adds this root to the signed Praos header. The validator rejected both a missing root and a correctly signed but incorrect root. The field adds **34 bytes per block**. The [two-header example](DEVNET.md#check-two-headers-without-running-a-node) lets you check the change in active stake across an epoch boundary.
+
+Current mainnet headers do not authenticate this root. The [replay instructions](REPRODUCE.md#transaction-and-stake-comparison) cover the independent reference, inclusion proofs and rollback measurements.
 
 ## First prototype
 

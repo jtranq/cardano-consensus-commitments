@@ -1,6 +1,6 @@
 # A block commitment to transactions and active stake
 
-A light client wants to check the amount delegated to a pool without downloading every pool's stake. It also wants to check a transaction ID against the same block header. A single new 32-byte digest can support both queries. **The prototype computes this digest offline. Current Cardano headers do not authenticate it.**
+A light client wants to check the amount delegated to a pool without downloading every pool's stake. It also wants to check a transaction ID against the same block header. A single new 32-byte digest can support both queries. **The mainnet replay computes this digest offline.** A [private network experiment](DEVNET.md) adds it to signed Praos headers. Current Cardano mainnet headers do not authenticate it.
 
 ```text
                  commitment_root
@@ -65,7 +65,7 @@ The rollback experiment kept the parent cache and reapplied each epoch crossing 
 
 A root payload of 32 bytes per block adds 1,656,640 bytes over this window before serialization and networking overhead. The prototype writes no persistent commitment index. It still needs normal ledger storage. Proof providers can regenerate the current epoch's tree from the active distribution. To serve historical weights after the state is pruned, they would need retained distributions, earlier ledger snapshots plus replayable blocks, or another source of historical inputs. The 2,813 raw ID and amount pairs in epoch 672 occupy 101,268 bytes before metadata or indexing.
 
-The next experiment should compare matched nodes on a private network with the digest in the signed header. It should test rejection of incorrect roots, competing branches at an epoch boundary, replay from snapshots, propagation and time to forge under constrained memory.
+The [private network experiment](DEVNET.md) tests incorrect roots, competing branches across an epoch boundary and snapshot recovery. It measures forging and relay latency under a fixed heap limit.
 
 ## Workload and controls
 

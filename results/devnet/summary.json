@@ -1,0 +1,260 @@
+{
+  "control": {
+    "all": {
+      "blocks": 224,
+      "transactions": 192,
+      "headers": {
+        "814": 2,
+        "847": 18,
+        "849": 111,
+        "848": 8,
+        "850": 13,
+        "851": 72
+      },
+      "forgeUs": {
+        "median": 143.5,
+        "p95": 328,
+        "maximum": 2872
+      },
+      "adoptionUs": {
+        "median": 1621.0,
+        "p95": 4264,
+        "maximum": 7960
+      },
+      "relayUs": {
+        "median": 3630.5,
+        "p95": 8143,
+        "maximum": 590311
+      },
+      "edgeUs": {
+        "median": 5601.0,
+        "p95": 12325,
+        "maximum": 1190236
+      }
+    },
+    "nonempty": {
+      "blocks": 92,
+      "transactions": 192,
+      "headers": {
+        "849": 7,
+        "850": 13,
+        "851": 72
+      },
+      "forgeUs": {
+        "median": 149.5,
+        "p95": 368,
+        "maximum": 2872
+      },
+      "adoptionUs": {
+        "median": 1734.0,
+        "p95": 4329,
+        "maximum": 7960
+      },
+      "relayUs": {
+        "median": 3783.5,
+        "p95": 9229,
+        "maximum": 19986
+      },
+      "edgeUs": {
+        "median": 5802.5,
+        "p95": 12628,
+        "maximum": 21894
+      }
+    },
+    "trials": {
+      "1": {
+        "blocks": 108,
+        "transactions": 96,
+        "headers": {
+          "814": 1,
+          "847": 9,
+          "849": 53,
+          "848": 4,
+          "850": 6,
+          "851": 35
+        },
+        "forgeUs": {
+          "median": 154.5,
+          "p95": 340,
+          "maximum": 2872
+        },
+        "adoptionUs": {
+          "median": 1734.0,
+          "p95": 3936,
+          "maximum": 7960
+        },
+        "relayUs": {
+          "median": 3841.0,
+          "p95": 8073,
+          "maximum": 9738
+        },
+        "edgeUs": {
+          "median": 5847.0,
+          "p95": 11531,
+          "maximum": 368894
+        }
+      },
+      "2": {
+        "blocks": 116,
+        "transactions": 96,
+        "headers": {
+          "814": 1,
+          "847": 9,
+          "849": 58,
+          "850": 7,
+          "848": 4,
+          "851": 37
+        },
+        "forgeUs": {
+          "median": 126.0,
+          "p95": 317,
+          "maximum": 381
+        },
+        "adoptionUs": {
+          "median": 1486.5,
+          "p95": 4280,
+          "maximum": 5365
+        },
+        "relayUs": {
+          "median": 3390.5,
+          "p95": 9416,
+          "maximum": 590311
+        },
+        "edgeUs": {
+          "median": 5362.0,
+          "p95": 12704,
+          "maximum": 1190236
+        }
+      }
+    }
+  },
+  "enabled": {
+    "all": {
+      "blocks": 245,
+      "transactions": 192,
+      "headers": {
+        "848": 2,
+        "881": 12,
+        "883": 128,
+        "882": 18,
+        "884": 11,
+        "885": 74
+      },
+      "forgeUs": {
+        "median": 154,
+        "p95": 377,
+        "maximum": 3329
+      },
+      "adoptionUs": {
+        "median": 1579,
+        "p95": 4056,
+        "maximum": 9063
+      },
+      "relayUs": {
+        "median": 3260,
+        "p95": 8060,
+        "maximum": 236491
+      },
+      "edgeUs": {
+        "median": 5295,
+        "p95": 12127,
+        "maximum": 819810
+      }
+    },
+    "nonempty": {
+      "blocks": 90,
+      "transactions": 192,
+      "headers": {
+        "883": 5,
+        "884": 11,
+        "885": 74
+      },
+      "forgeUs": {
+        "median": 158.5,
+        "p95": 428,
+        "maximum": 3329
+      },
+      "adoptionUs": {
+        "median": 1725.5,
+        "p95": 4714,
+        "maximum": 9063
+      },
+      "relayUs": {
+        "median": 3600.0,
+        "p95": 8959,
+        "maximum": 21839
+      },
+      "edgeUs": {
+        "median": 5718.0,
+        "p95": 12380,
+        "maximum": 24488
+      }
+    },
+    "trials": {
+      "1": {
+        "blocks": 127,
+        "transactions": 96,
+        "headers": {
+          "848": 1,
+          "881": 4,
+          "883": 68,
+          "882": 10,
+          "884": 5,
+          "885": 39
+        },
+        "forgeUs": {
+          "median": 146,
+          "p95": 404,
+          "maximum": 3329
+        },
+        "adoptionUs": {
+          "median": 1565,
+          "p95": 4035,
+          "maximum": 4957
+        },
+        "relayUs": {
+          "median": 3333,
+          "p95": 7989,
+          "maximum": 225955
+        },
+        "edgeUs": {
+          "median": 5316,
+          "p95": 12127,
+          "maximum": 770948
+        }
+      },
+      "2": {
+        "blocks": 118,
+        "transactions": 96,
+        "headers": {
+          "848": 1,
+          "881": 8,
+          "883": 60,
+          "884": 6,
+          "882": 8,
+          "885": 35
+        },
+        "forgeUs": {
+          "median": 158.0,
+          "p95": 377,
+          "maximum": 1426
+        },
+        "adoptionUs": {
+          "median": 1599.5,
+          "p95": 4533,
+          "maximum": 9063
+        },
+        "relayUs": {
+          "median": 3249.0,
+          "p95": 8250,
+          "maximum": 236491
+        },
+        "edgeUs": {
+          "median": 5260.0,
+          "p95": 12380,
+          "maximum": 819810
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Build in a dedicated directory. The second binary is a negative test fixture.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+work=${1:-"$here/../.work/header-test"}
+mkdir -p "$work"
+cd "$work"
+
+checkout() {
+  local path=$1 repo=$2 rev=$3
+  if [[ ! -e "$path" ]]; then
+    git init -q "$path"
+    git -C "$path" fetch --depth 1 "https://github.com/$repo.git" "$rev"
+    git -C "$path" checkout --detach FETCH_HEAD
+  fi
+  if [[ $(git -C "$path" rev-parse HEAD) != "$rev" || -n $(git -C "$path" status --porcelain) ]]; then
+    echo "Expected a clean checkout of $repo at $rev" >&2
+    exit 1
+  fi
+}
+
+checkout node IntersectMBO/cardano-node 206291115de9cc2c6661827e60748468062f421b
+checkout ledger jtranq/cardano-ledger 4d36cc26f1bd9542db73623119b2f80476ee0d35
+checkout consensus jtranq/ouroboros-consensus b534566f5cb636fba9852e0e12ad8f34114e3585
+checkout pair jtranq/cardano-ledger ea75106906023027ca5a15cee87ac2d133967891
+
+# The standalone v1 library predates the protocol package pinned by this node.
+if [[ ! -e commitments ]]; then
+  ln -s pair/experimental/commitments commitments
+fi
+[[ commitments -ef pair/experimental/commitments ]] || exit 1
+cp "$here/cabal.project" cabal.project
+cp cabal.project cabal.devtests
+cat >>cabal.devtests <<'END'
+package cardano-protocol
+  tests: True
+package cardano-commitment-poc
+  tests: True
+END
+
+opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
+      --disable-library-profiling --disable-executable-profiling)
+if [[ -n ${VRF_ARCHIVE:-} ]]; then
+  opts+=("--ghc-option=-optl$VRF_ARCHIVE")
+fi
+cabal update
+cabal test --builddir=dist-check -j"${JOBS:-4}" --project-file=cabal.devtests \
+    cardano-protocol:test:tests cardano-commitment-poc:commitment-tests \
+    "${opts[@]}" --test-show-details=direct
+
+build_node() {
+  cabal build -j"${JOBS:-4}" exe:cardano-node "${opts[@]}"
+  cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" "$1"
+  "./$1" --version
+}
+
+build_node honest
+
+# The negative producer signs a root for a different network while using the
+# same genesis, KES and network handshake. Never add a node flag for this.
+file=consensus/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
+backup=$(mktemp)
+cp "$file" "$backup"
+trap 'cp "$backup" "$file" && rm "$backup"' EXIT
+sed 's/C.Context (fromIntegral magic) slot epoch/C.Context (fromIntegral magic + 1) slot epoch/' \
+    "$backup" > "$file"
+if cmp -s "$backup" "$file"; then
+  echo "Could not create the incompatible fixture" >&2
+  exit 1
+fi
+build_node incompatible
