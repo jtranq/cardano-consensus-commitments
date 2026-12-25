@@ -232,9 +232,10 @@ def cold(folder, chains):
     return {k: compare(v) for k, v in groups.items()}
 
 
-def report(folder):
-    ids = cbor2.loads(load(folder, "ids.cbor.gz"))
-    chains = verify(folder, ids)
+def report(folder, inputs=None):
+    inputs = inputs or folder
+    ids = cbor2.loads(load(inputs, "ids.cbor.gz"))
+    chains = verify(inputs, ids)
     return dict(
         chains=chains,
         timings=live(folder, chains, ids, False),
@@ -247,8 +248,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--inputs", type=Path, help="shared signed fixture directory")
     args = p.parse_args()
-    result = report(args.folder)
+    result = report(args.folder, args.inputs)
     path = args.folder / "summary.json"
     if args.write:
         write(path, result)

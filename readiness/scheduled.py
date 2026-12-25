@@ -6,6 +6,7 @@ from hashlib import sha256
 import gzip
 import os
 import platform
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -334,11 +335,23 @@ def cold(binary, cli, work, output):
         print("sync", i, role, label, result["blocks"], result["elapsedUs"], flush=True)
 
 
-def main(synth, binary, cli, fixture, work, output):
+def main(synth, binary, cli, fixture, work, output, reuse=None):
     from linux_trial import digest as file_digest
 
     output.mkdir()
-    prepare(cli, fixture, work)
+    if reuse is None:
+        prepare(cli, fixture, work)
+    else:
+        # Retain the exact credentials, genesis timestamps and signed payments.
+        # Rebuild each chain in an empty database for the candidate revision.
+        work.mkdir(mode=0o700)
+        for name in ("seed", "payments"):
+            shutil.copytree(reuse / name, work / name)
+        shutil.copyfile(reuse / "ids.json", work / "ids.json")
+        for mode in MODES.values():
+            (work / mode).mkdir()
+            for path in (reuse / mode).glob("*.json"):
+                shutil.copyfile(path, work / mode / path.name)
     ids = read(work / "ids.json")
     if sum(map(len, ids)) != 8919:
         raise ValueError("unexpected transaction count")
@@ -383,4 +396,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("synth", "binary", "cli", "fixture", "work", "output"):
         parser.add_argument(key, type=lambda p: Path(p).resolve())
+    parser.add_argument("--reuse", type=Path, help="prior private work directory")
     main(**vars(parser.parse_args()))

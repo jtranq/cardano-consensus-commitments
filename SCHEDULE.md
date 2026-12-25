@@ -35,3 +35,36 @@ taskset -c 0-11 python3 readiness/scheduled.py "$build/scheduled" "$build/honest
 python3 readiness/scheduled_report.py "$out" --write
 python3 readiness/scheduled_report.py "$out"
 ```
+
+## Compact cache comparison
+
+The first local rehearsal found higher live memory after a full collection in the stake modes. The [candidate](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58) retains the last pool key and intermediate hashes as short byte strings. This tests whether the small values retained by rollback history keep larger pinned allocations alive. It leaves the leaf encoding, tree construction and signed commitment unchanged.
+
+Repeat the full design on the same host using the original private credentials, genesis files and payments. Require identical signed header sequences for corresponding modes. Use the median difference in live bytes from the baseline at each forced collection as a diagnostic. Assess peak process RSS in the runs without profiling. Compare cold root construction from the [same 30 mainnet distributions](ISOLATION.md#reproduction). Run both builds sequentially. Host conditions may drift between builds.
+
+```sh
+compact="$PWD/.work/compact-build"
+candidate="$lab/results/compact"
+bash devnet/build.sh "$compact" compact
+taskset -c 0-11 python3 readiness/scheduled.py "$compact/scheduled" "$compact/honest" \
+  "$(command -v cardano-cli)" results/readiness "$lab/work2" "$candidate" --reuse "$lab/work"
+for f in "$out"/*.cbor.gz
+do
+  cmp "$f" "$candidate/$(basename "$f")"
+done
+python3 readiness/scheduled_report.py "$candidate" --inputs "$out" --write
+cp results/readiness/0-on.csv "$lab/results/"
+for b in "$build" "$compact"
+do
+  target="$out"
+  if [ "$b" = "$compact" ]
+  then
+    target="$candidate"
+  fi
+  (cd "$b" && cabal build exe:commitment-pair)
+  bench=$(cd "$b" && cabal list-bin exe:commitment-pair)
+  taskset -c 0-11 python3 readiness/pool_cost.py "$bench" "$data/measure/0-on.pools" \
+    results/readiness/0-on.csv "$target/pools.csv"
+done
+python3 readiness/scheduled_memory.py "$out" "$candidate" --write
+```

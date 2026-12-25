@@ -38,7 +38,11 @@ case ${2:-original} in
     checkout consensus jtranq/ouroboros-consensus 7a0b2e4e9ed71fe8735bd93f93911220ebabf558
     checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688
     ;;
-  *) echo "Expected original, root-only, precompute, trace or schedule" >&2; exit 1 ;;
+  compact)
+    checkout consensus jtranq/ouroboros-consensus 7a0b2e4e9ed71fe8735bd93f93911220ebabf558
+    checkout pair jtranq/cardano-ledger ae4749768069cc88c9f10798fd8e04d6c91cdc58
+    ;;
+  *) echo "Expected original, root-only, precompute, trace, schedule or compact" >&2; exit 1 ;;
 esac
 
 # The standalone v1 library predates the protocol package pinned by this node.
@@ -76,7 +80,7 @@ build_node() {
 
 build_node honest
 
-if [[ ${2:-original} == schedule ]]; then
+if [[ ${2:-original} == schedule || ${2:-original} == compact ]]; then
   cabal build -j"${JOBS:-4}" exe:db-synthesizer "${opts[@]}"
   cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" scheduled
   exit 0
