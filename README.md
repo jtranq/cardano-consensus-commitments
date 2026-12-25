@@ -52,6 +52,8 @@ The [longer three-host trial](WAN-LONG.md) measured median synchronization chang
 
 The [validation follow-up](VALIDATION.md) found that the UK relay's p99 gap persisted on apparent chain extensions away from the reward deadline. In four local six-node trials the independent checker reproduced all 1,753 commitments. The cause of the distributed delay remains unresolved.
 
+In [36 Linux replays with fixed arrivals](FORK-REPLAY.md) all 4,680 branch switches selected the expected tip. With fewer timing markers the validation thread allocated 3.27% more. Two of six pairs still exceeded the 1 ms p99 limit from the first ledger push.
+
 ## First prototype
 
 The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.

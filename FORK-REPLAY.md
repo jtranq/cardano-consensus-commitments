@@ -2,6 +2,51 @@
 
 The [live fork trial](VALIDATION.md) saw a 21.303 ms validation p99 increase on one relay. In that experiment the enabled and control nodes saw different arrivals. In the local follow-up one machine's wall clock also moved relative to the runtime clock. Can we reproduce a validation penalty with the arrival order fixed and measure where the time goes?
 
+## Results
+
+**Replaying identical arrivals did not reproduce the UK relay’s 21.303 ms increase. The 1 ms limit remains unproven.** Without the extra commitment and ledger timing markers, two of six pairs exceeded 1 ms from the first ledger push. One of six exceeded it from the last push, the interval used in the live trial. Identical controls also differed by more than 1 ms. This test leaves the cause of the distributed delay open.
+
+All 36 processes selected the expected tip after every arrival, including 4,680 switches across 41,616 arrivals. The independent Python implementation reproduced the commitments on 1,026 main blocks and all 130 competing blocks using the recovered pool weights. Repetitions reuse the same signed inputs. The four short private epochs use simple payments and omit mainnet script execution and network traffic.
+
+The table reports medians of six p99 differences in milliseconds. Parentheses give the smallest and largest differences. A positive value means the enabled run or the second control took longer than the first control in the same round. The [original plan](https://github.com/jtranq/cardano-consensus-commitments/commit/59f1c50bf59d93feadd8318c4cc1aeddd7b3e38a) and the [second build](https://github.com/jtranq/cardano-consensus-commitments/commit/eb9b7b2dfdfcb11732c1133660ece5638e5b5fb2) were specified before Linux timing.
+
+| Interval | Enabled minus control | Identical controls |
+| --- | ---: | ---: |
+| First push, all markers | +0.336 (−1.985 to +1.299) | +1.703 (−1.000 to +2.471) |
+| Last push, all markers | +0.704 (−1.985 to +2.260) | +1.514 (−0.209 to +2.487) |
+| First push, fewer markers | −0.428 (−1.908 to +1.723) | −0.966 (−1.584 to −0.348) |
+| Last push, fewer markers | −0.0001 (−1.908 to +2.362) | −0.288 (−1.584 to +1.647) |
+| Ordinary extensions, fewer markers | −0.590 (−2.804 to +0.409) | −1.513 (−3.167 to +0.828) |
+| Branch switches, fewer markers | −4.215 (−6.521 to +0.163) | −3.095 (−5.636 to +3.747) |
+
+Each process made 1,026 candidate decisions. The p99 for the 130 switches alone is the second slowest observation. The repeated controls show why a negative difference here gives little evidence of a speedup. With fewer markers the p99 for the selection change itself rose at most 0.013 ms. The median elapsed time difference for the entire process including startup and shutdown was +29 ms. Each process ran for about 1.8 seconds and read local files. This does not measure synchronization overhead.
+
+### What happened during slow validations
+
+The 11 slowest candidates per process give 396 observations across both builds. All 108 forced reward completions fell in this group. Garbage collection overlapped at least 1 ms of 269 observations and more than half the duration of 53. These counts overlap. They do not identify which allocations triggered a collection. Of the 396 observations, 111 involved a branch switch.
+
+Across the six enabled processes with all markers the p99 of the measured commitment work ranged from 0.084 to 0.137 ms. None of their 66 slow candidates spent 1 ms inside the commitment markers. This measurement excludes indirect effects such as collection pauses later in the block.
+
+### Allocation and peak memory
+
+The [paired results](results/readiness/fork-replay/summary.json) distinguish the cumulative bytes allocated during a run from peak resident memory. The memory target applies to peak usage. With fewer markers the median enabled process allocated 4.12 GB over its lifetime and peaked at 245 MB resident.
+
+| Median paired change | All markers | Fewer markers | Identical controls with fewer markers |
+| --- | ---: | ---: | ---: |
+| Allocation on the validation thread between first push and valid candidate | +4.15% | +3.27% | −0.0004% |
+| Whole process heap allocation | +2.28% | +1.81% | −0.013% |
+| Peak resident memory | −1.55% | −1.34% | −0.92% |
+
+No enabled pair exceeded the 2% peak memory limit. The largest increase was 0.40%. Identical controls differed by up to +7.40%, so a live node memory claim would be premature. With fewer markers the validation thread allocated 72.19 MB more at the median. The change ranged from +3.2706% to +3.2730%. This was the most repeatable cost.
+
+After timing we compared the 130 empty siblings to look for the source of that allocation. All six marked runs agreed on the 638 slots where the node prepared part of the next stake root. We used those slots to group the runs with fewer markers. For each slot we took the median of six paired differences and then the median across slots in the group.
+
+The 72 siblings with preparation allocated an extra 64,736 bytes each at the median. The other 58 allocated an extra 5,124 bytes. Both groups had zero median difference between identical controls. The first block separately allocated an extra 10.81 MB while building the initial root. The [preparation loop](https://github.com/jtranq/ouroboros-consensus/blob/ffb274155a356fc5444ecaaccbe5dd15733a2637/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs#L93-L112) processes up to 16 pools per block. Reducing its temporary allocations is worth testing on the same schedules. The groups cover different slots and cannot establish that preparation caused the live delay.
+
+### Host and cost
+
+Both builds ran on one rented AMD Ryzen 9 7900 host running x86-64 Linux 6.8.0-149 with GHC 9.6.7. CPUs 6 and 7 were on different physical cores. The cgroup disabled swap. We saw no change in host swap counters or cgroup throttling counters during any run. Other workloads could still share the host. The first build attempt required rebuilding the static native libraries with `-fPIC`. Both rehearsals were excluded. All planned measurements completed. The provider charged $0.134 in total including $0.125 for compute, $0.008 for disk and $0.001 for transfer. The host was destroyed after export.
+
 ## Design before timing
 
 Use the [compact implementation](LONG-SYNC.md) with the [fixed workload](SCHEDULE.md). Generate a private enabled chain and a disabled chain once. Use the same 8,919 signed payments, 2,875 initial pool weights, 1,026 main blocks at 42-slot intervals and four private epochs in both. Each epoch lasts 14,000 slots. The active slot coefficient is one and the security parameter is 700. Check that both modes have identical transaction bodies, slots and parent relationships. The two networks have different genesis hashes and signed headers. Within a mode require byte-identical blocks across repetitions.

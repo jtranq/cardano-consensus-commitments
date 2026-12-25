@@ -145,8 +145,7 @@ def describe(data):
     return result
 
 
-def summarize(trace, marked=True):
-    data = list(candidates(trace, trace["mode"] == "on", plan(), marked=marked))
+def summarize(trace, data, marked):
     all_rows = describe(data)
     slow = [r for r in data if r["wholeNs"] >= all_rows["wholeNs"]["p99"]]
     rewards = [r for r in data if r["forced"]]
@@ -259,6 +258,7 @@ def paired(runs):
 def series(folder, inputs, marked, environment, stop):
     runs = {}
     builds = set()
+    samples = {}
     counters = ("swapIn", "swapOut", "throttled", "throttledUs")
     for name, mode in design():
         trace = load(folder / f"{name}.json.gz")
@@ -293,23 +293,79 @@ def series(folder, inputs, marked, environment, stop):
         delta = {k: after[k] - before[k] for k in counters}
         if min(delta.values()) < 0:
             raise ValueError("decreasing host counters")
-        runs[name] = dict(activity=delta, **summarize(trace, marked))
+        data = list(candidates(trace, mode == "on", plan(), marked=marked))
+        runs[name] = dict(activity=delta, **summarize(trace, data, marked))
+        if marked and mode == "on":
+            samples[name] = {
+                slot: phase
+                for _, _, slot, phase in trace["phases"]
+                if phase.startswith("prepare.")
+            }
+        elif not marked:
+            samples[name] = {
+                r["slot"]: r["threadBytes"]
+                for r in data
+                if r["kind"] == "sibling" or r["slot"] == 0
+            }
         if runs[name]["forcedSlots"] != [5628, 19614, 33642]:
             raise ValueError("changed reward completion schedule")
     if len(builds) != 1:
         raise ValueError("changed execution conditions")
     pairs, ranges = paired(runs)
-    return dict(binary=builds.pop(), runs=runs, paired=pairs, ranges=ranges), stop
+    return (
+        dict(binary=builds.pop(), runs=runs, paired=pairs, ranges=ranges),
+        stop,
+        samples,
+    )
+
+
+def allocation_groups(preparation, samples):
+    # Only the marked binary reports preparation. Require agreement across
+    # repetitions before using slot numbers to group the reduced traces.
+    steps = preparation["0-on"]
+    if any(other != steps for other in preparation.values()):
+        raise ValueError("different stake preparation schedules")
+    slots = samples["0-off"].keys()
+    if any(other.keys() != slots for other in samples.values()):
+        raise ValueError("different allocation samples")
+
+    def group(points):
+        result = dict(count=len(points))
+        for label in ("on", "repeat"):
+            differences = [
+                median(
+                    samples[f"{i}-{label}"][s] - samples[f"{i}-off"][s]
+                    for i in range(6)
+                )
+                for s in points
+            ]
+            if differences:
+                result[label] = bounds(differences)
+        return result
+
+    siblings = slots - {0}
+    return dict(
+        steps=dict(Counter(steps.values())),
+        cold=group([0]),
+        siblingWithPreparation=group(siblings & steps.keys()),
+        siblingWithoutPreparation=group(siblings - steps.keys()),
+    )
 
 
 def report(folder):
     inputs = audit(folder)
     environment = {}
-    marked, stop = series(folder / "marked", inputs, True, environment, 0)
-    reduced, _ = series(folder / "reduced", inputs, False, environment, stop)
+    marked, stop, preparation = series(folder / "marked", inputs, True, environment, 0)
+    reduced, _, samples = series(folder / "reduced", inputs, False, environment, stop)
     if marked["binary"] == reduced["binary"]:
         raise ValueError("unexpected identical builds")
-    return dict(inputs=inputs, environment=environment, marked=marked, reduced=reduced)
+    return dict(
+        inputs=inputs,
+        environment=environment,
+        marked=marked,
+        reduced=reduced,
+        exploratoryThreadBytes=allocation_groups(preparation, samples),
+    )
 
 
 if __name__ == "__main__":

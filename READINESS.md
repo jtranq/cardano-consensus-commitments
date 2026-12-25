@@ -18,6 +18,8 @@ The [longer three-host trial](WAN-LONG.md) measured median synchronization chang
 
 The [validation follow-up](VALIDATION.md) found that the UK relay's p99 gap persisted on apparent chain extensions away from the reward deadline. In four local six-node trials the independent checker reproduced all 1,753 commitments. The cause of the distributed delay remains unresolved.
 
+In [36 Linux replays with fixed arrivals](FORK-REPLAY.md) all 4,680 branch switches selected the expected tip. With fewer timing markers the validation thread allocated 3.27% more. Two of six pairs still exceeded the 1 ms p99 limit from the first ledger push.
+
 ## Mainnet results
 
 The [optimized Linux replay](PILOT.md) repeated this workload twice in opposite orders. Both pairs met the three offline targets on that host. Elapsed time increased by 0.20% and 0.45%. Validation p99 increased by 0.159 ms and 0.157 ms. Peak RSS changed by +0.76% and −4.25%. There was no swap activity. The earlier Mac run below used a different root implementation and remains part of the evidence.

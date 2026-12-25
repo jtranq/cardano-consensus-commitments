@@ -49,9 +49,9 @@ In the full interval from the final push to a valid candidate, 101 of 108 slow e
 
 Using only the runtime clock we can also examine the narrower span from the beginning of ledger application through the last validation marker. In that span 38 of 108 slow enabled intervals and 33 of 108 slow control intervals overlapped at least 1 ms of collection. The enabled span includes commitment work. This comparison cannot establish what caused the pauses on the distributed network.
 
-### Next experiment
+### Replaying identical arrivals
 
-Repeat the same sequence of blocks and competing branches on an isolated Linux host with swap disabled. Measure allocations and collection pauses alongside ledger application, reward completion and chain selection using a single monotonic clock. Include repeated controls. Use the original uninstrumented comparison for acceptance. The [readiness criteria](READINESS.md) remain unchanged.
+The [Linux replay](FORK-REPLAY.md) held the arrival order fixed across 36 processes. The UK relay’s 21.303 ms gap did not recur. Identical controls sometimes differed by more than 1 ms. Stake preparation showed a repeatable allocation cost on empty blocks. Its effect on live validation remains uncertain. The [readiness criteria](READINESS.md) remain unchanged.
 
 ## Diagnostic design
 

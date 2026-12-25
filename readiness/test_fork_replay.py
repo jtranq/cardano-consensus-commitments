@@ -6,7 +6,7 @@ import unittest
 
 import cbor2
 
-from fork_compare import candidates
+from fork_compare import allocation_groups, candidates
 from fork_runner import design, check_environment
 from fork_schedule import COUNT, STEP, header, plan
 from long_sync_report import payment_block
@@ -41,6 +41,25 @@ class Replay(unittest.TestCase):
         self.assertEqual(len(set(rounds)), 6)
         for position in zip(*rounds, strict=True):
             self.assertEqual(Counter(position), dict(on=2, off=2, repeat=2))
+
+    def test_paired_sibling_allocations(self):
+        preparation = {f"{i}-on": {41: "prepare.partial"} for i in range(6)}
+        samples = {}
+        for i in range(6):
+            samples[f"{i}-off"] = {0: 100, 41: 50, 83: 30}
+            samples[f"{i}-on"] = {0: 200, 41: 80 + i, 83: 31}
+            samples[f"{i}-repeat"] = samples[f"{i}-off"].copy()
+        result = allocation_groups(preparation, samples)
+        self.assertEqual(result["cold"]["on"]["median"], 100)
+        self.assertEqual(result["siblingWithPreparation"]["on"]["median"], 32.5)
+        self.assertEqual(result["siblingWithoutPreparation"]["on"]["median"], 1)
+        self.assertEqual(result["siblingWithPreparation"]["repeat"]["median"], 0)
+        del samples["3-repeat"][41]
+        with self.assertRaisesRegex(ValueError, "allocation samples"):
+            allocation_groups(preparation, samples)
+        preparation["5-on"].clear()
+        with self.assertRaisesRegex(ValueError, "preparation schedules"):
+            allocation_groups(preparation, samples)
 
     def test_swap_and_affinity(self):
         base = dict(
