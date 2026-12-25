@@ -8,6 +8,8 @@ Keep the [proposed limits](READINESS.md) unchanged. Additional synchronization t
 
 Use three separate Linux hosts with swap disabled. Use one compact node binary for both private network identifiers. Match CLI and node hashes across hosts. Assign two distinct physical cores to each node. Reserve separate cores for the proxy threads and driver. Check CPU affinity and record swap and throttling counters. Host activity outside our allocation remains uncontrolled. Route traffic over private SSH tunnels with a 100 Mbit/s limit per proxied connection and direction. Record clock probes and round trips. Use local clocks for all acceptance measurements.
 
+In setup the Japanese host read pages from swap outside the allocation. Report host-wide swap page deltas for each live run and for the entire cold series on each machine. Flag affected intervals and keep them in the results. Reject any swap use in a benchmark cgroup, any nonzero cgroup swap allowance and any increase in CPU throttling. The single-host analysis continues to require zero host activity as well.
+
 ### Cold synchronization
 
 At A prepare two signed chains with the [Linux trial workload](SYNC-LINUX.md#reproduction). Use 8,194 blocks spanning 25 private epochs. Require the same slots, 71,511 signed payments and body hashes in both modes. Keep the two source nodes up. Run one fresh peer at a time at B or C. Use all six permutations of disabled, repeated disabled and enabled on each link. Alternate which site goes first each round. Keep all 36 observations. Require the expected tip and active stake root at every peer.

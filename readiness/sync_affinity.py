@@ -53,7 +53,7 @@ def observation():
     return dict(driver=sorted(os.sched_getaffinity(0)), **counters())
 
 
-def check_host(plan, runs):
+def check_host(plan, runs, *, report_host_swap=False):
     records = []
     for run in runs:
         if run["link"]["cpus"] != plan["roles"]["proxy"]:
@@ -61,23 +61,32 @@ def check_host(plan, runs):
         before, after = run["before"], run["after"]
         records.extend([before, after])
         for k, field in (("pswpin", "swapIn"), ("pswpout", "swapOut")):
-            if before[k] != after[k] or run[field]:
-                raise ValueError("host swap activity")
-    return check_observations(plan, records)
+            # The proxy interval lies inside the two outer observations.
+            if not 0 <= run[field] <= after[k] - before[k]:
+                raise ValueError("inconsistent host swap counters")
+    return check_observations(plan, records, report_host_swap=report_host_swap)
 
 
-def check_observations(plan, records):
+def check_observations(plan, records, *, report_host_swap=False):
     validate_plan(plan)
     for snap in records:
         if snap["driver"] != plan["roles"]["driver"]:
             raise ValueError("unexpected driver affinity")
         if snap["swapBytes"] or snap["swapLimit"] != "0":
             raise ValueError("swap is enabled")
-    for key in ("pswpin", "pswpout", "nrThrottled", "throttledUs"):
+    for key in ("nrThrottled", "throttledUs"):
         if len({r[key] for r in records}) != 1:
             raise ValueError(f"counter changed during the trial: {key}")
+    # /proc/vmstat covers the whole machine, including other cgroups.
+    changes = {}
+    for key in ("pswpin", "pswpout"):
+        values = [r[key] for r in records]
+        if sorted(values) != values or (not report_host_swap and len(set(values)) != 1):
+            raise ValueError(f"host counter changed during the trial: {key}")
+        changes[key] = values[-1] - values[0]
     return dict(
         observations=len(records),
+        **({"hostSwapPages": changes} if report_host_swap else {}),
         physicalCores=len({tuple(v) for v in plan["topology"].values()}),
         roles=plan["roles"],
         throttledUs=0,

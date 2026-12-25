@@ -70,6 +70,22 @@ class Affinity(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "counter"):
             check_host(self.plan, [self.run_data, later])
 
+    def test_host_activity_is_separate_from_swap_in_the_allocation(self):
+        run = deepcopy(self.run_data)
+        run["after"]["pswpin"] += 4
+        run["swapIn"] = 3
+        result = check_host(self.plan, [run], report_host_swap=True)
+        self.assertEqual(result["hostSwapPages"], dict(pswpin=4, pswpout=0))
+        with self.assertRaises(ValueError):
+            check_host(self.plan, [run])
+        run["swapIn"] = 5
+        with self.assertRaises(ValueError):
+            check_host(self.plan, [run], report_host_swap=True)
+        run["swapIn"] = 0
+        run["after"]["swapBytes"] = 4096
+        with self.assertRaises(ValueError):
+            check_host(self.plan, [run], report_host_swap=True)
+
     def test_gc_time(self):
         self.assertEqual(
             gc_elapsed("  GC      time    2.714s  (  1.412s elapsed)\n"), 1.412

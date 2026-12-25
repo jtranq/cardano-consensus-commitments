@@ -47,14 +47,14 @@ def cold(folder):
     check_cold_order(runs)
     data.update(measurements(folder, data["chains"], paths=PATHS))
     data["source"] = check_observations(
-        source["plan"], [source["before"], source["after"]]
+        source["plan"], [source["before"], source["after"]], report_host_swap=True
     )
     for role in PATHS:
         receiver = read(folder / f"{role}.json")
         check_build(source["host"], receiver)
         subset = [r for r in runs if r["role"] == role]
         info = data["links"][role]
-        info["host"] = check_host(receiver["plan"], subset)
+        info["host"] = check_host(receiver["plan"], subset, report_host_swap=True)
         probes = [r["probe"]["minRttUs"] for r in subset]
         if min(probes) <= 0:
             raise ValueError("invalid route probe")
@@ -103,7 +103,7 @@ def live(folder, source, receivers):
             if r["placement"] != (source if site == "a" else receivers[site])["plan"]:
                 raise ValueError("changed processor assignment")
             trial["sites"][site]["host"] = check_observations(
-                r["placement"], [r["beforeHost"], r["afterHost"]]
+                r["placement"], [r["beforeHost"], r["afterHost"]], report_host_swap=True
             )
     return summary
 
