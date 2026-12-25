@@ -2136,3 +2136,9 @@ base=results/readiness
 (cd "$base/encoding-linux" && shasum -a 256 -c SHA256SUMS)
 python3 readiness/encoding.py "$base" "$base/encoding-linux"
 ```
+
+### Recovery after the Japan route stalled
+
+The first 15 peers completed in the planned order. At position 15 the second disabled Japan peer in round three timed out three times. Another attempt exited before producing a measurement. A fresh tunnel between the same hosts did not restore throughput. An independent 1 MiB transfer through the original route delivered only 98,304 bytes in eight seconds at 23:20 UTC. The peer normally requires about 80 MB in 240 seconds.
+
+We are amending the order before collecting further timings. Finish the remaining UK peers in their original order with the Japan receiver idle. Then recheck the Japan tunnel. Resume at position 15 if a 1 MiB probe finishes within three seconds. Keep the same hosts, signed blocks, settings, timeout, controls and order within each route. Never overlap measured runs. Record all failed attempts. If the Japan route remains unusable, present its completed rounds separately as an incomplete series. A recovery after checking throughput would condition subsequent timings on route availability. This pilot cannot establish reliability on an arbitrary route.
