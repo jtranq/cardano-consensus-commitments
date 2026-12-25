@@ -105,3 +105,18 @@ class Schedule(unittest.TestCase):
         self.assertEqual(stats["sampledPeakBytes"], 105)
         with self.assertRaisesRegex(ValueError, "partial"):
             heap_samples(profile(20, 10) + "BEGIN_SAMPLE 2")
+
+    def test_pair_validation_by_slot_and_check_bounds(self):
+        from scheduled_validation import validated
+
+        samples = [dict(slot=0, adoptionNs=10), dict(slot=42, adoptionNs=8)]
+        text = "validated,0,7\nvalidated,42,6"
+        self.assertEqual([r["validationNs"] for r in validated(text, samples)], [7, 6])
+        for invalid in (
+            text + "\nvalidated,84,1",
+            text.splitlines()[0],
+            text.replace("42", "0"),
+            text.replace("42,6", "42,9"),
+        ):
+            with self.assertRaises(ValueError):
+                list(validated(invalid, samples))

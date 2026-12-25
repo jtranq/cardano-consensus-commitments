@@ -34,15 +34,17 @@ case ${2:-original} in
     checkout consensus jtranq/ouroboros-consensus 190331c15fd401472fcbb68a40034fde99bc68dd
     checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688
     ;;
-  schedule)
-    checkout consensus jtranq/ouroboros-consensus 7a0b2e4e9ed71fe8735bd93f93911220ebabf558
-    checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688
+  schedule|compact|validate-original|validate-compact)
+    case $2 in
+      validate-*) checkout consensus jtranq/ouroboros-consensus 13d4c632864fe207f94de1d3dc4bac398cf03837 ;;
+      *) checkout consensus jtranq/ouroboros-consensus 7a0b2e4e9ed71fe8735bd93f93911220ebabf558 ;;
+    esac
+    case $2 in
+      *compact) checkout pair jtranq/cardano-ledger ae4749768069cc88c9f10798fd8e04d6c91cdc58 ;;
+      *) checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688 ;;
+    esac
     ;;
-  compact)
-    checkout consensus jtranq/ouroboros-consensus 7a0b2e4e9ed71fe8735bd93f93911220ebabf558
-    checkout pair jtranq/cardano-ledger ae4749768069cc88c9f10798fd8e04d6c91cdc58
-    ;;
-  *) echo "Expected original, root-only, precompute, trace, schedule or compact" >&2; exit 1 ;;
+  *) echo "Unknown private build mode" >&2; exit 1 ;;
 esac
 
 # The standalone v1 library predates the protocol package pinned by this node.
@@ -78,9 +80,11 @@ build_node() {
   "./$1" --version
 }
 
-build_node honest
+if [[ ${2:-original} != validate-* ]]; then
+  build_node honest
+fi
 
-if [[ ${2:-original} == schedule || ${2:-original} == compact ]]; then
+if [[ ${2:-original} == schedule || ${2:-original} == compact || ${2:-original} == validate-* ]]; then
   cabal build -j"${JOBS:-4}" exe:db-synthesizer "${opts[@]}"
   cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" scheduled
   exit 0

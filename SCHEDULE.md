@@ -68,3 +68,16 @@ do
 done
 python3 readiness/scheduled_memory.py "$out" "$candidate" --write
 ```
+
+## Interleaved validation measurements
+
+In a separate timing run the [ChainDB tracer](https://github.com/jtranq/ouroboros-consensus/commit/13d4c632864fe207f94de1d3dc4bac398cf03837) records the time between starting a ledger push and accepting the candidate with the same slot and hash. It rejects overlapping or mismatched events. Require one interval within the adoption window of every scheduled block. Use the same ten-round balanced order with five labels. Run the original baseline twice, original combined, compact baseline and compact combined. Compare each combined run with the baseline from its own executable. The two original baseline runs estimate variability. Comparing baselines across executables also checks for unrelated differences between builds.
+
+```sh
+old="$PWD/.work/validate-original"
+new="$PWD/.work/validate-compact"
+bash devnet/build.sh "$old" validate-original
+bash devnet/build.sh "$new" validate-compact
+taskset -c 0-11 python3 readiness/scheduled_validation.py "$out" "$lab/results/validation" \
+  --run "$old/scheduled" "$new/scheduled" "$lab/work"
+```
