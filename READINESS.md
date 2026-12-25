@@ -16,6 +16,8 @@ In the [Linux repeat with CPU affinity](SYNC-LINUX.md) the primary median stayed
 
 The [longer three-host trial](WAN-LONG.md) measured median synchronization changes of −0.03% in the UK and +5.76% in Japan. The independent verifier reproduced all 4,414 live commitments. Forging stayed within the limit in the completed planned pair. Validation and observer memory exceeded their limits. The second control ended on competing tips.
 
+The [validation follow-up](VALIDATION.md) found that the UK relay's p99 gap persisted on apparent chain extensions away from the reward deadline. In four local six-node trials the independent checker reproduced all 1,753 commitments. The cause of the distributed delay remains unresolved.
+
 ## Mainnet results
 
 The [optimized Linux replay](PILOT.md) repeated this workload twice in opposite orders. Both pairs met the three offline targets on that host. Elapsed time increased by 0.20% and 0.45%. Validation p99 increased by 0.159 ms and 0.157 ms. Peak RSS changed by +0.76% and −4.25%. There was no swap activity. The earlier Mac run below used a different root implementation and remains part of the evidence.

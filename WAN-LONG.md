@@ -65,7 +65,7 @@ The table gives enabled minus control p99 in milliseconds by site. The proposed 
 | Supplementary | UK | −0.238 | −3.030 | +1.878 |
 | Supplementary | Japan | +0.030 | +1.591 | −2.258 |
 
-The UK relay's validation p99 rose from 46.163 to 67.466 ms in pair 0. Its median rose from 1.396 to 1.435 ms. The much smaller p99 difference in the supplementary comparison limits what we can attribute to the new field. Leadership, block packing and forks varied across runs. The four converged runs had 48,251 paired validation intervals. Another 4,183 of 52,434 possible intervals lacked a matching event and were excluded. Batching may affect this sample.
+The UK relay's validation p99 rose from 46.163 to 67.466 ms in pair 0. Its median rose from 1.396 to 1.435 ms. The much smaller p99 difference in the supplementary comparison limits what we can attribute to the new field. Leadership, block packing and forks varied across runs. The four converged runs had 48,251 paired validation intervals. Another 4,183 of 52,434 possible intervals lacked a matching event and were excluded. Batching may affect this sample. The [validation follow-up](VALIDATION.md) examines branch switches and the timing of reward calculations.
 
 All 12,240 forge intervals in the converged runs were present. Of the six initial local forges with commitments enabled, five took over 1 ms. The slowest took 6.90 ms. The first local forge in each subsequent private epoch took under 1 ms on all three enabled producers in both runs. The primary p99 includes initial forges and losing forks.
 

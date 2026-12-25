@@ -4,7 +4,7 @@ from collections import defaultdict
 import struct
 
 
-def events(data):
+def events(data, *, wall_clock=None):
     """Decode lengths from the event type table, including variable-length records."""
     cursor = 0
 
@@ -39,6 +39,9 @@ def events(data):
         body = take(number(2) if length == 65535 else length)
         if kind == 18:
             capability = struct.unpack(">IQH", body)[2]
+        elif kind == 43 and wall_clock is not None:
+            _, seconds, nanos = struct.unpack(">IQI", body)
+            wall_clock.append(seconds * 10**9 + nanos - when)
         elif kind == 19 and body.startswith(b"cc "):
             _, action, phase, slot = body.decode("ascii").split()
             yield when, phase, int(slot), action
