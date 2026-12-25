@@ -15,3 +15,9 @@ Measure each candidate from its first ledger push to `ValidCandidate`. Separatel
 Use GHC event time for ledger application, forced reward completion, commitment computation, selection and collection pauses. Count only the union of overlapping collection intervals. Record the chain selection thread's allocation counter and whole-process heap allocation and peak resident memory. Check the same thread before subtracting counters. The trace itself has a cost. Correlation with a collection cannot identify which allocation caused it.
 
 This experiment isolates validation in ChainDB. It excludes network transport, live forging and synchronization. It cannot certify the [mainnet acceptance criteria](READINESS.md).
+
+## Checking the cost of the markers
+
+The local rehearsal reproduced the selected tip after each arrival. It also recorded the three forced reward completions. Before the Linux comparisons we added a sensitivity check. Repeat all six rounds with the same source, binary options and inputs except for disabling the ledger application and commitment phase markers in the consensus package. Keep the ChainDB, allocation, collection and reward measurements. Run the original design first and report the two builds separately. Commitment markers run more often with the feature enabled and can change allocation and collection timing themselves.
+
+The [ledger marker](https://github.com/jtranq/cardano-ledger/commit/1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d) is off by default. The [block exporter and replay driver](https://github.com/jtranq/ouroboros-consensus/commit/ffb274155a356fc5444ecaaccbe5dd15733a2637) are confined to the database synthesizer. The inputs contain signed blocks and public genesis configuration. Replaying them requires no signing keys.
