@@ -1996,3 +1996,11 @@ python3 readiness/fork_schedule.py "$private/export" \
 ```
 
 [Back to the experiment index](#experiment-index)
+
+## Allocation comparison design
+
+The previous replay associated roughly 60 KB of extra allocation with preparing the next stake root on empty siblings. Test a fixed-width encoder against the compact implementation. Both must accept the same signed blocks and reproduce all 30 mainnet stake roots. The shared integer encoder also affects the combined root. No header bytes, rules or batch sizes change.
+
+First alternate the build order for ten pairs of processes computing roots from the archived distributions. Compare the median time and allocation per epoch within each process. Then use the balanced five-position order from the fixed schedule for ten rounds with five processes each. Include each build with the rule disabled and enabled plus an identical repeat of the original disabled binary. Use the same [signed arrivals](readiness/fork-replay) and reduced tracing for all processes. Require every branch decision and reward completion to match.
+
+The primary comparison is the change in validation thread bytes between enabled and disabled runs of each build. Compare cumulative process allocation separately. Record peak resident memory and the change in p99 validation from both the first and the last ledger push. Report all ten paired differences, including identical controls. Host swap counters cover each replay. This is an exploratory local comparison. It cannot certify live latency, memory or synchronization.
