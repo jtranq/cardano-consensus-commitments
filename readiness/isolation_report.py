@@ -122,7 +122,7 @@ def profile(raw, samples, resource):
     )
 
 
-def report(folder):
+def network(folder, *, trace):
     trials = {}
     chains = json.loads((folder / "chains.json").read_text())
     for chain in chains:
@@ -139,8 +139,13 @@ def report(folder):
         if bool(chain["commitmentSequenceSha256"]) != (mode != "off"):
             raise ValueError("wrong commitment mode")
         trial = describe(samples, resources)
-        raw = json.loads(gzip.decompress((folder / f"{label}-phases.json.gz").read_bytes()))
-        trial["diagnostics"] = {r["role"]: profile(raw[r["role"]], samples, r) for r in resources}
+        if trace:
+            raw = json.loads(gzip.decompress((folder / f"{label}-phases.json.gz").read_bytes()))
+            trial["diagnostics"] = {
+                r["role"]: profile(raw[r["role"]], samples, r) for r in resources
+            }
+        elif any("stakeHits" in r for r in resources):
+            raise ValueError("unexpected phase data in plain run")
         first = {}
         for row in samples:
             first.setdefault(row["epoch"], int(row["forgeUs"]))
@@ -161,7 +166,11 @@ def report(folder):
         }
         for i in range(len(trials) // 4)
     ]
-    return dict(cold=pool_costs(folder), trials=trials, comparisons=comparisons)
+    return dict(trials=trials, comparisons=comparisons)
+
+
+def report(folder):
+    return dict(cold=pool_costs(folder), **network(folder, trace=True))
 
 
 if __name__ == "__main__":

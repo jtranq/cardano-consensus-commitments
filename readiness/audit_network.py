@@ -36,6 +36,7 @@ def chain(root, samples, magic, length):
     header_hashes = {}
     tips = {}
     root_digest = sha256()
+    tx_digest = sha256()
     for role in ROLES:
         stored = sorted(blocks(root / role / "db"), key=lambda b: b[1][0])
         if len(stored) < len(samples):
@@ -54,6 +55,8 @@ def chain(root, samples, magic, length):
                 raise ValueError("invalid commitment in retained block")
             parent = bytes.fromhex(key)
             digest.update(parent)
+            if role == "producer":
+                tx_digest.update(b"".join(ids))
             if role == "producer" and expected:
                 root_digest.update(u64(slot) + expected[0])
         header_hashes[role] = digest.hexdigest()
@@ -69,6 +72,7 @@ def chain(root, samples, magic, length):
         measuredBlocks=len(samples),
         tip=tips["edge"],
         headerSequenceSha256=header_hashes["edge"],
+        txSequenceSha256=tx_digest.hexdigest(),
         commitmentSequenceSha256=root_digest.hexdigest() if magic != CONTROL else None,
         stakeRoots={e: v.hex() for e, v in stakes.items()},
         activeStake={e: s["total"]["stakeSet"] for e, s in snapshots.items()},

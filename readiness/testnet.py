@@ -229,7 +229,9 @@ def trial(binary, cli, seed, byron, root, weights, batches, magic, index, trace=
     )
 
 
-def run(binary, cli, fixture, output, work, count, rounds, isolate=False, trace=False):
+def run(
+    binary, cli, fixture, output, work, count, rounds, isolate=False, trace=False, observe=None
+):
     work.mkdir(mode=0o700)
     output.mkdir(parents=True, exist_ok=False)
     seed = work / "seed"
@@ -250,6 +252,8 @@ def run(binary, cli, fixture, output, work, count, rounds, isolate=False, trace=
     for i in range(rounds):
         for magic in order if i % 2 == 0 else reversed(order):
             root = work / f"{i}-{magic}"
+            if observe:
+                observe(i, MODES[magic], "before")
             result = trial(
                 binary,
                 cli,
@@ -263,6 +267,8 @@ def run(binary, cli, fixture, output, work, count, rounds, isolate=False, trace=
                 trace,
             )
             mode = result["samples"][0]["mode"]
+            if observe:
+                observe(i, mode, "after")
             for label in ("samples", "resources"):
                 data = result[label]
                 with (output / f"{i}-{mode}-{label}.csv").open("w") as f:

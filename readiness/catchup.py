@@ -14,21 +14,31 @@ from measure import blocks, distribution, micros
 from scenarios import find_event
 
 
-def sync(binary, cli, root, latency):
+def sync(binary, cli, root, latency, count=None):
     magic = read(root / "shelley-genesis.json")["networkMagic"]
     if magic not in (CONTROL, MAGIC):
         raise ValueError("expected a private trial")
     db = root / "edge/db"
-    key, body, *_ = max(blocks(db), key=lambda b: b[1][0])
+    stored = sorted(blocks(db), key=lambda b: b[1][0])
+    if count is not None:
+        if not 0 < count <= len(stored) or any(b[3] for b in stored[count:]):
+            raise ValueError("invalid prefix or omitted payments")
+        stored = stored[:count]
+    key, body, *_ = stored[-1]
     src, dst = ports(2)
     usage = {}
     with tempfile.TemporaryDirectory(dir=root) as folder:
         copy = Path(folder) / "db"
         # Restore a source from block files alone. Its replay from genesis
         # also tests cold reconstruction of the cache after restart.
-        for name in ("immutable", "volatile"):
-            shutil.copytree(db / name, copy / name)
-        shutil.copyfile(db / "protocolMagicId", copy / "protocolMagicId")
+        if count is None:
+            for name in ("immutable", "volatile"):
+                shutil.copytree(db / name, copy / name)
+            shutil.copyfile(db / "protocolMagicId", copy / "protocolMagicId")
+        else:
+            from wan_sync import prefix
+
+            prefix(db, copy, [b[0] for b in stored])
         with (
             node(binary, None, root, Path(folder).name, src, [], heap_mib=512) as source,
             link(src, *latency) as (port, stats),
@@ -63,14 +73,14 @@ def sync(binary, cli, root, latency):
             )
 
 
-def run(binary, cli, work, output, rounds, repeats):
+def run(binary, cli, work, output, rounds, repeats, count=None):
     results = []
     for i in range(rounds):
         for name, latency in (("relay", (90.84, 0.17)), ("edge", (209.39, 2.53))):
             for j in range(repeats):
                 order = [CONTROL, MAGIC] if (i + j) % 2 == 0 else [MAGIC, CONTROL]
                 for magic in order:
-                    result = sync(binary, cli, work / f"{i}-{magic}", latency)
+                    result = sync(binary, cli, work / f"{i}-{magic}", latency, count)
                     result.update(
                         trial=i, mode="on" if magic == MAGIC else "off", repeat=j, role=name
                     )
