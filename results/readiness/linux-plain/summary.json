@@ -1,0 +1,834 @@
+{
+  "trials": {
+    "0-off": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 275,
+      "bodyBytes": 8457634,
+      "headerBytes": 874500,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 103.0,
+          "p99Us": 343,
+          "maxUs": 664
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1214.0,
+          "p99Us": 11689,
+          "maxUs": 50624
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 143027.5,
+          "p99Us": 298092,
+          "maxUs": 684647
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 350470.5,
+          "p99Us": 732168,
+          "maxUs": 1544839
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 808.0,
+          "p99Us": 11459,
+          "maxUs": 50038
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 951.0,
+          "p99Us": 15433,
+          "maxUs": 57180
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 995.0,
+          "p99Us": 18418,
+          "maxUs": 70941
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 408817664,
+          "maxResidencyBytes": 82496672,
+          "dbBytes": 21961366
+        },
+        "relay": {
+          "peakRss": 425164800,
+          "maxResidencyBytes": 87575480,
+          "dbBytes": 21961366
+        },
+        "edge": {
+          "peakRss": 412184576,
+          "maxResidencyBytes": 87534752,
+          "dbBytes": 21955340
+        }
+      },
+      "firstForgeUs": {
+        "0": 142,
+        "1": 108,
+        "2": 111
+      }
+    },
+    "0-tx": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 331,
+      "bodyBytes": 8457655,
+      "headerBytes": 909393,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 117.0,
+          "p99Us": 436,
+          "maxUs": 816
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1247.5,
+          "p99Us": 14729,
+          "maxUs": 58512
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 142822.0,
+          "p99Us": 288848,
+          "maxUs": 687316
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 335615.0,
+          "p99Us": 729608,
+          "maxUs": 1725646
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 830.0,
+          "p99Us": 12174,
+          "maxUs": 57628
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 969.5,
+          "p99Us": 17562,
+          "maxUs": 44212
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 991.0,
+          "p99Us": 16395,
+          "maxUs": 46795
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 403337216,
+          "maxResidencyBytes": 82535168,
+          "dbBytes": 22017915
+        },
+        "relay": {
+          "peakRss": 431403008,
+          "maxResidencyBytes": 88956096,
+          "dbBytes": 22015021
+        },
+        "edge": {
+          "peakRss": 426475520,
+          "maxResidencyBytes": 88974912,
+          "dbBytes": 22007862
+        }
+      },
+      "firstForgeUs": {
+        "0": 159,
+        "1": 466,
+        "2": 106,
+        "3": 158
+      }
+    },
+    "0-stake": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 332,
+      "bodyBytes": 8457627,
+      "headerBytes": 909403,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 112.0,
+          "p99Us": 257,
+          "maxUs": 2950
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1232.0,
+          "p99Us": 15703,
+          "maxUs": 58440
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 142877.5,
+          "p99Us": 263273,
+          "maxUs": 585427
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 333914.0,
+          "p99Us": 740395,
+          "maxUs": 1413875
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 833.0,
+          "p99Us": 13915,
+          "maxUs": 57623
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 981.0,
+          "p99Us": 16108,
+          "maxUs": 40432
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1010.0,
+          "p99Us": 14744,
+          "maxUs": 44692
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 414990336,
+          "maxResidencyBytes": 84691856,
+          "dbBytes": 22008301
+        },
+        "relay": {
+          "peakRss": 426483712,
+          "maxResidencyBytes": 90144336,
+          "dbBytes": 22004504
+        },
+        "edge": {
+          "peakRss": 426385408,
+          "maxResidencyBytes": 89618184,
+          "dbBytes": 22004504
+        }
+      },
+      "firstForgeUs": {
+        "0": 2950,
+        "1": 92,
+        "2": 90
+      }
+    },
+    "0-on": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 331,
+      "bodyBytes": 8457657,
+      "headerBytes": 909406,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 119.0,
+          "p99Us": 343,
+          "maxUs": 2520
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1258.5,
+          "p99Us": 18267,
+          "maxUs": 55582
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 143422.5,
+          "p99Us": 287832,
+          "maxUs": 374885
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 342504.0,
+          "p99Us": 737005,
+          "maxUs": 1340620
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 839.0,
+          "p99Us": 16177,
+          "maxUs": 55227
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1000.5,
+          "p99Us": 19564,
+          "maxUs": 45655
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1011.0,
+          "p99Us": 15417,
+          "maxUs": 61413
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 414715904,
+          "maxResidencyBytes": 85403816,
+          "dbBytes": 22236206
+        },
+        "relay": {
+          "peakRss": 433487872,
+          "maxResidencyBytes": 91049128,
+          "dbBytes": 22233837
+        },
+        "edge": {
+          "peakRss": 430260224,
+          "maxResidencyBytes": 91060416,
+          "dbBytes": 22233837
+        }
+      },
+      "firstForgeUs": {
+        "0": 2520,
+        "1": 490,
+        "2": 90,
+        "3": 95
+      }
+    },
+    "1-off": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 331,
+      "bodyBytes": 8457658,
+      "headerBytes": 874534,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 105.0,
+          "p99Us": 284,
+          "maxUs": 14234
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1244.5,
+          "p99Us": 19484,
+          "maxUs": 45740
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 143186.0,
+          "p99Us": 268990,
+          "maxUs": 886135
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 337049.0,
+          "p99Us": 741573,
+          "maxUs": 1941527
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 825.0,
+          "p99Us": 15258,
+          "maxUs": 45391
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 983.0,
+          "p99Us": 14375,
+          "maxUs": 40789
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 980.0,
+          "p99Us": 15113,
+          "maxUs": 36710
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 400064512,
+          "maxResidencyBytes": 82035880,
+          "dbBytes": 22074982
+        },
+        "relay": {
+          "peakRss": 411709440,
+          "maxResidencyBytes": 87484360,
+          "dbBytes": 22074982
+        },
+        "edge": {
+          "peakRss": 413515776,
+          "maxResidencyBytes": 87605344,
+          "dbBytes": 21963016
+        }
+      },
+      "firstForgeUs": {
+        "0": 166,
+        "1": 78,
+        "2": 105,
+        "3": 121
+      }
+    },
+    "1-tx": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 331,
+      "bodyBytes": 8457665,
+      "headerBytes": 909401,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 117.5,
+          "p99Us": 451,
+          "maxUs": 800
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1235.5,
+          "p99Us": 14218,
+          "maxUs": 46368
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 142885.0,
+          "p99Us": 269991,
+          "maxUs": 318551
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 333784.0,
+          "p99Us": 725594,
+          "maxUs": 1188331
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 842.0,
+          "p99Us": 13286,
+          "maxUs": 46061
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 979.0,
+          "p99Us": 18568,
+          "maxUs": 38657
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1008.5,
+          "p99Us": 16055,
+          "maxUs": 37400
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 422588416,
+          "maxResidencyBytes": 82841472,
+          "dbBytes": 22232112
+        },
+        "relay": {
+          "peakRss": 436862976,
+          "maxResidencyBytes": 88815624,
+          "dbBytes": 22228163
+        },
+        "edge": {
+          "peakRss": 439844864,
+          "maxResidencyBytes": 88949392,
+          "dbBytes": 22225049
+        }
+      },
+      "firstForgeUs": {
+        "0": 175,
+        "1": 102,
+        "2": 125,
+        "3": 90
+      }
+    },
+    "1-stake": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 331,
+      "bodyBytes": 8457660,
+      "headerBytes": 909438,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 113.0,
+          "p99Us": 325,
+          "maxUs": 4692
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1259.5,
+          "p99Us": 15493,
+          "maxUs": 39499
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 142858.5,
+          "p99Us": 250702,
+          "maxUs": 326075
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 332140.0,
+          "p99Us": 707912,
+          "maxUs": 774621
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 837.5,
+          "p99Us": 14322,
+          "maxUs": 38855
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 997.0,
+          "p99Us": 19682,
+          "maxUs": 64391
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1024.0,
+          "p99Us": 17486,
+          "maxUs": 46386
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 416038912,
+          "maxResidencyBytes": 84898296,
+          "dbBytes": 22007030
+        },
+        "relay": {
+          "peakRss": 429416448,
+          "maxResidencyBytes": 90898232,
+          "dbBytes": 22007030
+        },
+        "edge": {
+          "peakRss": 433197056,
+          "maxResidencyBytes": 90902296,
+          "dbBytes": 22003790
+        }
+      },
+      "firstForgeUs": {
+        "0": 4692,
+        "1": 85,
+        "2": 142,
+        "3": 148
+      }
+    },
+    "1-on": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 331,
+      "bodyBytes": 8457663,
+      "headerBytes": 909411,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 117.0,
+          "p99Us": 368,
+          "maxUs": 3076
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1255.0,
+          "p99Us": 16049,
+          "maxUs": 44569
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 142989.0,
+          "p99Us": 259307,
+          "maxUs": 636751
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 332065.0,
+          "p99Us": 731815,
+          "maxUs": 1680221
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 841.5,
+          "p99Us": 13441,
+          "maxUs": 44097
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1008.5,
+          "p99Us": 15230,
+          "maxUs": 44244
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1012.5,
+          "p99Us": 19039,
+          "maxUs": 37561
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 418111488,
+          "maxResidencyBytes": 85407936,
+          "dbBytes": 22232412
+        },
+        "relay": {
+          "peakRss": 439128064,
+          "maxResidencyBytes": 91426568,
+          "dbBytes": 22232517
+        },
+        "edge": {
+          "peakRss": 433274880,
+          "maxResidencyBytes": 91267936,
+          "dbBytes": 22226319
+        }
+      },
+      "firstForgeUs": {
+        "0": 3076,
+        "1": 138,
+        "2": 104,
+        "3": 97
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "tx": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 93,
+          "adoption": 3040,
+          "relay": -9244,
+          "edge": -2560,
+          "producerValidation": 715,
+          "relayValidation": 2129,
+          "edgeValidation": -2023
+        },
+        "peakRssPercent": {
+          "producer": -1.3405604704986525,
+          "relay": 1.4672447013487475,
+          "edge": 3.467122457294472
+        }
+      },
+      "stake": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": -86,
+          "adoption": 4014,
+          "relay": -34819,
+          "edge": 8227,
+          "producerValidation": 2456,
+          "relayValidation": 675,
+          "edgeValidation": -3674
+        },
+        "peakRssPercent": {
+          "producer": 1.509883878207376,
+          "relay": 0.31021194605009633,
+          "edge": 3.4452604068328845
+        }
+      },
+      "on": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 0,
+          "adoption": 6578,
+          "relay": -10260,
+          "edge": 4837,
+          "producerValidation": 4718,
+          "relayValidation": 4131,
+          "edgeValidation": -3001
+        },
+        "peakRssPercent": {
+          "producer": 1.4427556633169354,
+          "relay": 1.9576107899807322,
+          "edge": 4.385328576681142
+        }
+      }
+    },
+    {
+      "tx": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 167,
+          "adoption": -5266,
+          "relay": 1001,
+          "edge": -15979,
+          "producerValidation": -1972,
+          "relayValidation": 4193,
+          "edgeValidation": 942
+        },
+        "peakRssPercent": {
+          "producer": 5.630067982635761,
+          "relay": 6.109535890165647,
+          "edge": 6.367130234953842
+        }
+      },
+      "stake": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 41,
+          "adoption": -3991,
+          "relay": -18288,
+          "edge": -33661,
+          "producerValidation": -936,
+          "relayValidation": 5307,
+          "edgeValidation": 2373
+        },
+        "peakRssPercent": {
+          "producer": 3.9929560160537307,
+          "relay": 4.300850619310551,
+          "edge": 4.759499187764967
+        }
+      },
+      "on": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 84,
+          "adoption": -3435,
+          "relay": -9683,
+          "edge": -9758,
+          "producerValidation": -1817,
+          "relayValidation": 855,
+          "edgeValidation": 3926
+        },
+        "peakRssPercent": {
+          "producer": 4.511016463264805,
+          "relay": 6.659702531960404,
+          "edge": 4.778319267799834
+        }
+      }
+    }
+  ],
+  "counters": {
+    "pswpin": 0,
+    "pswpout": 0,
+    "nrThrottled": 0,
+    "throttledUs": 0
+  },
+  "catchup": [
+    {
+      "relay": {
+        "off": {
+          "medianUs": 4118903.0,
+          "peakRss": 388308992
+        },
+        "on": {
+          "medianUs": 4220045.0,
+          "peakRss": 393924608
+        },
+        "percent": {
+          "medianUs": 2.4555567344023395,
+          "peakRss": 1.4461720216873062
+        }
+      },
+      "edge": {
+        "off": {
+          "medianUs": 8801578.5,
+          "peakRss": 427913216
+        },
+        "on": {
+          "medianUs": 8792869.5,
+          "peakRss": 401031168
+        },
+        "percent": {
+          "medianUs": -0.09894816026466162,
+          "peakRss": -6.282126140268591
+        }
+      }
+    },
+    {
+      "relay": {
+        "off": {
+          "medianUs": 4169785.0,
+          "peakRss": 390000640
+        },
+        "on": {
+          "medianUs": 4136881.0,
+          "peakRss": 394764288
+        },
+        "percent": {
+          "medianUs": -0.7891054334935734,
+          "peakRss": 1.2214462007036706
+        }
+      },
+      "edge": {
+        "off": {
+          "medianUs": 8824630.5,
+          "peakRss": 409124864
+        },
+        "on": {
+          "medianUs": 8680604.0,
+          "peakRss": 400793600
+        },
+        "percent": {
+          "medianUs": -1.632096663990634,
+          "peakRss": -2.0363621801289495
+        }
+      }
+    }
+  ]
+}

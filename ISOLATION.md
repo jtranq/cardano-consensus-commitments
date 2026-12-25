@@ -2,6 +2,8 @@
 
 An epoch can start with two competing blocks. Each producer needs the active stake root before signing its own header. Building the tree at that instant puts all the work on the first forge. The [three-host pilot](WAN.md) found slow first forges and could not separate cache misses from other work.
 
+See the [single-host Linux repeat](LINUX.md) for the same experiment without swap and the additional comparison with timing markers compiled out.
+
 ## Local results
 
 **The node had a prepared root at all six epoch transitions in the two combined runs.** Forging p99 increased by 0.143 ms and 0.151 ms. The tests still exceeded the proposed validation and memory limits. This is a local diagnostic experiment. It does not repeat the three-host synchronization trial.

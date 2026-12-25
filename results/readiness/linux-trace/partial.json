@@ -1,0 +1,25 @@
+{
+  "epochSlots": 2400,
+  "blocks": 116,
+  "firstSlots": [
+    22,
+    2401,
+    4838
+  ],
+  "active": [
+    21428692770431788,
+    21428692770431788,
+    21428692870431788
+  ],
+  "roots": [
+    "13a89b787bbdf95936632ae0779db7ad1a219744fdfcd8a4c69d20651ca953b9",
+    "13a89b787bbdf95936632ae0779db7ad1a219744fdfcd8a4c69d20651ca953b9",
+    "d9b3fd783f83c5567120f9311a9ca0a13eabb83805f690c69009ff1440938945"
+  ],
+  "gcWindows": 125,
+  "gcNs": 241123907,
+  "stakeHits": 113,
+  "stakeMisses": 3,
+  "prepared": 0,
+  "partial": 116
+}

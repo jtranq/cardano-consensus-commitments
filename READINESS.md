@@ -6,7 +6,7 @@ A node that validates every block needs to reconstruct the commitment even if no
 
 The [three-host pilot](WAN.md) measured live forging, validation and synchronization with the optimized signed-header build. It missed the proposed bounds. Median synchronization time rose 3.48% and 3.91% across two pairs. The earlier single-host network results below use a different workload.
 
-The [local follow-up](ISOLATION.md) precomputed stake roots on the current branch and separated the transaction and stake costs. It also checked cold fallback, invalid commitments and recovery from stake-changing forks. The original limits still apply.
+The [local follow-up](ISOLATION.md) precomputed stake roots on the current branch and separated the transaction and stake costs. It also checked cold fallback, invalid commitments and recovery from stake-changing forks. The [Linux repeat](LINUX.md) used the same four modes with swap disabled. Both plain-build pairs exceeded the validation and memory limits. The original limits still apply.
 
 ## Mainnet results
 

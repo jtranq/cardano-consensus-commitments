@@ -1,0 +1,31 @@
+{
+  "missing": {
+    "error": "InvalidCommitment",
+    "fields": 10,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "8e8b39e5643c101f7a2b759aa0b59231f4abfd4d018a8993c81f3a9c266b9107",
+    "supplied": null
+  },
+  "wrong": {
+    "error": "InvalidCommitment",
+    "fields": 11,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "dd7f28404a0d1998c30887d93471cf5561c7d0658cbfacd9c6774e6c228b3880",
+    "supplied": "4cb2d80ce54dcc9d032dd7482cbbaa3e4b4580f444201d6714455b82faf92aa5"
+  },
+  "restart": {
+    "before": 35,
+    "after": 47,
+    "replayFromSnapshot": true
+  },
+  "fork": {
+    "commonSlot": 723,
+    "boundary": 800,
+    "beforeSlot": 803,
+    "afterSlot": 830,
+    "rolledBack": 17,
+    "switched": true
+  }
+}

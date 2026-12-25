@@ -1,0 +1,4 @@
+trial,mode,role,allocatedBytes,maxResidencyBytes,memoryMiB,cpuSeconds,dbEntries,dbBytes,peakRss,gcWindows,gcNs,stakeHits,stakeMisses,prepared,partial
+0,off,producer,34193892384,72453144,257,35.367,clean immutable ledger lock protocolMagicId volatile,21962846,392884224,1091,2786626806,0,0,0,0
+0,off,relay,20250295448,78460168,268,13.734,clean gsm immutable ledger lock protocolMagicId volatile,21962846,404586496,658,2752650560,0,0,0,0
+0,off,edge,20098981528,78448944,263,13.733,clean gsm immutable ledger lock protocolMagicId volatile,21957020,399114240,653,2756933367,0,0,0,0

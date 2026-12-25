@@ -1,0 +1,642 @@
+[
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 4239332,
+    "peakRss": 385835008,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10295728,
+      "writes": 1994,
+      "maxLateMs": 1.9264666552771814
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 0,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 4156388,
+    "peakRss": 389115904,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10364837,
+      "writes": 1949,
+      "maxLateMs": 2.0828680353588425
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 0,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 4269167,
+    "peakRss": 384122880,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10364935,
+      "writes": 1854,
+      "maxLateMs": 2.0519850877462886
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 1,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 4032289,
+    "peakRss": 377532416,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10297330,
+      "writes": 2152,
+      "maxLateMs": 1.9916590099455789
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 1,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 4037780,
+    "peakRss": 382738432,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10295708,
+      "writes": 2023,
+      "maxLateMs": 2.0880676893284544
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 2,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 4204865,
+    "peakRss": 390332416,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10366353,
+      "writes": 2091,
+      "maxLateMs": 1.9152988606947474
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 2,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 4235225,
+    "peakRss": 393924608,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10365771,
+      "writes": 2000,
+      "maxLateMs": 3.037002999917604
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 3,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 4200026,
+    "peakRss": 388308992,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10296426,
+      "writes": 2069,
+      "maxLateMs": 2.4238934129243717
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 3,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 8779185,
+    "peakRss": 404336640,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10295380,
+      "writes": 2048,
+      "maxLateMs": 2.0185096582281403
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 0,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 8825903,
+    "peakRss": 386727936,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10364693,
+      "writes": 1851,
+      "maxLateMs": 2.1609571267617866
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 0,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 8831509,
+    "peakRss": 383873024,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10365917,
+      "writes": 1914,
+      "maxLateMs": 2.281141612911597
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 1,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 8823972,
+    "peakRss": 411930624,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10296000,
+      "writes": 2037,
+      "maxLateMs": 2.206996869063005
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 1,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 8719803,
+    "peakRss": 403697664,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10295988,
+      "writes": 2000,
+      "maxLateMs": 2.1584767673630267
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 2,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 8759836,
+    "peakRss": 370679808,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10366767,
+      "writes": 2037,
+      "maxLateMs": 2.2264071012614295
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 2,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43732,
+    "tip": "cb1f78b121350220cbc7714fe6ec79082c2d8afcd125e88b60639fc7e79822ce",
+    "stakeRoot": "2d14c09e9f3568548aa21429c5ac72b686fe78b66e1348fb7d71badf3460a9a8",
+    "elapsedUs": 8718504,
+    "peakRss": 401031168,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10365485,
+      "writes": 1983,
+      "maxLateMs": 2.1500907314475626
+    },
+    "trial": 0,
+    "mode": "on",
+    "repeat": 3,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 41351,
+    "tip": "02e203409c9dfa891474c02608021c9f98182302b7371ef4e1d5b66bd52aee9d",
+    "stakeRoot": "d77547df0527a52b310794383116840bff9ff7cf987d40a6301e2784305a1a57",
+    "elapsedUs": 8870090,
+    "peakRss": 427913216,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10296234,
+      "writes": 2062,
+      "maxLateMs": 2.2613674809690565
+    },
+    "trial": 0,
+    "mode": "off",
+    "repeat": 3,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 4111756,
+    "peakRss": 394764288,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10367101,
+      "writes": 2106,
+      "maxLateMs": 2.0108674361836165
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 0,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 4219266,
+    "peakRss": 376377344,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10295162,
+      "writes": 1973,
+      "maxLateMs": 1.6931822829064913
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 0,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 4148512,
+    "peakRss": 379748352,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10295696,
+      "writes": 2052,
+      "maxLateMs": 2.1334638804546557
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 1,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 4162006,
+    "peakRss": 385826816,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10366355,
+      "writes": 2122,
+      "maxLateMs": 1.6209065943257883
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 1,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 4023083,
+    "peakRss": 385150976,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10366547,
+      "writes": 2010,
+      "maxLateMs": 1.9968227861681953
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 2,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 4119780,
+    "peakRss": 390000640,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10295922,
+      "writes": 2047,
+      "maxLateMs": 2.069927089905832
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 2,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 4191058,
+    "peakRss": 378949632,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10296334,
+      "writes": 2011,
+      "maxLateMs": 2.053472308034543
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 3,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 4182264,
+    "peakRss": 388358144,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10366361,
+      "writes": 2069,
+      "maxLateMs": 2.347659472434316
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 3,
+    "role": "relay"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 8598936,
+    "peakRss": 400793600,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10364773,
+      "writes": 1906,
+      "maxLateMs": 2.1640416016452946
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 0,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 8992014,
+    "peakRss": 384073728,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10294312,
+      "writes": 1864,
+      "maxLateMs": 2.380285288381856
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 0,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 8657247,
+    "peakRss": 408870912,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10296784,
+      "writes": 2055,
+      "maxLateMs": 2.261555586301256
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 1,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 8939207,
+    "peakRss": 380268544,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10365789,
+      "writes": 2042,
+      "maxLateMs": 2.27013085532235
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 1,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 8762272,
+    "peakRss": 375750656,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10366403,
+      "writes": 2038,
+      "maxLateMs": 2.19320465112105
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 2,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 9003886,
+    "peakRss": 409124864,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10295338,
+      "writes": 1983,
+      "maxLateMs": 2.3578033433295786
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 2,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 42532,
+    "tip": "4ba675ba9a87b40520314915de1cf7d590eda6187ba5afad548965546fcd7bd5",
+    "stakeRoot": "59789c5e47e74e3df308f80b36811aa07e3e13d34b4074f2ae7fbb5b7e84d838",
+    "elapsedUs": 8612167,
+    "peakRss": 381833216,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10294590,
+      "writes": 1891,
+      "maxLateMs": 2.1639347323798575
+    },
+    "trial": 1,
+    "mode": "off",
+    "repeat": 3,
+    "role": "edge"
+  },
+  {
+    "blocks": 1026,
+    "slot": 43802,
+    "tip": "af9e4c7843c5a54fb7341399a99aefd37e6280e8f1d49cb5d5f966b50b0b8037",
+    "stakeRoot": "9501b8682630ebebd514338537270e554e6b970f188ee057373033c008cd1871",
+    "elapsedUs": 8531599,
+    "peakRss": 396431360,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10367015,
+      "writes": 2074,
+      "maxLateMs": 2.17430958582554
+    },
+    "trial": 1,
+    "mode": "on",
+    "repeat": 3,
+    "role": "edge"
+  }
+]

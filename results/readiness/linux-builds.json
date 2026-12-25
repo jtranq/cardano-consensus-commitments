@@ -1,0 +1,40 @@
+{
+  "harness": "8822cfb61ae6755f944ffc599a1bc08149eb80c0",
+  "native": {
+    "blst": "8c7db7fe8d2ce6e76dc398ebd4d475c0ec564355",
+    "secp": "0cdc758a56360bf58a851fe91085a327ec97685a",
+    "sodium": "dbb48cce5429cb6585c9034f002568964f1ce567"
+  },
+  "trace": {
+    "node": "24aa0a6920ec8350cddf576b24db6f7204e588b8bdb15b9d1fc40d3c91123c01",
+    "wrongNetwork": "6e99aaaa63f761789ba1359948a9c982ec81b6f8b43832fdbfd4f14f9ebec387",
+    "ghc": "ghc-9.6.7",
+    "cabal": "3.12.1.0",
+    "commitmentTrace": true,
+    "sources": {
+      "node": "206291115de9cc2c6661827e60748468062f421b",
+      "ledger": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+      "pair": "241b6e53af5721e3bc0934fc19e558c5ea8ba688",
+      "consensus": "190331c15fd401472fcbb68a40034fde99bc68dd"
+    }
+  },
+  "plain": {
+    "node": "4de1df7842a4a34018600a82d84d94d904f2bba7d085cd3cb163b6b9129eacac",
+    "wrongNetwork": "8c50088a739a1cf2ba9ea90db45a793087abc171cc2ba4aa08c1906d74a21e58",
+    "ghc": "ghc-9.6.7",
+    "cabal": "3.12.1.0",
+    "commitmentTrace": false,
+    "sources": {
+      "node": "206291115de9cc2c6661827e60748468062f421b",
+      "ledger": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+      "pair": "241b6e53af5721e3bc0934fc19e558c5ea8ba688",
+      "consensus": "190331c15fd401472fcbb68a40034fde99bc68dd"
+    }
+  },
+  "sha256": {
+    "bench-pair": "3dc6ec67e4d698a3477591b111775ea8459fbc430a86c9ab85ddcbb9bbac27b6",
+    "pool-input.bin": "52e7946a6b1285ce2bb7a5ac8b9be598c11b77715d37bbb9b8eb1c191928ef6c",
+    "tools/bin/cardano-node": "811e12bbc9bb035fa8f840d3fdab205abd53a2a46031a4eb05f434451f189ceb",
+    "tools/bin/cardano-cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb"
+  }
+}

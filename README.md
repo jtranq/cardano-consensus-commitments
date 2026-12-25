@@ -44,6 +44,8 @@ The [Linux replay](PILOT.md) matched all 638,103 commitments across 30 consecuti
 
 The [follow-up experiment](ISOLATION.md) prepares the next stake root over several blocks. In two combined runs on one machine, all six epoch transitions used a prepared root. Forging p99 increased by 0.143 ms and 0.151 ms. Relay validation and peak memory still exceeded the proposed limits in some comparisons. The new implementation has yet to repeat the three-host synchronization trial.
 
+The [Linux repeat without swap](LINUX.md) also exceeded the validation and memory limits with timing markers compiled out. Forging p99 rose by at most 0.084 ms. All 32 fresh peers recovered the expected tip and stake root. One of four median synchronization comparisons exceeded the 1% limit. The links were simulated on one host.
+
 ## First prototype
 
 The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.

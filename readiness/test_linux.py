@@ -1,9 +1,12 @@
 """The Linux comparisons require the same endpoints and balanced order."""
 
 from copy import deepcopy
+from pathlib import Path
 import unittest
 
-from linux_report import environment, matched
+from linux_report import environment, matched, summarize
+from linux_tail import outliers, same_inputs
+from testnet import read
 from linux_trial import BLOCKS, REPEATS
 
 
@@ -72,3 +75,70 @@ class LinuxEvidence(unittest.TestCase):
         endpoints[0, "on"] = ("on", "other", 10000)
         with self.assertRaisesRegex(ValueError, "chain"):
             matched(samples, endpoints)
+
+    def test_same_height_can_contain_different_payments(self):
+        def rows(counts):
+            return [
+                dict(
+                    height=h, epoch=0, txs=count, bodyBytes=20, forgeUs=1,
+                    producerValidationUs=2, relayValidationUs=3, edgeValidationUs=4,
+                )
+                for h, count in enumerate(counts)
+            ]
+
+        off = rows([1, 2, 2, 1, 3])
+        on = rows([1, 1, 2, 2, 3])
+        on[4]["relayValidationUs"] = ""
+        result = same_inputs(off, on)
+        self.assertEqual(result["blocks"], 2)
+        self.assertEqual(result["p99"]["relayValidationUs"]["n"], 1)
+
+    def test_gc_overlap_is_clipped_to_the_phase(self):
+        sample = dict(
+            spans=[[5, "prepare.partial", 100, 1_000_100], [6, "validate.ledger", 1, 2_000_000]],
+            gc=[[0, 300], [999_900, 2_000_000]],
+        )
+        (result,) = outliers(sample)
+        self.assertEqual(result["gcOverlapNs"], 400)
+
+    def test_published_linux_comparisons(self):
+        folder = Path(__file__).resolve().parents[1] / "results/readiness"
+        builds = read(folder / "linux-builds.json")
+        self.assertEqual(builds["trace"]["sources"], builds["plain"]["sources"])
+        for mode in ("trace", "plain"):
+            path = folder / f"linux-{mode}"
+            host = read(path / "environment.json")
+            self.assertEqual(host["nodeSha256"], builds[mode]["node"])
+            self.assertEqual(host["cliSha256"], builds["sha256"]["tools/bin/cardano-cli"])
+            self.assertEqual(host["trace"], builds[mode]["commitmentTrace"])
+            data = summarize(path, mode == "trace")
+            self.assertEqual(data, read(path / "summary.json"))
+            self.assertTrue(all(n == 0 for n in data["counters"].values()))
+            for trial in data["trials"].values():
+                self.assertTrue(all(m["missing"] == 0 for m in trial["timings"].values()))
+                if mode == "trace":
+                    for stats in trial["diagnostics"].values():
+                        if "validate.hit" in stats["phases"]:
+                            self.assertEqual(stats["phases"]["validate.hit"]["count"], 1025)
+                            self.assertEqual(stats["firstBlockCacheMissEpochs"], [0])
+
+    def test_linux_recovery(self):
+        folder = Path(__file__).resolve().parents[1] / "results/readiness"
+        fallback = read(folder / "linux-trace/partial.json")
+        self.assertEqual(fallback["prepared"], 0)
+        self.assertEqual(fallback["stakeMisses"], len(fallback["firstSlots"]))
+        self.assertEqual(fallback["active"][2] - fallback["active"][0], 100_000_000)
+        cases = read(folder / "linux-plain/scenarios.json")
+        for name in ("missing", "wrong"):
+            self.assertEqual(cases[name]["error"], "InvalidCommitment")
+            self.assertEqual(cases[name]["adopted"], 0)
+        self.assertTrue(cases["restart"]["replayFromSnapshot"])
+        self.assertGreater(cases["restart"]["after"], cases["restart"]["before"])
+        self.assertTrue(cases["fork"]["switched"])
+        forks = read(folder / "linux-plain/divergence.json")
+        self.assertEqual(len({r["removedPayment"] for r in forks}), 3)
+        for row in forks:
+            self.assertTrue(row["matchedAfterRestart"])
+            self.assertGreater(row["rollbackBlocks"], 0)
+            self.assertNotEqual(row["discardedStakeRoot"], row["recoveredStakeRoot"])
+            self.assertEqual(row["activeStakeDifference"], 100_000_000)
