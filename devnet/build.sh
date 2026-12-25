@@ -20,7 +20,11 @@ checkout() {
 }
 
 checkout node IntersectMBO/cardano-node 206291115de9cc2c6661827e60748468062f421b
-checkout ledger jtranq/cardano-ledger 4d36cc26f1bd9542db73623119b2f80476ee0d35
+if [[ ${2:-original} == fork-replay ]]; then
+  checkout ledger jtranq/cardano-ledger 1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d
+else
+  checkout ledger jtranq/cardano-ledger 4d36cc26f1bd9542db73623119b2f80476ee0d35
+fi
 case ${2:-original} in
   original)
     checkout consensus jtranq/ouroboros-consensus b534566f5cb636fba9852e0e12ad8f34114e3585
@@ -34,13 +38,14 @@ case ${2:-original} in
     checkout consensus jtranq/ouroboros-consensus 190331c15fd401472fcbb68a40034fde99bc68dd
     checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688
     ;;
-  schedule|compact|validate-original|validate-compact)
+  schedule|compact|validate-original|validate-compact|fork-replay)
     case $2 in
+      fork-replay) checkout consensus jtranq/ouroboros-consensus ffb274155a356fc5444ecaaccbe5dd15733a2637 ;;
       validate-*) checkout consensus jtranq/ouroboros-consensus 13d4c632864fe207f94de1d3dc4bac398cf03837 ;;
       *) checkout consensus jtranq/ouroboros-consensus 7a0b2e4e9ed71fe8735bd93f93911220ebabf558 ;;
     esac
     case $2 in
-      *compact) checkout pair jtranq/cardano-ledger ae4749768069cc88c9f10798fd8e04d6c91cdc58 ;;
+      *compact|fork-replay) checkout pair jtranq/cardano-ledger ae4749768069cc88c9f10798fd8e04d6c91cdc58 ;;
       *) checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688 ;;
     esac
     ;;
@@ -53,7 +58,10 @@ if [[ ! -e commitments ]]; then
 fi
 [[ commitments -ef pair/experimental/commitments ]] || exit 1
 cp "$here/cabal.project" cabal.project
-if [[ ${2:-original} == trace ]]; then
+if [[ ${2:-original} == fork-replay ]]; then
+  printf '\npackages: ledger/eras/shelley/impl\npackage cardano-ledger-shelley\n  flags: +reward-trace\n' >>cabal.project
+fi
+if [[ ${2:-original} == trace || ${2:-original} == fork-replay ]]; then
   printf '\npackage ouroboros-consensus\n  flags: +commitment-trace\n' >>cabal.project
 fi
 cp cabal.project cabal.devtests
@@ -80,11 +88,11 @@ build_node() {
   "./$1" --version
 }
 
-if [[ ${2:-original} != validate-* ]]; then
+if [[ ${2:-original} != validate-* && ${2:-original} != fork-replay ]]; then
   build_node honest
 fi
 
-if [[ ${2:-original} == schedule || ${2:-original} == compact || ${2:-original} == validate-* ]]; then
+if [[ ${2:-original} == schedule || ${2:-original} == compact || ${2:-original} == validate-* || ${2:-original} == fork-replay ]]; then
   cabal build -j"${JOBS:-4}" exe:db-synthesizer "${opts[@]}"
   cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" scheduled
   exit 0

@@ -4,7 +4,7 @@ from collections import defaultdict
 import struct
 
 
-def events(data, *, wall_clock=None):
+def events(data, *, wall_clock=None, fork_events=None):
     """Decode lengths from the event type table, including variable-length records."""
     cursor = 0
 
@@ -42,6 +42,15 @@ def events(data, *, wall_clock=None):
         elif kind == 43 and wall_clock is not None:
             _, seconds, nanos = struct.unpack(">IQI", body)
             wall_clock.append(seconds * 10**9 + nanos - when)
+        elif kind == 19 and fork_events is not None and body.startswith(b"fork "):
+            _, action, slot, *counters = body.decode("ascii").split()
+            if counters:
+                remaining, thread, tid = counters
+                if thread != "ThreadId":
+                    raise ValueError("unknown thread marker")
+                fork_events.append([when, action, int(slot), int(remaining), int(tid)])
+            else:
+                fork_events.append([when, action, int(slot)])
         elif kind == 19 and body.startswith(b"cc "):
             _, action, phase, slot = body.decode("ascii").split()
             yield when, phase, int(slot), action

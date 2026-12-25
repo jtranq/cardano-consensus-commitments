@@ -21,3 +21,58 @@ This experiment isolates validation in ChainDB. It excludes network transport, l
 The local rehearsal reproduced the selected tip after each arrival. It also recorded the three forced reward completions. Before the Linux comparisons we added a sensitivity check. Repeat all six rounds with the same source, binary options and inputs except for disabling the ledger application and commitment phase markers in the consensus package. Keep the ChainDB, allocation, collection and reward measurements. Run the original design first and report the two builds separately. Commitment markers run more often with the feature enabled and can change allocation and collection timing themselves.
 
 The [ledger marker](https://github.com/jtranq/cardano-ledger/commit/1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d) is off by default. The [block exporter and replay driver](https://github.com/jtranq/ouroboros-consensus/commit/ffb274155a356fc5444ecaaccbe5dd15733a2637) are confined to the database synthesizer. The inputs contain signed blocks and public genesis configuration. Replaying them requires no signing keys.
+
+## Reproduction
+
+Use the [Python dependencies](READINESS.md#reproduce-the-replay) to check the [exported schedules and event records](results/readiness/fork-replay) from the repository root. The checker verifies the payment signatures and reconstructs every body hash. It checks parent links, the main and competing commitments against recovered stake snapshots, all adoption events and the timing arithmetic. Node replay performs KES and ledger validation. The Python checks do not independently execute the reward or stake rules.
+
+```sh
+out=results/readiness/fork-replay
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/fork_compare.py "$out"
+```
+
+To run the experiment again use a fresh Linux build directory and the [native build prerequisites](REPRODUCE.md#build-and-acquire-the-fixture). Use GHC 9.6.7 and Cabal 3.12.1.0. Install the Protocol Buffers compiler and development packages for Snappy and liburing. For static libraries build the Cardano fork of libsodium and libsecp256k1 with `-fPIC`. Put their `pkg-config` files and BLST's on `PKG_CONFIG_PATH`. On Linux the examples below assume the pinned libsodium provides the VRF functions directly.
+
+Use Bash and select two allowed CPU numbers on separate physical cores. The machine or its cgroup must have swap disabled. Each fresh replay uses the same exported schedule. The runner excludes the rehearsal. The second build keeps the reward and ChainDB markers. Verify the results with the same checker.
+
+```sh
+set -eu
+umask 077
+build="$PWD/.work/replay-build"
+lab=$(mktemp -d)
+cp results/readiness/{traffic.csv,weights.json} "$lab/"
+out="$lab/evidence"
+mkdir "$out"
+cp results/readiness/fork-replay/*.cbor.gz "$out/"
+python3 readiness/fork_schedule.py "$out" --unpack "$lab/data"
+bash devnet/build.sh "$build" fork-replay
+cp "$build/scheduled" "$build/marked"
+cpus=6,7
+run_series() {
+  taskset -c "$cpus" python3 readiness/fork_runner.py "$build/$1" "$lab/data" "$lab/test-$1" --smoke
+  taskset -c "$cpus" python3 readiness/fork_runner.py "$build/$1" "$lab/data" "$out/$1"
+}
+run_series marked
+(
+  cd "$build"
+  sed -i 's/flags: +commitment-trace/flags: -commitment-trace/' cabal.project
+  opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
+        --disable-library-profiling --disable-executable-profiling)
+  cabal build exe:db-synthesizer "${opts[@]}"
+  cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" reduced
+)
+run_series reduced
+python3 readiness/fork_compare.py "$out" --write
+python3 readiness/fork_compare.py "$out"
+```
+
+To generate new private blocks use a short path for sockets. Supply the [compact node without extra markers](LONG-SYNC.md#reproduction) as `$node` and use `cardano-cli` 11.7.0.0. Keep the private workspace separate from the export. The generator recovers active pool weights by restarting the node on the signed main chain at each epoch. Disposable keys change the hashes between generations.
+
+```sh
+private=$(mktemp -d /tmp/cc-replay-XXXXXXXX)
+cp results/readiness/{traffic.csv,weights.json} "$private/"
+python3 readiness/fork_schedule.py "$private/export" \
+  --generate "$build/marked" "$node" "$(command -v cardano-cli)" "$private/work" \
+  --unpack "$private/data"
+```
