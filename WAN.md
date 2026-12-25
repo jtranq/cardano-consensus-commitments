@@ -2,6 +2,8 @@
 
 The [Linux replay](PILOT.md) used historical headers. A node that actually signs and checks the extra field also has to forge blocks, send them to peers and synchronize from other nodes. This pilot exercises those paths in a private Conway network.
 
+See the [longer three-host trial](WAN-LONG.md) for the compact implementation on two real network routes.
+
 ## Results
 
 **The pilot missed the proposed synchronization, latency and memory targets.** All five full runs converged. Python reproduced all 1,533 signed commitments from the two enabled runs. The control and stock nodes omitted the field. The database layout stayed the same.

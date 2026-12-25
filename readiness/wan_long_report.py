@@ -5,6 +5,7 @@ import csv
 import gzip
 from datetime import datetime
 from pathlib import Path
+from statistics import median
 
 import cbor2
 
@@ -37,6 +38,37 @@ def check_cold_order(records):
         previous = stop
 
 
+def check_attempts(attempts, runs):
+    # A retry has its own row. Never assign a failed peer the retry's time.
+    index = 0
+    failed = {role: [] for role in PATHS}
+    previous = None
+    for attempt in attempts:
+        if index >= len(runs) or attempt["index"] != index:
+            raise ValueError("unexpected attempt index")
+        row = runs[index]
+        if any(attempt[k] != row[k] for k in ("trial", "role", "mode")):
+            raise ValueError("unexpected attempt configuration")
+        start = datetime.fromisoformat(attempt["launchUtc"])
+        if previous is not None and start <= previous:
+            raise ValueError("attempt order")
+        previous = start
+        if attempt["outcome"] == "timeout":
+            if attempt.get("timeoutSeconds") != 240 or "elapsedUs" in attempt:
+                raise ValueError("invalid timeout record")
+            failed[row["role"]].append(index)
+        elif (
+            attempt["outcome"] == "complete"
+            and attempt["elapsedUs"] == row["elapsedUs"]
+        ):
+            index += 1
+        else:
+            raise ValueError("inconsistent attempt result")
+    if index != len(runs):
+        raise ValueError("incomplete attempt list")
+    return failed
+
+
 def cold(folder):
     source = read(folder / "source.json")
     data = verify(folder)
@@ -45,6 +77,7 @@ def cold(folder):
             raise ValueError("source tip or active stake disagreement")
     runs = read(folder / "runs.json")
     check_cold_order(runs)
+    failures = check_attempts(read(folder / "attempts.json"), runs)
     data.update(measurements(folder, data["chains"], paths=PATHS))
     data["source"] = check_observations(
         source["plan"], [source["before"], source["after"]], report_host_swap=True
@@ -59,6 +92,14 @@ def cold(folder):
         if min(probes) <= 0:
             raise ValueError("invalid route probe")
         info["rttUs"] = bounds(probes)
+        info["timeoutIndices"] = failures[role]
+        affected = {runs[i]["trial"] for i in failures[role]}
+        clean = [
+            r["combined"]
+            for i, r in enumerate(info["8194"]["paired"])
+            if i not in affected
+        ]
+        info["medianPctWithoutRetriedRounds"] = median(clean) if clean else None
         info["resources"] = {}
     for role, field, delta, pct in peer_costs(runs):
         data["links"][role]["resources"][field] = dict(delta=delta, percent=pct)

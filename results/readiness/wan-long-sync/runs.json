@@ -1,0 +1,1910 @@
+[
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 43111743,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79795809,
+      "writes": 7663,
+      "maxLateMs": 3.78919905051589,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 498585600,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 10.725,
+    "cpuSeconds": 54.524739000000004,
+    "trial": 0,
+    "role": "near",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:37:12.260745+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805471,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:37:57.623296+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805471,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85467.726,
+      "offsetUs": 55748.427,
+      "medianRttUs": 88305.261
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 41730035,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79795015,
+      "writes": 7426,
+      "maxLateMs": 1.0898620821535587,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 487145472,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 10.462,
+    "cpuSeconds": 53.431743,
+    "trial": 0,
+    "role": "near",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:37:58.926882+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805471,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:38:42.851667+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805472,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85981.471,
+      "offsetUs": 56756.86,
+      "medianRttUs": 89612.423
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 43013595,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80354593,
+      "writes": 7501,
+      "maxLateMs": 1.399524975568056,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 494583808,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 11.5,
+    "cpuSeconds": 55.809115,
+    "trial": 0,
+    "role": "near",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:38:44.025713+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805472,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:39:29.447944+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805473,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 86237.93,
+      "offsetUs": 58518.144,
+      "medianRttUs": 90527.25
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 62450268,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79779624,
+      "writes": 6513,
+      "maxLateMs": 2.764218021184206,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 506679296,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.008,
+    "cpuSeconds": 25.020455,
+    "trial": 0,
+    "role": "far",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:39:30.495238+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:40:35.390660+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186322.74,
+      "offsetUs": -9754.177,
+      "medianRttUs": 188348.555
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 63319192,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79783105,
+      "writes": 6476,
+      "maxLateMs": 1.3250850606709719,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 484769792,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.983,
+    "cpuSeconds": 25.084413,
+    "trial": 0,
+    "role": "far",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:40:36.543713+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:41:42.297226+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186505.164,
+      "offsetUs": -10663.236,
+      "medianRttUs": 188430.184
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 71090227,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80339040,
+      "writes": 6643,
+      "maxLateMs": 2.939496887847781,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 485629952,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.336,
+    "cpuSeconds": 26.234002,
+    "trial": 0,
+    "role": "far",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:41:43.616461+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:42:57.207287+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186844.767,
+      "offsetUs": -10467.355,
+      "medianRttUs": 189731.027
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 68325261,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79790312,
+      "writes": 6749,
+      "maxLateMs": 2.9538569506257772,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 482881536,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.287,
+    "cpuSeconds": 25.848373000000002,
+    "trial": 1,
+    "role": "far",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:42:58.264643+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:44:09.018364+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186118.802,
+      "offsetUs": -10194.098,
+      "medianRttUs": 187681.7
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 84597661,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80344168,
+      "writes": 7015,
+      "maxLateMs": 1.0680037084966898,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 477593600,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.513,
+    "cpuSeconds": 26.807641,
+    "trial": 1,
+    "role": "far",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:44:09.979208+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:45:37.121813+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 187689.752,
+      "offsetUs": -10598.156,
+      "medianRttUs": 189848.94
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 63516859,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79783614,
+      "writes": 6607,
+      "maxLateMs": 1.064778072759509,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 473124864,
+    "swapIn": 60,
+    "swapOut": 0,
+    "gcSeconds": 2.875,
+    "cpuSeconds": 24.905164,
+    "trial": 1,
+    "role": "far",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:45:38.155810+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302480,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:46:44.115483+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302540,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 187055.8,
+      "offsetUs": -10837.362,
+      "medianRttUs": 188112.927
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42356993,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79797969,
+      "writes": 7482,
+      "maxLateMs": 2.3488407023251057,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 488296448,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 11.039,
+    "cpuSeconds": 54.673813,
+    "trial": 1,
+    "role": "near",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:46:45.329550+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805504,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:47:29.991015+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805505,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 86018.753,
+      "offsetUs": 30243.056,
+      "medianRttUs": 89439.481
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 43106766,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80352367,
+      "writes": 7445,
+      "maxLateMs": 1.093017403036356,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 485969920,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 10.866,
+    "cpuSeconds": 54.546979,
+    "trial": 1,
+    "role": "near",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:47:31.252664+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805505,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:48:16.526360+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805505,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 87786.377,
+      "offsetUs": 28078.51,
+      "medianRttUs": 89948.738
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42470896,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79798371,
+      "writes": 7459,
+      "maxLateMs": 1.0917652398347855,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 498761728,
+    "swapIn": 3,
+    "swapOut": 0,
+    "gcSeconds": 11.086,
+    "cpuSeconds": 54.735777,
+    "trial": 1,
+    "role": "near",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:48:17.693413+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805505,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:49:02.348398+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805508,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 87491.185,
+      "offsetUs": 26677.9,
+      "medianRttUs": 88656.039
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42162757,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79799033,
+      "writes": 7526,
+      "maxLateMs": 3.649381920695305,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 495624192,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 10.969,
+    "cpuSeconds": 54.319323000000004,
+    "trial": 2,
+    "role": "near",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:49:03.514052+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805508,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:49:48.060950+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805508,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85933.341,
+      "offsetUs": 26733.316,
+      "medianRttUs": 88743.41
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42373173,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79794603,
+      "writes": 7446,
+      "maxLateMs": 1.09074916690588,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 492662784,
+    "swapIn": 3,
+    "swapOut": 0,
+    "gcSeconds": 11.128,
+    "cpuSeconds": 54.569028,
+    "trial": 2,
+    "role": "near",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:49:49.364947+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805508,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:50:33.897436+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805511,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 87312.08,
+      "offsetUs": 25921.013,
+      "medianRttUs": 88606.471
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42617622,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80352523,
+      "writes": 7605,
+      "maxLateMs": 2.0869681611657143,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 481939456,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 10.805,
+    "cpuSeconds": 54.431184,
+    "trial": 2,
+    "role": "near",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:50:35.061186+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805511,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:51:19.956407+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805511,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 88630.832,
+      "offsetUs": 26615.647,
+      "medianRttUs": 89992.35
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 67343909,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79784858,
+      "writes": 6718,
+      "maxLateMs": 1.0891940910369158,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 483897344,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.251,
+    "cpuSeconds": 25.781705000000002,
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:51:20.995850+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302542,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:52:30.854338+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302542,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 192275.909,
+      "offsetUs": -8303.842,
+      "medianRttUs": 192529.307
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 64650338,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79784982,
+      "writes": 6739,
+      "maxLateMs": 1.0663708671927452,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 486842368,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.086,
+    "cpuSeconds": 25.26979,
+    "trial": 2,
+    "role": "far",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:52:31.815854+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302542,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:53:39.056757+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302542,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 191317.509,
+      "offsetUs": -8153.871,
+      "medianRttUs": 193745.19
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 61853444,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80346300,
+      "writes": 6707,
+      "maxLateMs": 1.0657587554305792,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 491057152,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.891,
+    "cpuSeconds": 25.083372,
+    "trial": 2,
+    "role": "far",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:58:15.874060+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:59:20.219487+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 191630.7,
+      "offsetUs": -8677.721,
+      "medianRttUs": 193411.187
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 79339276,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79783388,
+      "writes": 6600,
+      "maxLateMs": 1.0655189398676157,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 469848064,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.44,
+    "cpuSeconds": 26.138938999999997,
+    "trial": 3,
+    "role": "far",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T15:59:21.189326+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:00:43.149807+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 191437.256,
+      "offsetUs": -8594.337,
+      "medianRttUs": 193559.16
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 67482738,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80341096,
+      "writes": 6605,
+      "maxLateMs": 2.5163539685308933,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 483528704,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.233,
+    "cpuSeconds": 25.839545,
+    "trial": 3,
+    "role": "far",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:00:44.106966+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:01:54.194302+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 191426.731,
+      "offsetUs": -9000.486,
+      "medianRttUs": 193646.171
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 67800745,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79782381,
+      "writes": 6574,
+      "maxLateMs": 1.1234579142183065,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 498196480,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.303,
+    "cpuSeconds": 25.904722,
+    "trial": 3,
+    "role": "far",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:01:55.213113+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:03:05.543274+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302543,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 191448.651,
+      "offsetUs": -8152.146,
+      "medianRttUs": 192685.475
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 43341663,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79800217,
+      "writes": 7514,
+      "maxLateMs": 3.821827005594969,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 494583808,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 11.343,
+    "cpuSeconds": 56.132674,
+    "trial": 3,
+    "role": "near",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:03:06.715818+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805526,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:03:52.529250+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805526,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85404.315,
+      "offsetUs": 25727.033,
+      "medianRttUs": 88842.774
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42480105,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80357661,
+      "writes": 7902,
+      "maxLateMs": 3.461684100329876,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 488214528,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 10.975,
+    "cpuSeconds": 54.724924,
+    "trial": 3,
+    "role": "near",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:03:53.784683+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805526,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:04:38.622618+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805527,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85244.631,
+      "offsetUs": 26139.616,
+      "medianRttUs": 88472.588
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42411804,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79794233,
+      "writes": 7472,
+      "maxLateMs": 3.8464441895484924,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 486064128,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 11.126,
+    "cpuSeconds": 54.815998,
+    "trial": 3,
+    "role": "near",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:04:39.866801+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805527,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:05:24.523553+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805528,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 86244.529,
+      "offsetUs": 27958.733,
+      "medianRttUs": 87587.146
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 41990711,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80357757,
+      "writes": 7696,
+      "maxLateMs": 3.374807070940733,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 483872768,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 10.746,
+    "cpuSeconds": 54.095984,
+    "trial": 4,
+    "role": "near",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:05:25.837848+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805528,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:06:09.950569+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805528,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 84150.628,
+      "offsetUs": 27679.094,
+      "medianRttUs": 88185.945
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42389999,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79797525,
+      "writes": 7611,
+      "maxLateMs": 3.8202288560569286,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 497725440,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 10.901,
+    "cpuSeconds": 54.524077,
+    "trial": 4,
+    "role": "near",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:06:11.197416+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805528,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:06:55.907447+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805529,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 87157.502,
+      "offsetUs": 28279.247,
+      "medianRttUs": 88560.307
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42271655,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79798371,
+      "writes": 7554,
+      "maxLateMs": 2.8162705712020397,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 488386560,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 11.445,
+    "cpuSeconds": 55.30451600000001,
+    "trial": 4,
+    "role": "near",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:06:57.073057+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805529,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:07:41.639723+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805530,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85895.172,
+      "offsetUs": 28303.187,
+      "medianRttUs": 88341.62
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 67887129,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80343158,
+      "writes": 6766,
+      "maxLateMs": 1.0682838037610054,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 480989184,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.197,
+    "cpuSeconds": 25.872124999999997,
+    "trial": 4,
+    "role": "far",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:07:42.664676+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302551,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:08:53.010454+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302551,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186158.144,
+      "offsetUs": -11512.573,
+      "medianRttUs": 187715.479
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 62038971,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79783894,
+      "writes": 6711,
+      "maxLateMs": 1.082330010831356,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 487653376,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 3.096,
+    "cpuSeconds": 25.350202,
+    "trial": 4,
+    "role": "far",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:08:53.979420+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302551,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:09:58.564766+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302552,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 185726.781,
+      "offsetUs": -11678.925,
+      "medianRttUs": 187638.722
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 61815182,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79783774,
+      "writes": 6711,
+      "maxLateMs": 1.3323347084224224,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 492974080,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.014,
+    "cpuSeconds": 25.08446,
+    "trial": 4,
+    "role": "far",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:09:59.517664+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302552,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:11:03.856840+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302552,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186933.158,
+      "offsetUs": -11666.116,
+      "medianRttUs": 188049.129
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 63055027,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80342914,
+      "writes": 6761,
+      "maxLateMs": 1.0685138404369354,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 487919616,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.104,
+    "cpuSeconds": 25.56785,
+    "trial": 5,
+    "role": "far",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:11:04.900070+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302552,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:12:10.339443+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302552,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 185719.782,
+      "offsetUs": -12380.73,
+      "medianRttUs": 187619.825
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 62571663,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79783926,
+      "writes": 6663,
+      "maxLateMs": 1.0645249858498573,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 494084096,
+    "swapIn": 6,
+    "swapOut": 0,
+    "gcSeconds": 3.199,
+    "cpuSeconds": 25.510620999999997,
+    "trial": 5,
+    "role": "far",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:12:11.358104+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302552,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:13:16.487139+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302558,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186063.573,
+      "offsetUs": -12185.586,
+      "medianRttUs": 187420.722
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 61767395,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79784239,
+      "writes": 6614,
+      "maxLateMs": 1.7223425675183535,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 488058880,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 3.056,
+    "cpuSeconds": 25.132815,
+    "trial": 5,
+    "role": "far",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:13:17.441184+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302558,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:14:21.776438+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 18302559,
+      "pswpout": 8346752,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 186670.45,
+      "offsetUs": -11120.966,
+      "medianRttUs": 188603.465
+    }
+  },
+  {
+    "tip": "fabfde743580f02437c405eb17c37591db8c8e96dcc0be1aeb71b041da267cf9",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42394333,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 80349189,
+      "writes": 7456,
+      "maxLateMs": 3.582495264708996,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 500899840,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 10.837,
+    "cpuSeconds": 54.427904,
+    "trial": 5,
+    "role": "near",
+    "mode": "on",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:14:23.026426+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805543,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:15:07.805723+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805543,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85959.443,
+      "offsetUs": 28646.654,
+      "medianRttUs": 92535.309
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 43972505,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79792893,
+      "writes": 7448,
+      "maxLateMs": 3.6853919737040997,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 503951360,
+    "swapIn": 2,
+    "swapOut": 0,
+    "gcSeconds": 11.453,
+    "cpuSeconds": 55.454177,
+    "trial": 5,
+    "role": "near",
+    "mode": "repeat",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:15:09.038791+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805543,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:15:55.355012+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805545,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 88283.906,
+      "offsetUs": 26457.38,
+      "medianRttUs": 95838.049
+    }
+  },
+  {
+    "tip": "5c0cef3cc19c6202580fe681360aa2c2b3af99e63c3efaa8dc05f61e98475f70",
+    "stakeRoot": "a8fc6e40a8b40d0511c245b0683b9486beffa731ed807ba7ff0e6967eef378a9",
+    "elapsedUs": 42607294,
+    "link": {
+      "targetRttMs": 0.01,
+      "oneWayJitterMs": 0,
+      "mbps": 100,
+      "bytes": 79795813,
+      "writes": 7559,
+      "maxLateMs": 1.974562183022499,
+      "cpus": [
+        6
+      ]
+    },
+    "peakRss": 491417600,
+    "swapIn": 1,
+    "swapOut": 0,
+    "gcSeconds": 10.863,
+    "cpuSeconds": 54.268786000000006,
+    "trial": 5,
+    "role": "near",
+    "mode": "off",
+    "before": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:15:56.583060+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805545,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        7
+      ],
+      "utc": "2026-12-25T16:16:41.507434+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 6805546,
+      "pswpout": 8446162,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "probe": {
+      "minRttUs": 85865.518,
+      "offsetUs": 24325.414,
+      "medianRttUs": 87303.91
+    }
+  }
+]

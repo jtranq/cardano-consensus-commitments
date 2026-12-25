@@ -189,3 +189,30 @@ class LongWan(unittest.TestCase):
         block["header"] = cbor2.dumps([[0] * 6 + [size + 1, digest], b"x"]).hex()
         with self.assertRaisesRegex(ValueError, "body"):
             check_bodies([block], [])
+
+    def test_timeout_kept_separate_from_retry(self):
+        from wan_long_report import check_attempts
+
+        row = self.rows[0]
+        trial = dict(index=0, trial=0, role=row["role"], mode=row["mode"])
+        failure = dict(
+            **trial,
+            launchUtc=row["before"]["utc"],
+            outcome="timeout",
+            timeoutSeconds=240,
+        )
+        success = dict(
+            **trial,
+            launchUtc=self.rows[5]["before"]["utc"],
+            outcome="complete",
+            elapsedUs=row["elapsedUs"],
+        )
+        self.assertEqual(check_attempts([failure, success], [row])[row["role"]], [0])
+        for attempts in (
+            [failure],
+            [success, failure],
+            [dict(failure, elapsedUs=77), success],
+            [failure, dict(success, mode="on")],
+        ):
+            with self.assertRaises(ValueError):
+                check_attempts(attempts, [row])

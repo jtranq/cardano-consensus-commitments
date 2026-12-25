@@ -2,6 +2,8 @@
 
 In the [Mac trial](LONG-SYNC.md) the estimated overhead on the 90.84 ms link changed from 1.63% to 0.30% when we used the mean of the two identical controls. The host read from swap during every run. This repeat asks whether the comparison is stable with swap disabled and each process assigned to separate physical cores.
 
+See the [longer three-host trial](WAN-LONG.md) for the compact implementation on two real network routes.
+
 **Median synchronization overhead was below 1% on both simulated links.** The [specified comparison](https://github.com/jtranq/cardano-consensus-commitments/blob/2d922cb758f37dd970f9cacd054b3b62d813e5d0/SYNC-LINUX.md) gave +0.05% on the shorter link and +0.76% on the longer one. Both estimates also stayed below 1% when we used the mean of the two baselines. Four of twelve individual comparisons exceeded 1%. On the longer link the two identical baselines differed by about as much as the proposed limit.
 
 ## Synchronization

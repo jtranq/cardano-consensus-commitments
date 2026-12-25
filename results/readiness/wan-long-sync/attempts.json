@@ -1,0 +1,335 @@
+[
+  {
+    "index": 0,
+    "trial": 0,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T15:37:10+00:00",
+    "outcome": "complete",
+    "elapsedUs": 43111743
+  },
+  {
+    "index": 1,
+    "trial": 0,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T15:37:57+00:00",
+    "outcome": "complete",
+    "elapsedUs": 41730035
+  },
+  {
+    "index": 2,
+    "trial": 0,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T15:38:42+00:00",
+    "outcome": "complete",
+    "elapsedUs": 43013595
+  },
+  {
+    "index": 3,
+    "trial": 0,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T15:39:29+00:00",
+    "outcome": "complete",
+    "elapsedUs": 62450268
+  },
+  {
+    "index": 4,
+    "trial": 0,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T15:40:35+00:00",
+    "outcome": "complete",
+    "elapsedUs": 63319192
+  },
+  {
+    "index": 5,
+    "trial": 0,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T15:41:42+00:00",
+    "outcome": "complete",
+    "elapsedUs": 71090227
+  },
+  {
+    "index": 6,
+    "trial": 1,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T15:42:57+00:00",
+    "outcome": "complete",
+    "elapsedUs": 68325261
+  },
+  {
+    "index": 7,
+    "trial": 1,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T15:44:08+00:00",
+    "outcome": "complete",
+    "elapsedUs": 84597661
+  },
+  {
+    "index": 8,
+    "trial": 1,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T15:45:36+00:00",
+    "outcome": "complete",
+    "elapsedUs": 63516859
+  },
+  {
+    "index": 9,
+    "trial": 1,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T15:46:43+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42356993
+  },
+  {
+    "index": 10,
+    "trial": 1,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T15:47:29+00:00",
+    "outcome": "complete",
+    "elapsedUs": 43106766
+  },
+  {
+    "index": 11,
+    "trial": 1,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T15:48:16+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42470896
+  },
+  {
+    "index": 12,
+    "trial": 2,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T15:49:02+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42162757
+  },
+  {
+    "index": 13,
+    "trial": 2,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T15:49:47+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42373173
+  },
+  {
+    "index": 14,
+    "trial": 2,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T15:50:33+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42617622
+  },
+  {
+    "index": 15,
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T15:51:19+00:00",
+    "outcome": "complete",
+    "elapsedUs": 67343909
+  },
+  {
+    "index": 16,
+    "trial": 2,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T15:52:30+00:00",
+    "outcome": "complete",
+    "elapsedUs": 64650338
+  },
+  {
+    "index": 17,
+    "trial": 2,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T15:53:39+00:00",
+    "outcome": "timeout",
+    "timeoutSeconds": 240
+  },
+  {
+    "index": 17,
+    "trial": 2,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T15:58:14+00:00",
+    "outcome": "complete",
+    "elapsedUs": 61853444
+  },
+  {
+    "index": 18,
+    "trial": 3,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T15:59:20+00:00",
+    "outcome": "complete",
+    "elapsedUs": 79339276
+  },
+  {
+    "index": 19,
+    "trial": 3,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T16:00:43+00:00",
+    "outcome": "complete",
+    "elapsedUs": 67482738
+  },
+  {
+    "index": 20,
+    "trial": 3,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T16:01:54+00:00",
+    "outcome": "complete",
+    "elapsedUs": 67800745
+  },
+  {
+    "index": 21,
+    "trial": 3,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T16:03:05+00:00",
+    "outcome": "complete",
+    "elapsedUs": 43341663
+  },
+  {
+    "index": 22,
+    "trial": 3,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T16:03:52+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42480105
+  },
+  {
+    "index": 23,
+    "trial": 3,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T16:04:38+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42411804
+  },
+  {
+    "index": 24,
+    "trial": 4,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T16:05:24+00:00",
+    "outcome": "complete",
+    "elapsedUs": 41990711
+  },
+  {
+    "index": 25,
+    "trial": 4,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T16:06:09+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42389999
+  },
+  {
+    "index": 26,
+    "trial": 4,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T16:06:55+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42271655
+  },
+  {
+    "index": 27,
+    "trial": 4,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T16:07:41+00:00",
+    "outcome": "complete",
+    "elapsedUs": 67887129
+  },
+  {
+    "index": 28,
+    "trial": 4,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T16:08:53+00:00",
+    "outcome": "complete",
+    "elapsedUs": 62038971
+  },
+  {
+    "index": 29,
+    "trial": 4,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T16:09:58+00:00",
+    "outcome": "complete",
+    "elapsedUs": 61815182
+  },
+  {
+    "index": 30,
+    "trial": 5,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T16:11:03+00:00",
+    "outcome": "complete",
+    "elapsedUs": 63055027
+  },
+  {
+    "index": 31,
+    "trial": 5,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T16:12:10+00:00",
+    "outcome": "complete",
+    "elapsedUs": 62571663
+  },
+  {
+    "index": 32,
+    "trial": 5,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T16:13:16+00:00",
+    "outcome": "complete",
+    "elapsedUs": 61767395
+  },
+  {
+    "index": 33,
+    "trial": 5,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T16:14:21+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42394333
+  },
+  {
+    "index": 34,
+    "trial": 5,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T16:15:07+00:00",
+    "outcome": "complete",
+    "elapsedUs": 43972505
+  },
+  {
+    "index": 35,
+    "trial": 5,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T16:15:55+00:00",
+    "outcome": "complete",
+    "elapsedUs": 42607294
+  }
+]
