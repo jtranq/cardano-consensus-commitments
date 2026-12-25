@@ -14,7 +14,7 @@ A [longer synchronization trial](LONG-SYNC.md) increased the workload to 8,194 s
 
 In the [Linux repeat with CPU affinity](SYNC-LINUX.md) the primary median stayed below 1% on both simulated links. Four of twelve individual comparisons exceeded 1%. Four peak memory comparisons exceeded 2%. The original thresholds still apply.
 
-The [longer three-host trial](WAN-LONG.md) measured median synchronization changes of −0.03% in the UK and +5.76% in Japan. One enabled peer timed out in Japan and succeeded on retry. Differences between identical controls exceeded 1% on both routes.
+The [longer three-host trial](WAN-LONG.md) measured median synchronization changes of −0.03% in the UK and +5.76% in Japan. The independent verifier reproduced all 4,414 live commitments. Forging stayed within the limit in the completed planned pair. Validation and observer memory exceeded their limits. The second control ended on competing tips.
 
 ## Mainnet results
 

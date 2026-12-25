@@ -1,5 +1,6 @@
 """Tests for the equal-height sync protocol and per-node event joins."""
 
+import gzip
 from pathlib import Path
 import tempfile
 import unittest
@@ -216,3 +217,20 @@ class LongWan(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 check_attempts(attempts, [row])
+
+    def test_divergent_control_is_never_an_accepted_trial(self):
+        from wan_long_report import divergent_control, load, read
+        from wan_report import check_headers
+
+        folder = Path(__file__).resolve().parents[1] / "results/readiness/wan-long"
+        raw = load(folder / "1-off-divergent.json.gz")
+        weights = read(folder.parent / "weights.json")
+        ids = load(folder / "ids.json.gz")
+        with self.assertRaisesRegex(ValueError, "inconsistent sites"):
+            check_headers(raw["sites"], weights, ids)
+        raw["ends"]["a"]["txids"] = ["unverified"]
+        raw["ends"]["b"]["txids"] = ["unverified"]
+        with gzip.open(folder / "payments.cbor.gz") as f:
+            payments = [tx for batch in cbor2.load(f) for tx in batch]
+        with self.assertRaisesRegex(ValueError, "empty block"):
+            divergent_control(raw, weights, ids, payments)

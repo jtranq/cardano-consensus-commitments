@@ -139,9 +139,35 @@ def receive(binary, cli, work, output, cpus, index):
     print(key, rec["elapsedUs"], times.count(None), flush=True)
 
 
+def export_tip(work, output):
+    """Keep the final relay header for a diagnostic if a trial fails convergence."""
+    from wan import canonical
+
+    record = read(work / "worker.json")
+    key, body, raw, ids = canonical(work / "relay/db", record["tip"])[-1]
+    write(
+        output,
+        dict(
+            hash=key,
+            header=raw.hex(),
+            txids=[k.hex() for k in ids],
+            height=body[0],
+            slot=body[1],
+            epoch=body[1] // record["epochSlots"],
+            headerBytes=len(raw),
+            bodyBytes=body[6],
+            root=body[10].hex() if body[10:] else "",
+        ),
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    tip = commands.add_parser("export-tip")
+    tip.add_argument("work", type=Path)
+    tip.add_argument("output", type=Path)
+    tip.set_defaults(fn=export_tip)
     for fn in (prepare, serve, receive):
         sub = commands.add_parser(fn.__name__)
         if fn != receive:

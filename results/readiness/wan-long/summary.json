@@ -1,0 +1,2220 @@
+{
+  "trials": {
+    "0-off": {
+      "mode": "off",
+      "start": 1798215449,
+      "blocks": 2227,
+      "transactions": 17865,
+      "tip": "4a248b40f0273a1ac5514802b25a92dd717b54f5a308e258b5cb8f8f3bb18001",
+      "chainSha256": "884d19fae9b6a844899e14f267c7e24874e63fae119650ec6a02eb0bbbaf5e9f",
+      "epochs": 8,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428720470431788,
+        21537353200300573,
+        21652649194220929,
+        21754261871915355,
+        21887176433088390,
+        22048073341439943
+      ],
+      "bodyBytes": 16224135,
+      "headerBytes": 1897070,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 1256,
+            "missing": 0,
+            "medianUs": 162.0,
+            "p99Us": 602,
+            "maxUs": 26277
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 7,
+                "elapsedUs": 115
+              },
+              {
+                "slot": 4033,
+                "elapsedUs": 106
+              },
+              {
+                "slot": 8003,
+                "elapsedUs": 305
+              },
+              {
+                "slot": 12132,
+                "elapsedUs": 391
+              },
+              {
+                "slot": 16025,
+                "elapsedUs": 141
+              },
+              {
+                "slot": 20000,
+                "elapsedUs": 163
+              },
+              {
+                "slot": 24007,
+                "elapsedUs": 155
+              },
+              {
+                "slot": 28018,
+                "elapsedUs": 100
+              }
+            ],
+            "later": {
+              "observed": 1248,
+              "missing": 0,
+              "medianUs": 162.5,
+              "p99Us": 602,
+              "maxUs": 26277
+            }
+          },
+          "leaders": 1256,
+          "forged": 1256,
+          "offChain": 221,
+          "switches": {
+            "producer": 313,
+            "relay": 324
+          },
+          "validation": {
+            "producer": {
+              "observed": 2105,
+              "missing": 122,
+              "medianUs": 1052,
+              "p99Us": 31297,
+              "maxUs": 85218
+            },
+            "relay": {
+              "observed": 2105,
+              "missing": 122,
+              "medianUs": 1184,
+              "p99Us": 35082,
+              "maxUs": 97632
+            }
+          },
+          "peakRss": {
+            "producer": 353648640,
+            "relay": 362098688
+          },
+          "linkBytes": {
+            "b": 23936397,
+            "c": 14974658
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 0,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                1,
+                2
+              ],
+              "on": [
+                3,
+                4
+              ],
+              "peer": [
+                9,
+                10
+              ],
+              "proxy": [
+                11
+              ],
+              "driver": [
+                13
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 1061,
+            "missing": 0,
+            "medianUs": 175,
+            "p99Us": 521,
+            "maxUs": 61860
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 13,
+                "elapsedUs": 133
+              },
+              {
+                "slot": 4126,
+                "elapsedUs": 197
+              },
+              {
+                "slot": 8085,
+                "elapsedUs": 195
+              },
+              {
+                "slot": 12037,
+                "elapsedUs": 136
+              },
+              {
+                "slot": 16058,
+                "elapsedUs": 161
+              },
+              {
+                "slot": 20028,
+                "elapsedUs": 245
+              },
+              {
+                "slot": 24033,
+                "elapsedUs": 197
+              },
+              {
+                "slot": 28008,
+                "elapsedUs": 199
+              }
+            ],
+            "later": {
+              "observed": 1053,
+              "missing": 0,
+              "medianUs": 175,
+              "p99Us": 521,
+              "maxUs": 61860
+            }
+          },
+          "leaders": 1061,
+          "forged": 1061,
+          "offChain": 270,
+          "switches": {
+            "producer": 302,
+            "relay": 317
+          },
+          "validation": {
+            "producer": {
+              "observed": 2070,
+              "missing": 157,
+              "medianUs": 1388.5,
+              "p99Us": 57867,
+              "maxUs": 195477
+            },
+            "relay": {
+              "observed": 2080,
+              "missing": 147,
+              "medianUs": 1395.5,
+              "p99Us": 46163,
+              "maxUs": 168625
+            }
+          },
+          "peakRss": {
+            "observer": 350482432,
+            "producer": 351346688,
+            "resumed": 359325696,
+            "cold0": 349048832,
+            "cold1": 359264256,
+            "relay": 365715456
+          },
+          "linkBytes": {
+            "a": 16063353,
+            "c": 8860677
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 63,
+              "pswpout": 0
+            },
+            "physicalCores": 8,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 774,
+            "missing": 0,
+            "medianUs": 95.0,
+            "p99Us": 193,
+            "maxUs": 4927
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 23,
+                "elapsedUs": 146
+              },
+              {
+                "slot": 4035,
+                "elapsedUs": 68
+              },
+              {
+                "slot": 8033,
+                "elapsedUs": 140
+              },
+              {
+                "slot": 12021,
+                "elapsedUs": 96
+              },
+              {
+                "slot": 16015,
+                "elapsedUs": 104
+              },
+              {
+                "slot": 20012,
+                "elapsedUs": 75
+              },
+              {
+                "slot": 24088,
+                "elapsedUs": 96
+              },
+              {
+                "slot": 28021,
+                "elapsedUs": 63
+              }
+            ],
+            "later": {
+              "observed": 766,
+              "missing": 0,
+              "medianUs": 94.5,
+              "p99Us": 193,
+              "maxUs": 4927
+            }
+          },
+          "leaders": 774,
+          "forged": 774,
+          "offChain": 373,
+          "switches": {
+            "producer": 383,
+            "relay": 389
+          },
+          "validation": {
+            "producer": {
+              "observed": 1963,
+              "missing": 264,
+              "medianUs": 566,
+              "p99Us": 17349,
+              "maxUs": 49686
+            },
+            "relay": {
+              "observed": 1969,
+              "missing": 258,
+              "medianUs": 672,
+              "p99Us": 16656,
+              "maxUs": 35129
+            }
+          },
+          "peakRss": {
+            "producer": 351887360,
+            "relay": 364109824
+          },
+          "linkBytes": {
+            "a": 16155189,
+            "b": 9571910
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 14,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 993,
+          "medianUs": 287573,
+          "p99Us": 730545
+        },
+        "ac": {
+          "samples": 915,
+          "medianUs": 613515,
+          "p99Us": 1751774
+        },
+        "ba": {
+          "samples": 748,
+          "medianUs": 280659.5,
+          "p99Us": 540047
+        },
+        "bc": {
+          "samples": 654,
+          "medianUs": 796777.5,
+          "p99Us": 1775007
+        },
+        "ca": {
+          "samples": 324,
+          "medianUs": 593465.5,
+          "p99Us": 1259793
+        },
+        "cb": {
+          "samples": 297,
+          "medianUs": 795083,
+          "p99Us": 1649731
+        }
+      },
+      "interruptedHeight": 596,
+      "syncUs": {
+        "resumed": 8449792,
+        "cold0": 12201375,
+        "cold1": 12068459
+      }
+    },
+    "0-on": {
+      "mode": "on",
+      "start": 1798217890,
+      "blocks": 2180,
+      "transactions": 17865,
+      "tip": "a61d22b3985670358c12108a062b01251cc160aba5893cf5a99d2b56a1569c8d",
+      "chainSha256": "af05f1de4a55ba58730a2c13185451d3f4a85288cf072796e6195ab7256dbb40",
+      "epochs": 8,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428720270431788,
+        21531553926165796,
+        21641697387102929,
+        21744452784825184,
+        21872839863508910,
+        22020126372080257
+      ],
+      "bodyBytes": 16224144,
+      "headerBytes": 1931288,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 1186,
+            "missing": 0,
+            "medianUs": 176.0,
+            "p99Us": 811,
+            "maxUs": 6408
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 10,
+                "elapsedUs": 6408
+              },
+              {
+                "slot": 4007,
+                "elapsedUs": 154
+              },
+              {
+                "slot": 8003,
+                "elapsedUs": 388
+              },
+              {
+                "slot": 12089,
+                "elapsedUs": 540
+              },
+              {
+                "slot": 16006,
+                "elapsedUs": 254
+              },
+              {
+                "slot": 20027,
+                "elapsedUs": 140
+              },
+              {
+                "slot": 24065,
+                "elapsedUs": 119
+              },
+              {
+                "slot": 28013,
+                "elapsedUs": 146
+              }
+            ],
+            "later": {
+              "observed": 1178,
+              "missing": 0,
+              "medianUs": 176.0,
+              "p99Us": 764,
+              "maxUs": 5625
+            }
+          },
+          "leaders": 1186,
+          "forged": 1186,
+          "offChain": 225,
+          "switches": {
+            "producer": 313,
+            "relay": 320
+          },
+          "validation": {
+            "producer": {
+              "observed": 2073,
+              "missing": 107,
+              "medianUs": 1090,
+              "p99Us": 34695,
+              "maxUs": 108911
+            },
+            "relay": {
+              "observed": 2076,
+              "missing": 104,
+              "medianUs": 1219.0,
+              "p99Us": 33439,
+              "maxUs": 121307
+            }
+          },
+          "peakRss": {
+            "producer": 351870976,
+            "relay": 365334528
+          },
+          "linkBytes": {
+            "b": 23903687,
+            "c": 15128598
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 0,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                1,
+                2
+              ],
+              "on": [
+                3,
+                4
+              ],
+              "peer": [
+                9,
+                10
+              ],
+              "proxy": [
+                11
+              ],
+              "driver": [
+                13
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 1025,
+            "missing": 0,
+            "medianUs": 187,
+            "p99Us": 1388,
+            "maxUs": 6900
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 19,
+                "elapsedUs": 6900
+              },
+              {
+                "slot": 4065,
+                "elapsedUs": 196
+              },
+              {
+                "slot": 8134,
+                "elapsedUs": 164
+              },
+              {
+                "slot": 12020,
+                "elapsedUs": 587
+              },
+              {
+                "slot": 16025,
+                "elapsedUs": 159
+              },
+              {
+                "slot": 20021,
+                "elapsedUs": 289
+              },
+              {
+                "slot": 24007,
+                "elapsedUs": 137
+              },
+              {
+                "slot": 28001,
+                "elapsedUs": 127
+              }
+            ],
+            "later": {
+              "observed": 1017,
+              "missing": 0,
+              "medianUs": 187,
+              "p99Us": 1285,
+              "maxUs": 6071
+            }
+          },
+          "leaders": 1025,
+          "forged": 1025,
+          "offChain": 250,
+          "switches": {
+            "producer": 312,
+            "relay": 328
+          },
+          "validation": {
+            "producer": {
+              "observed": 2048,
+              "missing": 132,
+              "medianUs": 1495.5,
+              "p99Us": 58555,
+              "maxUs": 185710
+            },
+            "relay": {
+              "observed": 2058,
+              "missing": 122,
+              "medianUs": 1434.5,
+              "p99Us": 67466,
+              "maxUs": 182445
+            }
+          },
+          "peakRss": {
+            "observer": 352231424,
+            "producer": 354164736,
+            "resumed": 361492480,
+            "cold0": 376827904,
+            "cold1": 372707328,
+            "relay": 364638208
+          },
+          "linkBytes": {
+            "a": 16491347,
+            "c": 9022206
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 62,
+              "pswpout": 0
+            },
+            "physicalCores": 8,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 844,
+            "missing": 0,
+            "medianUs": 108.0,
+            "p99Us": 225,
+            "maxUs": 3403
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 52,
+                "elapsedUs": 3403
+              },
+              {
+                "slot": 4024,
+                "elapsedUs": 69
+              },
+              {
+                "slot": 8049,
+                "elapsedUs": 220
+              },
+              {
+                "slot": 12006,
+                "elapsedUs": 127
+              },
+              {
+                "slot": 16028,
+                "elapsedUs": 138
+              },
+              {
+                "slot": 20038,
+                "elapsedUs": 75
+              },
+              {
+                "slot": 24008,
+                "elapsedUs": 189
+              },
+              {
+                "slot": 28000,
+                "elapsedUs": 84
+              }
+            ],
+            "later": {
+              "observed": 836,
+              "missing": 0,
+              "medianUs": 108.0,
+              "p99Us": 217,
+              "maxUs": 424
+            }
+          },
+          "leaders": 844,
+          "forged": 844,
+          "offChain": 400,
+          "switches": {
+            "producer": 404,
+            "relay": 409
+          },
+          "validation": {
+            "producer": {
+              "observed": 1907,
+              "missing": 273,
+              "medianUs": 643,
+              "p99Us": 15233,
+              "maxUs": 46375
+            },
+            "relay": {
+              "observed": 1912,
+              "missing": 268,
+              "medianUs": 705.5,
+              "p99Us": 15623,
+              "maxUs": 33399
+            }
+          },
+          "peakRss": {
+            "producer": 352026624,
+            "relay": 364285952
+          },
+          "linkBytes": {
+            "a": 16479798,
+            "b": 9424273
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 1,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 927,
+          "medianUs": 278072,
+          "p99Us": 677232
+        },
+        "ac": {
+          "samples": 849,
+          "medianUs": 589482,
+          "p99Us": 1159224
+        },
+        "ba": {
+          "samples": 734,
+          "medianUs": 285094.5,
+          "p99Us": 695337
+        },
+        "bc": {
+          "samples": 621,
+          "medianUs": 788248,
+          "p99Us": 1433039
+        },
+        "ca": {
+          "samples": 381,
+          "medianUs": 587794,
+          "p99Us": 1289455
+        },
+        "cb": {
+          "samples": 357,
+          "medianUs": 806272,
+          "p99Us": 1530192
+        }
+      },
+      "interruptedHeight": 577,
+      "syncUs": {
+        "resumed": 8407091,
+        "cold0": 13314239,
+        "cold1": 11973371
+      }
+    },
+    "1-on": {
+      "mode": "on",
+      "start": 1798220448,
+      "blocks": 2234,
+      "transactions": 17865,
+      "tip": "429ffa204e27a041373160c3ca3586dc007e9a79edfc5355daca21b48b80f6f9",
+      "chainSha256": "89f9f04a36c216952375aabdd904d8d5754fdc653a5abc9a96df576acf1393fa",
+      "epochs": 8,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428720170431788,
+        21536298828329278,
+        21648998692208665,
+        21758901294964270,
+        21902004229406532,
+        22057047545200262
+      ],
+      "bodyBytes": 16224556,
+      "headerBytes": 1979034,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 1224,
+            "missing": 0,
+            "medianUs": 177.0,
+            "p99Us": 748,
+            "maxUs": 17944
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 26,
+                "elapsedUs": 5085
+              },
+              {
+                "slot": 4002,
+                "elapsedUs": 587
+              },
+              {
+                "slot": 8081,
+                "elapsedUs": 346
+              },
+              {
+                "slot": 12002,
+                "elapsedUs": 197
+              },
+              {
+                "slot": 16042,
+                "elapsedUs": 148
+              },
+              {
+                "slot": 20016,
+                "elapsedUs": 218
+              },
+              {
+                "slot": 24039,
+                "elapsedUs": 203
+              },
+              {
+                "slot": 28028,
+                "elapsedUs": 174
+              }
+            ],
+            "later": {
+              "observed": 1216,
+              "missing": 0,
+              "medianUs": 176.5,
+              "p99Us": 743,
+              "maxUs": 17944
+            }
+          },
+          "leaders": 1224,
+          "forged": 1224,
+          "offChain": 220,
+          "switches": {
+            "producer": 299,
+            "relay": 307
+          },
+          "validation": {
+            "producer": {
+              "observed": 2119,
+              "missing": 115,
+              "medianUs": 1075,
+              "p99Us": 32626,
+              "maxUs": 89166
+            },
+            "relay": {
+              "observed": 2124,
+              "missing": 110,
+              "medianUs": 1214.0,
+              "p99Us": 33793,
+              "maxUs": 114284
+            }
+          },
+          "peakRss": {
+            "producer": 353165312,
+            "relay": 363028480
+          },
+          "linkBytes": {
+            "b": 23945178,
+            "c": 15073710
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 0,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                1,
+                2
+              ],
+              "on": [
+                3,
+                4
+              ],
+              "peer": [
+                9,
+                10
+              ],
+              "proxy": [
+                11
+              ],
+              "driver": [
+                13
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 1078,
+            "missing": 0,
+            "medianUs": 187.0,
+            "p99Us": 841,
+            "maxUs": 62792
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 96,
+                "elapsedUs": 199
+              },
+              {
+                "slot": 4009,
+                "elapsedUs": 106
+              },
+              {
+                "slot": 8013,
+                "elapsedUs": 312
+              },
+              {
+                "slot": 12025,
+                "elapsedUs": 163
+              },
+              {
+                "slot": 16056,
+                "elapsedUs": 254
+              },
+              {
+                "slot": 20006,
+                "elapsedUs": 278
+              },
+              {
+                "slot": 24016,
+                "elapsedUs": 279
+              },
+              {
+                "slot": 28000,
+                "elapsedUs": 172
+              }
+            ],
+            "later": {
+              "observed": 1070,
+              "missing": 0,
+              "medianUs": 187.0,
+              "p99Us": 841,
+              "maxUs": 62792
+            }
+          },
+          "leaders": 1078,
+          "forged": 1078,
+          "offChain": 265,
+          "switches": {
+            "producer": 317,
+            "relay": 340
+          },
+          "validation": {
+            "producer": {
+              "observed": 2095,
+              "missing": 139,
+              "medianUs": 1371,
+              "p99Us": 61367,
+              "maxUs": 153731
+            },
+            "relay": {
+              "observed": 2103,
+              "missing": 131,
+              "medianUs": 1439,
+              "p99Us": 61543,
+              "maxUs": 200684
+            }
+          },
+          "peakRss": {
+            "observer": 349716480,
+            "producer": 352190464,
+            "resumed": 364732416,
+            "cold0": 360988672,
+            "cold1": 358080512,
+            "relay": 366542848
+          },
+          "linkBytes": {
+            "a": 16575744,
+            "c": 8720164
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 121,
+              "pswpout": 0
+            },
+            "physicalCores": 8,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 813,
+            "missing": 0,
+            "medianUs": 106,
+            "p99Us": 238,
+            "maxUs": 13289
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 26,
+                "elapsedUs": 3168
+              },
+              {
+                "slot": 4014,
+                "elapsedUs": 90
+              },
+              {
+                "slot": 8166,
+                "elapsedUs": 116
+              },
+              {
+                "slot": 12002,
+                "elapsedUs": 116
+              },
+              {
+                "slot": 16012,
+                "elapsedUs": 130
+              },
+              {
+                "slot": 20015,
+                "elapsedUs": 77
+              },
+              {
+                "slot": 24080,
+                "elapsedUs": 138
+              },
+              {
+                "slot": 28041,
+                "elapsedUs": 69
+              }
+            ],
+            "later": {
+              "observed": 805,
+              "missing": 0,
+              "medianUs": 106,
+              "p99Us": 232,
+              "maxUs": 13289
+            }
+          },
+          "leaders": 813,
+          "forged": 813,
+          "offChain": 396,
+          "switches": {
+            "producer": 387,
+            "relay": 385
+          },
+          "validation": {
+            "producer": {
+              "observed": 1946,
+              "missing": 288,
+              "medianUs": 603.5,
+              "p99Us": 15810,
+              "maxUs": 49893
+            },
+            "relay": {
+              "observed": 1953,
+              "missing": 281,
+              "medianUs": 660,
+              "p99Us": 16427,
+              "maxUs": 51035
+            }
+          },
+          "peakRss": {
+            "producer": 352620544,
+            "relay": 363765760
+          },
+          "linkBytes": {
+            "a": 16366004,
+            "b": 9794974
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 17,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 958,
+          "medianUs": 282279.0,
+          "p99Us": 666963
+        },
+        "ac": {
+          "samples": 883,
+          "medianUs": 633384,
+          "p99Us": 1343026
+        },
+        "ba": {
+          "samples": 771,
+          "medianUs": 281877,
+          "p99Us": 586466
+        },
+        "bc": {
+          "samples": 653,
+          "medianUs": 780031,
+          "p99Us": 1400721
+        },
+        "ca": {
+          "samples": 349,
+          "medianUs": 584868,
+          "p99Us": 1207297
+        },
+        "cb": {
+          "samples": 334,
+          "medianUs": 798995.5,
+          "p99Us": 1443045
+        }
+      },
+      "interruptedHeight": 594,
+      "syncUs": {
+        "resumed": 9150070,
+        "cold0": 12260184,
+        "cold1": 13107385
+      }
+    },
+    "retry-off": {
+      "mode": "off",
+      "start": 1798225370,
+      "blocks": 2098,
+      "transactions": 17865,
+      "tip": "d5c2985e2cbc0b63bff189b2ed724dadb1052bd0fd9de303e344fd59469c4a5d",
+      "chainSha256": "e68a875047d019934c84282f2899048103fd3564a2a555f1a2f6a76effca9e83",
+      "epochs": 8,
+      "activeStake": [
+        21428692770431788,
+        21428692770431788,
+        21428720270431788,
+        21538407471089815,
+        21643261329662056,
+        21736710665763711,
+        21860611293698418,
+        22022372238379998
+      ],
+      "bodyBytes": 16223863,
+      "headerBytes": 1787283,
+      "sites": {
+        "a": {
+          "forge": {
+            "observed": 1123,
+            "missing": 0,
+            "medianUs": 163,
+            "p99Us": 691,
+            "maxUs": 21196
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 34,
+                "elapsedUs": 247
+              },
+              {
+                "slot": 4010,
+                "elapsedUs": 254
+              },
+              {
+                "slot": 8031,
+                "elapsedUs": 288
+              },
+              {
+                "slot": 12066,
+                "elapsedUs": 232
+              },
+              {
+                "slot": 16014,
+                "elapsedUs": 158
+              },
+              {
+                "slot": 20013,
+                "elapsedUs": 227
+              },
+              {
+                "slot": 24008,
+                "elapsedUs": 224
+              },
+              {
+                "slot": 28016,
+                "elapsedUs": 131
+              }
+            ],
+            "later": {
+              "observed": 1115,
+              "missing": 0,
+              "medianUs": 162,
+              "p99Us": 691,
+              "maxUs": 21196
+            }
+          },
+          "leaders": 1123,
+          "forged": 1123,
+          "offChain": 248,
+          "switches": {
+            "producer": 341,
+            "relay": 346
+          },
+          "validation": {
+            "producer": {
+              "observed": 1978,
+              "missing": 120,
+              "medianUs": 1057.0,
+              "p99Us": 32681,
+              "maxUs": 85735
+            },
+            "relay": {
+              "observed": 1978,
+              "missing": 120,
+              "medianUs": 1206.0,
+              "p99Us": 33385,
+              "maxUs": 111885
+            }
+          },
+          "peakRss": {
+            "producer": 368410624,
+            "relay": 387174400
+          },
+          "linkBytes": {
+            "b": 24163648,
+            "c": 16199621
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 0,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                1,
+                2
+              ],
+              "on": [
+                3,
+                4
+              ],
+              "peer": [
+                9,
+                10
+              ],
+              "proxy": [
+                11
+              ],
+              "driver": [
+                13
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "b": {
+          "forge": {
+            "observed": 1025,
+            "missing": 0,
+            "medianUs": 176,
+            "p99Us": 1079,
+            "maxUs": 60703
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 14,
+                "elapsedUs": 202
+              },
+              {
+                "slot": 4034,
+                "elapsedUs": 183
+              },
+              {
+                "slot": 8070,
+                "elapsedUs": 447
+              },
+              {
+                "slot": 12019,
+                "elapsedUs": 230
+              },
+              {
+                "slot": 16020,
+                "elapsedUs": 161
+              },
+              {
+                "slot": 20029,
+                "elapsedUs": 137
+              },
+              {
+                "slot": 24012,
+                "elapsedUs": 107
+              },
+              {
+                "slot": 28058,
+                "elapsedUs": 176
+              }
+            ],
+            "later": {
+              "observed": 1017,
+              "missing": 0,
+              "medianUs": 176,
+              "p99Us": 1079,
+              "maxUs": 60703
+            }
+          },
+          "leaders": 1025,
+          "forged": 1025,
+          "offChain": 266,
+          "switches": {
+            "producer": 312,
+            "relay": 341
+          },
+          "validation": {
+            "producer": {
+              "observed": 1932,
+              "missing": 166,
+              "medianUs": 1411.5,
+              "p99Us": 64397,
+              "maxUs": 186221
+            },
+            "relay": {
+              "observed": 1942,
+              "missing": 156,
+              "medianUs": 1489.5,
+              "p99Us": 59665,
+              "maxUs": 198637
+            }
+          },
+          "peakRss": {
+            "observer": 350089216,
+            "producer": 366796800,
+            "resumed": 385400832,
+            "cold0": 361697280,
+            "cold1": 364584960,
+            "relay": 378216448
+          },
+          "linkBytes": {
+            "a": 15851811,
+            "c": 9067022
+          },
+          "dbGroups": {
+            "observer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "resumed": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold0": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "cold1": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 97,
+              "pswpout": 0
+            },
+            "physicalCores": 8,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        },
+        "c": {
+          "forge": {
+            "observed": 831,
+            "missing": 0,
+            "medianUs": 101,
+            "p99Us": 208,
+            "maxUs": 5355
+          },
+          "exploratoryEpochForges": {
+            "first": [
+              {
+                "slot": 138,
+                "elapsedUs": 127
+              },
+              {
+                "slot": 4011,
+                "elapsedUs": 130
+              },
+              {
+                "slot": 8005,
+                "elapsedUs": 116
+              },
+              {
+                "slot": 12015,
+                "elapsedUs": 109
+              },
+              {
+                "slot": 16004,
+                "elapsedUs": 80
+              },
+              {
+                "slot": 20009,
+                "elapsedUs": 115
+              },
+              {
+                "slot": 24003,
+                "elapsedUs": 84
+              },
+              {
+                "slot": 28006,
+                "elapsedUs": 69
+              }
+            ],
+            "later": {
+              "observed": 823,
+              "missing": 0,
+              "medianUs": 101,
+              "p99Us": 208,
+              "maxUs": 5355
+            }
+          },
+          "leaders": 831,
+          "forged": 831,
+          "offChain": 367,
+          "switches": {
+            "producer": 380,
+            "relay": 388
+          },
+          "validation": {
+            "producer": {
+              "observed": 1856,
+              "missing": 242,
+              "medianUs": 601.5,
+              "p99Us": 14219,
+              "maxUs": 30769
+            },
+            "relay": {
+              "observed": 1859,
+              "missing": 239,
+              "medianUs": 725,
+              "p99Us": 18685,
+              "maxUs": 34804
+            }
+          },
+          "peakRss": {
+            "producer": 371957760,
+            "relay": 393641984
+          },
+          "linkBytes": {
+            "a": 16045728,
+            "b": 9069423
+          },
+          "dbGroups": {
+            "producer": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ],
+            "relay": [
+              "clean",
+              "gsm",
+              "immutable",
+              "ledger",
+              "lock",
+              "protocolMagicId",
+              "volatile"
+            ]
+          },
+          "host": {
+            "observations": 2,
+            "hostSwapPages": {
+              "pswpin": 5,
+              "pswpout": 0
+            },
+            "physicalCores": 16,
+            "roles": {
+              "off": [
+                0,
+                1
+              ],
+              "on": [
+                2,
+                3
+              ],
+              "peer": [
+                4,
+                5
+              ],
+              "proxy": [
+                6
+              ],
+              "driver": [
+                7
+              ]
+            },
+            "throttledUs": 0
+          }
+        }
+      },
+      "paths": {
+        "ab": {
+          "samples": 831,
+          "medianUs": 284123,
+          "p99Us": 637561
+        },
+        "ac": {
+          "samples": 779,
+          "medianUs": 600517,
+          "p99Us": 1204394
+        },
+        "ba": {
+          "samples": 717,
+          "medianUs": 285234,
+          "p99Us": 589104
+        },
+        "bc": {
+          "samples": 619,
+          "medianUs": 761789,
+          "p99Us": 1423557
+        },
+        "ca": {
+          "samples": 387,
+          "medianUs": 567738,
+          "p99Us": 1014889
+        },
+        "cb": {
+          "samples": 354,
+          "medianUs": 802855.0,
+          "p99Us": 1481379
+        }
+      },
+      "interruptedHeight": 563,
+      "syncUs": {
+        "resumed": 8149350,
+        "cold0": 11393081,
+        "cold1": 11845311
+      }
+    }
+  },
+  "pairs": [
+    {
+      "sites": {
+        "a": {
+          "forgeP99DeltaUs": 209,
+          "laterForgeP99DeltaUs": 162,
+          "validationP99DeltaUs": {
+            "producer": 3398,
+            "relay": -1643
+          },
+          "peakRssPercent": {
+            "producer": -0.502663886958536,
+            "relay": 0.8936348313971245
+          }
+        },
+        "b": {
+          "forgeP99DeltaUs": 867,
+          "laterForgeP99DeltaUs": 764,
+          "validationP99DeltaUs": {
+            "producer": 688,
+            "relay": 21303
+          },
+          "peakRssPercent": {
+            "observer": 0.4990241565089345,
+            "producer": 0.802070460957355,
+            "resumed": 0.6030139297357682,
+            "cold0": 7.958505931914994,
+            "cold1": 3.741833977494271,
+            "relay": -0.2945590574110163
+          }
+        },
+        "c": {
+          "forgeP99DeltaUs": 32,
+          "laterForgeP99DeltaUs": 24,
+          "validationP99DeltaUs": {
+            "producer": -2116,
+            "relay": -1033
+          },
+          "peakRssPercent": {
+            "producer": 0.03957630077988593,
+            "relay": 0.04837221859743065
+          }
+        }
+      },
+      "coldElapsedPercent": 4.193584513186205,
+      "resumedElapsedPercent": -0.50534971748417,
+      "blockCountPercent": -2.110462505612932
+    }
+  ],
+  "rehearsal": {
+    "agreed": true,
+    "commonBlocks": 73,
+    "blocks": {
+      "a": 73,
+      "b": 73,
+      "c": 73
+    },
+    "tips": {
+      "a": "755543faaa06f9317b292e2793ef8889ed44377a7c426f312253e33d2388a6bb",
+      "b": "755543faaa06f9317b292e2793ef8889ed44377a7c426f312253e33d2388a6bb",
+      "c": "755543faaa06f9317b292e2793ef8889ed44377a7c426f312253e33d2388a6bb"
+    },
+    "expectedPayments": 347,
+    "paymentsAtC": 347
+  },
+  "failedControl": {
+    "start": 1798222910,
+    "commonBlocks": 2280,
+    "tips": {
+      "a": {
+        "hash": "83434c23366759dafd9372f946945e2a5722a2830d7c3d5f00c23c62174613ab",
+        "slot": 29991
+      },
+      "b": {
+        "hash": "83434c23366759dafd9372f946945e2a5722a2830d7c3d5f00c23c62174613ab",
+        "slot": 29991
+      },
+      "c": {
+        "hash": "dee27066df4e0991222c6e9458dbe2368aa2308974674f01cf5fbe8200cd86ff",
+        "slot": 29998
+      }
+    },
+    "stake": "a35f0c479d81eca529e94d5e889520fc219343b64ac776ca5d5903310d600e09",
+    "transactions": 17865,
+    "epochs": 8,
+    "sites": {
+      "a": {
+        "host": {
+          "observations": 2,
+          "hostSwapPages": {
+            "pswpin": 0,
+            "pswpout": 0
+          },
+          "physicalCores": 16,
+          "roles": {
+            "off": [
+              1,
+              2
+            ],
+            "on": [
+              3,
+              4
+            ],
+            "peer": [
+              9,
+              10
+            ],
+            "proxy": [
+              11
+            ],
+            "driver": [
+              13
+            ]
+          },
+          "throttledUs": 0
+        }
+      },
+      "b": {
+        "host": {
+          "observations": 2,
+          "hostSwapPages": {
+            "pswpin": 61,
+            "pswpout": 0
+          },
+          "physicalCores": 8,
+          "roles": {
+            "off": [
+              0,
+              1
+            ],
+            "on": [
+              2,
+              3
+            ],
+            "peer": [
+              4,
+              5
+            ],
+            "proxy": [
+              6
+            ],
+            "driver": [
+              7
+            ]
+          },
+          "throttledUs": 0
+        }
+      },
+      "c": {
+        "host": {
+          "observations": 2,
+          "hostSwapPages": {
+            "pswpin": 22,
+            "pswpout": 0
+          },
+          "physicalCores": 16,
+          "roles": {
+            "off": [
+              0,
+              1
+            ],
+            "on": [
+              2,
+              3
+            ],
+            "peer": [
+              4,
+              5
+            ],
+            "proxy": [
+              6
+            ],
+            "driver": [
+              7
+            ]
+          },
+          "throttledUs": 0
+        }
+      }
+    }
+  },
+  "supplementalPair": {
+    "sites": {
+      "a": {
+        "forgeP99DeltaUs": 57,
+        "laterForgeP99DeltaUs": 52,
+        "validationP99DeltaUs": {
+          "producer": -55,
+          "relay": 408
+        },
+        "peakRssPercent": {
+          "producer": -4.138130392244063,
+          "relay": -6.236445384818831
+        }
+      },
+      "b": {
+        "forgeP99DeltaUs": -238,
+        "laterForgeP99DeltaUs": -238,
+        "validationP99DeltaUs": {
+          "producer": -3030,
+          "relay": 1878
+        },
+        "peakRssPercent": {
+          "observer": -0.10646886078318962,
+          "producer": -3.9821328866554997,
+          "resumed": -5.362836372911619,
+          "cold0": -0.19591189626861447,
+          "cold1": -1.7840692057072238,
+          "relay": -3.0864866035651626
+        }
+      },
+      "c": {
+        "forgeP99DeltaUs": 30,
+        "laterForgeP99DeltaUs": 24,
+        "validationP99DeltaUs": {
+          "producer": 1591,
+          "relay": -2258
+        },
+        "peakRssPercent": {
+          "producer": -5.198766655654664,
+          "relay": -7.58969449762757
+        }
+      }
+    },
+    "coldElapsedPercent": 9.162325000800399,
+    "resumedElapsedPercent": 12.279752372888636,
+    "blockCountPercent": 6.482364156339371
+  }
+}

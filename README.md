@@ -48,7 +48,7 @@ In the [longer synchronization trial](LONG-SYNC.md) 36 fresh peers downloaded 8,
 
 The [Linux repeat on separate physical cores](SYNC-LINUX.md) recorded no swap activity or CPU throttling. Median synchronization overhead was +0.05% and +0.76%. Four of twelve individual comparisons exceeded 1%. On the longer link the median absolute difference between identical baselines was 0.995%.
 
-The [longer three-host trial](WAN-LONG.md) measured median synchronization changes of −0.03% in the UK and +5.76% in Japan. One enabled peer timed out in Japan and succeeded on retry. Differences between identical controls exceeded 1% on both routes.
+The [longer three-host trial](WAN-LONG.md) measured median synchronization changes of −0.03% in the UK and +5.76% in Japan. The independent verifier reproduced all 4,414 live commitments. Forging stayed within the limit in the completed planned pair. Validation and observer memory exceeded their limits. The second control ended on competing tips.
 
 ## First prototype
 

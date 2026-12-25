@@ -61,8 +61,7 @@ def check_payments(raw, batches, *, counts=(1024, 8919)):
         raise ValueError("expected the full demand trace")
 
 
-def check_headers(records, weights, expected):
-    source = records["c"]
+def check_source(source, weights, expected, submitted):
     chain = source["chain"]
     if not chain or len(chain) != len(source["blocks"]):
         raise ValueError("missing chain")
@@ -110,10 +109,17 @@ def check_headers(records, weights, expected):
         ):
             raise ValueError("invalid header commitment")
         previous = bytes.fromhex(chain[i])
-    if ids != [tx for batch in expected for tx in batch] or len(ids) != records["a"]["submitted"]:
+    if ids != [tx for batch in expected for tx in batch] or len(ids) != submitted:
         raise ValueError("payment sequence changed")
     if source["active"][2] - source["active"][0] != first * PAYMENT:
         raise ValueError("unexpected stake change")
+    return len(ids), slot, stakes[epoch].hex()
+
+
+def check_headers(records, weights, expected):
+    source = records["c"]
+    chain = source["chain"]
+    count, slot, stake = check_source(source, weights, expected, records["a"]["submitted"])
     for site in SITES:
         item = records[site]
         if item["site"] != site or any(
@@ -130,18 +136,21 @@ def check_headers(records, weights, expected):
             chain[-1],
             len(chain) - 1,
             slot,
-            stakes[epoch].hex(),
+            stake,
         ):
             raise ValueError("wrong final tip or stake")
-    sync = records["b"]["sync"]
+    check_observer(records["b"]["sync"], chain[-1], stake)
+    return count
+
+
+def check_observer(sync, tip, stake):
     if [s["role"] for s in sync] != ["resumed", "cold0", "cold1"]:
         raise ValueError("missing observer intervals")
     for s in sync:
-        if (s["tip"], s["stake"]) != (chain[-1], stakes[epoch].hex()) or min(
+        if (s["tip"], s["stake"]) != (tip, stake) or min(
             s["elapsedUs"], s["bytes"]
         ) <= 0:
             raise ValueError("wrong observer tip, stake or timing")
-    return len(ids)
 
 
 def timing(samples):
@@ -305,7 +314,7 @@ def rehearsal(records, batches):
     )
 
 
-def report(folder, *, extended=False):
+def report(folder, *, extended=False, order=ORDER):
     weights = read(folder.parent / "weights.json")
     batches = load(folder / "ids.json.gz")
     counts = (2048, 17865) if extended else (1024, 8919)
@@ -317,13 +326,10 @@ def report(folder, *, extended=False):
         if records["a"]["mode"] != name.split("-")[-1] or records["a"]["count"] != counts[0]:
             raise ValueError("unexpected measurement mode or workload")
         trials[name] = summarize(records, weights, batches[: records["a"]["count"]])
-    pairs = [comparison(trials[f"{i}-off"], trials[f"{i}-on"]) for i in range(2)]
-    if not (
-        trials["0-off"]["start"]
-        < trials["0-on"]["start"]
-        < trials["1-on"]["start"]
-        < trials["1-off"]["start"]
-    ):
+    pairs = [comparison(trials["0-off"], trials["0-on"])]
+    if order == ORDER:
+        pairs.append(comparison(trials["1-off"], trials["1-on"]))
+    if any(trials[x]["start"] >= trials[y]["start"] for x, y in zip(order, order[1:])):
         raise ValueError("wrong replay order")
     summary = dict(trials=trials, pairs=pairs)
     if (folder / "rehearsal.json.gz").exists():
@@ -338,7 +344,7 @@ def report(folder, *, extended=False):
     return summary
 
 
-def pack(folder, inputs, fixture, *, extended=False):
+def pack(folder, inputs, fixture, *, extended=False, order=ORDER):
     """Select public evidence from each host. Skip node logs and signing material."""
     folder.mkdir(parents=True, exist_ok=True)
 
@@ -356,7 +362,7 @@ def pack(folder, inputs, fixture, *, extended=False):
         rehearsal(smoke, batches)
         save("rehearsal.json.gz", smoke)
     sources = {}
-    for name in (*ORDER, "stock"):
+    for name in (*order, "stock"):
         if name == "stock" and not (inputs / name).exists():
             continue
         records = {s: read(inputs / name / s / "worker.json") for s in SITES}

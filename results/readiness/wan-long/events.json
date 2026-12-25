@@ -1,0 +1,162 @@
+{
+  "0-off": {
+    "a": {
+      "producer": {
+        "TraceNodeIsLeader": 1256,
+        "TraceForgedBlock": 1256,
+        "TraceAddBlockEvent.SwitchedToAFork": 313
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 324
+      }
+    },
+    "b": {
+      "producer": {
+        "TraceNodeIsLeader": 1061,
+        "TraceForgedBlock": 1061,
+        "TraceAddBlockEvent.SwitchedToAFork": 302
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 317
+      }
+    },
+    "c": {
+      "producer": {
+        "TraceNodeIsLeader": 774,
+        "TraceForgedBlock": 774,
+        "TraceAddBlockEvent.SwitchedToAFork": 383
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 389
+      }
+    }
+  },
+  "0-on": {
+    "a": {
+      "producer": {
+        "TraceNodeIsLeader": 1186,
+        "TraceForgedBlock": 1186,
+        "TraceAddBlockEvent.SwitchedToAFork": 313
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 320
+      }
+    },
+    "b": {
+      "producer": {
+        "TraceNodeIsLeader": 1025,
+        "TraceForgedBlock": 1025,
+        "TraceAddBlockEvent.SwitchedToAFork": 312
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 328
+      }
+    },
+    "c": {
+      "producer": {
+        "TraceNodeIsLeader": 844,
+        "TraceForgedBlock": 844,
+        "TraceAddBlockEvent.SwitchedToAFork": 404
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 409
+      }
+    }
+  },
+  "1-on": {
+    "a": {
+      "producer": {
+        "TraceNodeIsLeader": 1224,
+        "TraceForgedBlock": 1224,
+        "TraceAddBlockEvent.SwitchedToAFork": 299
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 307
+      }
+    },
+    "b": {
+      "producer": {
+        "TraceNodeIsLeader": 1078,
+        "TraceForgedBlock": 1078,
+        "TraceAddBlockEvent.SwitchedToAFork": 317
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 340
+      }
+    },
+    "c": {
+      "producer": {
+        "TraceNodeIsLeader": 813,
+        "TraceForgedBlock": 813,
+        "TraceAddBlockEvent.SwitchedToAFork": 387
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 385
+      }
+    }
+  },
+  "1-off": {
+    "a": {
+      "producer": {
+        "TraceNodeIsLeader": 1193,
+        "TraceForgedBlock": 1193,
+        "TraceAddBlockEvent.SwitchedToAFork": 329
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 336
+      }
+    },
+    "b": {
+      "producer": {
+        "TraceNodeIsLeader": 1192,
+        "TraceForgedBlock": 1192,
+        "TraceAddBlockEvent.SwitchedToAFork": 309
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 322
+      }
+    },
+    "c": {
+      "producer": {
+        "TraceNodeIsLeader": 773,
+        "TraceForgedBlock": 773,
+        "TraceAddBlockEvent.SwitchedToAFork": 389
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 391
+      }
+    }
+  },
+  "retry-off": {
+    "a": {
+      "producer": {
+        "TraceNodeIsLeader": 1123,
+        "TraceForgedBlock": 1123,
+        "TraceAddBlockEvent.SwitchedToAFork": 341
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 346
+      }
+    },
+    "b": {
+      "producer": {
+        "TraceNodeIsLeader": 1025,
+        "TraceForgedBlock": 1025,
+        "TraceAddBlockEvent.SwitchedToAFork": 312
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 341
+      }
+    },
+    "c": {
+      "producer": {
+        "TraceNodeIsLeader": 831,
+        "TraceForgedBlock": 831,
+        "TraceAddBlockEvent.SwitchedToAFork": 380
+      },
+      "relay": {
+        "TraceAddBlockEvent.SwitchedToAFork": 388
+      }
+    }
+  }
+}

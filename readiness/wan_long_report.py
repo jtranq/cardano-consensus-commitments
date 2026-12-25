@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+import json
 from datetime import datetime
 from pathlib import Path
 from statistics import median
@@ -13,7 +14,16 @@ from long_sync_report import measurements, verify, bounds, peer_costs, payment_b
 from sync_affinity import check_host, check_observations
 from sync_plot import plot
 from wan_long import PATHS, read, write, sync_order
-from wan_report import load, pack, report, ORDER, SITES
+from wan_report import (
+    check_observer,
+    check_source,
+    comparison,
+    load,
+    pack,
+    report,
+    ORDER,
+    SITES,
+)
 
 
 def check_build(first, other):
@@ -119,8 +129,73 @@ def check_bodies(blocks, payments):
         raise ValueError("unused payments")
 
 
+def pack_live(folder, exports, fixture):
+    # Preserve a nonconverged control separately. It cannot be a baseline.
+    order = ORDER
+    if (exports / "retry-off").exists():
+        order = (*ORDER[:-1], "retry-off")
+        sites = {s: read(exports / "1-off" / s / "worker.json") for s in SITES}
+        ends = {s: read(exports / "1-off" / s / "end.json") for s in SITES}
+        folder.mkdir(exist_ok=True, parents=True)
+        raw = json.dumps(dict(sites=sites, ends=ends), separators=(",", ":")).encode()
+        (folder / "1-off-divergent.json.gz").write_bytes(gzip.compress(raw, mtime=0))
+    pack(folder, exports, fixture, extended=True, order=order)
+
+
+def divergent_control(data, weights, batches, payments):
+    """Verify the two different empty tips without choosing a winner."""
+    records, ends = data["sites"], data["ends"]
+    source = records["c"]
+    prefix = source["chain"][:-1]
+    if ends["c"] != source["blocks"][-1] or source["mode"] != "off":
+        raise ValueError("unexpected reference tip")
+    if len({ends[s]["hash"] for s in SITES}) != 2 or ends["a"] != ends["b"]:
+        raise ValueError("unexpected fork")
+    check_bodies(source["blocks"], payments)
+    tips = {}
+    for site, item in records.items():
+        end = ends[site]
+        if item["chain"] != [*prefix, end["hash"]] or end["txids"]:
+            raise ValueError("fork extends beyond the final empty block")
+        if item["site"] != site or any(
+            item[k] != source[k]
+            for k in ("mode", "start", "duration", "epochSlots", "count")
+        ):
+            raise ValueError("inconsistent fork configuration")
+        check_bodies([end], [])
+        # Only the final block differs. All three exports have the same
+        # parent chain and epoch weights.
+        branch = dict(source, chain=item["chain"], blocks=[*source["blocks"][:-1], end])
+        count, slot, stake = check_source(
+            branch, weights, batches, records["a"]["submitted"]
+        )
+        tip = item["tip"]
+        if (tip["hash"], tip["slot"], tip["block"], item["stake"]) != (
+            end["hash"],
+            slot,
+            len(prefix),
+            stake,
+        ):
+            raise ValueError("inconsistent fork endpoint")
+        tips[site] = dict(hash=end["hash"], slot=slot)
+    check_observer(records["b"]["sync"], tips["a"]["hash"], stake)
+    return dict(
+        start=source["start"],
+        commonBlocks=len(prefix),
+        tips=tips,
+        stake=stake,
+        transactions=count,
+        epochs=len(source["active"]),
+        sites={s: {} for s in SITES},
+    )
+
+
 def live(folder, source, receivers):
-    summary = report(folder, extended=True)
+    event_file = folder / "events.json"
+    counters = read(event_file) if event_file.exists() else None
+    split = folder / "1-off-divergent.json.gz"
+    order = (*ORDER[:-1], "retry-off") if split.exists() else ORDER
+    summary = report(folder, extended=True, order=order)
     with gzip.open(folder / "payments.cbor.gz") as f:
         batches = cbor2.load(f)
     with (folder / "traffic.csv").open() as f:
@@ -128,17 +203,51 @@ def live(folder, source, receivers):
     if [len(b) for b in batches] != [int(r["transactions"]) for r in demand]:
         raise ValueError("inconsistent demand trace")
     payments = [tx for batch in batches for tx in batch]
-    if set(summary["trials"]) != set(ORDER):
+    if set(summary["trials"]) != set(order):
         raise ValueError("unexpected trial set")
-    for name in ORDER:
-        records = load(folder / f"{name}-sites.json.gz")
-        check_bodies(records["c"]["blocks"], payments)
-        trial = summary["trials"][name]
+    if split.exists():
+        data = load(split)
+        trials = summary["trials"]
+        diagnostic = divergent_control(
+            data,
+            read(folder.parent / "weights.json"),
+            load(folder / "ids.json.gz"),
+            payments,
+        )
+        if (
+            not trials["1-on"]["start"]
+            < diagnostic["start"]
+            < trials["retry-off"]["start"]
+        ):
+            raise ValueError("wrong retry order")
+        summary["failedControl"] = diagnostic
+        summary["supplementalPair"] = comparison(trials["retry-off"], trials["1-on"])
+    attempted = (*ORDER, "retry-off") if split.exists() else ORDER
+    if counters is not None and set(counters) != set(attempted):
+        raise ValueError("missing or unexpected event records")
+    for name in attempted:
+        if name == "1-off" and split.exists():
+            records, trial = data["sites"], diagnostic
+        else:
+            records = load(folder / f"{name}-sites.json.gz")
+            check_bodies(records["c"]["blocks"], payments)
+            trial = summary["trials"][name]
         if trial["epochs"] != 8 or trial["transactions"] != 17865:
             raise ValueError("short workload")
         for site in SITES:
             r = records[site]
             check_build(source["host"], r)
+            if counters is not None:
+                for role in ("producer", "relay"):
+                    counts = counters[name][site][role]
+                    trace = r["traces"][role]
+                    if (
+                        counts.get("InvalidBlock", 0)
+                        or counts.get("TraceForgedBlock", 0) != len(trace["forged"])
+                        or counts.get("TraceAddBlockEvent.SwitchedToAFork", 0)
+                        != trace["switches"]
+                    ):
+                        raise ValueError("inconsistent node event counts")
             if r["duration"] != 2250 or r["epochSlots"] != 4000:
                 raise ValueError("unexpected live schedule")
             if r["placement"] != (source if site == "a" else receivers[site])["plan"]:
@@ -180,11 +289,15 @@ if __name__ == "__main__":
     print("Verified cold WAN schedule, signed blocks, endpoints and timings.")
     if args.live:
         if args.pack:
-            pack(args.live, *args.pack, extended=True)
+            pack_live(args.live, *args.pack)
         summary = live(
             args.live,
             read(args.cold / "source.json"),
             {"b": read(args.cold / "near.json"), "c": read(args.cold / "far.json")},
         )
+        if "failedControl" in summary:
+            print(
+                "1-off failed convergence. The retry is a supplementary comparison only."
+            )
         save(args.live / "summary.json", summary, args.write)
         print("Verified live payments, headers, stake and timing reports.")
