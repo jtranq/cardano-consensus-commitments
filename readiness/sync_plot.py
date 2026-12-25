@@ -3,7 +3,7 @@
 from math import ceil
 
 
-def plot(links):
+def plot(links, titles=("90.84 ms round trip", "209.39 ms round trip")):
     rows = [("1026", "1,026"), ("4098", "4,098"), ("8194", "8,194")]
     series = [("repeated", "#53728a"), ("combined", "#006759")]
     largest = max(
@@ -50,8 +50,8 @@ def plot(links):
     )
     label(464, 92, "1% limit")
     for role, title, top in (
-        ("near", "90.84 ms round trip", 126),
-        ("far", "209.39 ms round trip", 380),
+        ("near", titles[0], 126),
+        ("far", titles[1], 380),
     ):
         label(24, top, title, 18, weight=700)
         label(24, top + 26, "Blocks", weight=700)

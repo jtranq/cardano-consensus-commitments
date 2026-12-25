@@ -23,14 +23,15 @@ SITES = "abc"
 PORT = 24100
 
 
-def prepare(cli, fixture, folder):
+def prepare(cli, fixture, folder, extended=False):
     folder.mkdir(mode=0o700)
     seed = folder / "seed"
     generate(cli, seed, pools=3)
     generate(cli, folder / "control", magic=CONTROL)
     details = populate(seed, read(fixture / "weights.json"))
-    batches = transfers(cli, seed, details, fixture / "traffic.csv", 1024)
-    if len(batches) != 1024:
+    count = 2048 if extended else 1024
+    batches = transfers(cli, seed, details, fixture / "traffic.csv", count)
+    if len(batches) != count:
         raise ValueError("unexpected demand record count")
     (folder / "payments.cbor").write_bytes(cbor2.dumps([[p.tx for p in b] for b in batches]))
     write(folder / "ids.json", [[p.txid.hex() for p in b] for b in batches])
@@ -198,10 +199,10 @@ def stats(root, name, usage):
     return row
 
 
-def fetch_peer(binary, cli, root, magic, name, target, expected, stake, usage, timeout):
-    with link(target, 0.01, 0, 100) as (peer, counters):
+def fetch_peer(binary, cli, root, magic, name, target, expected, stake, usage, timeout, cpus=None):
+    with link(target, 0.01, 0, 100, cpus=(cpus or {}).get("proxy")) as (peer, counters):
         with node(
-            binary, None, root, name, ports(1)[0], [peer], ipc=True, heap_mib=2048, usage=usage
+            binary, None, root, name, ports(1)[0], [peer], ipc=True, heap_mib=2048, usage=usage, cpus=(cpus or {}).get("peer")
         ) as log:
             wait_for(lambda: tip(cli, log, magic).get("hash") == expected["hash"], timeout, name)
             if distribution(snapshot(cli, log, magic)).hex() != stake:
@@ -221,11 +222,22 @@ def fetch_peer(binary, cli, root, magic, name, target, expected, stake, usage, t
     )
 
 
-def trial(binary, cli, fixture, root, site, mode, start, quick=False):
+def trial(binary, cli, fixture, root, site, mode, start, quick=False, extended=False, cpus=None):
     index = SITES.index(site)
     seed = fixture / "seed"
     magic = MAGIC if mode == "on" else CONTROL
     k, length, seconds, count = (32, 0.05, 85, 48) if quick else (200, 0.075, 1125, 1024)
+    if extended:
+        k, length, seconds, count = 200, 0.075, 2250, 2048
+        if quick:
+            seconds, count = 100, 48
+    placement = {}
+    if cpus:
+        from sync_affinity import observation, pin
+
+        plan = pin(cpus)
+        placement = plan["roles"]
+        before = observation()
     epoch_slots = 20 * k
     network(
         seed,
@@ -267,7 +279,7 @@ def trial(binary, cli, fixture, root, site, mode, start, quick=False):
         upstream = [producer_port]
         for j, remote in enumerate(SITES):
             if remote != site:
-                port, links[remote] = stack.enter_context(link(PORT + j, 0.01, 0, 100))
+                port, links[remote] = stack.enter_context(link(PORT + j, 0.01, 0, 100, cpus=placement.get("proxy")))
                 upstream.append(port)
         # Start the producer listener first. The node waits for systemStart
         # before the local client socket is ready.
@@ -281,6 +293,7 @@ def trial(binary, cli, fixture, root, site, mode, start, quick=False):
                 producer_port,
                 [relay_port],
                 index + 1,
+                cpus=placement.get("off"),
                 ipc=True,
                 heap_mib=2048,
                 usage=usage,
@@ -294,6 +307,7 @@ def trial(binary, cli, fixture, root, site, mode, start, quick=False):
                 "relay",
                 relay_port,
                 upstream,
+                cpus=placement.get("on"),
                 ipc=True,
                 heap_mib=2048,
                 usage=usage,
@@ -315,6 +329,7 @@ def trial(binary, cli, fixture, root, site, mode, start, quick=False):
                 "observer",
                 observer_port,
                 [PORT],
+                cpus=placement.get("peer"),
                 ipc=True,
                 heap_mib=2048,
                 usage=usage,
@@ -345,12 +360,16 @@ def trial(binary, cli, fixture, root, site, mode, start, quick=False):
                 raise ValueError("observer did not follow the live chain")
             shutil.copytree(root / "observer/db", root / "resumed/db")
             for name in ("resumed", "cold0", "cold1"):
-                item = fetch_peer(binary, cli, root, magic, name, PORT, anchor, final, usage, 70)
+                item = fetch_peer(binary, cli, root, magic, name, PORT, anchor, final, usage, 70, placement)
                 output["sync"].append(item)
                 print(name, item["elapsedUs"], flush=True)
                 write(root / "sync.json", output["sync"])
         else:
             pause_until(end + (55 if quick else 135))
+    if cpus:
+        from linux_trial import digest
+        output.update(placement=plan, beforeHost=before, afterHost=observation(),
+                      nodeSha256=digest(binary), cliSha256=digest(cli))
     output["links"] = {s: x["bytes"] for s, x in links.items()}
     output["resources"] = {name: stats(root, name, usage) for name in usage}
     output["traces"] = {
@@ -374,6 +393,7 @@ if __name__ == "__main__":
     generate_cmd = commands.add_parser("prepare")
     for name in ("cli", "fixture", "folder"):
         generate_cmd.add_argument(name, type=Path)
+    generate_cmd.add_argument("--extended", action="store_true")
     worker = commands.add_parser("trial")
     for name in ("binary", "cli", "fixture", "root"):
         worker.add_argument(name, type=Path)
@@ -381,6 +401,8 @@ if __name__ == "__main__":
     worker.add_argument("mode", choices=("off", "on", "stock"))
     worker.add_argument("start", type=int)
     worker.add_argument("--quick", action="store_true")
+    worker.add_argument("--extended", action="store_true")
+    worker.add_argument("--cpus", type=int, nargs=8)
     args = vars(parser.parse_args())
     for key, value in args.items():
         if isinstance(value, Path):

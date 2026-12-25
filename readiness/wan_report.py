@@ -305,15 +305,16 @@ def rehearsal(records, batches):
     )
 
 
-def report(folder):
+def report(folder, *, extended=False):
     weights = read(folder.parent / "weights.json")
     batches = load(folder / "ids.json.gz")
-    check_payments(gzip.decompress((folder / "payments.cbor.gz").read_bytes()), batches)
+    counts = (2048, 17865) if extended else (1024, 8919)
+    check_payments(gzip.decompress((folder / "payments.cbor.gz").read_bytes()), batches, counts=counts)
     trials = {}
     for path in sorted(folder.glob("*-sites.json.gz")):
         records = load(path)
         name = path.name.removesuffix("-sites.json.gz")
-        if records["a"]["mode"] != name.split("-")[-1] or records["a"]["count"] != 1024:
+        if records["a"]["mode"] != name.split("-")[-1] or records["a"]["count"] != counts[0]:
             raise ValueError("unexpected measurement mode or workload")
         trials[name] = summarize(records, weights, batches[: records["a"]["count"]])
     pairs = [comparison(trials[f"{i}-off"], trials[f"{i}-on"]) for i in range(2)]
@@ -337,7 +338,7 @@ def report(folder):
     return summary
 
 
-def pack(folder, inputs, fixture):
+def pack(folder, inputs, fixture, *, extended=False):
     """Select public evidence from each host. Skip node logs and signing material."""
     folder.mkdir(parents=True, exist_ok=True)
 
@@ -347,7 +348,7 @@ def pack(folder, inputs, fixture):
 
     batches = read(fixture / "ids.json")
     payments = (fixture / "payments.cbor").read_bytes()
-    check_payments(payments, batches)
+    check_payments(payments, batches, counts=(2048, 17865) if extended else (1024, 8919))
     (folder / "payments.cbor.gz").write_bytes(gzip.compress(payments, mtime=0))
     save("ids.json.gz", batches)
     if (inputs / "smoke-on").exists():
@@ -363,7 +364,8 @@ def pack(folder, inputs, fixture):
         save(name + "-sites.json.gz", records)
         if name in ORDER:
             sources[name] = records["c"]
-    write(inputs / "schedule.json", matched_prefix(sources))
+    if not extended:
+        write(inputs / "schedule.json", matched_prefix(sources))
 
 
 if __name__ == "__main__":

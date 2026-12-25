@@ -131,3 +131,61 @@ class DistributedPilot(unittest.TestCase):
             self.assertEqual((dst / "volatile/blocks-0.dat").read_bytes(), block(1) + block(3))
             with self.assertRaisesRegex(ValueError, "missing prefix"):
                 prefix(src, root / "other", ["not-present"])
+
+
+class LongWan(unittest.TestCase):
+    def setUp(self):
+        from wan_long import sync_order
+
+        self.rows = [
+            dict(
+                trial=trial,
+                role=role,
+                mode=mode,
+                before=dict(utc=f"2026-01-01T00:{i:02d}:00+00:00"),
+                after=dict(utc=f"2026-01-01T00:{i:02d}:01+00:00"),
+                elapsedUs=900000,
+            )
+            for i, (trial, role, mode) in enumerate(sync_order())
+        ]
+
+    def test_order(self):
+        from wan_long_report import check_cold_order
+
+        self.assertEqual(len(self.rows), 36)
+        check_cold_order(self.rows)
+        for rows in (self.rows[:-1], self.rows[::-1], self.rows * 2):
+            with self.assertRaises(ValueError):
+                check_cold_order(rows)
+
+    def test_clock(self):
+        from wan_long_report import check_cold_order
+
+        self.rows[1]["before"] = self.rows[0]["after"]
+        with self.assertRaisesRegex(ValueError, "overlapping"):
+            check_cold_order(self.rows)
+        self.rows[0]["elapsedUs"] = 1000001
+        with self.assertRaisesRegex(ValueError, "lifetime"):
+            check_cold_order(self.rows)
+
+    def test_build(self):
+        from wan_long_report import check_build
+
+        source = dict(nodeSha256="abc", cliSha256="def")
+        check_build(source, source)
+        for key in source:
+            with self.assertRaisesRegex(ValueError, "inconsistent"):
+                check_build(source, {**source, key: "other"})
+
+    def test_signed_empty_body(self):
+        from long_sync_report import payment_block
+        from wan_long_report import check_bodies
+
+        _, (size, digest) = payment_block([])
+        block = dict(txids=[], header=cbor2.dumps([[0] * 6 + [size, digest], b"x"]).hex())
+        check_bodies([block], [])
+        with self.assertRaisesRegex(ValueError, "unused"):
+            check_bodies([block], [b"extra"])
+        block["header"] = cbor2.dumps([[0] * 6 + [size + 1, digest], b"x"]).hex()
+        with self.assertRaisesRegex(ValueError, "body"):
+            check_bodies([block], [])

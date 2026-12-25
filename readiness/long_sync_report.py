@@ -123,7 +123,7 @@ def windows(times, end):
     }
 
 
-def checked(trial, record, chain, times):
+def checked(trial, record, chain, times, paths=PATHS):
     _, role, _ = trial
     if (record["trial"], record["role"], record["mode"]) != trial:
         raise ValueError("wrong trial order")
@@ -131,7 +131,7 @@ def checked(trial, record, chain, times):
         raise ValueError("incorrect endpoint")
     link = record["link"]
     if (link["targetRttMs"], link["oneWayJitterMs"], link["mbps"]) != (
-        *PATHS[role],
+        *paths[role],
         100,
     ):
         raise ValueError("wrong link parameters")
@@ -163,14 +163,14 @@ def contrasts(triples):
     )
 
 
-def measurements(folder, chains):
+def measurements(folder, chains, paths=PATHS):
     runs = read(folder / "runs.json")
     durations = {role: {} for role in PATHS}
     missed = 0
     for trial, rec in zip(sync_order(), runs, strict=True):
         i, role, mode = trial
         times = read_cbor(folder, f"{i}-{role}-{mode}")
-        data = checked(trial, rec, chains["off" if mode == "repeat" else mode], times)
+        data = checked(trial, rec, chains["off" if mode == "repeat" else mode], times, paths)
         missed += times.count(None)
         durations[role].setdefault(i, {})[mode] = data
     links = {}

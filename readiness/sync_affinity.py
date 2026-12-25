@@ -54,21 +54,25 @@ def observation():
 
 
 def check_host(plan, runs):
-    validate_plan(plan)
     records = []
     for run in runs:
         if run["link"]["cpus"] != plan["roles"]["proxy"]:
             raise ValueError("unexpected proxy affinity")
         before, after = run["before"], run["after"]
-        for snap in (before, after):
-            if snap["driver"] != plan["roles"]["driver"]:
-                raise ValueError("unexpected driver affinity")
-            if snap["swapBytes"] or snap["swapLimit"] != "0":
-                raise ValueError("swap is enabled")
-            records.append(snap)
+        records.extend([before, after])
         for k, field in (("pswpin", "swapIn"), ("pswpout", "swapOut")):
             if before[k] != after[k] or run[field]:
                 raise ValueError("host swap activity")
+    return check_observations(plan, records)
+
+
+def check_observations(plan, records):
+    validate_plan(plan)
+    for snap in records:
+        if snap["driver"] != plan["roles"]["driver"]:
+            raise ValueError("unexpected driver affinity")
+        if snap["swapBytes"] or snap["swapLimit"] != "0":
+            raise ValueError("swap is enabled")
     for key in ("pswpin", "pswpout", "nrThrottled", "throttledUs"):
         if len({r[key] for r in records}) != 1:
             raise ValueError(f"counter changed during the trial: {key}")

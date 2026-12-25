@@ -132,13 +132,13 @@ def await_validation(log, key):
         wait_for(validated, 240, "peer failed to validate the source tip")
 
 
-def measure(binary, cli, root, magic, source, keys, role, placement):
+def measure(binary, cli, root, magic, source, keys, role, placement, *, paths=PATHS):
     port = ports(1)[0]
     usage = {}
     before = vm()
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         name = Path(tmp).name
-        with link(source, *PATHS[role], cpus=placement.get("proxy")) as (proxy, stats):
+        with link(source, *paths[role], cpus=placement.get("proxy")) as (proxy, stats):
             with node(
                 binary,
                 None,
@@ -200,7 +200,7 @@ def environment(synth, binary, cli):
     )
 
 
-def sources(stack, binary, cli, work, output, placement):
+def sources(stack, binary, cli, work, output, placement, *, listen=None):
     ready = {}
     for magic, mode in MODES.items():
         root = work / mode
@@ -210,7 +210,7 @@ def sources(stack, binary, cli, work, output, placement):
         for folder in ("immutable", "volatile"):
             shutil.copytree(db / folder, base / "db" / folder)
         shutil.copyfile(db / "protocolMagicId", base / "db/protocolMagicId")
-        port = ports(1)[0]
+        port = listen[mode] if listen else ports(1)[0]
         log = stack.enter_context(
             node(
                 binary,
