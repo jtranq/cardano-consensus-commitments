@@ -1,0 +1,1078 @@
+{
+  "fixture": {
+    "off": {
+      "blocks": 1156,
+      "savedBytes": 945900
+    },
+    "on": {
+      "blocks": 1156,
+      "savedBytes": 985204
+    }
+  },
+  "datasets": {
+    "long-sync": {
+      "savingsBytes": {
+        "off": 6721877,
+        "on": 7000473
+      },
+      "near": {
+        "pairs": [
+          {
+            "primary": 1.499278723211571,
+            "alternate": -2.342217914850089,
+            "meanControl": -0.45851848668042455,
+            "repeat": 3.9336308444033437,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 510401,
+            "bytes": 564690,
+            "trafficPct": 0.7078625390592668,
+            "modeledPct": 0.3916301582407927,
+            "serializationUs": 45175.2,
+            "gapsUs": {
+              "50": 351863,
+              "100": 363859,
+              "250": -6677,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 1.7698316536472083,
+            "alternate": 1.1202191498442648,
+            "meanControl": 1.443985438466547,
+            "repeat": 0.6424160363421679,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 597846,
+            "bytes": 553984,
+            "trafficPct": 0.6943521034619529,
+            "modeledPct": 0.3769215006104095,
+            "serializationUs": 44318.72,
+            "gapsUs": {
+              "50": 280947,
+              "100": 121374,
+              "250": 326,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -0.5022994839334803,
+            "alternate": -6.021171136526902,
+            "meanControl": -3.3404475561431055,
+            "repeat": 5.872462680515962,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -176919,
+            "bytes": 560492,
+            "trafficPct": 0.7025347024194124,
+            "modeledPct": 0.3858443088594067,
+            "serializationUs": 44839.36,
+            "gapsUs": {
+              "50": -53593,
+              "100": -132639,
+              "250": 5606,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -1.5225401853357785,
+            "alternate": -0.985029076623294,
+            "meanControl": -1.254516097473998,
+            "repeat": -0.542858422014223,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -518957,
+            "bytes": 558982,
+            "trafficPct": 0.7006277864717052,
+            "modeledPct": 0.3837689807805085,
+            "serializationUs": 44718.56,
+            "gapsUs": {
+              "50": -152332,
+              "100": -123330,
+              "250": -180,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 2.3652314514890596,
+            "alternate": 1.2802836849715136,
+            "meanControl": 1.8198674685998513,
+            "repeat": 1.0712329458833618,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 784119,
+            "bytes": 553762,
+            "trafficPct": 0.6940804300395311,
+            "modeledPct": 0.37662154788902175,
+            "serializationUs": 44300.96,
+            "gapsUs": {
+              "50": 431288,
+              "100": 7509,
+              "250": 122,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 2.0168461381308656,
+            "alternate": 0.11276617878194502,
+            "meanControl": 1.0558378523036436,
+            "repeat": 1.9019352196787807,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 671990,
+            "bytes": 559926,
+            "trafficPct": 0.7018222025602473,
+            "modeledPct": 0.3850677638782484,
+            "serializationUs": 44794.08,
+            "gapsUs": {
+              "50": 613871,
+              "100": 207695,
+              "250": -876,
+              "1000": 0
+            }
+          }
+        ],
+        "primary": {
+          "min": -1.5225401853357785,
+          "median": 1.6345551884293896,
+          "max": 2.3652314514890596
+        },
+        "alternate": {
+          "min": -6.021171136526902,
+          "median": -0.43613144892067446,
+          "max": 1.2802836849715136
+        },
+        "meanControl": {
+          "min": -3.3404475561431055,
+          "median": 0.2986596828116095,
+          "max": 1.8198674685998513
+        },
+        "repeat": {
+          "min": -0.542858422014223,
+          "median": 1.4865840827810712,
+          "max": 5.872462680515962
+        },
+        "deltaUs": {
+          "min": -518957,
+          "median": 554123.5,
+          "max": 784119
+        },
+        "bytes": {
+          "min": 553762,
+          "median": 559454.0,
+          "max": 564690
+        },
+        "trafficPct": {
+          "min": 0.6940804300395311,
+          "median": 0.7012249945159763,
+          "max": 0.7078625390592668
+        },
+        "modeledPct": {
+          "min": 0.37662154788902175,
+          "median": 0.3844183723293785,
+          "max": 0.3916301582407927
+        },
+        "serializationUs": {
+          "min": 44300.96,
+          "median": 44756.32,
+          "max": 45175.2
+        },
+        "aboveBoth": 2,
+        "belowBoth": 2,
+        "controlsOutside": 4,
+        "medianAbsoluteControlPct": 1.4865840827810712,
+        "medianGapsUs": {
+          "50": 316405.0,
+          "100": 64441.5,
+          "250": -29.0,
+          "1000": 0.0
+        },
+        "timeouts": []
+      },
+      "far": {
+        "pairs": [
+          {
+            "primary": 0.17048053165876761,
+            "alternate": -0.5655759115980618,
+            "meanControl": -0.19890481866518478,
+            "repeat": 0.7402430798034695,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": 110983,
+            "bytes": 560418,
+            "trafficPct": 0.7024126221248759,
+            "modeledPct": 0.38572543521467567,
+            "serializationUs": 44833.44,
+            "gapsUs": {
+              "50": 334334,
+              "100": -138001,
+              "250": 268542,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 2.721243230004756,
+            "alternate": 2.013665309569266,
+            "meanControl": 2.366231550815783,
+            "repeat": 0.6936109179964117,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 1781888,
+            "bytes": 558252,
+            "trafficPct": 0.6997153569379077,
+            "modeledPct": 0.3827713422062385,
+            "serializationUs": 44660.16,
+            "gapsUs": {
+              "50": -278886,
+              "100": -1651411,
+              "250": 278924,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -0.09490804888006596,
+            "alternate": 4.589987841127961,
+            "meanControl": 2.193875403260569,
+            "repeat": -4.4792967154029855,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": -63709,
+            "bytes": 557264,
+            "trafficPct": 0.6984880248129803,
+            "modeledPct": 0.38142562281795417,
+            "serializationUs": 44581.12,
+            "gapsUs": {
+              "50": 1847071,
+              "100": 1913702,
+              "250": -264474,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 3.8460144694883427,
+            "alternate": 0.9001835549646228,
+            "meanControl": 2.3519071174301573,
+            "repeat": 2.9195496090638926,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 2452717,
+            "bytes": 552998,
+            "trafficPct": 0.6931007821814751,
+            "modeledPct": 0.3755628046130547,
+            "serializationUs": 44239.84,
+            "gapsUs": {
+              "50": 2150649,
+              "100": 2991634,
+              "250": -1889,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 0.9598874744502573,
+            "alternate": 0.25951200444723754,
+            "meanControl": 0.6084808564775919,
+            "repeat": 0.6985626161555156,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": 622637,
+            "bytes": 557112,
+            "trafficPct": 0.6982489656775475,
+            "modeledPct": 0.38118863720189833,
+            "serializationUs": 44568.96,
+            "gapsUs": {
+              "50": -371840,
+              "100": -387546,
+              "250": 8257,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 0.2769355242213387,
+            "alternate": -0.9468525693353267,
+            "meanControl": -0.3387152492781433,
+            "repeat": 1.2354863275932688,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": 180659,
+            "bytes": 559092,
+            "trafficPct": 0.7007772634771449,
+            "modeledPct": 0.3839264812871633,
+            "serializationUs": 44727.36,
+            "gapsUs": {
+              "50": -416985,
+              "100": -974729,
+              "250": -3093,
+              "1000": 0
+            }
+          }
+        ],
+        "primary": {
+          "min": -0.09490804888006596,
+          "median": 0.6184114993357981,
+          "max": 3.8460144694883427
+        },
+        "alternate": {
+          "min": -0.9468525693353267,
+          "median": 0.5798477797059302,
+          "max": 4.589987841127961
+        },
+        "meanControl": {
+          "min": -0.3387152492781433,
+          "median": 1.4011781298690806,
+          "max": 2.366231550815783
+        },
+        "repeat": {
+          "min": -4.4792967154029855,
+          "median": 0.7194028479794925,
+          "max": 2.9195496090638926
+        },
+        "deltaUs": {
+          "min": -63709,
+          "median": 401648.0,
+          "max": 2452717
+        },
+        "bytes": {
+          "min": 552998,
+          "median": 557758.0,
+          "max": 560418
+        },
+        "trafficPct": {
+          "min": 0.6931007821814751,
+          "median": 0.6991016908754439,
+          "max": 0.7024126221248759
+        },
+        "modeledPct": {
+          "min": 0.3755628046130547,
+          "median": 0.3820984825120963,
+          "max": 0.38572543521467567
+        },
+        "serializationUs": {
+          "min": 44239.84,
+          "median": 44620.64,
+          "max": 44833.44
+        },
+        "aboveBoth": 1,
+        "belowBoth": 3,
+        "controlsOutside": 3,
+        "medianAbsoluteControlPct": 0.9878647036983692,
+        "medianGapsUs": {
+          "50": 27724.0,
+          "100": -262773.5,
+          "250": 3184.0,
+          "1000": 0.0
+        },
+        "timeouts": []
+      }
+    },
+    "linux-sync": {
+      "savingsBytes": {
+        "off": 6721877,
+        "on": 7000473
+      },
+      "near": {
+        "pairs": [
+          {
+            "primary": -0.5576614794751803,
+            "alternate": -0.7133669005616046,
+            "meanControl": -0.6355751881153434,
+            "repeat": 0.15682415268375632,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -170057,
+            "bytes": 554392,
+            "trafficPct": 0.6949239647072306,
+            "modeledPct": 0.3775158070268893,
+            "serializationUs": 44351.36,
+            "gapsUs": {
+              "50": -928174,
+              "100": 455784,
+              "250": 3167,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 0.6053745857331474,
+            "alternate": 0.4820565214537282,
+            "meanControl": 0.5436777408248975,
+            "repeat": 0.12272645340722081,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": 186062,
+            "bytes": 547718,
+            "trafficPct": 0.686478157044321,
+            "modeledPct": 0.36833339574370055,
+            "serializationUs": 43817.44,
+            "gapsUs": {
+              "50": -341349,
+              "100": -74049,
+              "250": 2429,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 1.9659176270636658,
+            "alternate": 1.3463903581792291,
+            "meanControl": 1.6552100900100046,
+            "repeat": 0.6112968273412583,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 601462,
+            "bytes": 557051,
+            "trafficPct": 0.6982440719209783,
+            "modeledPct": 0.3811478057668975,
+            "serializationUs": 44564.08,
+            "gapsUs": {
+              "50": -185770,
+              "100": 219287,
+              "250": 4431,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -0.8472825512653288,
+            "alternate": -2.262955872488145,
+            "meanControl": -1.5602086866578975,
+            "repeat": 1.448451131155419,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -258422,
+            "bytes": 554002,
+            "trafficPct": 0.6943926802752518,
+            "modeledPct": 0.37695681699232847,
+            "serializationUs": 44320.16,
+            "gapsUs": {
+              "50": -555982,
+              "100": -23514,
+              "250": -268,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 0.8881035362799025,
+            "alternate": 1.108899505004625,
+            "meanControl": 0.9983808484068567,
+            "repeat": -0.21837441590766585,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 272526,
+            "bytes": 558235,
+            "trafficPct": 0.699737586027104,
+            "modeledPct": 0.3827740808896072,
+            "serializationUs": 44658.8,
+            "gapsUs": {
+              "50": 109167,
+              "100": -155761,
+              "250": -3290,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -0.4999768818853981,
+            "alternate": -0.7119774582631689,
+            "meanControl": -0.6060902157160255,
+            "repeat": 0.21352079631624654,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -153444,
+            "bytes": 561693,
+            "trafficPct": 0.704072109514824,
+            "modeledPct": 0.38750743283679706,
+            "serializationUs": 44935.44,
+            "gapsUs": {
+              "50": -389519,
+              "100": 141800,
+              "250": 6948,
+              "1000": 0
+            }
+          }
+        ],
+        "primary": {
+          "min": -0.8472825512653288,
+          "median": 0.05269885192387466,
+          "max": 1.9659176270636658
+        },
+        "alternate": {
+          "min": -2.262955872488145,
+          "median": -0.11496046840472038,
+          "max": 1.3463903581792291
+        },
+        "meanControl": {
+          "min": -1.5602086866578975,
+          "median": -0.031206237445564,
+          "max": 1.6552100900100046
+        },
+        "repeat": {
+          "min": -0.21837441590766585,
+          "median": 0.18517247450000143,
+          "max": 1.448451131155419
+        },
+        "deltaUs": {
+          "min": -258422,
+          "median": 16309.0,
+          "max": 601462
+        },
+        "bytes": {
+          "min": 547718,
+          "median": 555721.5,
+          "max": 561693
+        },
+        "trafficPct": {
+          "min": 0.686478157044321,
+          "median": 0.6965840183141044,
+          "max": 0.704072109514824
+        },
+        "modeledPct": {
+          "min": 0.36833339574370055,
+          "median": 0.3793318063968934,
+          "max": 0.38750743283679706
+        },
+        "serializationUs": {
+          "min": 43817.44,
+          "median": 44457.72,
+          "max": 44935.44
+        },
+        "aboveBoth": 1,
+        "belowBoth": 4,
+        "controlsOutside": 1,
+        "medianAbsoluteControlPct": 0.21594760611195618,
+        "medianGapsUs": {
+          "50": -365434.0,
+          "100": 59143.0,
+          "250": 2798.0,
+          "1000": 0.0
+        },
+        "timeouts": []
+      },
+      "far": {
+        "pairs": [
+          {
+            "primary": 1.094274182828894,
+            "alternate": -1.2104527629213455,
+            "meanControl": -0.07137642418428217,
+            "repeat": 2.332966402021536,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 684283,
+            "bytes": 565906,
+            "trafficPct": 0.7094190647802178,
+            "modeledPct": 0.3933142303076247,
+            "serializationUs": 45272.48,
+            "gapsUs": {
+              "50": 486339,
+              "100": -254814,
+              "250": -1137193,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -1.555106004816113,
+            "alternate": -0.7259192421547116,
+            "meanControl": -1.1422513303754105,
+            "repeat": -0.835250003154397,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -997085,
+            "bytes": 555256,
+            "trafficPct": 0.696013059658649,
+            "modeledPct": 0.3787020828628246,
+            "serializationUs": 44420.48,
+            "gapsUs": {
+              "50": -872464,
+              "100": -1061823,
+              "250": -63962,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -1.2817158467829093,
+            "alternate": -1.5220235248194052,
+            "meanControl": -1.4020161078984608,
+            "repeat": 0.24402174642272503,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -814815,
+            "bytes": 554641,
+            "trafficPct": 0.6952141926824075,
+            "modeledPct": 0.37784365177495427,
+            "serializationUs": 44371.28,
+            "gapsUs": {
+              "50": -663640,
+              "100": -475757,
+              "250": -579034,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 1.2408184342275719,
+            "alternate": 0.08495060361721903,
+            "meanControl": 0.6595664378634607,
+            "repeat": 1.154886747347386,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 767291,
+            "bytes": 554000,
+            "trafficPct": 0.6943844030333418,
+            "modeledPct": 0.37695065881983775,
+            "serializationUs": 44320.0,
+            "gapsUs": {
+              "50": 741031,
+              "100": 174910,
+              "250": -594956,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 0.42856031084205953,
+            "alternate": -0.26309441373647,
+            "meanControl": 0.08153797154742633,
+            "repeat": 0.6934792296922727,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": 266363,
+            "bytes": 563238,
+            "trafficPct": 0.7060563892902183,
+            "modeledPct": 0.38965096818974765,
+            "serializationUs": 45059.04,
+            "gapsUs": {
+              "50": -607421,
+              "100": -1290970,
+              "250": 517021,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 2.300202021799378,
+            "alternate": 4.13087134261528,
+            "meanControl": 3.207419323450345,
+            "repeat": -1.75804667454723,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 1454550,
+            "bytes": 559363,
+            "trafficPct": 0.7011342882058604,
+            "modeledPct": 0.38430779379523733,
+            "serializationUs": 44749.04,
+            "gapsUs": {
+              "50": 1124915,
+              "100": 1029968,
+              "250": -272408,
+              "1000": 0
+            }
+          }
+        ],
+        "primary": {
+          "min": -1.555106004816113,
+          "median": 0.7614172468354767,
+          "max": 2.300202021799378
+        },
+        "alternate": {
+          "min": -1.5220235248194052,
+          "median": -0.4945068279455908,
+          "max": 4.13087134261528
+        },
+        "meanControl": {
+          "min": -1.4020161078984608,
+          "median": 0.00508077368157208,
+          "max": 3.207419323450345
+        },
+        "repeat": {
+          "min": -1.75804667454723,
+          "median": 0.46875048805749886,
+          "max": 2.332966402021536
+        },
+        "deltaUs": {
+          "min": -997085,
+          "median": 475323.0,
+          "max": 1454550
+        },
+        "bytes": {
+          "min": 554000,
+          "median": 557309.5,
+          "max": 565906
+        },
+        "trafficPct": {
+          "min": 0.6943844030333418,
+          "median": 0.6985736739322548,
+          "max": 0.7094190647802178
+        },
+        "modeledPct": {
+          "min": 0.37695065881983775,
+          "median": 0.381504938329031,
+          "max": 0.3933142303076247
+        },
+        "serializationUs": {
+          "min": 44320.0,
+          "median": 44584.76,
+          "max": 45272.48
+        },
+        "aboveBoth": 1,
+        "belowBoth": 3,
+        "controlsOutside": 3,
+        "medianAbsoluteControlPct": 0.9950683752508915,
+        "medianGapsUs": {
+          "50": -60541.0,
+          "100": -365285.5,
+          "250": -425721.0,
+          "1000": 0.0
+        },
+        "timeouts": []
+      }
+    },
+    "wan-long-sync": {
+      "savingsBytes": {
+        "off": 6721877,
+        "on": 7000473
+      },
+      "near": {
+        "pairs": [
+          {
+            "primary": -0.22765954974263045,
+            "alternate": 3.075866099800779,
+            "meanControl": 1.3972031562091969,
+            "repeat": -3.204945807920594,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": -98148,
+            "bytes": 558784,
+            "trafficPct": 0.7002673536400891,
+            "modeledPct": 0.3834308519213117,
+            "serializationUs": 44702.72,
+            "gapsUs": {
+              "50": -604748,
+              "100": 257613,
+              "250": -584986,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 1.7701280164056972,
+            "alternate": 1.4971899815817402,
+            "meanControl": 1.633475754654227,
+            "repeat": 0.26891191260909386,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 749773,
+            "bytes": 554398,
+            "trafficPct": 0.6947520180620136,
+            "modeledPct": 0.3774175553887036,
+            "serializationUs": 44351.84,
+            "gapsUs": {
+              "50": 857664,
+              "100": 816133,
+              "250": 225362,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 0.576895669342487,
+            "alternate": 1.0788312538480347,
+            "meanControl": 0.8272387847392227,
+            "repeat": -0.49657834215058666,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 244449,
+            "bytes": 557920,
+            "trafficPct": 0.6991951573466691,
+            "modeledPct": 0.38225479640652793,
+            "serializationUs": 44633.6,
+            "gapsUs": {
+              "50": 120880,
+              "100": 224273,
+              "250": -151296,
+              "1000": 0
+            }
+          },
+          {
+            "primary": 0.1610424305459867,
+            "alternate": -1.9878286626888313,
+            "meanControl": -0.9250436486725371,
+            "repeat": 2.1924533085176003,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": 68301,
+            "bytes": 563428,
+            "trafficPct": 0.706101153951815,
+            "modeledPct": 0.38979446618636465,
+            "serializationUs": 45074.24,
+            "gapsUs": {
+              "50": -88722,
+              "100": -516803,
+              "250": -597,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -0.9419391588096051,
+            "alternate": -0.6646155680443551,
+            "meanControl": -0.8034711913376982,
+            "repeat": -0.2791790582490931,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -399288,
+            "bytes": 560232,
+            "trafficPct": 0.7020668874128615,
+            "modeledPct": 0.3854033562589825,
+            "serializationUs": 44818.56,
+            "gapsUs": {
+              "50": -503655,
+              "100": -535815,
+              "250": -126597,
+              "1000": 0
+            }
+          },
+          {
+            "primary": -0.4998228707037814,
+            "alternate": -3.5889972609020115,
+            "meanControl": -2.068765486508002,
+            "repeat": 3.20417203683482,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -212961,
+            "bytes": 553376,
+            "trafficPct": 0.693490020585416,
+            "modeledPct": 0.37603010736960985,
+            "serializationUs": 44270.08,
+            "gapsUs": {
+              "50": -399797,
+              "100": -273297,
+              "250": -476487,
+              "1000": 0
+            }
+          }
+        ],
+        "primary": {
+          "min": -0.9419391588096051,
+          "median": -0.03330855959832188,
+          "max": 1.7701280164056972
+        },
+        "alternate": {
+          "min": -3.5889972609020115,
+          "median": 0.2071078429018398,
+          "max": 3.075866099800779
+        },
+        "meanControl": {
+          "min": -2.068765486508002,
+          "median": 0.011883796700762284,
+          "max": 1.633475754654227
+        },
+        "repeat": {
+          "min": -3.204945807920594,
+          "median": -0.005133572819999627,
+          "max": 3.20417203683482
+        },
+        "deltaUs": {
+          "min": -399288,
+          "median": -14923.5,
+          "max": 749773
+        },
+        "bytes": {
+          "min": 553376,
+          "median": 558352.0,
+          "max": 563428
+        },
+        "trafficPct": {
+          "min": 0.693490020585416,
+          "median": 0.6997312554933791,
+          "max": 0.706101153951815
+        },
+        "modeledPct": {
+          "min": 0.37603010736960985,
+          "median": 0.3828428241639198,
+          "max": 0.38979446618636465
+        },
+        "serializationUs": {
+          "min": 44270.08,
+          "median": 44668.16,
+          "max": 45074.24
+        },
+        "aboveBoth": 1,
+        "belowBoth": 3,
+        "controlsOutside": 3,
+        "medianAbsoluteControlPct": 1.3445158253340934,
+        "medianGapsUs": {
+          "50": -244259.5,
+          "100": -24512.0,
+          "250": -138946.5,
+          "1000": 0.0
+        },
+        "timeouts": []
+      },
+      "far": {
+        "pairs": [
+          {
+            "primary": 13.834943030188438,
+            "alternate": 12.272795584630959,
+            "meanControl": 13.048472975871885,
+            "repeat": 1.3913855421725332,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 8639959,
+            "bytes": 559416,
+            "trafficPct": 0.7012016000476513,
+            "modeledPct": 0.3843808651805263,
+            "serializationUs": 44753.28,
+            "gapsUs": {
+              "50": 8111247,
+              "100": 5486783,
+              "250": 3633235,
+              "1000": -141957
+            }
+          },
+          {
+            "primary": 23.81608172707895,
+            "alternate": 33.189301756876866,
+            "meanControl": 28.331766813215687,
+            "repeat": -7.0375172075815415,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 16272400,
+            "bytes": 553856,
+            "trafficPct": 0.6941394088044173,
+            "modeledPct": 0.3767153354249342,
+            "serializationUs": 44308.48,
+            "gapsUs": {
+              "50": 12596900,
+              "100": 13119418,
+              "250": 3640658,
+              "1000": 367331
+            }
+          },
+          {
+            "primary": -4.326186198748102,
+            "alternate": -8.152875414463987,
+            "meanControl": -6.278575913994191,
+            "repeat": 4.166368008779784,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -2796894,
+            "bytes": 561318,
+            "trafficPct": 0.7035384177939653,
+            "modeledPct": 0.3869559061307345,
+            "serializationUs": 44905.44,
+            "gapsUs": {
+              "50": -3380126,
+              "100": -3552178,
+              "250": 233370,
+              "1000": 397454
+            }
+          },
+          {
+            "primary": -0.469031719341727,
+            "alternate": -14.94409654053309,
+            "meanControl": -8.274122103054477,
+            "repeat": 17.018295300442496,
+            "aboveBoth": false,
+            "belowBoth": true,
+            "deltaUs": -318007,
+            "bytes": 558715,
+            "trafficPct": 0.7002987288634567,
+            "modeledPct": 0.38340688150741475,
+            "serializationUs": 44697.2,
+            "gapsUs": {
+              "50": 435980,
+              "100": 703903,
+              "250": 907468,
+              "1000": 1164137
+            }
+          },
+          {
+            "primary": 9.426587684699026,
+            "alternate": 9.822743868973806,
+            "meanControl": 9.624307874440028,
+            "repeat": -0.36072326215726563,
+            "aboveBoth": true,
+            "belowBoth": false,
+            "deltaUs": 5848158,
+            "bytes": 559264,
+            "trafficPct": 0.7009735573949298,
+            "modeledPct": 0.3841503581813242,
+            "serializationUs": 44741.12,
+            "gapsUs": {
+              "50": 3321438,
+              "100": 2808267,
+              "250": 4274339,
+              "1000": 1532386
+            }
+          },
+          {
+            "primary": 2.0846467622602507,
+            "alternate": 0.7724966491620976,
+            "meanControl": 1.4243279854991342,
+            "repeat": 1.3020914998924595,
+            "aboveBoth": false,
+            "belowBoth": false,
+            "deltaUs": 1287632,
+            "bytes": 558675,
+            "trafficPct": 0.7002322852261585,
+            "modeledPct": 0.3833423835927998,
+            "serializationUs": 44694.0,
+            "gapsUs": {
+              "50": 1265118,
+              "100": -1583057,
+              "250": -67821,
+              "1000": -67821
+            }
+          }
+        ],
+        "primary": {
+          "min": -4.326186198748102,
+          "median": 5.755617223479638,
+          "max": 23.81608172707895
+        },
+        "alternate": {
+          "min": -14.94409654053309,
+          "median": 5.297620259067951,
+          "max": 33.189301756876866
+        },
+        "meanControl": {
+          "min": -8.274122103054477,
+          "median": 5.524317929969581,
+          "max": 28.331766813215687
+        },
+        "repeat": {
+          "min": -7.0375172075815415,
+          "median": 1.3467385210324965,
+          "max": 17.018295300442496
+        },
+        "deltaUs": {
+          "min": -2796894,
+          "median": 3567895.0,
+          "max": 16272400
+        },
+        "bytes": {
+          "min": 553856,
+          "median": 558989.5,
+          "max": 561318
+        },
+        "trafficPct": {
+          "min": 0.6941394088044173,
+          "median": 0.7006361431291932,
+          "max": 0.7035384177939653
+        },
+        "modeledPct": {
+          "min": 0.3767153354249342,
+          "median": 0.38377861984436945,
+          "max": 0.3869559061307345
+        },
+        "serializationUs": {
+          "min": 44308.48,
+          "median": 44719.16,
+          "max": 44905.44
+        },
+        "aboveBoth": 3,
+        "belowBoth": 2,
+        "controlsOutside": 5,
+        "medianAbsoluteControlPct": 2.7788767754761587,
+        "medianGapsUs": {
+          "50": 2293278.0,
+          "100": 1756085.0,
+          "250": 2270351.5,
+          "1000": 382392.5
+        },
+        "timeouts": [
+          17
+        ]
+      }
+    }
+  }
+}

@@ -26,6 +26,9 @@ The first format includes UTxOs. The [transaction and stake format](#research-en
 | [Longer trials across three hosts](#longer-trials-across-three-hosts) | [Reproduce](#reproduce-the-longer-three-host-trial) |
 | [Validation during competing forks](#validation-during-competing-forks) | [Reproduce](#reproduce-the-six-node-trial) |
 | [Replaying fixed arrivals on Linux](#replaying-fixed-arrivals-on-linux) | [Reproduce](#reproduce-the-fork-replay) |
+| [Allocation comparison](#allocation-comparison-design) | [Reproduce the encoder comparison](#reproduce-the-encoder-comparison) |
+| [Reusing the signed header](#reusing-the-signed-header) | [Check the transport model](#check-the-transport-model) |
+| [Synchronization variability](#synchronization-variability) | [Recompute the control comparisons](#check-the-transport-model) |
 
 ## Original three-subtree format
 
@@ -2004,3 +2007,96 @@ The previous replay associated roughly 60 KB of extra allocation with preparing 
 First alternate the build order for ten pairs of processes computing roots from the archived distributions. Compare the median time and allocation per epoch within each process. Then use the balanced five-position order from the fixed schedule for ten rounds with five processes each. Include each build with the rule disabled and enabled plus an identical repeat of the original disabled binary. Use the same [signed arrivals](readiness/fork-replay) and reduced tracing for all processes. Require every branch decision and reward completion to match.
 
 The primary comparison is the change in validation thread bytes between enabled and disabled runs of each build. Compare cumulative process allocation separately. Record peak resident memory and the change in p99 validation from both the first and the last ledger push. Report all ten paired differences, including identical controls. Host swap counters cover each replay. This is an exploratory local comparison. It cannot certify live latency, memory or synchronization.
+
+### Allocation results
+
+**The new encoder removed about 45% of the additional allocation on the validation thread.** The [compact implementation](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58) built lists of bytes for every integer and copied both child digests before combining them. The [measured revision](https://github.com/jtranq/cardano-ledger/commit/83081d14e3631a340ffd3ec38cf5abdfe635134e) fills a single 45-byte leaf or 65-byte branch directly. It uses the same BLAKE2b-256 library, field order and tags. Subsequent cleanup renamed one local variable.
+
+Before the [paired experiment](https://github.com/jtranq/cardano-consensus-commitments/commit/6ca02fd799115c5122dcf0d46b845bb57dd951b0) we tried several encodings locally. Eliminating integer lists alone cut allocation by about 45% for a cold stake root. The selected version also writes the leaf and branch directly. The table below covers only the two versions in the paired experiment.
+
+All 600 roots from the [archived pool weights](readiness/encoding/pools.bin.gz) matched the Python reference for epochs 640 through 669. Median allocation per root fell from 9.88 MB to 3.60 MB. Median time fell from 3.62 to 2.88 ms. The median of the ten within-pair percentage changes was −18.82% for time and −63.62% for allocation. These measurements exclude ledger processing and input decoding.
+
+All 50 processes accepted the same scheduled blocks for their mode and made all 6,500 expected branch switches. The [measurements](readiness/encoding/summary.json) use each executable's own disabled run as its control. The last column compares two runs of the original disabled executable. Each cell gives the median of ten paired changes.
+
+| Metric | Original | New encoder | Identical controls |
+| --- | ---: | ---: | ---: |
+| Additional validation thread allocation | 72.22 MB | 39.90 MB | 0.009 MB |
+| Relative validation thread allocation | +3.27% | +1.81% | +0.0004% |
+| Whole process allocation | +1.80% | +1.00% | −0.006% |
+| First block validation allocation | +10.81 MB | +4.38 MB | 0 MB |
+| Peak resident memory | −0.16% | +1.28% | +0.42% |
+| Validation p99 from first push | −3.410 ms | +0.741 ms | +0.099 ms |
+| Validation p99 from last push | −3.410 ms | +0.682 ms | +0.640 ms |
+
+Every pair saved at least 32.24 MB on the validation thread when comparing the enabled builds directly. This is a 1.42% reduction in total allocation on that thread. The 45% figure refers only to the extra bytes above the disabled baselines. Allocation counts include temporary objects.
+
+**These measurements do not establish lower latency or peak memory.** The 16 GB Apple M5 recorded host swap activity during all 50 replays. With the new encoder, peak resident memory exceeded the 2% limit in three pairs and reached +8.02%. Validation p99 increased by at least 1 ms in four pairs from the first push and three from the last. Identical controls crossed those bounds in two, four and five pairs respectively. The first process of each build took much longer overall (11.02 and 9.38 seconds). All runs are included. The earlier 30-epoch full replay used different code. The new encoder has only run on the archived distributions and private signed blocks so far.
+
+### Reproduce the encoder comparison
+
+Use the [Python dependencies](#reproduce-the-replay) to recheck the [records](readiness/encoding) without compiling a node. The checker verifies the ordered mainnet pool rows, independently recomputes the stake roots and checks the fork traces against the signed schedules.
+
+```sh
+base=results/readiness
+(cd "$base/encoding" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/encoding.py "$base" "$base/encoding"
+```
+
+For fresh measurements use the [fork build prerequisites](#reproduce-the-fork-replay) and GHC 9.6.7. The isolated executable pins `cardano-crypto-class` 2.6.0.0. The node project resolves 2.6.0.1 for both builds. Both replay drivers disable the extra ledger and commitment markers and retain the ChainDB and reward events. The archived fixtures avoid a full mainnet download.
+
+```sh
+set -eu
+base=results/readiness
+lab=$(mktemp -d)
+gzip -dc "$base/encoding/pools.bin.gz" > "$lab/pools.bin"
+for version in base new
+do
+  bash scripts/build.sh "$lab/root-$version" "encoding-$version"
+  bash devnet/build.sh "$lab/node-$version" "encoding-$version"
+done
+python3 readiness/encoding.py "$base" "$lab/runs" --run "$lab/pools.bin" \
+  "$lab/root-base/commitment-pair" "$lab/root-new/commitment-pair" \
+  "$lab/node-base/scheduled" "$lab/node-new/scheduled"
+python3 readiness/encoding.py "$base" "$lab/runs"
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Reusing the signed header
+
+A node can receive the same header twice. [ChainSync sends a serialized header and BlockFetch sends the serialized block](https://github.com/jtranq/ouroboros-consensus/blob/ffb274155a356fc5444ecaaccbe5dd15733a2637/ouroboros-consensus-diffusion/src/ouroboros-consensus-diffusion/Ouroboros/Consensus/Network/NodeToNode.hs#L200-L215). In the [36 recorded comparisons](readiness/sync-diagnostics.json) the median increase was 558,464 bytes over 8,194 blocks. Two copies of the 34-byte field predict 557,192 bytes. The proxy counted traffic in both directions and did not separate the protocols.
+
+The [offline experiment](../readiness/sync_diagnostics.py) replaces the second header with a 32-byte hash in a 34-byte CBOR field. The receiver requires the exact requested header hash and checks the cached bytes against it. A cache miss requires the full block. A mismatched hash, body or length fails the check. All 2,312 signed blocks in the two fork fixtures reconstructed byte for byte, including competing branches. This exercise starts with known headers. A real node must still validate the recovered block and follow normal fork selection.
+
+For each completed peer we subtracted the sizes of the signed headers from its recorded traffic and added one 34-byte reference per block. We applied the same model to the control and enabled paths. With one fetch and a cache hit per block, the median commitment overhead falls from 0.700% to **0.383%**. The projection holds all other bytes fixed. It excludes negotiation, retries, cache memory, framing changes and processing costs. The header field on disk stays unchanged. A live implementation would require peer negotiation, a bounded cache of exact header bytes and a full-block fallback. The change would benefit nodes without commitments too.
+
+At the proxy cap of 100 Mbit/s the median extra traffic represents about 45 ms of serialization if sent at that rate. This calculation cannot predict synchronization time. Japan's median paired increase was 3.57 seconds. A trial should measure time waiting for a block batch, receipt to validation, outstanding requests, retransmissions and runtime pauses before proposing a protocol change.
+
+## Synchronization variability
+
+We rechecked the 108 completed peers in the three longer synchronization experiments. Each round has one enabled run and two runs of the same disabled binary. The original comparison uses the designated first control. This additional analysis asks whether changing just the control crosses the 1% limit. The Japan timeout remains a failed attempt alongside the 36 completed three-host peers.
+
+| Six rounds per route | Median absolute gap between controls | Extra time vs first control | Extra time vs second control | Extra time vs mean control |
+| --- | ---: | ---: | ---: | ---: |
+| Mac, short link | 1.49% | +1.63% | −0.44% | +0.30% |
+| Mac, long link | 0.99% | +0.62% | +0.58% | +1.40% |
+| Linux, short link | 0.22% | +0.05% | −0.12% | −0.03% |
+| Linux, long link | 1.00% | +0.76% | −0.49% | +0.01% |
+| UK | 1.34% | −0.03% | +0.21% | +0.01% |
+| Japan | 2.78% | +5.76% | +5.30% | +5.52% |
+
+Identical controls differed by at least 1% in 19 of 36 rounds. Nine enabled runs exceeded or equaled 1% against both controls. Seventeen stayed below it against both. Ten changed sides depending on the control. Japan's median remained above 5% under all three comparisons. The noise alone cannot dismiss that result.
+
+As a diagnostic we summed gaps between successive candidate timestamps above several thresholds, including startup to the first candidate. For Japan the median paired difference in time in gaps of at least 250 ms was +2.27 seconds. It was +1.76 seconds at 100 ms and +0.38 seconds at one second. These exploratory cutoffs are sensitive to observations crossing a threshold. They cannot distinguish a delayed network batch from a local pause. We kept every gap in the primary synchronization time.
+
+For the next live test, fix the workload, rotate execution order, record identical controls and compare each route separately. Use a separate pilot to choose the number of rounds and the primary estimator before collecting confirmation data. Keep reporting both control comparisons and failures. Require the [original upper confidence bounds](#analysis-and-reporting) to clear every threshold. A noisy result leaves the target unresolved.
+
+### Check the transport model
+
+The command rechecks the payments, body hashes, commitments and peer endpoints in the existing archives. It requires the [Python dependencies](#reproduce-the-replay) and no live network.
+
+```sh
+python3 readiness/sync_diagnostics.py results/readiness
+```
+
+[Back to the experiment index](#experiment-index)

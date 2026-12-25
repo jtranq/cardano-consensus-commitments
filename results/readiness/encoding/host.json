@@ -1,0 +1,12 @@
+{
+  "os": "Darwin",
+  "arch": "arm64",
+  "kernel": "25.4.0",
+  "builds": {
+    "old": "c3fc50ad3a7c5a685dbf2d818a06eaffcb2e561b9886f3a2382e292ca6f93818",
+    "new": "61f5ec2b4f1d3fe0950888d3c163348129c8abd7418ac223ce67c7e5145966a9",
+    "oldRoot": "bf8fb05b94ff7aae7e0220f4d4bdacfa46148b2e5972bf9027aedb98eeed7193",
+    "newRoot": "f6fcd6b8e075b3b0d572f8b21c76415098502ff4445e8868a4b02ac2b9cd7d5e"
+  },
+  "pools": "52e7946a6b1285ce2bb7a5ac8b9be598c11b77715d37bbb9b8eb1c191928ef6c"
+}

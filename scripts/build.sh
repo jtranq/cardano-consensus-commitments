@@ -24,8 +24,12 @@ case "$profile" in
     ledger=a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee
     consensus=d8de23fc89876306626142939ebb77d56ca8e942
     ;;
-  root-only)
-    ledger=a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee
+  root-only|encoding-base|encoding-new)
+    case "$profile" in
+      root-only) ledger=a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee ;;
+      encoding-base) ledger=ae4749768069cc88c9f10798fd8e04d6c91cdc58 ;;
+      encoding-new) ledger=83081d14e3631a340ffd3ec38cf5abdfe635134e ;;
+    esac
     consensus=a43139976e67d25f3bfd546e3a8c8a13abc79b33
     ;;
   pair|pair-check|readiness)
@@ -38,7 +42,7 @@ case "$profile" in
       consensus=b37109df4831b4841c149f1fedf0a296e5cc2faa
     fi
     ;;
-  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud or root-only" >&2; exit 1 ;;
+  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud, root-only, encoding-base or encoding-new" >&2; exit 1 ;;
 esac
 
 checkout() {
@@ -78,7 +82,7 @@ opts=(--project-file=cabal.project.commitments --disable-benchmarks --disable-do
 if [[ -n ${VRF_ARCHIVE:-} ]]; then
   opts+=("--ghc-option=-optl$VRF_ARCHIVE")
 fi
-if [[ $profile == root-only ]]; then
+if [[ $profile == root-only || $profile == encoding-* ]]; then
   {
     sed -n '/^repository cardano-haskell-packages/,/^$/p' cabal.project
     sed -n '/^index-state:/,/^packages:/ { /^packages:/!p; }' cabal.project.commitments

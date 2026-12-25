@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This research evaluates a tentative Cardano Improvement Proposal (CIP) that would let light clients verify transaction inclusion and [a pool’s active stake](https://github.com/cardano-foundation/CIPs/pull/1377) against a single Merkle root in an authenticated block header. Independent Haskell and Python implementations agreed on all 638,103 roots across 30 consecutive mainnet epochs. Computing the roots added 0.20% and 0.45% to offline replay time in two optimized Linux trials. We propose that synchronization take less than 1% longer and peak resident memory increase by less than 2%. The increase in p99 latency must stay below 1 ms for forging and below 1 ms for validation. The prototype meets the requirement that validation use no additional persistent database. Live trials exceeded each performance limit in at least one comparison. **The prototype is not ready for mainnet.** The cause of the live validation delays remains unresolved.
+This research explores a tentative Cardano Improvement Proposal (CIP) for light clients to verify transaction inclusion and [a pool’s active stake](https://github.com/cardano-foundation/CIPs/pull/1377) against one Merkle root in an authenticated header. Haskell and Python agreed on all 638,103 roots over 30 mainnet epochs. Two Linux replays took 0.20% and 0.45% longer with commitments. Our proposed limits are less than 1% extra synchronization time, less than 2% extra peak resident memory and less than 1 ms additional p99 latency for both forging and validation. Validation needs no additional persistent database. **Mainnet readiness remains unproven.** Live trials exceeded each performance limit in at least one comparison. A new encoder reduced extra validation allocations by 45% in local fork replays. The cause of the live delays remains unresolved.
 
 <!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
 
@@ -55,6 +55,9 @@ Current mainnet headers do not authenticate this root. The proposed design lets 
 | [Live three-host network](results/readiness/wan-long/summary.json) | Forging met the limit in the only complete pair. UK relay validation p99 rose 21.30 ms and observer memory rose up to 7.96%. The second control ended on competing tips. |
 | [Six-node fork analysis](results/readiness/fork-latency/summary.json) | Switches occurred in 8.8% of slow validations and 9.1% overall. The UK delay remains unexplained. |
 | [36 Linux replays with fixed arrivals](results/readiness/fork-replay/summary.json) | All 4,680 switches were correct. With fewer timing markers, validation thread allocation rose 3.27%. Two of six pairs exceeded the 1 ms p99 limit. |
+| [Fixed-width encoding](results/readiness/encoding/summary.json) | Allocation per stake root fell 64%. Extra allocation on the validation thread fell from 3.27% to 1.81%. All 50 replays recorded host swap activity. |
+| [Header reuse](results/benchmarks.md#reusing-the-signed-header) | All 2,312 blocks reconstructed byte for byte. Reusing headers could reduce traffic overhead from 0.70% to 0.38% in the model. Live timing is untested. |
+| [Repeated controls](results/benchmarks.md#synchronization-variability) | Identical controls differed by at least 1% in 19 of 36 comparisons. Choosing the other control changed the verdict in ten. |
 
 Private trials used synthetic payments and omitted mainnet script execution and the full UTxO set. Independent checks used ledger-supplied pool weights. Light clients still need to authenticate headers.
 
