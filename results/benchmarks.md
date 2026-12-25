@@ -1,0 +1,1998 @@
+# Benchmark appendix
+
+See the [project README](../README.md) for the findings. This record preserves the inputs, measurements, failed runs and methods for each version. Each trial describes the code and limitations at the time it ran. Run commands from the repository root unless a command changes directories. Use separate working directories for different builds.
+
+The first format includes UTxOs. The [transaction and stake format](#research-encoding-v1) underlies the private network trials. The [two-header example](#check-two-headers-without-running-a-node) verifies an epoch change without downloading a ledger snapshot.
+
+## Experiment index
+
+| Experiment | Instructions |
+| --- | --- |
+| [Original three-subtree format](#original-three-subtree-format) | [Encoding](#what-the-root-means) |
+| [First mainnet replay](#first-mainnet-replay) | [Reproduce](#replay-and-check) |
+| [UTxO index updates](#utxo-index-updates) | [Reproduce](#compare-utxo-indexes) |
+| [UTxO compaction and recovery](#utxo-compaction-and-recovery) | [Reproduce](#replay-with-compaction-and-recovery) |
+| [Transaction and stake proofs](#transaction-and-stake-proofs) | [Reproduce](#transaction-and-stake-comparison) |
+| [Mainnet fixtures and replay commands](#mainnet-fixtures-and-replay-commands) | [Verify an example](#check-the-published-proof) |
+| [Signed headers on a private network](#signed-headers-on-a-private-network) | [Reproduce](#reproduce) |
+| [Thirty mainnet epochs and local relays](#thirty-mainnet-epochs-and-local-relays) | [Mainnet replay](#reproduce-the-replay) or [private network](#reproduce-the-private-network) |
+| [Optimized Linux replay](#optimized-linux-replay) | [Reproduce](#reproduce-the-pilot) |
+| [Three-host pilot](#three-host-pilot) | [Reproduce](#reproduce-the-three-host-pilot) |
+| [Preparing the next stake root](#preparing-the-next-stake-root) | [Reproduce](#reproduce-stake-preparation) |
+| [Stake preparation on Linux](#stake-preparation-on-linux) | [Reproduce](#repeat-the-comparison-without-swap) |
+| [Fixed block schedule and compact cache](#fixed-block-schedule-and-compact-cache) | [Reproduce](#reproduce-the-fixed-schedule) |
+| [Longer chains on simulated links](#longer-chains-on-simulated-links) | [Reproduce](#reproduce-the-longer-chains) |
+| [Synchronization on separate Linux cores](#synchronization-on-separate-linux-cores) | [Reproduce](#reproduce-the-linux-synchronization-trial) |
+| [Longer trials across three hosts](#longer-trials-across-three-hosts) | [Reproduce](#reproduce-the-longer-three-host-trial) |
+| [Validation during competing forks](#validation-during-competing-forks) | [Reproduce](#reproduce-the-six-node-trial) |
+| [Replaying fixed arrivals on Linux](#replaying-fixed-arrivals-on-linux) | [Reproduce](#reproduce-the-fork-replay) |
+
+## Original three-subtree format
+
+A light client asks how much active stake a pool had at a particular block. A Merkle path answers that question only if the client already trusts the root. In this experiment a local replay supplies the reference root. No current Cardano rule, signature or header authenticates it.
+
+### What the root means
+
+Use the block’s original transaction order, the UTxO set after the block and the active Praos distribution for its epoch. The first block in a new epoch includes the epoch transition and that block’s transactions. The stake tree can be reused within an epoch. The block commitment still changes with the slot.
+
+Let `H` be BLAKE2b with a 32-byte output. All tags are single bytes written in hexadecimal. Integers use unsigned 64-bit big-endian encoding unless specified otherwise. Concatenation is written `||`. Hash bytes and identifiers are raw bytes.
+
+```text
+H(00 || ASCII("cardano-commitments/v0") || network_magic || slot || epoch
+     || transactions || utxo || stake)
+```
+
+A single inclusion proof requires the two other 32-byte roots in addition to its local path. A verifier must use the network, slot, epoch and root from the authenticated context. The example file contains all three proofs for convenience. A compact binary transport and the Cardano header encoding remain open.
+
+### Transaction IDs and pool weights
+
+Pair adjacent nodes from left to right. Carry an odd final node up unchanged. The top of an empty tree is an empty byte string. Index from zero.
+
+| Field | Transaction IDs | Active stake |
+| --- | --- | --- |
+| Row order | Block body order | Ascending raw pool ID |
+| Row value | 32-byte transaction ID | 28-byte pool ID followed by stake in lovelace |
+| Leaf | `H(01 ‖ index ‖ value)` | `H(04 ‖ index ‖ value)` |
+| Parent | `H(02 ‖ left ‖ right)` | `H(05 ‖ left ‖ right)` |
+| Root | `H(03 ‖ count ‖ zero ‖ top)` | `H(06 ‖ count ‖ total ‖ top)` |
+
+The denominator is the ledger’s total active stake in lovelace. The prototype requires a positive total, unique ordered pool IDs and exact agreement between the sum of the weights and that total. The pinned ledger exposes the active distribution as `nesPd`. The newer adapter reads `nesStakePoolDistrG`. A transaction inclusion claim covers the ID even if phase-two validation failed. It says nothing about execution success or witnesses.
+
+The path is the leaf tag, count, total (zero for transactions), index and bottom-up siblings. A promoted odd node consumes no sibling. A verifier checks the claimed ordinal and total, derives the orientation at each level and rejects missing or trailing bytes.
+
+### Unspent outputs
+
+A key is the previous 32-byte transaction ID followed by its unsigned 16-bit big-endian output index. A record is `key || H(07 || output)`. The output uses the pinned Conway ledger’s `MemPack` encoding. This is a storage format. A CIP needs stable, independently implementable value encodings and rules for era transitions.
+
+Route on the first 18 bits of the key, most significant bit first. A zero goes left. For each bucket concatenate its 66-byte records in ascending key order. The bucket hash is `H(08 || records)`, including `H(08)` for an empty bucket. Each parent is `H(09 || left || right)`. The UTxO root is the top parent. The optional export concatenates records in key order. It contains no output bodies, tree nodes, framing or history.
+
+A path contains 18 sibling digests from the bucket upwards, followed by the entire bucket. The claimed key and output are separate. Check membership of the exact record on a record boundary and recompute the path. Bucket sizes depend on the workload. Outputs from one transaction share the same prefix. The measured maximum is not a protocol bound.
+
+### Limits of the experiment
+
+This is an offline cost model for one Conway window. Rewards, governance, registrations, VRF keys, epoch nonces and protocol parameters are outside the committed data. In particular the stake claim alone cannot authenticate a future Praos header. The prototype assumes a separately authenticated header chain with a chain selection and settlement policy.
+
+A deployed design would need a consensus rule requiring nodes to recompute the root and reject mismatches. It would have to define which earlier authenticated information lets a client validate a new epoch’s header before relying on the root in that header. It would also need a stable ledger encoding, hard fork rules, resource bounds, rollback retention and proof availability. An operator could compute these roots today, but a client would still need an independent trust anchor.
+
+[Back to the experiment index](#experiment-index)
+
+## First mainnet replay
+
+A light client could check the sample pool’s weight with a 473-byte path to a trusted root. The expensive part for the node was maintaining the UTxO tree. It accounted for 98.2% of the measured commitment time. A [follow-up experiment](#utxo-index-updates) compares faster in-memory updates and two ways of storing UTxO buckets on disk.
+
+The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.
+
+### Block processing
+
+The analyser validated 1,024 consecutive Conway blocks, 512 on each side of the transition from epoch 674 to 675. They contained 4,887 transactions and 30,987 net UTxO changes. The first block was at slot `206226644`. The last was at `206246905`.
+
+| Combined run | Median per block | p95 | At the epoch boundary | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Transaction IDs | 0.012 ms | 0.035 ms | 0.035 ms | 0.015 s |
+| Active stake and epoch lookup | 0.032 ms | 0.077 ms | 24.182 ms | 0.061 s |
+| UTxO changes | 1.862 ms | 18.211 ms | 49.407 ms | 4.782 s |
+| Top root and cache update | 0.009 ms | 0.018 ms | 0.092 ms | 0.010 s |
+| All commitment work | 1.919 ms | 18.298 ms | 73.716 ms | 4.868 s |
+
+The combined run spent 21.02 seconds in the existing ledger timer and another 4.87 seconds in the commitment hook. The hook alone took 23.2% as long as the ledger work in that process. The slowest update was 80.42 ms. The stake tree was rebuilt once at the boundary after its initial construction.
+
+### Operator cost
+
+| Process | Ledger timer | Whole process | Peak macOS footprint | Peak RSS | Cumulative heap allocations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 10.71 s | 94.72 s | 10.25 GB | 3.53 GB | 120.54 GB |
+| Combined | 21.02 s | 151.86 s | 16.41 GB | 4.61 GB | 148.62 GB |
+| Audit | 38.45 s | 402.18 s | 24.66 GB | 3.39 GB | 187.72 GB |
+
+The combined process took 57.14 seconds longer and its peak footprint was 6.16 GB higher. Building the initial UTxO index took 37.03 seconds. Wall time also includes loading the checkpoint, advancing to the window and shutting down. The audit additionally recomputed stake every block, exported the index and performed a second full scan.
+
+These are single observations on a 16 GB Apple M5 running macOS 26.4, GHC 9.6.7 and consensus 5.5. The machine swapped and other work ran concurrently. RSS measures resident memory and can understate demand under pressure. Cumulative allocations include memory reused by the garbage collector. The ledger timer itself nearly doubled between the baseline and combined runs. The direct hook timing misses those indirect effects. These measurements cannot establish a steady-state sync penalty or a production RAM requirement.
+
+The audit and combined runs produced identical roots throughout the window. During the audit the hook median was 4.51 ms and p95 was 38.88 ms. Use the combined run for the first estimate of ordinary operation.
+
+### What was checked
+
+The independent Python implementation recomputed all 1,024 transaction roots from the original block CBOR. It reconstructed both stake roots from the starting checkpoint. Epoch 674 had 2,809 pools with active stake. At slot `206236815` the count became 2,807. All block roots recombined correctly. Stake stayed constant on each side of the boundary.
+
+The final UTxO set had 10,734,520 entries. The incremental root matched a fresh scan of the ledger tables. Rebuilding from the exported index also gave the same root. The Haskell tests cover updates, rollback and replay, invalid membership paths and a shared Python vector. The sample block reapplication timer returned zero. It cannot establish a rollback cost. This run did not measure fork switching or the cost of keeping rollback history.
+
+### Index and proof costs
+
+The flat index takes 66 bytes per live output. The final export used 708,478,320 bytes. That is one current index, with no history or output bodies. The audit run took 36.72 seconds to export it and 132.43 seconds to rebuild the root from the final tables. On the older downloaded checkpoint a [standalone run](index.json) measured 756 MB of live heap after collection and 2.01 GB peak footprint for the index builder. Those measurements exclude the node.
+
+| Claim at slot `206246905` | Local path | Path with two other roots | Median Python verification |
+| --- | ---: | ---: | ---: |
+| Transaction ID | 217 B | 281 B | 8.33 µs |
+| Unspent output | 3,216 B | 3,280 B | 19.92 µs |
+| Pool weight | 409 B | 473 B | 12.92 µs |
+
+Sizes exclude the claimed data, block context and transport framing. These are three individual examples. The [verification benchmark](verification.json) checks the same decoded claim 10,000 times and recomputes the top root. Its timer excludes JSON decoding and header authentication.
+
+On the downloaded snapshot, the median output path was 3,282 bytes at depth 18. At depth 22 it would be 968 bytes. The [bucket analysis](buckets.json) weights each output equally. Increasing depth also means more branches to store. It does not bound worst-case bucket sizes. All outputs from one transaction share a prefix.
+
+### Scope
+
+The [measurements and compressed traces](./) and [reproduction steps](#mainnet-fixtures-and-replay-commands) cover one short mainnet window. The newer consensus branch was build-checked only. Before considering a consensus rule, repeat over full epochs on dedicated hardware, test chain switches, measure persistent storage and sync, and define portable output encodings and authenticated header bootstrap. No mainnet header authenticates the [example proof](example.json).
+
+[Back to the experiment index](#experiment-index)
+
+## UTxO index updates
+
+A block that spends one output changes one leaf bucket. The [first implementation](#first-mainnet-replay) unpacked every record in that bucket into a map and then packed them all again. An average bucket in this snapshot holds about 41 records. The [new implementation](https://github.com/jtranq/cardano-ledger/tree/a375d8923e56546cf3e84c4f1dc19b35272509fd/experimental/commitments) binary searches the sorted records for each edit and copies the untouched spans. It also keeps the branch digests in compact byte strings while hashing.
+
+**Use packed updates when memory is available.** They reduced isolated update time by 27% and cumulative allocations by 50%. **Investigate buffered disk storage for smaller machines.** It needs much less heap and produced exactly the same commitments. The scratch file still grows without bound.
+
+### Isolated update cost
+
+The [release adapter](https://github.com/jtranq/ouroboros-consensus/tree/136c1d6a1373d41c01db97896c536a61914b2cee) captured the ledger's net changes for 13,535 mainnet blocks. Starting from 10,741,092 outputs at slot `205977556`, each implementation applied the first 12,511 blocks. We then timed 1,024 blocks spanning the transition to epoch 675. The measured window contained 13,268 additions and 17,719 deletions.
+
+Each row below is the median of five passes from the same immutable starting root. The total includes the final flush. The per-block percentiles measure updates alone. The heap column measures live Haskell data after loading the starting snapshot and collecting garbage, before reading the trace. MB uses decimal units.
+
+| Standalone index | Time for 1,024 blocks | p50 per block | p95 per block | Initial heap | Allocated per pass | File growth per pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original map updates | 405.7 ms | 229 µs | 1,447 µs | 756 MB | 1,012 MB | 0 |
+| Packed updates in memory | 295.8 ms | 166 µs | 926 µs | 762 MB | 510 MB | 0 |
+| Packed updates on disk | 577.2 ms | 308 µs | 1,795 µs | 52 MB | 634 MB | 46.4 MB |
+| Buffered writes to disk | 454.5 ms | 225 µs | 1,422 µs | 52 MB | 635 MB | 24.8 MB |
+
+Allocations are cumulative. The standalone process peaked at 2.32 GB for the original index, 2.37 GB for the packed index and 334 MB for each disk variant. The OS can use additional memory to cache disk pages. These figures exclude the node's ledger and validation work.
+
+### Replay with the ledger
+
+We ran the packed in-memory version through `db-analyser` with full ledger validation. Every transaction, stake, UTxO and combined root matched the audit. The final index contained 10,734,520 outputs. The [new trace](updates/combined.roots.csv.gz) records wall-clock time inside each component, including extracting and encoding the ledger changes. The [ledger timer](updates/combined.csv.gz) stops before the commitment code.
+
+| Metric | Original | Packed |
+| --- | ---: | ---: |
+| UTxO time over 1,024 blocks | 4.78 s | 3.56 s |
+| Median UTxO time per block | 1.86 ms | 1.52 ms |
+| p95 UTxO time per block | 18.21 ms | 13.81 ms |
+| All commitment work in the window | 4.87 s | 3.63 s |
+| Ledger timer | 21.02 s | 20.56 s |
+| Initial index build | 37.03 s | 40.53 s |
+| Whole process | 151.86 s | 151.16 s |
+| Peak macOS footprint | 16.41 GB | 15.77 GB |
+
+The measured UTxO time fell by 26%. The whole process spent most of its time loading and advancing the checkpoint and building the index. These were separate single runs under memory pressure with swapping and other processes active. The small difference in total runtime is inconclusive. Neither run measured network synchronization.
+
+### Why buffering helps
+
+The disk versions keep branch hashes and file offsets in memory. Each bucket read is checked against its cached digest. Appending a new version preserves the old one for rollback. Direct mode writes every changed bucket after each block.
+
+There were 16,058 bucket updates but only 10,308 distinct buckets. Buffered mode computed every intermediate root and held the new bucket contents in memory. At the end of the window it compared the old and new trees by hash. It skipped unchanged subtrees, including buckets that returned to their initial contents. Keeping both the starting and unflushed ending versions live used 88 MB of heap in an extra untimed pass. Flushing took 39 to 67 ms. Deferring writes saved 47% of file growth. A synchronous flush can delay the next block.
+
+Both disk modes wrote a 709 MB initial file. Advancing to the measurement window using direct writes grew it to 1.23 GB. The buffered run batches only the measured window. File growth counts appended bytes, excluding filesystem overhead. Flush drains the application buffer. It does not guarantee persistence through a crash.
+
+These are temporary files. A production design would need to reclaim obsolete versions while keeping any buckets still needed for rollback. It would also need a way to restore or rebuild the offsets after restart. The [follow-up replay](#utxo-compaction-and-recovery) tests byte-triggered checkpoints, incremental compaction and restart on a longer mainnet window.
+
+### Correctness and scope
+
+All 20,480 per-block UTxO roots matched the original [audited trace](audit.roots.csv.gz). That audit compared the final root with a fresh scan of the ledger tables. The [format](#original-three-subtree-format), proof sizes and authentication assumptions are unchanged. The tests cover conflicting edits in one bucket, rollback, proofs before and after flushing, cancelled writes and corrupted bucket data. The disk variants run in the standalone benchmark only. Cardano nodes and headers are unchanged.
+
+The [raw timings](updates/timings-ns.csv.gz) give nanoseconds per slot and pass. The [report](updates/summary.json) includes each pass, allocation counts, file sizes and memory measurements. See the [reproduction steps](#compare-utxo-indexes).
+
+This was one short window on a 16 GB Apple M5 running macOS 26.4. The same trace and checkpoint were reused. The first buffered pass took 689 ms including the flush. Subsequent passes took 445 to 471 ms. The OS cache was left enabled. A cold start on slower storage could cost more. This experiment cannot establish an annual storage budget or an end-to-end sync penalty.
+
+[Back to the experiment index](#experiment-index)
+
+## UTxO compaction and recovery
+
+A node that appends every updated bucket eventually spends most of its disk space on spent outputs and obsolete copies. Rewriting the whole live set at once delayed a single block by over seven seconds. Spreading the copy over 512 blocks reduced the longest measured commitment update to **292 ms**. The cost moved into those 512 blocks. The 95th percentile over the whole run nearly doubled.
+
+Incremental compaction is the better starting point for further research. The current design still pauses block processing to publish checkpoints. The next experiment should move copying and publication off the block-processing thread and measure how far a bounded queue falls behind during a busy replay. The results here do not justify making the commitment mandatory.
+
+### Latency and resource costs
+
+The same 13,535 mainnet blocks were validated three times. Times below measure the incremental work of maintaining all three commitments and their combined root. Each long run with commitments published 18 checkpoints after the initial one.
+
+| Measurement | Synchronous compaction | Incremental compaction |
+| --- | ---: | ---: |
+| Median commitment work per block | 0.915 ms | 0.967 ms |
+| p95 | 5.52 ms | 10.30 ms |
+| p99 | 12.52 ms | 22.64 ms |
+| Longest block update | 7,191 ms | 292 ms |
+| Median over the 512 blocks after the first trigger | 1.03 ms | 14.61 ms |
+| p95 over those 512 blocks | 4.82 ms | 31.91 ms |
+| Final checkpoint outside the last block | 7,427 ms | 86 ms |
+| Commitment work including final flush | 39.53 s | 33.16 s |
+| Active file at the end | 708 MB | 848 MB |
+| Retained files at the end | 1,563 MB | 854 MB |
+| Peak file space during the forward run | 1,583 MB | 1,599 MB |
+| Index writes after initial build | 1,754 MB | 1,045 MB |
+
+At slot `206107121` the synchronous checkpoint took 7.17 seconds. The incremental checkpoint took 265 ms. Copying over the following 512 blocks raised their total commitment time from 0.84 to 8.77 seconds. The incremental writer finished reconciling the new file at slot `206124726`. That checkpoint took 139 ms.
+
+**The runs ended at different stages of compaction.** The synchronous writer completed a second copy at shutdown. The incremental writer crossed the threshold again at that same final checkpoint and had no further blocks to drive the second copy. The difference in bytes written and total commitment time therefore includes deferred work. It cannot establish a sustained write reduction. Decimal MB and GB are used for measurements.
+
+| Whole analyser process | Disabled | Synchronous | Incremental |
+| --- | ---: | ---: | ---: |
+| Ledger timer | 78.64 s | 96.77 s | 100.58 s |
+| Initial index build | N/A | 32.82 s | 34.34 s |
+| Elapsed | 134.79 s | 247.69 s | 244.07 s |
+| Peak macOS footprint | 10.09 GB | 15.08 GB | 15.39 GB |
+| Peak resident memory | 4.54 GB | 3.03 GB | 4.32 GB |
+
+Do not use the earlier 52 MB standalone heap figure to estimate additional node RAM. These process measurements include the entire in-memory ledger. Swapping can push resident memory down while total memory demand rises.
+
+### Restart and rollback
+
+Both fresh processes reproduced all 317 remaining blocks from the previous checkpoint, including the transaction, stake, UTxO and combined roots. The index took 6.86 seconds to recover in the synchronous run and 5.42 seconds in the incremental run. The whole processes took 100.13 and 81.48 seconds respectively. They had to reconstruct Cardano ledger state separately from an older snapshot.
+
+The synchronous restart briefly needed **2.28 GB** of index files. The new file had to be written before either of two existing versions could be retired. The incremental restart peaked at 866 MB and ended before the next copy took place. Leave space for a third data file when planning a rollback.
+
+
+### Workload and comparison
+
+The analyser validated 13,535 mainnet blocks from slot `205977601` to `206246905` across the transition from epoch 674 to 675. These blocks made 322,776 net UTxO changes. The initial snapshot held 10,741,092 outputs. The final index held 10,734,520. All modes used the same in-memory ledger configuration. The control disabled commitments. Both other runs computed the transaction, active stake, UTxO and combined roots at every block.
+
+The [earlier comparison](#utxo-index-updates) measured the index on its own. In this experiment the analyser keeps the full ledger in memory. Timing includes validation, garbage collection and input encoding. The process timer also includes loading the snapshot, constructing the index, writing results and shutting down. The hook timer covers only the added work on each block. It includes any checkpoint made on that block. The last short interval is flushed at shutdown and included once in the reported total.
+
+These are single runs on a 16 GB Apple M5 running macOS 26.4 with GHC 9.6.7. The machine swapped. Other local tasks ran concurrently, including some build work during the control and restart testing. A few seconds of difference between runs is inconclusive. Disk usage is the logical size of index files. Writes are application bytes for bucket data and manifests. Neither measures physical SSD writes, page cache or filesystem overhead.
+
+### When a checkpoint becomes usable
+
+The offline adapter writes a checkpoint after 1,024 blocks or 32 MiB of staged bucket data. A block is always finished first. Repeated edits count toward that threshold even when they later cancel. Each checkpoint has a 3,145,853-byte manifest containing the network, slot, block hash, UTxO root and bucket locations. The writer syncs the data before replacing the older of two manifests. The hash of a manifest detects corruption. It does not authenticate a chain point.
+
+The synchronous version copies the live records into a new file when obsolete records exceed 128 MiB. The incremental version starts a copy at that threshold. Each subsequent block copies one range of 512 buckets out of 262,144. A later checkpoint reconciles changes since the copy started before switching files. The threshold triggers work. Both disk usage and pending data can exceed their thresholds. Prefix ranges contain different amounts of data.
+
+Only files still needed for a published checkpoint or an ongoing copy are retained after a successful checkpoint. Up to three data files can coexist during a switch. A rollback beyond the two retained checkpoints needs a ledger rebuild. No historical proofs are archived by this experiment.
+
+### Verification
+
+An [independent Python implementation](../scripts/check_roots.py) read the packed snapshot and recomputed UTxO commitments from the pinned ledger changes. This checks the index algorithm. It relies on the analyser for ledger transitions. The last 1,024 blocks were also compared against the [original audit](#first-mainnet-replay), which rebuilt the final index from the ledger tables.
+
+A fresh analyser process selected the previous published checkpoint at slot `206240345`. It checked the network, slot and header hash against the ledger. It rehashed the live records and compared the result to the expected root from the first run. This simulates a known root. Cardano headers do not currently authenticate that value.
+
+The tests include a child process that exits abruptly after writing uncommitted data. They also cover wrong fork and network identities, torn manifests, corrupt buckets, cancelled edits, switching to an older checkpoint and updates while a copy is underway. Power loss, disk exhaustion, deep chain reorganizations and live block production remain untested.
+
+Both strategies matched all 13,535 independently recomputed UTxO roots and all four audited roots at each of the last 1,024 blocks. Every checkpoint agreed on the block hash and root. These are offline research commitments. They have no effect on Cardano validation or chain selection.
+
+The [measurements](storage/summary.json), [raw traces](storage/) and [reproduction instructions](#replay-with-compaction-and-recovery) cover the full comparison. The [ledger fork](https://github.com/jtranq/cardano-ledger/tree/3ef3f4cdfd0f52208d2363b839cd540194f9f859/experimental/commitments) implements the index. The [release adapter](https://github.com/jtranq/ouroboros-consensus/tree/0f2f84b03d215f72a69bce1e6c2a31d957f57e72) supports this snapshot. The [newer consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/fbb4c35b670bfd11a86c4cc9a528ee733af5c076) was build-checked only.
+
+[Back to the experiment index](#experiment-index)
+
+## Transaction and stake proofs
+
+A light client wants to check the amount delegated to a pool without downloading every pool's stake. It also wants to check a transaction ID against the same block header. A single new 32-byte digest can support both queries. **The mainnet replay computes this digest offline.** A [private network experiment](#signed-headers-on-a-private-network) adds it to signed Praos headers. Current Cardano mainnet headers do not authenticate it.
+
+```text
+                 commitment_root
+                 /             \
+       transactions           consensus_state
+         ordered IDs          active pool weights
+```
+
+This version limits consensus state to the active stake distribution. It requires no UTxO commitment or secondary output database. Validating nodes still need their ordinary ledger state. A node can discard the block trie after validation and keep only the stake root. Serving proofs is separate. An operator can keep the epoch tree or rebuild it from the corresponding distribution. Rebuilding a transaction proof requires the ordered IDs for that block.
+
+### What the measurements support
+
+**Computing both roots took 2.55 seconds alongside 326.47 seconds of ledger work across 51,770 mainnet blocks.** That is 0.78% of the ledger timer. The experiment supports testing these two commitments in a private network without requiring a UTxO commitment first. It does not establish a 0.78% network synchronization penalty.
+
+#### Full validation
+
+| Configuration | Ledger timer | Commitment timer | Median commitment | p95 commitment | p99 commitment |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Disabled | 325.35 s | n/a | n/a | n/a | n/a |
+| Transaction trie | 329.05 s | 0.80 s | 12 µs | 40 µs | 75 µs |
+| Active stake | 329.87 s | 1.43 s | 22 µs | 58 µs | 94 µs |
+| Both and parent | 326.47 s | 2.55 s | 38 µs | 106 µs | 182 µs |
+
+The combined run spent 4.12 ms on the initial stake tree. At the three epoch crossings, the combined timer recorded 20.26 ms, 4.53 ms and 5.16 ms respectively. The corresponding ledger operations took 3.87 s, 4.64 s and 5.72 s. Between crossings the analyser still reads the epoch from the applied state and consults the stake cache. The timer includes work forced by accessing that state. It cannot isolate the time to hash the leaves.
+
+| Configuration | Wall time | CPU time | Peak RSS | Peak macOS footprint | Median ledger + commitment | p95 ledger + commitment |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Disabled | 456.20 s | 431.23 s | 4.79 GB | 17.57 GB | 3.21 ms | 20.01 ms |
+| Transaction trie | 449.80 s | 445.93 s | 4.51 GB | 13.32 GB | 3.20 ms | 20.15 ms |
+| Active stake | 473.45 s | 446.37 s | 4.94 GB | 17.07 GB | 3.27 ms | 20.34 ms |
+| Both and parent | 428.78 s | 429.43 s | 4.17 GB | 13.47 GB | 3.22 ms | 20.21 ms |
+
+There was one full replay per configuration, in the order both, disabled, transactions, stake. Whole-process results include snapshot loading, garbage collection, ledger database operations and benchmark output. The per-block columns sum the two timers before computing percentiles. Decimal units are used throughout.
+
+Memory pressure and swapping were substantial on this laptop. The combined process finished faster than the disabled one. The observed spread exceeds the direct commitment cost. These runs cannot show a speedup or reliably quantify extra RAM or end-to-end synchronization time. They also exclude block relay, header serialization, forging deadlines and validation of a received root against a candidate header.
+
+#### Isolated measurements
+
+Eight fresh processes per configuration replayed the same decoded transaction IDs and four distributions. The starting mode rotated each round. The medians below cover the entire 51,770-block loop. Input parsing, the initial stake tree and CSV writing are outside the loop timer. Allocation counts include initialization and benchmark samples. Each process retains its input trace and output samples, so RSS here includes the benchmark itself.
+
+| Configuration | Median loop | Median allocated | Median process peak RSS |
+| --- | ---: | ---: | ---: |
+| Disabled | 5.92 ms | 13.26 MB | 93.29 MB |
+| Transaction trie | 324.73 ms | 847.50 MB | 214.07 MB |
+| Active stake | 18.55 ms | 59.58 MB | 96.58 MB |
+| Both and parent | 378.36 ms | 1,088.85 MB | 234.03 MB |
+
+The isolated stake loop only rebuilds the tree three times. Its shorter duration illustrates why an estimate from pre-extracted data alone misses the cost of reading the live ledger. A separate forced-GC measurement kept the same trace reachable throughout. One packed stake tree added about 179 KB of live heap. Two consecutive epoch trees together added 372 KB. Retaining the largest transaction trie alongside them added another 181 KB. These are measurements of retained objects, not process memory limits.
+
+#### Proofs and rollback
+
+| Claim | Opened and verified | Median size | p95 size | Maximum size | Median verification |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Transaction ID at an index | 297,109 | 456 B | 871 B | 1,465 B | 3 µs |
+| Pool weight in an epoch | 11,240 | 441 B | 441 B | 441 B | 7 µs |
+
+The verifier checked every transaction and each pool once per epoch against the combined root. Proof sizes include the other subtree's digest. Transaction paths include the transaction ID in the leaf. Pool paths exclude the 36-byte claimed row. Neither number includes the authenticated header, request or transport framing. The benchmark opened proofs from trees already in memory. Pool openings had a median of 1 µs. Median transaction opening time fell below the clock's 1 µs resolution.
+
+The rollback experiment kept the parent cache and reapplied each epoch crossing 20 times. The median times were 3.55 ms, 3.94 ms and 3.79 ms. All 60 reapplications reproduced the original root. A separate test restores the same ancestor before following two synthetic forks with different weights. The timing covers rebuilding the commitment from decoded inputs. It excludes chain database rollback, ledger recovery and fetching a competing fork.
+
+#### Operator implications
+
+A root payload of 32 bytes per block adds 1,656,640 bytes over this window before serialization and networking overhead. The prototype writes no persistent commitment index. It still needs normal ledger storage. Proof providers can regenerate the current epoch's tree from the active distribution. To serve historical weights after the state is pruned, they would need retained distributions, earlier ledger snapshots plus replayable blocks, or another source of historical inputs. The 2,813 raw ID and amount pairs in epoch 672 occupy 101,268 bytes before metadata or indexing.
+
+The [private network experiment](#signed-headers-on-a-private-network) tests incorrect roots, competing branches across an epoch boundary and snapshot recovery. It measures forging and relay latency under a fixed heap limit.
+
+### Workload and controls
+
+The comparison uses 51,770 consecutive Conway blocks from mainnet slots `205200008` through `206246905`. This covers the end of epoch 672, both complete epochs 673 and 674, and the first 512 blocks of epoch 675. The blocks contain 297,109 transaction bodies. There are 7,579 empty blocks and the busiest has 212 transactions. All modes use the same 351,308,890 block bytes.
+
+The Consensus 4.1 analyser starts at slot `205199980` with the original snapshot decoder. It fully applies the headers and blocks. Each enabled mode measures the computation after block application and before CSV output. The transaction timer includes collecting the ordered IDs. The stake timer includes extracting and hashing weights at epoch changes. The first stake tree is timed separately at startup. The disabled control runs the same analyser with the hook turned off. These are single-process offline measurements on an Apple M5 with 16 GB of RAM and one GHC capability.
+
+A second implementation in Python hashes each original CBOR transaction body and computes the roots from two snapshot files. The combined Haskell replay agreed with that implementation on all 51,770 blocks. A separate Consensus 5.5 replay starting from the later snapshot agreed on the last 13,535 blocks. The second snapshot is never injected into the long replay.
+
+The [reproduction steps](#transaction-and-stake-comparison) pin the inputs and source revisions. See the [machine-readable results](pair/summary.json) and [per-block timings](pair/timings.csv.gz).
+
+### What a verifier would trust
+
+Under a future protocol rule a producer would include the digest in the signed header. A validating node would derive the ordered transaction IDs and the active Praos distribution for the block's epoch, including any epoch transition, and reject an incorrect digest. A light client would need the applicable protocol version and an independently authenticated, sufficiently settled header on the intended network. It would derive the slot and epoch from that context.
+
+An inclusion proof only establishes consistency with that digest. Accepting an unauthenticated header from the proof server would let it choose both the root and the answer. The proposed stake tree omits VRF keys, nonces, operational certificates and protocol parameters. It cannot by itself authenticate the next epoch's headers. A transaction ID proves inclusion of a body hash. It does not establish script success or the presence of an unspent output.
+
+### Research encoding v1
+
+Use BLAKE2b-256 for `H`. Tags are single bytes written in hexadecimal. Network magic, slot and epoch are unsigned big-endian 64-bit integers. Roots are raw 32-byte digests.
+
+```text
+H(00 || ASCII("cardano-commitments/v1") || network_magic || slot || epoch
+     || 01 || transactions || 02 || active_stake)
+```
+
+This is a different domain from the [three-subtree experiment](#original-three-subtree-format). A future protocol version could assign additional tags, define a new domain and preserve the existing subtrees. The protocol would select exactly one layout at each slot. No reserved null digest or operator choice of branches is required. The 32 bytes are the root payload alone. Header serialization, block size limits and activation still need specification.
+
+#### Transaction subtree
+
+[CIP-0178](https://cips.cardano.org/cip/CIP-0178) proposes a dedicated header field for a Merkle Patricia trie over transaction IDs. We use its ordered indices, raw 32-byte transaction IDs, empty root and recommended rule of always hashing children. We place the transaction root below a shared parent. The node tags and nibble representation below are experimental choices. The measurements describe this implementation and do not establish byte compatibility with a future CIP implementation.
+
+Encode each zero-based index as a shortest-form CBOR unsigned integer. Expand the bytes into high then low nibbles. The keys are prefix-free. Use canonical definite-length CBOR arrays with the following layouts. Each path is a byte string containing one byte per nibble.
+
+```text
+empty      []
+branch     [0, [child_0, ..., child_15]]
+extension  [1, path, child]
+leaf       [2, path, tx_id]
+```
+
+A child is the 32-byte hash of its encoded node. An absent branch child is CBOR null. A branch consumes one nibble and has at least two children. An extension consumes the longest common nonempty prefix of multiple keys. A leaf holds all remaining nibbles, possibly none. The empty root is `H(80)` in hex notation. For an opening send the 32-byte stake root and the CBOR nodes from root to leaf. The verifier checks the parent, every hash and the entire requested key and value.
+
+#### Stake subtree
+
+Use the ledger's active pool distribution (`nesPd`). Sort by raw 28-byte pool ID. The amounts and total are integer lovelace. Use the [v0 binary tree](#original-three-subtree-format) with leaf `H(04 || index || pool_id || amount)`, ordered pair `H(05 || left || right)` and root `H(06 || count || total || top)`. The index, count, total and amount use the same 64-bit encoding as the parent. Promote an odd final node unchanged. A pool opening carries the 32-byte transaction root followed by `04 || count || total || index` and the necessary sibling hashes from leaf to root. The requester supplies the claimed pool ID and amount.
+
+Reuse the stake tree within the epoch. On a rollback restore the tree at the common ancestor before following the competing branch. Two forks can have different weights for the same epoch. A cache indexed solely by epoch would be unsafe.
+
+[Back to the experiment index](#experiment-index)
+
+## Mainnet fixtures and replay commands
+
+Use a disposable directory. For the two-subtree prototype see the [transaction and stake comparison](#transaction-and-stake-comparison). The original benchmark scripts download roughly 1.5 GB and expand a partial database. The audit exports a flat index during replay. Building the Haskell dependencies from scratch requires additional space and time.
+
+### Build and acquire the fixture
+
+The reference build used GHC 9.6.7, Cabal 3.12.1.0, Python 3.11.8, `cbor2` 5.6.5, [Cardano libsodium with VRF support](https://github.com/input-output-hk/libsodium/tree/dbb48cce5429cb6585c9034f002568964f1ce567), libsecp256k1 0.6.0 and BLST 0.3.14. Use the [consensus build prerequisites](https://github.com/IntersectMBO/ouroboros-consensus/blob/88ae3dbc203891130b77247d9efd0f5606da1533/CONTRIBUTING.md) with the native libraries visible to `pkg-config`. Also install Git, Bash, curl, shasum, zstd, tar and GNU or macOS `/usr/bin/time`. The system copy of libsodium may lack `crypto_vrf_ietfdraft03_verify`. The measured build used libsodium 1.0.20 plus the pinned VRF static archive. To use that layout, set `VRF_ARCHIVE` to the absolute path of the built `libsodium.a`. For a separate VRF build set `DO_NOT_UPDATE_CONFIG_SCRIPTS=1` when running `./autogen.sh` and point `PKG_CONFIG_PATH` at that installation before dependency resolution. Run the following commands from the root of this repository.
+
+```sh
+mkdir -p .work
+python3 -m venv .work/venv
+. .work/venv/bin/activate
+python -m pip install cbor2==5.6.5
+scripts/build.sh
+scripts/fixtures.sh
+```
+
+The build script pins both forks and the Haskell package indexes. It includes just the experimental package from the ledger fork. The rest of the ledger dependencies come from the consensus release plan. The benchmark is built with `-fcommitment-bench`. Leaving `CARDANO_COMMITMENT_BENCH` unset selects the baseline.
+
+The fixture is a mainnet snapshot from [epoch 674](https://aggregator.release-mainnet.api.mithril.network/aggregator/artifact/cardano-database/e5537675e997a156e9745c3b9f9dfcecab03cba1031fc487123a37a2837fbd69), immutable chunks `09535` through `09554` and the [11.2.4 mainnet configuration](https://github.com/IntersectMBO/cardano-node/tree/11.2.4/configuration/cardano). Mithril hosts the benchmark input. The proof verifier has no dependency on Mithril. The [checksums](../fixtures.sha256) identify the exact files used. They establish reproducibility, not chain authenticity. If an archive expires, put a matching copy in the indicated directory before running `scripts/fixtures.sh`.
+
+### Transaction and stake comparison
+
+Use the toolchain and native dependencies above. The instructions below use independent directories to avoid mixing snapshot formats. The fixture script refuses to overwrite an existing database. The analyser can delete unreadable snapshots. Only run it on the disposable copies. Allow about 3 GB for the downloaded archives, another 7 GB for the two partial databases and additional space for builds, trace files and swap.
+
+```sh
+scripts/build.sh .work/pair pair
+scripts/fixtures.sh .work/pair pair
+python3 scripts/pair_input.py .work/pair/db .work/pair/check/db .work/pair/runs
+python3 scripts/pair_bench.py .work/pair/commitment-pair .work/pair/runs
+python3 scripts/replay.py .work/pair/db-analyser .work/pair --modes pair-both pair-off pair-tx pair-stake
+python3 scripts/pair_report.py .work/pair/runs .work/pair/report
+python3 -m unittest discover -s scripts
+```
+
+The pair profile pins the [ledger experiment](https://github.com/jtranq/cardano-ledger/tree/ea75106906023027ca5a15cee87ac2d133967891/experimental/commitments) and the [Consensus 4.1 replay adapter](https://github.com/jtranq/ouroboros-consensus/tree/c062c2ee68624a6302ebd224c1a244177267d5c0). The earlier snapshot requires the four-field Shelley ledger state decoder. The two checkpoint archives are `mainnet-e672-i9502` and `mainnet-e674-i9537` from the [Mithril mainnet storage bucket](https://storage.googleapis.com/cdn.aggregator.release-mainnet.api.mithril.network/cardano-database/). The replay starts at slot `205199980` and uses immutable chunks from `09498` through `09548`. The [input manifest](../pair.sha256) pins both ancillary files, the chunks and both mainnet configurations. Consensus 4.1 uses the flat configuration from node 11.1.0. Consensus 5.5 uses the 11.2.4 configuration. If a URL expires, supply the matching file under `downloads/` before running the fixture script.
+
+The Python reader uses the exact transaction body bytes and decodes only the needed snapshot fields. It compares the set snapshot to the active pool distribution and checks the total. It takes the following epoch's weights from the mark snapshot. The later checkpoint is an independent input to this reference calculation. The longer ledger replay only loads the first checkpoint.
+
+The isolated reader takes a trusted binary trace with prefix `CCP1`, 32-bit network magic and 32-bit epoch count. Each epoch record carries the epoch and total as 64-bit values, a 32-bit count and sorted pairs of 28-byte pool IDs and 64-bit amounts. Block records follow until EOF. Each has a 64-bit slot and epoch, 32-bit transaction count and ordered 32-byte IDs. All integers are unsigned big-endian. To measure just these inputs use the first four commands and add `--trace-only` to the report command.
+
+To repeat the independent check on the last 13,535 blocks, build the [5.5 adapter](https://github.com/jtranq/ouroboros-consensus/tree/b37109df4831b4841c149f1fedf0a296e5cc2faa) in a separate checkout. Start it from slot `205977556`. The report checks its roots against the same reference when the optional file is present.
+
+```sh
+scripts/build.sh .work/pair-check pair-check
+python3 scripts/replay.py .work/pair-check/db-analyser .work/pair/check --output .work/pair/runs --modes pair-check
+python3 scripts/pair_report.py .work/pair/runs .work/pair/report
+```
+
+Compare the trace and reference SHA-256 digests, epoch roots and example block roots in the generated `summary.json` with the [published report](pair/summary.json). Timing and memory will vary. The current [Consensus 6 adapter](https://github.com/jtranq/ouroboros-consensus/tree/bcd9171cc7e525ddbbb748e5929921270ee15f99) was build-checked separately.
+
+### Replay and check
+
+```sh
+/usr/bin/time -l .work/commitment-index .work/db/ledger/205977556/tables +RTS -T -s -A32m -RTS
+python scripts/buckets.py .work/db/ledger/205977556/tables
+python scripts/replay.py .work/db-analyser .work --modes audit baseline combined
+python scripts/transactions.py .work/db/immutable --compare .work/runs/audit.roots.csv
+python scripts/stake.py .work/db/ledger/205977556/state --compare .work/runs/audit.roots.csv
+python scripts/report.py .work/runs .work/report
+```
+
+Use `/usr/bin/time -v` on Linux. The first two commands independently compute the snapshot UTxO root. The three modes run sequentially. The replay driver asks the analyser to start at slot `206226640`. The expected warning about the missing snapshot at that exact slot means the analyser will reapply blocks from the older snapshot. It then measures 1,024 fully applied blocks in one pass.
+
+For each block the analyser records the existing ledger timings, then times the three components and the combined digest before pushing the ledger state. The runtime settings are `-N1 -T -s -A64m -F2 -xn`. Startup, the initial index, audit checks, index export and final scan are outside the component timers. The ledger and commitment timers share a process and a garbage collector.
+
+The audit compares cached stake to fresh stake on every block. It keeps the previous tree for a sample block, reapplies the net change, exports the final index and checks the final root against a full scan of the ledger tables. This rollback check covers the commitment index. It does not exercise a node chain switch.
+
+The report recomputes the digest at every slot. It compares the combined and audit traces and checks the three sample claims. The two optional Python checks independently derive transaction and active stake roots from the original block and snapshot bytes. Files ending in `.csv.gz` contain the raw traces. The ledger timings are tab-separated microseconds. The commitment traces use comma-separated nanoseconds.
+
+For independent process runs add `--modes baseline transactions utxo stake combined` to the replay command. Each process starts from the same downloaded checkpoint. The `baseline` run disables the hook. Compare process logs for total time and memory. The timings in the ledger CSV exclude the hook in every mode. Use `--output` to select a fresh results directory.
+
+### Check the published proof
+
+Use the root from the matching slot in the replay trace. This tests consistency with replay. A real client would need an independent authenticated source for that root.
+
+```sh
+root=2f623c6390784db86a6af953b012319bec51f3b6d66702b5829d640984336fa3
+python scripts/verify.py results/example.json --root "$root"
+python scripts/test_verify.py
+python scripts/proof_cost.py results/example.json --root "$root"
+```
+
+### Compare UTxO indexes
+
+Use the same configuration and fixture as above. Keep the original build intact. Use a second directory for the [updated ledger package](https://github.com/jtranq/cardano-ledger/tree/a375d8923e56546cf3e84c4f1dc19b35272509fd/experimental/commitments), the [control](https://github.com/jtranq/cardano-ledger/tree/857c0d77adedaa9fb4f44b39489dcc0b877b42f7/experimental/commitments) and the [release adapter](https://github.com/jtranq/ouroboros-consensus/tree/136c1d6a1373d41c01db97896c536a61914b2cee). The [newer consensus branch](https://github.com/jtranq/ouroboros-consensus/tree/d9524bb0d198fc08dcb1d0ad63ac13c2964171a8) also supports trace capture. It uses a different snapshot format.
+
+```sh
+scripts/build.sh .work/updates updates
+python3 scripts/replay.py .work/updates/db-analyser .work --modes trace combined --output .work/measurements
+python3 scripts/updates.py .work/updates .work .work/measurements --combined .work/measurements
+```
+
+The trace run applies 13,535 blocks starting immediately after slot `205977556`. The combined run is separate. It starts measuring after slot `206226640` and uses the packed in-memory index. The comparison checks the SHA-256 digest of the 38 MB trace before replay. It also compares the measured slots and change counts with the original audit.
+
+The standalone runs use GHC 9.6.7, `-O2`, `cardano-crypto-class-2.6.0.0` and `+RTS -T -s -A32m`. The analyser uses its release plan with `cardano-crypto-class-2.6.0.1`. The reference contains the original index code with the timing harness added. Each executable loads the snapshot once, advances through 12,511 blocks and reuses that root for five passes. Trace decoding, warmup, CSV writing and explicit collections between passes are outside the update timers. The updated executable also runs a sixth untimed pass to measure memory before flush. The file-backed variants need about 1.6 GB of temporary disk space each and run sequentially.
+
+Inspect `.work/measurements/report/summary.json`. To repeat the checks on existing results add `--report-only` to the last command. Omit `combined` from the replay modes and the `--combined` argument to measure only the standalone indexes. These commands never write the published results.
+
+### Replay with compaction and recovery
+
+Use the same mainnet fixture and a POSIX machine. The `storage` profile builds the [checkpoint implementation](https://github.com/jtranq/cardano-ledger/tree/3ef3f4cdfd0f52208d2363b839cd540194f9f859/experimental/commitments) and the [release-compatible analyser](https://github.com/jtranq/ouroboros-consensus/tree/0f2f84b03d215f72a69bce1e6c2a31d957f57e72). Keep the earlier builds in their original directories. Allow 5 GB of additional space for the two stores and traces, plus build files and any swap. Use a fresh local run directory. The stores retain their final checkpoints.
+
+```sh
+scripts/build.sh .work/storage storage
+runs=.work/storage-runs
+binary=.work/storage/db-analyser
+python3 scripts/replay.py "$binary" .work --modes trace --output "$runs"
+python3 scripts/check_roots.py .work "$runs"
+python3 scripts/replay.py "$binary" .work --modes persistent control resume incremental restart --output "$runs"
+python3 scripts/storage.py "$runs"
+python3 -m unittest discover -s scripts
+```
+
+The trace uses the same pinned net changes as the earlier index comparison. If you already have `.work/measurements/deltas.bin`, create the run directory and copy that file into it in place of running `--modes trace`. The Python implementation checks the trace digest, reads the packed ledger snapshot, builds its own tree and applies all 322,776 changes. Run it separately from the timing runs to avoid competition for RAM.
+
+The two long runs enable synchronous and incremental compaction respectively. The control leaves the feature disabled. The `resume` and `restart` runs reopen the previous checkpoint from each store and replay the last interval. They take the expected root from the corresponding experiment log. This tests restart consistency. A real consumer would need to authenticate that value independently. An incorrect root, block hash, network or slot prevents recovery.
+
+The report under `$runs/report` checks every UTxO root against the independent implementation. It also checks the combined hashes, the last 1,024 blocks against the published audit and every replayed block against the original run. Checkpoints must agree across both strategies. The analyser still needs a ledger snapshot and immutable blocks on restart. The benchmark does not run a block producer or measure network synchronization.
+
+[Back to the experiment index](#experiment-index)
+
+## Signed headers on a private network
+
+A pool can sign an incorrect stake total. A node that checks only the signature will miss the error. In this experiment a validating node calculates the root from its own ledger state and the received block. **The validator rejected the first block both when the producer omitted the commitment and when it signed the wrong root.** It stayed at genesis in both cases.
+
+This is a private Conway experiment. Cardano mainnet headers do not authenticate this commitment. The experiment changes block validity on the test network and must never be used to run a public node.
+
+### What changes in the node
+
+The [Praos header codec](https://github.com/jtranq/cardano-ledger/commit/4d36cc26f1bd9542db73623119b2f80476ee0d35) appends the [v1 root](#transaction-and-stake-proofs) as the eleventh field of the signed header body. It adds **34 bytes per block** for a 32-byte BLAKE2b digest and its CBOR length prefix. The existing body hash and KES signature remain in place. The codec also reads the original ten-field form.
+
+The [consensus rule](https://github.com/jtranq/ouroboros-consensus/commit/b534566f5cb636fba9852e0e12ad8f34114e3585) requires the field for Conway blocks on network magic `20261224`. It requires absence elsewhere. The producer uses the ordered transaction IDs and the active distribution after ticking to the block's slot. Each validator checks the same inputs during block application and reapplication. The digest binds the network, slot and epoch. A mismatch fails block validation with `InvalidCommitment`.
+
+Each ledger version caches its active stake root. A new epoch clears the cache. Rollback restores the ancestor's version. Snapshot recovery derives the root again from the restored ledger. No extra database or persisted stake tree is needed for validation. A historical proof service would still need the underlying inputs.
+
+An authenticated, settled header under this rule would let a light client verify a transaction ID or an active pool weight using the corresponding opening. A signature from a single producer cannot establish which chain the network accepted. A client still needs a way to authenticate headers. Neither subtree proves that an output is unspent or that a script succeeded.
+
+### Signed header results
+
+The [failure and recovery tests](devnet/scenarios.json) used a stock producer with no commitment and a modified producer that signed a digest for the wrong network. The checker reconstructed the expected root in both cases. It also reconstructed the exact wrong digest in the second case. In a separate run a relay restarted at height 35, loaded a snapshot and reached the producer's chain at height 47.
+
+Two producers then forked from a copy of the same closed database at slot 723. Both branches crossed slot 800. The shorter producer stopped after reaching slot 802 and restarted as a relay. It rolled back 22 blocks and followed the longer branch to slot 883. This exercised a switch across a boundary. Both branches inherited the same stake distribution. The [offline fork test](#transaction-and-stake-proofs) covers different weights in the same epoch.
+
+Across four runs the two relays received 384 payments in 469 blocks. The checker reproduced all 245 signed commitments. All 224 control headers had the original layout. The extension added 8,330 bytes to the enabled headers in total. At this encoding a million blocks would add 34 MB before indexes or transport framing.
+
+| Elapsed time | Control median | Enabled median | Control p95 | Enabled p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Forging | 143.5 µs | 154 µs | 328 µs | 377 µs |
+| Producer adoption after forging | 1.621 ms | 1.579 ms | 4.264 ms | 4.056 ms |
+| First relay after forging | 3.631 ms | 3.260 ms | 8.143 ms | 8.060 ms |
+| Second relay after forging | 5.601 ms | 5.295 ms | 12.325 ms | 12.127 ms |
+
+Median forging time rose by 10.5 µs across the pooled samples. In the first pair it fell by 8.5 µs. In the second it rose by 32 µs. For blocks containing payments the pooled medians were 149.5 µs and 158.5 µs. **Two pairs cannot isolate a stable forging cost or establish a propagation improvement.** The trials produced different numbers of blocks and the same host ran every node.
+
+The two control producers used 1.636 and 1.635 CPU seconds for the entire run. Enabled producers used 1.672 and 1.654 CPU seconds. Maximum sampled live heap was 4.86 to 5.11 MB for control producers and 5.13 to 5.37 MB when enabled. Total GHC memory in use ranged from 45 to 59 MiB across all twelve processes. The heap cap does not bound total process memory. We did not measure process RSS.
+
+See the [block timings](devnet/timings.csv), [summary by trial](devnet/summary.json) and [whole-process measurements](devnet/resources.csv). Allocation counts include temporary objects. Process statistics include startup, shutdown and any blocks beyond the measurement window.
+
+The timed runs used one active pool. They cannot estimate the cost of rebuilding the full mainnet stake distribution on the first block of an epoch. The [51,770-block mainnet replay](#transaction-and-stake-proofs) measures that larger workload offline. A deployment decision would need full-size stake sets, busy blocks and independent hosts with realistic network delays. It would also need a coordinated protocol upgrade and rules for nodes that only check headers.
+
+### Workload
+
+We ran the same modified `cardano-node` executable with the rule disabled on network `20261225` and enabled on `20261224`. Both use the same pool keys and signed transfers. They require separate Byron delegation certificates and have different start times. We ran control then enabled and reversed the order for the second pair. Each node process ran with two GHC capabilities and a 128 MiB heap limit on one Apple M5 with 16 GB of memory.
+
+Each run uses a producer and two successive relays connected over loopback. The benchmark covers slots 0 through 239 with 200 ms slots, 100 slots per epoch and an active slot coefficient of 0.5. It submits 96 dependent payments in pairs. Each moves 100 ADA from an enterprise address to an address already delegated to the single pool. The audit checks that the change in active stake in epoch two equals the sum transferred in epoch zero.
+
+The [independent checker](../devnet/measure.py) reads the second relay's immutable and volatile blocks. It checks the parent chain, the exact transaction body hashes and their order. It rebuilds the transaction trie and stake tree with Python using the relay's `stakeSet` query for each epoch. It compares each extended header to that result and checks its encoded size. This cross-check still relies on the ledger for the pool weights.
+
+Forging runs from `TraceForgingMempoolSnapshot` to `TraceForgedBlock`. Adoption runs from that event to the producer's `TraceAdoptedBlock`. Each relay measurement starts at the same forge event and ends at its own `ValidCandidate` for that hash. This includes scheduling, networking and validation. The second relay sees both hops. The checker fails if an event is missing. Percentiles use nearest rank.
+
+### Check two headers without running a node
+
+The [sample](devnet/boundary.json) contains adjacent signed headers at slots `199` and `201` from the first enabled trial. The earlier block contains two payments. The next is empty. Its active stake is 4,400 ADA higher because the ledger rotated the distribution at slot `200`. This increase corresponds to 44 payments in epoch zero.
+
+With Python 3.11 and `cbor2` installed, run the following from the repository root.
+
+```sh
+python3 devnet/boundary.py results/devnet/boundary.json \
+  --anchor e2287ba5bdcdb28f8c849ac046dba9b026dc89ed4d99565439f9cbadfc2a3ae9
+```
+
+The command checks the second header's hash, its link to the first header and both commitments from the full lists of IDs and pool weights. The anchor is the hash recorded by the producer at adoption. This is a test vector. The command does not verify KES, choose a chain or establish finality.
+
+### Reproduce
+
+Use the [native Haskell build prerequisites](#build-and-acquire-the-fixture) plus Snappy. We used GHC 9.6.7, Cabal 3.12.1.0, Python 3.11.8 and `cbor2` 5.6.5. Put the stock `cardano-node` 11.2.4 and `cardano-cli` 11.7.0.0 from the [official release](https://github.com/IntersectMBO/cardano-node/releases/tag/11.2.4) on the path. Check the archive against the published SHA-256 sums. No mainnet data is needed.
+
+Run from the repository root. Use a fresh build directory. The [build script](../devnet/build.sh) pins four source checkouts. It runs the header and commitment tests. It also builds a separate incompatible producer that uses the wrong network identifier in the root calculation while retaining the correct network handshake and signing keys. The script restores the source afterward. Use only the named binaries below. The Cabal build directory last linked the negative test fixture.
+
+```sh
+build="$PWD/.work/header-test"
+out="$PWD/.work/header-results"
+bash devnet/build.sh "$build"
+python3 -m unittest discover -s devnet
+python3 devnet/scenarios.py "$build/honest" "$(command -v cardano-cli)" \
+  "$(command -v cardano-node)" "$build/incompatible" "$out"
+python3 devnet/benchmark.py "$build/honest" "$(command -v cardano-cli)" "$out"
+```
+
+The [Cabal project](../devnet/cabal.project) relaxes the consensus package's upper bound on `network-mux` to resolve version `1.2.0.0` with this release. Both scripts generate fresh test keys and listen only on loopback. Pass `--work` with a short, unused path to retain databases and logs for inspection. Keep that directory private. Fresh keys change slot leadership, so block counts and timings vary.
+
+To extract the same example from a fresh benchmark run, pass `--work /tmp/cc-run` to `benchmark.py` and run `python3 devnet/boundary.py "$out/boundary.json" --extract /tmp/cc-run/0-20261224`. Use the new hash printed by the command for that run.
+
+To check a rebuilt node against the original chains, keep the trial directory and run the following command. It copies the block files without the ledger snapshots and requires replay from genesis.
+
+```sh
+python3 devnet/replay.py "$build/honest" "$(command -v cardano-cli)" /tmp/cc-run/[01]-2026122[45]
+```
+
+The validator binary had a different SHA-256 checksum on a second local build. We have not established bit-for-bit build reproducibility. The rebuilt validator reproduced all four tips and active distributions and rejected both incompatible producers. Replay covered 473 stored blocks including one catch-up block per trial outside the timing window.
+
+### Optimized private network build
+
+Run `bash devnet/build.sh "$PWD/.work/wan-build" root-only` in a fresh build directory to use the [optimized consensus fork](https://github.com/jtranq/ouroboros-consensus/commit/f0b2ba6905ef0bb30825745efe5f187d77b09e4a). Forging and validation compute the same transaction root without retaining paths for inclusion proofs. The original build remains available for reproducing the earlier experiments.
+
+[Back to the experiment index](#experiment-index)
+
+## Thirty mainnet epochs and local relays
+
+A node that validates every block needs to reconstruct the commitment even if nobody asks it for a proof. We propose four performance requirements for the two-subtree [header experiment](#signed-headers-on-a-private-network). Synchronization should take less than 1% longer. The increase in p99 latency should stay below 1 ms for both forging and validation. Peak memory should rise by less than 2%. Validation should need no additional persistent database.
+
+**The proposal has not established mainnet readiness.** The private network changes the signed Praos header and the block validity rule. The historical mainnet experiment leaves headers and ledger rules unchanged. A deployment would require a protocol upgrade. These experiments exclude the UTxO commitment and historical proof serving.
+
+### Mainnet results
+
+The [optimized Linux replay](#optimized-linux-replay) repeated this workload twice in opposite orders. Both pairs met the three offline targets on that host. Elapsed time increased by 0.20% and 0.45%. Validation p99 increased by 0.159 ms and 0.157 ms. Peak RSS changed by +0.76% and −4.25%. There was no swap activity. The earlier Mac run below used a different root implementation and remains part of the evidence.
+
+#### First comparison on the Mac
+
+**The first pair failed the proposed performance criteria.** The two implementations agreed on every transaction, stake and combined root across all 638,103 blocks. The two Haskell runs also produced byte-identical stake inputs. The independent balance checks covered 80,486 positive pool entries. The ledger included another 4,506 zero balances.
+
+| Measurement | Control | Enabled | Observed change |
+| --- | ---: | ---: | ---: |
+| Offline full replay | 7,241.27 s | 12,879.09 s | +77.86% |
+| Validation p99 | 61.454 ms | 108.652 ms | +47.198 ms |
+| Process peak footprint | 23.237 GB | 23.791 GB | +2.38% |
+| Peak resident set | 7.381 GB | 7.258 GB | −1.66% |
+| Cumulative heap allocation | 7.432 TB | 7.453 TB | +0.29% |
+| Page faults | 2,046 | 19,636 | 9.6 times as many |
+
+The [paired measurements](readiness/summary.json) used one Apple M5 with 16 GB RAM. We ran the enabled process first. Both peak footprints exceeded physical memory and swap use varied. The observed wall time difference was 5,638 seconds. The directly timed computation occupied only 53.91 seconds, or 0.42% of the enabled loop. That interval excludes indirect costs such as extra garbage collection. One sequential pair under different memory pressure cannot establish how much of the difference the implementation caused. A repeat on an otherwise idle host with enough memory for both runs and reversed execution order is necessary.
+
+The direct computation took 51 µs at the median and 550 µs at p99. The slowest sample took 149.83 ms. The first block of each epoch rebuilt the stake tree and reached 62.51 ms. In epoch 660 the direct p99 reached 3.111 ms. These costs can be obscured by a pooled percentile. The [enabled](readiness/0-on.csv) and [control](readiness/0-off.csv) records retain each epoch separately.
+
+### What the mainnet replay measures
+
+The [instrumented analyser](https://github.com/jtranq/ouroboros-consensus/commit/a43139976e67d25f3bfd546e3a8c8a13abc79b33) starts from the final block of epoch 639 at slot `191116786`. It fully validates headers and applies blocks through the end of epoch 669 at slot `204076791`. No later snapshot is injected. The input includes 638,103 consecutive blocks and 5,570,192 transactions. Epoch 660 alone has 1,780,896 transactions.
+
+The control and enabled processes use the same executable. Both emit ledger timings, the active pool balances at each boundary and fixed-width samples for every block. The control writes zeros in place of the three hashes. The enabled process builds the stake tree on the first block of each epoch and hashes ordered transaction IDs on every block. The replay clock includes trace output and garbage collection. It excludes loading the initial snapshot. Whole-process time includes startup and shutdown.
+
+The validation measurement adds the time to compute the commitments to the time to validate each block before taking the nearest-rank 99th percentile. Historical headers contain no new field. This measures the cost of the computation during local ledger replay. It omits block download and the cost of checking an extended header. We report live node measurements separately. A difference between two p99s does not bound the worst individual block.
+
+The [Python decoder](../readiness/archive.py) checks the index, block CRCs, header hashes, parent links, heights and body hashes. It hashes original CBOR transaction bodies and builds the transaction trie independently of Haskell. It checks the epoch counts against [Koios](https://api.koios.rest/api/v1/epoch_info?_epoch_no=640). The [report](../readiness/readiness_report.py) requires both processes to agree on all stake inputs. It compares the first active distribution to the mark snapshot decoded directly from the epoch 639 checkpoint. It compares every positive pool balance to the [public distribution for two epochs earlier](https://aggregator.release-mainnet.api.mithril.network/aggregator/artifact/cardano-stake-distribution/epoch/638). That archive omits zero balances. The stake tree includes them. After the initial checkpoint the Python stake calculation uses rows exported by the ledger. This independently tests the commitment algorithm, with one implementation of the full ledger transition.
+
+The [input hashes](../readiness/inputs.sha256) identify the [Amaru checkpoint](https://pub-b844360df4774bb092a2bb2043b888e5.r2.dev/mainnet/index.json), mainnet configuration and immutable archives. Historical public files supply benchmark inputs and cross-checks. The on-chain rule has no dependency on Koios, Amaru or Mithril. Pinning a downloaded file identifies the experiment and does not authenticate a checkpoint for a light client.
+
+### Reproduce the replay
+
+Use the Haskell prerequisites in [the build instructions](#mainnet-fixtures-and-replay-commands), GHC 9.6.7 and Python 3.11. Use a fresh data directory with room for the compressed archives, expanded database and temporary files. Allow ample RAM for the in-memory ledger. The two full runs take hours on a laptop.
+
+```sh
+python3 -m pip install cbor2==5.6.5 zstandard==0.25.0 bech32==1.2.0 cryptography==44.0.2
+python3 -m unittest discover -s scripts
+python3 -m unittest discover -s devnet
+python3 -m unittest discover -s readiness
+build="$PWD/.work/readiness-build"
+data="$PWD/.work/mainnet"
+out="$PWD/.work/results"
+bash scripts/build.sh "$build" readiness
+python3 readiness/fixtures.py "$data"
+python3 readiness/archive.py "$data" --keep-from 8844
+python3 readiness/replay_mainnet.py "$build/db-analyser" "$data" "$data/measure"
+python3 readiness/readiness_report.py "$data" "$data/measure" "$out"
+python3 readiness/traffic.py "$data" "$data/measure/0-on.pools" "$out"
+```
+
+For a quick check use `--smoke` with a separate output directory. This checks 128 blocks per process and cannot produce a full report. To reverse the execution order in a second pair pass `--rounds 2` to both replay and report commands. Each epoch's `sequenceSha256` covers the ordered concatenation of its 8-byte big-endian slots and 32-byte combined roots.
+
+### Computing the root without building proofs
+
+For validation the node needs only the root. A [second Haskell routine](https://github.com/jtranq/cardano-ledger/commit/a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee) hashes ordered children directly. It shares the first 512 encoded indices across blocks. Longer lists use the same encoding without growing the shared table. The existing proof builder still supplies inclusion paths.
+
+Four passes over the same decoded transaction IDs and active distributions reproduced every combined root in both modes. The median total time in the block loops fell from **6.515 s to 4.657 s** across 638,103 blocks. Cumulative allocation fell from 20.11 GB to 10.77 GB. In epoch 660 the median of the four p99 measurements fell from 397 µs to 228.5 µs. See [the per-epoch measurements](readiness/root-cost.csv).
+
+This isolated test starts a fresh process per epoch and mode. It alternates order and excludes decoding, the initial stake build, ledger validation and sample output. The loops use precomputed IDs. These savings cannot be subtracted directly from the full replay. A preliminary run was interrupted by host sleep and was repeated in full. The initial local network and Mac replay used the original routine.
+
+After the full report above, run the following commands to repeat the comparison. The driver checks each epoch against the previously verified sequence digest.
+
+```sh
+roots="$PWD/.work/root-build"
+bash scripts/build.sh "$roots" root-only
+python3 readiness/root_cost.py "$roots/commitment-pair" "$data" "$data/measure/0-on.pools" "$out"
+```
+
+### Producer and relay measurements
+
+One producer and two relays ran on the same 16 GB Apple M5. We ran control then enabled and reversed the order in the second pair. Each process used two GHC capabilities and a 512 MiB heap limit. Each trial included 8,919 signed transfers in 1,026 measured blocks. Every node stored the [same measured chain](readiness/network/chains.json) as its two peers. Python reproduced all 2,052 signed commitments. All 2,052 control headers omitted the extra field.
+
+| Live measurement | Control | Enabled | Observed change |
+| --- | ---: | ---: | ---: |
+| Forging p99 | 0.843 ms | 1.368 ms | +0.525 ms |
+| Producer validation p99 | 22.339 ms | 22.336 ms | −0.003 ms |
+| 90.84 ms link validation p99 | 29.146 ms | 27.791 ms | −1.355 ms |
+| 209.39 ms link validation p99 | 32.111 ms | 32.924 ms | +0.813 ms |
+| Producer peak RSS | 419.00 MB | 418.04 MB | −0.23% |
+| 90.84 ms link peak RSS | 429.38 MB | 432.62 MB | +0.76% |
+| 209.39 ms link peak RSS | 426.18 MB | 436.73 MB | +2.48% |
+
+All 12,312 validation intervals were observed. Pooling both pairs hides a miss on the longer link. The p99 validation difference was +0.920 ms in the first pair and +1.080 ms in the second. Peak RSS on that relay rose 7.75% and 2.25% respectively. See the [per-trial and pooled results](readiness/network/network.json) and [block-level timings](readiness/network). The slowest enabled forge took 10.769 ms. These samples cannot establish a stable sub-millisecond effect.
+
+The two modes carried about 8.46 MB of body data per trial against a target of 8.48 MB. Transactions per block at p99 were 115 in control and 114 with commitments. The maximum was 334 in control and 331 with commitments. Leadership, packing and the exact boundary slots varied. The machine changed power source during the trials. These four runs cannot substitute for repeated measurements on independently hosted nodes under a representative mix of script and payment traffic.
+
+### Synchronization and storage
+
+Sixteen [fresh-peer syncs](readiness/network/catchup.json) recovered the expected tip and stake. Each link had four observations per mode. Median time on the 90.84 ms link rose from 4.3974 s to 4.3985 s (+0.03%). On the 209.39 ms link it rose from 9.1332 s to 9.1460 s (+0.14%). Peak peer RSS on the longer link rose from 404.19 MB to 425.21 MB (+5.20%). One enabled chain included a trailing block beyond the measured window. These small samples cover about 1,026 blocks each. **They do not establish less than 1% additional mainnet synchronization time.**
+
+The [database audit](readiness/network/database.json) found the same file groups in both modes. The [transition encoder](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs#L852-L861) omits the cached root. A node needs no new persistent database for validation. Each extended header is 34 bytes longer than the encoding of that same header without the field. That is 69,768 bytes across the measured enabled blocks. At the same encoding the historical 30-epoch window would have added 21.70 MB of raw header data before duplication, indexes and transport.
+
+After shutdown the enabled databases occupied 22.22 to 22.26 MB per node versus 21.95 to 21.96 MB in control. All retained enabled snapshots came from epoch 1 and all controls from epoch 0. The snapshot size difference alone was about 0.22 MB per node. These directory totals do not isolate the cost per block.
+
+### Private network design
+
+The [workload](readiness/traffic.csv) samples 1,024 mainnet blocks stratified by transaction count. A producer accepts 8,919 signed transfers over a local submission connection. Their metadata approximates the sampled block sizes. The first transfer of each nonempty batch moves 100 ADA from an enterprise address to delegated stake. The test checks their exact order on disk and the change in active stake two epochs later. The block producer decides packing. The transfers do not simulate Plutus execution or the full mainnet UTxO set.
+
+The [genesis weights](readiness/weights.json) assign every epoch 640 pool balance to a disposable test identity. Only the largest pool signs blocks. Each 14,000-slot epoch uses 10 ms slots with a security parameter of 700 and an active slot coefficient of 0.99. This compresses time to exercise multiple stake rotations. All three processes share one machine. Two separate relays fetch from the producer over bidirectional TCP proxies. The configured RTTs of 90.84 and 209.39 ms approximate US to Europe and US to Asia Pacific delays using [published regional measurements](https://leios.cardano-scaling.org/benchmarks/leios-40k260k-200B-2026-10-22.html). Each direction has its own ordered queue and a 100 Mbit/s serialization rate. This models latency and bandwidth without independent hosts, packet loss or competing network traffic.
+
+Forging starts at the mempool snapshot trace and ends at the forged block trace. The validation interval runs from the start of the ledger database push to the valid candidate event for the same hash. Batches can omit an intermediate valid candidate event. The report counts unmatched observations and never imputes a zero. Relay latency from forging includes network transport. Peak RSS comes from each child process. The pooled comparison uses the highest observed RSS per role. Database sizes include regular files after shutdown. A separate cold sync test times the first connection data to acceptance of the frozen tip. It requires the same tip and active stake after rebuilding from block files alone and after syncing a new peer without a ledger snapshot.
+
+### Rejection and recovery
+
+The [negative tests](readiness/network/scenarios.json) used one stock producer that omitted the root and a second producer that signed a root for the wrong network. The validator rejected both first blocks with `InvalidCommitment` and adopted neither. A separate relay restarted at height 35, recovered from its ledger snapshot and caught up to height 47. The first two-producer scenario rolled back 13 blocks across the boundary at slot 800.
+
+For the [different-stake tests](readiness/network/divergence.json), a 100 ADA payment appeared only on the branch that would lose. The producers remained disconnected for two epoch boundaries so the difference entered active stake. A checker reconstructed both signed chains using the stake snapshots from their respective nodes. The three runs used fresh keys and rolled back 63, 54 and 66 blocks. Each losing node reported the winning tip and stake root after switching. All three recovered both values again after restarting without peers.
+
+Two preliminary setups failed to exercise this switch. With 1.2% and 1.8% of stake online, ChainSync reported `CandidateTooSparse`. The candidate needed to overtake the incumbent before the [forecast horizon](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/MiniProtocol/ChainSync/Client.hs#L1822-L1858). At 0.6% and 10%, the losing producer logged `TraceNoLedgerView` after a 721-slot gap. The final configuration used 2% and 22.5% with the rest offline. It kept the losing branch within the 120-block rollback limit. These are deliberately constructed recovery tests. They do not establish how often a deep fork would occur on mainnet.
+
+### Deployment assessment
+
+The current evidence supports further testing. It does not establish the proposed performance bounds. The [Linux pilot](#optimized-linux-replay) covers two pairs on one host. Repeat the optimized replay on independently allocated hosts and representative operator hardware. Repeat the three-host comparison over longer chains and match retained snapshot epochs across modes. Include mainnet-scale ledger state and script execution. Continue measuring first blocks separately and record whether the next root was ready.
+
+### Reproduce the private network
+
+Build the test binaries and obtain the matching stock node and CLI as described in [the private network instructions](#signed-headers-on-a-private-network). The checked-in demand and weights allow running this test independently of the mainnet replay. Use a short private path for node sockets and generated keys. Keep the work directory out of source control.
+
+```sh
+nodebuild="$PWD/.work/header-test"
+cli="$(command -v cardano-cli)"
+lab=$(mktemp -d /tmp/cc-lab-XXXXXXXX)
+net="$PWD/.work/network-results"
+bash devnet/build.sh "$nodebuild"
+python3 readiness/testnet.py "$nodebuild/honest" "$cli" results/readiness "$net" --work "$lab/trials"
+python3 readiness/audit_network.py "$lab/trials" "$net"
+python3 readiness/catchup.py "$nodebuild/honest" "$cli" "$lab/trials" "$net"
+python3 readiness/network_report.py "$net"
+python3 devnet/scenarios.py "$nodebuild/honest" "$cli" "$(command -v cardano-node)" "$nodebuild/incompatible" "$net"
+python3 readiness/divergence.py "$nodebuild/honest" "$cli" "$net"
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Optimized Linux replay
+
+**Both pairs met the three proposed thresholds for offline replay on this host.** Across 30 mainnet epochs the transaction and stake commitments added 5.04 seconds in one pair and 11.56 seconds in the other. Neither comparison measures network synchronization, forging or the cost of checking a new signed header.
+
+### Linux replay results
+
+On 24 December 2026 we ran four full validations of epochs 640 through 669 on one Linux host. Each pass processed 638,103 blocks and 5,570,192 transactions. Pair 0 ran the control first. Pair 1 ran the optimized implementation first. The table keeps control on the left in both cases.
+
+| Measure | Pair 0 control | Enabled | Change | Pair 1 control | Enabled | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Replay time (s) | 2,549.473 | 2,554.509 | +0.198% | 2,547.573 | 2,559.133 | +0.454% |
+| Validation p99 (ms) | 22.467 | 22.626 | +0.159 ms | 22.523 | 22.680 | +0.157 ms |
+| Peak RSS (GB) | 16.685 | 16.811 | +0.76% | 17.222 | 16.491 | −4.25% |
+| Whole process (s) | 2,580.28 | 2,585.32 | +0.20% | 2,578.47 | 2,590.00 | +0.45% |
+| Maximum live heap (GB) | 15.943 | 15.601 | −2.14% | 16.357 | 15.593 | −4.67% |
+| Cumulative allocation (TB) | 7.4153 | 7.4275 | +0.165% | 7.4153 | 7.4275 | +0.165% |
+
+The [paired report](readiness/linux/summary.json) uses unrounded readings. Memory and allocation use decimal units. The two control RSS readings differed by 0.54 GB. That variation is larger than the 2% margin. The second pair gives little reason to expect a memory saving.
+
+All 30 epoch digests matched the earlier replay in both enabled runs. The independent Python implementation checked each transaction tree, stake root and combined root. The four pool exports were identical to one another and to the original Mac exports. The initial stake weights matched the checkpoint and all 80,486 positive pool entries matched the external reference. Repeating the checks on the Mac with its separately downloaded inputs reproduced the four epoch reports and the paired summary byte for byte.
+
+### Slow blocks and epoch boundaries
+
+| Direct commitment timer | Pair 0 enabled | Pair 1 enabled |
+| --- | ---: | ---: |
+| Total (s) | 20.77 | 20.99 |
+| Median per block (ms) | 0.0242 | 0.0245 |
+| p99 per block (ms) | 0.216 | 0.218 |
+| Median on the first block of each epoch (ms) | 2.422 | 2.445 |
+| Maximum on the first block of each epoch (ms) | 3.912 | 3.875 |
+| Blocks taking at least 1 ms | 565 | 564 |
+| Longest observation (ms) | 35.463 | 5.134 |
+
+The analyser builds the stake tree on the first block of each epoch. All 30 first blocks took more than 2 ms inside the commitment timer in both runs. These events are too rare to determine the pooled p99. The longest observation occurred at slot `201657624` in epoch 664. The same block took 0.050 ms in the second enabled run. These measurements cannot identify the cause of the outlier.
+
+Epoch 660 contained 1,780,896 transactions. Its direct commitment p99 was 0.356 ms and 0.358 ms. Validation p99 rose from 32.748 to 32.960 ms in pair 0 and from 32.757 to 33.104 ms in pair 1. The largest increase in any single epoch occurred in epoch 650 in both pairs, at 0.485 and 0.431 ms.
+
+The commitment timer covers computing the roots and updating the stake cache. The elapsed replay clock also includes ledger work, garbage collection and trace output. Variation in the rest of the run can offset the time spent computing the roots. The two clocks answer different questions.
+
+### Limits and evidence
+
+The [earlier Mac comparison](#mainnet-results) suffered memory pressure. On Linux we changed the machine, operating system and transaction root implementation together. We cannot attribute the difference between studies to any one change. Two pairs on a single container do not establish an upper bound on production overhead. The [live network tests](#thirty-mainnet-epochs-and-local-relays) still have open performance issues. This run used the in-memory ledger backend and cannot establish persistent storage costs.
+
+The [host and process counters](readiness/linux/pilot.json) show zero swap traffic and zero CPU steal ticks in all four passes. Host major faults were 11, 1, 0 and 4 in execution order. The container recorded no CPU throttling or memory limit events between the [initial](readiness/linux/cgroup-before.txt) and [final](readiness/linux/cgroup-after.txt) readings. The Vast.ai charge was approximately US$0.43 including storage and transfer over about 3.4 hours. This is a single rental price.
+
+The [results directory](readiness/linux) includes per-epoch reports, a [compressed timing record for every block](readiness/linux/timings.csv.gz), [toolchain versions](readiness/linux/toolchain.txt), [Cabal package versions and flags](readiness/linux/packages.csv), [raw file hashes](readiness/linux/raw.sha256) and [published file hashes](readiness/linux/SHA256SUMS). The package list is drawn from the final Cabal plan. The full plan and original analyser files were retained privately.
+
+### Original question and comparison
+
+The [original protocol](https://github.com/jtranq/cardano-consensus-commitments/blob/c12f55335414bb140e407d9e05333c18a5805f17/PILOT.md) asks whether the root-only implementation adds less than 1% to full replay time on a dedicated 64 GiB Linux machine. The other two thresholds are less than 1 ms additional validation p99 and less than 2% additional peak RSS. We [recorded the change of host](https://github.com/jtranq/cardano-consensus-commitments/commit/e0ec299) before timing began. A separate signed-header test must establish the costs of forging, download and validation of the extra field.
+
+Build the [analyser](https://github.com/jtranq/ouroboros-consensus/commit/d8de23fc89876306626142939ebb77d56ca8e942) once against the [optimized library](https://github.com/jtranq/cardano-ledger/commit/a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee). Each fresh process opens the same checkpoint at the end of epoch 639. It fully validates the next 638,103 blocks through the end of epoch 669. The [input manifest](../readiness/inputs.sha256) pins the compressed archives and configuration. Source data and independent checks are described in the [mainnet report](#what-the-mainnet-replay-measures).
+
+The control performs the same ledger work and writes equal-width diagnostic samples with zero digests. The candidate computes the transaction root without constructing a proof trie. It builds the stake tree on the first block of each epoch. Both use the same executable and runtime settings. The time spent loading the checkpoint is excluded from the primary clock and included in the secondary process clock.
+
+### Procedure fixed before measurement
+
+The original target was a fresh Linux server with 8 dedicated vCPUs, 64 GiB RAM and 200 GiB local disk. See the [container trial](#linux-container-trial) for the actual allocation. Record the instance class and region. Save the toolchain versions and Cabal build plan with the run. Keep other workloads off the machine. Check for memory limits and leave swap disabled. The pilot records the binary and input manifest hashes, architecture, CPU model, available CPU count, kernel, memory and host counters. Use the same GHC runtime options as the earlier replay, including one capability. The extra cores primarily help with compilation.
+
+First run 128 blocks with the original proof builder and then the root-only code. The slot, epoch, all three digests and complete pool balances must match. Discard their timings. Leave the operating system page cache in place between processes. The stake cache starts empty every time. Make four full passes in the order below.
+
+| Pair | First process | Second process |
+| --- | --- | --- |
+| 0 | Control | Optimized |
+| 1 | Optimized | Control |
+
+Keep every completed process and retain diagnostics for incomplete ones. Stop if any measured interval has swap input or output, if the binary changes, if the process fails, or if the time allowance is exhausted. Report host major faults and CPU steal time for each interval. A major page fault can involve an ordinary file, so it alone does not establish swap activity. A clock interruption, restart or missing interval makes the affected comparison inconclusive. Report that failure and identify any new attempt separately.
+
+Both enabled runs must reproduce all 30 [published sequence digests](readiness/0-on.csv). Each digest covers the ordered slots and combined commitments of one epoch. Independently recompute the trees in Python, check the first active distribution against the checkpoint and compare every positive pool balance to the reference data. All four pool exports must agree byte for byte.
+
+### Analysis and reporting
+
+For each pair publish both raw readings, the percentage change in elapsed replay time, the percentage change in peak RSS and the difference of nearest-rank per-block validation p99s. Divide each percentage change by its own control. Include the direct commitment timer, first block in each epoch, epoch 660, cumulative allocation, maximum live heap and total process time. Keep the slowest samples. Never infer synchronization overhead by dividing the commitment timer by total runtime.
+
+A pair at or above a threshold is an observed miss. A pair below it is a point estimate. Two pairs cannot establish precision at these margins. Report both pairs even when they disagree. Blocks in one process share caches and garbage collection. They are not independent trials.
+
+For a confirmatory study, fix a new sample size from independent pilot runs before collecting the evaluation set. Randomize and balance execution order within each host. Repeat on independently allocated hosts and representative operator hardware. Use the paired run as the unit of analysis. Report one-sided 95% upper confidence bounds by host class and workload. Require the upper bound for **every** primary measure to be strictly below its threshold. Treat inadequate precision as inconclusive.
+
+Independently test a production-like signed-header build against an unmodified node and the instrumented control. Use separate producers and relays with measured delays and contention. Include real script workloads, full-size stake and UTxO state, block download, epoch crossings, restarts, invalid roots and competing chains. Measure header bytes, network traffic and database growth at matching snapshot epochs. The absence of a new database does not imply zero additional storage.
+
+### Linux container trial
+
+The original design specifies a dedicated 64 GiB machine. For the first Linux run we use one verified Vast.ai host in Japan with an Intel Core i7-12700. The offer allocates the entire GPU capacity of this machine. The experiment uses only the CPU. The Ubuntu 24.04 container has a 215 GiB writable filesystem and a memory limit of 129,335,558,144 bytes. The host has swap configured. The container has a swap limit of zero. The existing stop rule still applies to any host swap activity during a measured interval.
+
+Run all six processes with `taskset -c 0,2,4,6,8,10,12,14` on this host. That selects one logical CPU per physical core. Check the topology with `lscpu -e=CPU,CORE,MAXMHZ` before choosing a mask on another machine. The analyser still uses one GHC capability. Capture the cgroup CPU and memory counters before and after the experiment. Leave the host frequency governor unchanged.
+
+The container had more memory than the original target. CPU affinity limits where the processes run but does not exclude host activity on those cores. Shared host counters, frequency variation and container storage can all affect the result. This trial cannot establish performance on the originally specified machine. The input manifest, binary comparison, process order, thresholds and rejection conditions were unchanged.
+
+### Reproduce the pilot
+
+From the research repository root, use the [native build prerequisites](#build-and-acquire-the-fixture) and [Python dependencies](#reproduce-the-replay). Install GNU time and GNU coreutils. On Ubuntu 24.04 install `liburing-dev` for the Linux build. The in-memory run does not use the LSM backend. This trial built the pinned Cardano fork of libsodium 1.0.18 directly. Its `libsodium.pc` was first on `PKG_CONFIG_PATH`. Leave `VRF_ARCHIVE` unset with this layout. Use fresh build, input and output directories. The command below requires an absolute Unix timestamp in `REPLAY_STOP_AT`. Leave time for report generation, copying results and removing any rented server. The deadline stops replay processes only. It does not destroy a machine or stop provider billing.
+
+```sh
+set -eu
+build="$PWD/.work/linux-build"
+data="$PWD/.work/linux-input"
+run="$PWD/.work/linux-run"
+: "${REPLAY_STOP_AT:?Set the absolute replay cutoff in Unix seconds}"
+JOBS=12 bash scripts/build.sh "$build" cloud
+python3 readiness/fixtures.py "$data"
+python3 readiness/archive.py "$data" --keep-from 8844
+taskset -c 0,2,4,6,8,10,12,14 python3 readiness/pilot.py "$build/db-analyser" "$data" "$run" --deadline "$REPLAY_STOP_AT"
+```
+
+Verify `results/pilot.json` has `verified` set to `true` before interpreting the comparison. That flag covers data checks and successful completion only. Retain the entire run directory privately, including raw samples, ledger timing files, pool exports and logs. Publish the machine description, checksums and sanitized reports. A second analyst can regenerate the paired report from the raw files with `python3 readiness/readiness_report.py "$data" "$run" "$run/recheck" --rounds 2`.
+
+### Reviewing the timings
+
+To recheck the published data after installing the Python dependencies, run these commands from the repository root.
+
+```sh
+(cd results/readiness/linux && sha256sum --check SHA256SUMS)
+python3 readiness/pilot_timings.py results/readiness/linux
+```
+
+The [timing exporter](../readiness/pilot_timings.py) joins the four sets of analyser outputs on epoch, slot and transaction count. It keeps the ledger time in microseconds and the commitment timer in nanoseconds for each block. Compute validation time in nanoseconds as `1000 * ledgerUs + hookNs` before taking the percentile. The control includes the timer overhead. The elapsed replay and peak RSS measurements come from separate process counters.
+
+Run `python3 readiness/pilot_timings.py "$run/results" --export-from "$run"` after a successful pilot. Run the same command without `--export-from` to check a published timing archive against the epoch and process reports. This checks the arithmetic and consistency of the published data. Verifying the commitments themselves requires the mainnet inputs and analyser output.
+
+[Back to the experiment index](#experiment-index)
+
+## Three-host pilot
+
+The [Linux replay](#optimized-linux-replay) used historical headers. A node that actually signs and checks the extra field also has to forge blocks, send them to peers and synchronize from other nodes. This pilot exercises those paths in a private Conway network.
+
+See the [longer three-host trial](#longer-trials-across-three-hosts) for the compact implementation on two real network routes.
+
+### Pilot network results
+
+**The pilot missed the proposed synchronization, latency and memory targets.** All five full runs converged. Python reproduced all 1,533 signed commitments from the two enabled runs. The control and stock nodes omitted the field. The database layout stayed the same.
+
+We [published the procedure](https://github.com/jtranq/cardano-consensus-commitments/blob/ed83638/WAN.md) before measuring. Each run used the same 8,919 signed payments over four short epochs. Each of the three relay stores contained the same adopted chain within a run. An observer restarted from its partial database and synchronized twice from empty databases. All 15 attempts recovered the expected tip and stake.
+
+| Run in execution order | Adopted blocks | Other blocks forged | Resume (s) | Cold starts (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Control 0 | 829 | 270 | 7.65 | 10.04, 9.73 |
+| Enabled 0 | 749 | 263 | 7.14 | 9.74, 10.41 |
+| Enabled 1 | 784 | 219 | 6.53 | 9.97, 9.50 |
+| Control 1 | 783 | 222 | 6.11 | 9.62, 10.04 |
+| Stock 11.2.4 | 828 | 248 | 6.45 | 8.90, 9.23 |
+
+#### Synchronization and memory
+
+We trimmed only empty tail blocks to compare 749 adopted blocks with every payment intact. All four sources replayed to their expected tips and stake roots. The observer in Quebec fetched each chain from Japan four times in alternating order. All [16 measurements](readiness/wan/matched.json) reached the expected tip and stake.
+
+| Enabled versus control | Pair 0 | Pair 1 | Proposed limit |
+| --- | ---: | ---: | ---: |
+| Median cold sync | 9.315 to 9.639 s | 8.864 to 9.211 s | |
+| Change in elapsed time | +3.48% | +3.91% | <1% |
+| Change in median peak RSS | +1.64% | +3.87% | <2% |
+| Change in maximum peak RSS | +8.49% | −2.26% | <2% |
+| Change in median bytes exchanged | +0.54% | +0.52% | |
+
+Median elapsed time increased by 324 and 347 ms. These are short samples on one route. Individual timings overlap. Block packing, leadership and network conditions vary even at equal height. These observations cannot isolate the time spent hashing or predict a mainnet sync penalty.
+
+The largest increase in peak resident memory among live producers and relays was 3.08% in pair 0 and 1.26% in pair 1. The resumed observer rose 6.27% in pair 1. The separately built stock release used 281 to 299 MiB across the six live roles. The experimental binary with commitments disabled used 327 to 369 MiB. A stock build with the same dependencies and compiler flags would help explain that gap. The two paired comparisons use the same executable to isolate the rule change.
+
+No extra database or proof index was required. Each signed field adds 34 bytes per block or 25,466 bytes to one copy of 749 headers. Total database sizes also include losing forks, snapshots and duplicate blocks across stores. The enabled relay stores occupied 30.17 to 31.62 MiB. This experiment excludes historical proof serving.
+
+#### Forging and validation
+
+These are changes in p99 milliseconds on the same host. The proposed limit is less than 1 ms in each role. All 4,119 forge intervals in the paired trials were available. Of 18,870 possible adopted block and node combinations, 1,122 lacked a paired validation interval. We excluded missing observations. Batching can affect this sample.
+
+| Pair | Site | Forging | Producer validation | Relay validation |
+| --- | --- | ---: | ---: | ---: |
+| 0 | Japan | +0.152 | +2.352 | +0.346 |
+| 0 | Quebec | +1.997 | −4.099 | +8.691 |
+| 0 | Italy | +6.236 | +11.692 | +2.907 |
+| 1 | Japan | +2.149 | −1.188 | +0.340 |
+| 1 | Quebec | +0.522 | +0.260 | +6.720 |
+| 1 | Italy | +0.795 | +9.123 | −8.061 |
+
+**The first local forge after an epoch transition is worth investigating.** In an exploratory breakdown, 9 of 18 such forges exceeded 1 ms with commitments enabled. None of the 18 controls did. The median was 1.551 ms versus 0.199 ms. This comparison excludes genesis. Looking only at subsequent forges in each epoch, the largest increase in p99 was 0.690 ms. The table above includes every forge.
+
+The [stake cache](https://github.com/jtranq/ouroboros-consensus/blob/f0b2ba6905ef0bb30825745efe5f187d77b09e4a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs#L36-L63) resets at epoch boundaries. A producer might already have processed a peer's block before its first local forge. Instrument cache misses and time the stake rebuild directly before changing when it runs. A separate follow-up should measure validation and synchronization over longer chains with a mainnet-sized ledger and script execution. These four accelerated epochs make boundary work unusually frequent.
+
+#### Network and recovery
+
+The private network ran on three independent Ubuntu 24.04 hosts. We used direct SSH tunnels between hosts and bound Cardano ports to loopback. Japan used a Ryzen 9 7900, Quebec an i5-11400 and Italy an EPYC 7452. Each node used two GHC capabilities and a 2 GiB heap limit. Host swap counters did not change across the full runs. No container recorded an out-of-memory kill.
+
+Across the paired trials the fastest probe round trips ranged from 108 to 240 ms. Estimated median time from forging to validation by a remote relay ranged from 329 to 758 ms across routes. Route p99 ranged from 0.596 to 3.381 s. These intervals include network transit, block retrieval and validation. Clocks and asymmetric routes limit their precision.
+
+The initial 85-second rehearsal failed to converge. The relays shared 30 blocks before splitting. Japan and Quebec adopted 49 blocks with 707 payments. Italy adopted 37 with 222 payments. The relays logged `CandidateTooSparse`. With `k=32` the [forecast window](https://github.com/jtranq/ouroboros-consensus/blob/f0b2ba6905ef0bb30825745efe5f187d77b09e4a/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/MiniProtocol/ChainSync/Client.hs#L1822-L1858) can prevent comparison of competing chains. We retained the [rehearsal](readiness/wan/rehearsal.json.gz) separately. None of the five scheduled runs with `k=200` logged that exception. The pilot did not isolate the cause of the rehearsal split.
+
+The [separate single-host checks](readiness/wan/scenarios.json) rejected both a missing root and a validly signed header containing an incorrect root before adoption. A snapshot restart advanced from height 35 to 47. A fork switch rolled back 17 blocks across an epoch boundary. In [three stake-changing forks](readiness/wan/divergence.json) the losing branches rolled back 73, 59 and 51 blocks. Each removed a 100 ADA payment and recovered the expected stake root after restart.
+
+#### Evidence and cost
+
+The [summary](readiness/wan/summary.json) includes each role, site and route. The [site exports](readiness/wan/) contain signed headers, transaction IDs, pool weights, trace timestamps, resource measurements and synthetic payment bytes. The [event counts](readiness/wan/events.json) include fork switches and sparse candidate exceptions. The [host records](readiness/wan/hosts.json) include binary hashes and resource limits. The [package list](readiness/wan/packages.json.gz) records Cabal versions and dependencies.
+
+Vast.ai reported **$2.184** for this pilot, including the build and rehearsal. Compute cost $1.842, disk cost $0.316 and transfers cost $0.026. All three instances were destroyed after export. Estimating ongoing operator costs requires representative hardware and sustained workloads.
+
+### Design fixed before measurement
+
+Use three independent Linux hosts in Asia, North America and Europe. Each site runs one signing pool and a relay. Site B also runs an observer. The producer and its local relay connect over loopback. Each relay dials the other two relays through private TCP tunnels. The observer fetches from A across the real network. Both directions of each outgoing relay connection pass through a 100 Mbit/s queue with a nominal 0.01 ms round trip added. Peers share a host within a site.
+
+Run a short rehearsal before measuring. Then run the same optimized executable with the original ten-field header on the control network and the signed eleven-field header on the enabled network. The private network magic selects the rule. Run control then enabled in pair 0. Reverse the order in pair 1. Use fresh databases and the same disposable keys and demand for each run. Run the stock node separately as a compatibility and performance reference. Preserve incomplete runs as diagnostics and identify retries separately.
+
+Assign the three largest of the 2,875 active pool weights from epoch 640 to signing pools. Use 75 ms slots, 4,000 slots per epoch, security parameter 200 and active slot coefficient 0.99. Stop signing after 1,125 seconds. Submit 8,919 signed transfers in 1,024 batches with demand sampled from [30 mainnet epochs](readiness/traffic.csv). Transfers form a chain of change outputs. After a fork the sender can reoffer the signed suffix from the current unspent output. Require the entire payment sequence in order on the adopted chain. This exercises real signatures, spending, competing forks and stake rotation. It omits the mainnet UTxO population and Plutus workload. The accelerated schedule deliberately puts pressure on propagation.
+
+### Measurements
+
+Measure the time from the mempool snapshot to the forged block for all observed forges including losing forks. For each producer and relay measure the time between the ledger database push and valid candidate events for each adopted block. Pair by hash. Report absent intervals separately. ChainDB can validate a batch without emitting a completion event for every intermediate block. Use nearest-rank p99 per role and per site. Record per-process peak RSS, CPU, allocation, database layout and snapshot epochs. Keep the change in stored header size separate from measured traffic.
+
+Estimate cross-host propagation from the forge event to remote relay validation. Estimate clock offsets from the shortest of nine application round trips in each direction before and after the live run. Use the midpoint of the two offset estimates. Asymmetric routing and clock drift can bias one-way timing. Use only local clocks for the acceptance metrics.
+
+Stop the observer after 38% of the live interval. At the frozen tip restart from its database, then synchronize twice from empty databases. Validate the final tip and active stake. These chains will vary in length. For a separate cold comparison take the shortest adopted chain length across the four paired runs and reconstruct each prefix from its exact signed block bytes. Require every prefix to retain all the same payments. Confirm every source recovers the expected tip and stake. Synchronize a new peer four times per prefix. Alternate the forward and reverse execution orders. Compare median elapsed times from the first connection data to validation of the target hash. Record median and maximum observer RSS. Even with matching counts the block contents, slot intervals and packing can vary.
+
+Recompute transaction, stake and combined roots independently in Python. Check the adopted chain against all three relay stores and compare the change in active stake to first-epoch payments. Run separate invalid-header, restart and competing-fork tests on the same build. Record failed checks. The [proposed thresholds](#thirty-mainnet-epochs-and-local-relays) are strictly below 1% additional sync time, 1 ms additional forging and validation p99, and 2% additional memory with no additional persistent database. Report each pair and role. This pilot estimates variability and cannot establish these bounds for production hardware.
+
+### Reproduce the three-host pilot
+
+On Linux install the Protocol Buffers compiler (`protobuf-compiler` on Ubuntu), Snappy and liburing development packages alongside the [native prerequisites](#build-and-acquire-the-fixture). We used GHC 9.6.7, Cabal 3.12.1.0, protoc 3.21.12 and Python 3.12.3.
+
+Use the [optimized private build](#optimized-private-network-build), the same node binary on the three hosts and the [Python dependencies](#reproduce-the-replay). The stock reference is Cardano node 11.2.4. Use CLI 11.7.0.0. Choose a new fixture directory under a private parent. Generate one fixture with the following command from the repository root.
+
+```sh
+python3 readiness/wan.py prepare "$cli" results/readiness "$fixture"
+```
+
+Use one copy per site. Give each site the genesis files and only its own disposable signing material under `seed/pools-keys/pool1` at A, `pool2` at B and `pool3` at C. Only A needs the signed payments and transaction IDs. Keep private keys off public repositories.
+
+Number A, B and C from zero. Each site listens on loopback ports 24100 plus its index for the relay and 24200 plus its index for the clock echo service. Forward the other two sites' corresponding ports over private tunnels to the same loopback ports locally. Also forward ports 24300 through 24303 from A to B for the matched sync. Keep the hosts' clocks synchronized. Launch one worker per site at least 30 seconds ahead of a common Unix start timestamp. Use a fresh directory per run and private paths short enough for Unix sockets.
+
+```sh
+python3 readiness/wan.py trial "$node" "$cli" "$fixture" "$runs/$label" "$site" "$mode" "$start"
+```
+
+Use lowercase site names. Run `0-off`, `0-on`, `1-on`, `1-off` with mode `off` or `on` as indicated. For the separate `stock` run use the stock binary with mode `stock`. Use `smoke-on` in mode `on` with `--quick` for the rehearsal. The worker produces `worker.json` and retains the local logs and database. Transfer the site exports to the analysis machine. Retain the four paired directories on the hosts until the matched comparison finishes.
+
+Save each exported `worker.json` under `$exports/$label/$site/` on the analysis machine. Collect and verify the live runs before starting the matched synchronization step.
+
+```sh
+out=results/readiness/wan
+python3 readiness/wan_report.py "$out" --pack "$exports" "$fixture" --output "$out/summary.json"
+```
+
+Copy `$exports/schedule.json` to A and B. On A run `python3 readiness/wan_sync.py sources "$node" "$cli" "$runs" schedule.json --seconds 1800`. After it reports four recovered tips, on B run `python3 readiness/wan_sync.py observer "$node" "$cli" "$runs" schedule.json`. The sources stop after 30 minutes with this setting or on creation of `$runs/sync.done` at A. Copy `$runs/matched.json` from B into the results directory. Regenerate the report with `python3 readiness/wan_report.py "$out" --output "$out/summary.json"`.
+
+Run the [rejection and fork checks](#reproduce-the-private-network) with the same optimized build on one host. To verify the published checksums, run `(cd results/readiness/wan && shasum -a 256 -c SHA256SUMS)`.
+
+Run `python3 readiness/wan_report.py results/readiness/wan` to check published data without hosting a network. This verifies the synthetic payment signatures and transaction IDs. It checks the header chain, roots against exported pool weights, observer endpoints and reported measurements. It does not independently verify KES signatures, execute the transactions or authenticate the test network.
+
+[Back to the experiment index](#experiment-index)
+
+## Preparing the next stake root
+
+An epoch can start with two competing blocks. Each producer needs the active stake root before signing its own header. Building the tree at that instant puts all the work on the first forge. The [three-host pilot](#three-host-pilot) found slow first forges and could not separate cache misses from other work.
+
+See the [single-host Linux repeat](#stake-preparation-on-linux) for the same experiment without swap and the additional comparison with timing markers compiled out.
+
+### Local results
+
+**The node had a prepared root at all six epoch transitions in the two combined runs.** Forging p99 increased by 0.143 ms and 0.151 ms. The tests still exceeded the proposed validation and memory limits. This is a local diagnostic experiment. It does not repeat the three-host synchronization trial.
+
+#### Cold stake construction
+
+We built each of 30 mainnet stake roots ten times with each implementation. All 600 results matched both the independently computed roots and the [archived replay](readiness/0-on.csv). The [samples](readiness/isolation/pools.csv) measure elapsed time and cumulative heap allocation per construction from decoded rows.
+
+| Median per epoch | Proof tree | Streaming root | Reduction |
+| --- | ---: | ---: | ---: |
+| Time | 3.470 ms | 2.996 ms | 13.6% |
+| Bytes allocated | 10,924,792 | 9,341,360 | 14.5% |
+
+This isolates construction from ledger processing. Heap allocation counts bytes allocated over time. Peak resident memory is measured separately for the live nodes.
+
+#### Four private networks
+
+We followed the [published design](https://github.com/jtranq/cardano-consensus-commitments/blob/ef2cfdc/ISOLATION.md). All eight runs contained 1,026 measured blocks and all 8,919 payments in order. The producer and both relays stored the same [measured header sequence](readiness/isolation/chains.json) within each run. Python checked the selected commitment rule in all three databases. Every measured block had a forging interval and all three validation intervals.
+
+| Pair | Mode | Forging p99 | Producer validation p99 | Near relay validation p99 | Far relay validation p99 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0 | Baseline | 0.626 ms | 17.310 ms | 18.796 ms | 19.290 ms |
+| 0 | Transactions | 0.704 ms | 19.610 ms | 20.664 ms | 18.491 ms |
+| 0 | Stake | 0.576 ms | 17.810 ms | 19.622 ms | 22.645 ms |
+| 0 | Combined | 0.769 ms | 17.708 ms | 21.272 ms | 17.503 ms |
+| 1 | Combined | 0.781 ms | 16.919 ms | 21.422 ms | 26.352 ms |
+| 1 | Stake | 0.683 ms | 25.046 ms | 21.957 ms | 25.188 ms |
+| 1 | Transactions | 0.738 ms | 14.965 ms | 19.333 ms | 24.656 ms |
+| 1 | Baseline | 0.630 ms | 16.486 ms | 24.332 ms | 21.418 ms |
+
+The first combined forge at startup took 3.449 and 3.778 ms. Every subsequent epoch's first forge took 0.141 to 0.222 ms. Both combined runs recorded one initial miss and 1,025 hits per validator. The stake-only runs also had no misses after startup. The [forced fallback test](readiness/isolation/partial.json) crossed two short boundaries without finishing any root in advance. All 119 headers verified, including the 100 ADA change to active stake.
+
+The [phase data](readiness/isolation/summary.json) separates transaction hashing, cache lookup or rebuild, root combination and the next epoch's preparation. Summing these marked validation intervals per block before taking p99 gave 0.147 to 0.191 ms across the six combined-mode processes. Individual slots can still take longer. Ten of 6,156 combined validation samples spent at least 1 ms in the marked intervals, including all six initial cold builds. The intervals include any overlapping runtime pauses and instrumentation. They exclude ledger application and work outside the markers.
+
+The largest combined increase in end-to-end validation p99 was 2.476 ms on the near relay in pair 0 and 4.934 ms on the far relay in pair 1. The far relay's ledger application p99 also rose from 14.901 to 21.716 ms in pair 1. These percentiles can describe different blocks. Subtracting them would not isolate the cause. Look next at tail blocks with matched inputs, GC overlap and scheduling delays.
+
+The largest combined increase in peak RSS was 0.55% in pair 0 and 11.33% in pair 1. The baseline producer's peak fell from 394.5 to 357.5 MiB between rounds while the combined producer's peak rose from 392.5 to 397.9 MiB. The [database layout](readiness/isolation/database.json) stayed the same within each role. The signed field still costs 34 bytes per block.
+
+All processes shared a 16 GiB Apple M5 running macOS 26.4. The host recorded swap activity during the run. Each node used two GHC capabilities with a 512 MiB heap cap. The relays used simulated round trips of 90.84 and 209.39 ms. Leadership, elapsed time, block packing and the number of epoch boundaries varied across runs. The compressed phase traces store slot, phase, start and end in process-relative nanoseconds. GC windows and process resource counters include startup and shutdown. The trace build adds overhead. Neither these timings nor the earlier Linux replay demonstrate compliance with the full acceptance criteria.
+
+#### Recovery and rejection
+
+The uninstrumented build [rejected both invalid headers](readiness/isolation/scenarios.json) before adoption. One omitted the field. The other signed the digest for the wrong network. We reused the pilot's incompatible fixture and stock release as peers. The snapshot test progressed from height 35 to 47. A competing chain rolled back 14 blocks across an epoch boundary.
+
+Three additional [stake-changing forks](readiness/isolation/divergence.json) rolled back 48, 66 and 67 blocks. Each removed a 100 ADA payment. After each switch and restart the node recovered the winning block hash and stake root. The new fork tests ran with an in-memory cache and the original snapshot encoding.
+
+#### Check the published measurements
+
+The [environment record](readiness/isolation/environment.json) includes the source revisions, binary digests, run order and host swap counters. The report recomputes statistics from exported measurements and checks the cold stake digests against the earlier replay. Repeating the header checks requires the node databases from a fresh run.
+
+```sh
+(cd results/readiness/isolation && shasum -a 256 -c SHA256SUMS)
+python3 readiness/isolation_report.py results/readiness/isolation
+```
+
+### Implementation
+
+The [ledger library](https://github.com/jtranq/cardano-ledger/commit/241b6e53af5721e3bc0934fc19e558c5ea8ba688) hashes ordered pools using a running count, the previous key, a checked stake sum and at most one digest per subtree size. Adjacent completed subtrees merge left to right. At the end the smallest outstanding subtrees merge first to preserve the existing rule for odd counts. This computes the same BLAKE2b-256 root without retaining proof paths. A proof server can still use the original tree builder.
+
+In [Conway's epoch rule](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/eras/conway/impl/src/Cardano/Ledger/Conway/Rules/NewEpoch.hs#L174-L188), the outgoing state's `ssStakeMarkPoolDistr` becomes the next active `nesPd`. The [consensus fork](https://github.com/jtranq/ouroboros-consensus/commit/190331c15fd401472fcbb68a40034fde99bc68dd) consumes up to 16 entries from that ordered map per applied block after the current commitment has passed validation. This spreads 2,875 pools over 180 blocks. The batch size is an implementation choice. Neither it nor the progress changes the header bytes or the validity rule.
+
+Each ledger version holds its own active root and progress. A rollback restores both with the parent. A tick can promote a completed digest only for the immediate successor of its source epoch. If work is incomplete, the epoch jumps, or the node reloads a snapshot, the next check uses the active distribution directly. Preparation never trusts a peer's digest. The cache stays out of the snapshot and requires no new database.
+
+### Separating transaction and stake costs
+
+Keep the [original acceptance criteria](#thirty-mainnet-epochs-and-local-relays) unchanged. Synchronization must increase by less than 1%, forging and validation p99 by less than 1 ms each and memory by less than 2%. No extra persistent database is allowed. A deployment assessment still requires at least 30 consecutive mainnet epochs and representative multi-node tests with realistic network conditions, state and script execution.
+
+Build one diagnostic executable. Run the same 8,919 synthetic payments and epoch 640 pool weights on a local producer and two relays with independent simulated paths. Use the [original local workload](#private-network-design) and fresh databases. Run the following configurations in order and then reverse the order. Use the same keys and transaction bytes across modes. The network magic selects the rule. A signed header cannot select a weaker check.
+
+| Mode | Private magic | Signed field |
+| --- | ---: | --- |
+| Baseline | 20261225 | Absent |
+| Transactions | 20261226 | Transaction root and 32 zero bytes |
+| Stake | 20261227 | 32 zero bytes and active stake root |
+| Combined | 20261224 | Both roots as in the original private network |
+
+The last three modes combine the two inputs into one context-bound digest. They each add 34 bytes. The single-subtree modes exist only to measure cost. Measure the transaction computation, active stake cache hits and misses, preparation batches and combination separately. Record the ledger transition to the outer result constructor, the existing end-to-end trace intervals, garbage collection intervals, total heap allocation, RSS and database layout. Timing markers add work. These runs help attribute costs and cannot establish acceptance.
+
+### Reproduce stake preparation
+
+Use the [build prerequisites](#reproduce-the-three-host-pilot) with Python 3.11 or newer. Each build uses a fresh directory. The trace build enables GHC event markers. The plain build compiles them out.
+
+```sh
+plain="$PWD/.work/plain"
+trace="$PWD/.work/trace"
+cli="$(command -v cardano-cli)"
+lab=$(mktemp -d /tmp/cc-phase-XXXXXXXX)
+out="$PWD/.work/diagnostics/isolation"
+mkdir -p "$(dirname "$out")"
+cp results/readiness/0-on.csv "$(dirname "$out")"
+bash devnet/build.sh "$plain" precompute
+bash devnet/build.sh "$trace" trace
+python3 readiness/testnet.py "$trace/honest" "$cli" results/readiness "$out" \
+  --isolate --trace --rounds 2 --work "$lab/network"
+python3 readiness/audit_network.py "$lab/network" "$out" --isolate --rounds 2
+python3 readiness/partial_epoch.py "$trace/honest" "$cli" results/readiness "$out/partial.json"
+python3 devnet/scenarios.py "$plain/honest" "$cli" "$(command -v cardano-node)" "$plain/incompatible" "$out"
+python3 readiness/divergence.py "$plain/honest" "$cli" "$out"
+```
+
+Use the active pool rows from the [historical replay](#reproduce-the-replay) in `$data/measure/0-on.pools`. Build the benchmark against the same pinned library. We linked the local Mac builds with the Cardano libsodium archive. If using that archive, include the same linker option in both Cabal commands. Each sample evaluates a cold digest from decoded pool rows. Alternate the order of the two implementations over ten rounds. Check both against Python and the published per-epoch roots.
+
+```sh
+(cd "$trace" && cabal build exe:commitment-pair)
+bench=$(cd "$trace" && cabal list-bin exe:commitment-pair)
+python3 readiness/pool_cost.py "$bench" "$data/measure/0-on.pools" results/readiness/0-on.csv "$out/pools.csv"
+python3 readiness/isolation_report.py "$out" --write
+python3 readiness/isolation_report.py "$out"
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Stake preparation on Linux
+
+The [Mac experiment](#preparing-the-next-stake-root) showed occasional large differences in validation latency and peak resident memory. The host also swapped memory during the experiment. To find out whether the differences persist we repeat the comparison in a Linux cgroup with swap disabled. We also build the same source without the extra GHC event markers.
+
+**Removing swap and commitment tracing did not resolve the validation and memory misses.** In the two plain-build comparisons the largest validation p99 increases were 4.718 ms and 3.926 ms. Peak resident memory rose by up to 4.39% and 6.66%. Forging stayed within the proposed limit. One of four cold synchronization comparisons exceeded the limit.
+
+We ran the [published design](https://github.com/jtranq/cardano-consensus-commitments/blob/8822cfb61ae6755f944ffc599a1bc08149eb80c0/LINUX.md) on one Vast.ai Linux host. A Ryzen 9 7900 provided 12 physical cores. We used one hardware thread per core and a container with a 119.95 GiB memory limit. The rental covered the full advertised machine. We could not independently exclude host background activity. Both [plain](readiness/linux-plain/environment.json) and [trace](readiness/linux-trace/environment.json) runs recorded zero host swap traffic and zero CPU quota throttling. The cgroup prohibited swap throughout.
+
+The [fixed schedule follow-up](#fixed-block-schedule-and-compact-cache) compares both cache representations with the same signed workload.
+
+### Live node results
+
+Each of 16 runs processed 8,919 synthetic payments in 1,026 measured blocks. The producer and two relays agreed on each measured header sequence. An independent Python implementation checked the selected rule in all three databases. Across both builds we observed all 16,416 forging and 49,248 validation intervals.
+
+The table reports changes from the baseline in each pair using the [plain build](readiness/linux-plain/summary.json). Each latency is the difference between two p99 values. The last column uses the largest increase across the three processes. The near and far links simulate round trips of 90.84 ms and 209.39 ms.
+
+| Pair | Mode | Forging | Producer validation | Near validation | Far validation | Largest peak RSS increase |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | Transactions | +0.093 ms | +0.715 ms | +2.129 ms | −2.023 ms | 3.47% |
+| 0 | Stake | −0.086 ms | +2.456 ms | +0.675 ms | −3.674 ms | 3.45% |
+| 0 | Combined | 0.000 ms | +4.718 ms | +4.131 ms | −3.001 ms | 4.39% |
+| 1 | Transactions | +0.167 ms | −1.972 ms | +4.193 ms | +0.942 ms | 6.37% |
+| 1 | Stake | +0.041 ms | −0.936 ms | +5.307 ms | +2.373 ms | 4.76% |
+| 1 | Combined | +0.084 ms | −1.817 ms | +0.855 ms | +3.926 ms | 6.66% |
+
+In pair 0 the producer went from 11.459 to 16.177 ms at p99. In pair 1 it went from 15.258 to 13.441 ms. The slowest regression moved to the far relay. The changing direction and the misses in both single-input modes make it difficult to attribute the differences to either subtree.
+
+Peak RSS rose on all six combined processes. The largest increase was on the near relay in pair 1, from 392.6 to 418.8 MiB. GHC maximum residency also rose by 3.52% to 4.51% across these processes. Cumulative heap allocation ranged from a 2.72% decrease to a 3.54% increase. These measure different things. A useful next test is to compare live heap contents and garbage collection pauses at fixed block heights using the same schedule and block packing.
+
+No new database was required. The [database inventory](readiness/linux-plain/database.json) had the same file groups within each role. The header field adds 34 bytes per block or 34,884 bytes per measured chain. Database sizes also depend on snapshots and trailing blocks.
+
+### Peer synchronization without swap
+
+All [32 fresh peers](readiness/linux-plain/catchup.json) reached the audited tip and active stake root at 1,026 blocks. The last column compares the largest peer RSS in four repetitions of each mode.
+
+| Pair | Link | Baseline median | Combined median | Time change | Peak RSS change |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0 | Near | 4.119 s | 4.220 s | +2.46% | +1.45% |
+| 0 | Far | 8.802 s | 8.793 s | −0.10% | −6.28% |
+| 1 | Near | 4.170 s | 4.137 s | −0.79% | +1.22% |
+| 1 | Far | 8.825 s | 8.681 s | −1.63% | −2.04% |
+
+The first near-link comparison exceeded the 1% limit. Four repetitions per mode and link leave substantial uncertainty. The simulated links share one system. They cannot replace the [three-host experiment](#three-host-pilot) or establish a speedup.
+
+### Epoch boundaries and slow blocks
+
+The [trace build](readiness/linux-trace/summary.json) had a prepared stake root at all five combined epoch transitions. Every validator recorded one initial cache miss and 1,025 hits. In the plain build the first combined forge at startup took 2.520 and 3.076 ms. The first forges at the six subsequent boundaries took 0.090 to 0.490 ms.
+
+Summing the marked commitment and preparation intervals per block gave a validation p99 of 0.078 to 0.102 ms across the six traced combined processes. Nine of 6,156 sums reached 1 ms. Six were cold starts. The other three included preparation intervals of 2.527, 16.698 and 11.502 ms. Garbage collection overlapped each for at least 97% of its duration. One forging interval for combining roots also overlapped a collection for 2.169 ms. Overlap alone cannot tell us what triggered a collection.
+
+As an exploratory check we compared blocks with equal heights, epochs, body sizes and identical ranges of the shared payment sequence. This retained 608 and 751 blocks in the two plain pairs. The largest validation p99 increases were 4.845 and 0.321 ms. The subset excludes different blocks in each pair and still has different slot timings. The full comparisons above remain the basis for assessing the limits.
+
+All [600 cold stake constructions](readiness/linux-trace/pools.csv) agreed with Python and the archived 30 mainnet roots. Median time fell from 1.889 ms for a proof tree to 1.724 ms for a streaming root. Median allocated bytes fell from 10,924,792 to 9,341,360. This measures reconstruction from decoded pool rows. The [30-epoch ledger replay](#optimized-linux-replay) used an earlier build. The new private runs use 2,875 epoch 640 pool weights, compressed epochs and synthetic payments. They do not reproduce the size of mainnet ledger state or script execution.
+
+### Recovery
+
+The [short-epoch test](readiness/linux-trace/partial.json) verified 116 blocks across two boundaries with no completed preparation. The [rejection and recovery tests](readiness/linux-plain/scenarios.json) rejected both a missing field and a signed root for the wrong network before adoption. The node restarted from a snapshot and progressed from height 35 to 47. It also switched branches across a boundary after rolling back 17 blocks.
+
+Three [stake-changing forks](readiness/linux-plain/divergence.json) rolled back 55, 73 and 60 blocks. Each removed a 100 ADA payment. Every restart recovered the winning tip and stake root.
+
+### Check the results
+
+The [build record](readiness/linux-builds.json) identifies the binaries, compiler flags for commitment tracing and source revisions. The commands below verify the exports, recompute the summaries and print the exploratory comparisons. Repeating the independent checks against the original block bytes requires a fresh run.
+
+```sh
+(cd results/readiness/linux-plain && shasum -a 256 -c SHA256SUMS)
+(cd results/readiness/linux-trace && shasum -a 256 -c SHA256SUMS)
+python3 readiness/linux_report.py results/readiness/linux-plain
+python3 readiness/linux_report.py results/readiness/linux-trace --trace
+python3 readiness/linux_tail.py results/readiness/linux-plain
+python3 readiness/linux_tail.py results/readiness/linux-trace
+```
+
+### Linux comparison design
+
+Keep the [original criteria](#thirty-mainnet-epochs-and-local-relays) for the combined mode. Synchronization time must increase by less than 1%. Forging and validation p99 must each increase by less than 1 ms. Peak RSS must increase by less than 2%. No additional persistent database is allowed. Report each pair and role separately. A single host with delayed local connections cannot establish readiness for deployment.
+
+Use the [four private network rules](#separating-transaction-and-stake-costs) and the same workload. Run baseline, transactions, stake and combined in that order and then in reverse. Run the trace build first. Repeat with a plain build and newly generated credentials. Use the plain build for end-to-end comparisons. Only the trace build can measure individual phases. The two builds each use identical payment bytes across all eight runs. Block leadership and packing can vary. Use the same CPU affinity for both builds. Record the host swap counters and cgroup limits around each trial.
+
+Use the plain build for fresh synchronization. A source can forge empty blocks while its relays stop. Serve exactly the first 1,026 blocks from each baseline and combined chain. Check that no payment was omitted. Replay those bytes from genesis on the source. Require the new peer to recover the audited tip and stake root. Time the interval from the first data on the link through candidate validation at the tip. Run four alternating repetitions per pair and link. Report the median elapsed time and maximum peak RSS across repetitions.
+
+### Repeat the comparison without swap
+
+Use the [build prerequisites](#reproduce-the-three-host-pilot) and the mainnet pool rows from the [historical replay](#reproduce-the-replay). Run in a Linux cgroup with `memory.swap.max` set to zero. Check `lscpu -p=CPU,CORE` and adapt the affinity mask to include one logical CPU per physical core. Use an empty private work directory. Keep the node databases until the audits finish. The work directory contains private test credentials.
+
+```sh
+set -eu
+work=$(mktemp -d)
+cli=$(command -v cardano-cli)
+out="$work/results"
+mkdir "$out"
+cp results/readiness/0-on.csv "$out/"
+trace="$out/linux-trace"
+plain="$out/linux-plain"
+bash devnet/build.sh "$work/trace" trace
+(cd "$work/trace" && cabal build exe:commitment-pair)
+bench=$(cd "$work/trace" && cabal list-bin exe:commitment-pair)
+taskset -c 0-11 python3 readiness/linux_trial.py "$work/trace/honest" "$cli" \
+  results/readiness "$trace" "$work/lab" --trace
+taskset -c 0-11 python3 readiness/pool_cost.py "$bench" "$data/measure/0-on.pools" \
+  "$out/0-on.csv" "$trace/pools.csv"
+python3 readiness/partial_epoch.py "$work/trace/honest" "$cli" results/readiness "$trace/partial.json"
+python3 readiness/linux_report.py "$trace" --trace --write
+
+bash devnet/build.sh "$work/plain" precompute
+taskset -c 0-11 python3 readiness/linux_trial.py "$work/plain/honest" "$cli" \
+  results/readiness "$plain" "$work/lab2"
+python3 readiness/linux_report.py "$plain" --write
+python3 devnet/scenarios.py "$work/plain/honest" "$cli" "$(command -v cardano-node)" \
+  "$work/plain/incompatible" "$plain"
+python3 readiness/divergence.py "$work/plain/honest" "$cli" "$plain"
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Fixed block schedule and compact cache
+
+In the [live Linux trial](#stake-preparation-on-linux) the baseline and combined producers saw the same payments. They often packed those payments into different blocks. The producers also won different slots. A slow block in one run could have no equivalent in the other. To estimate the cost of commitments we first need to measure how much the same baseline varies across runs.
+
+**The compact cache reduced extra live memory by 88% at the final checkpoint. The prototype still missed the original limits for peak RSS, validation and synchronization in some comparisons.**
+
+Both builds reproduced the same signed chains across 170 measured runs. Each process forged and adopted 1,026 blocks containing all 8,919 synthetic payments. All four modes had identical body hashes and active stake weights. Each enabled header added 34 bytes. The ordinary private node replayed 16 prefixes per build. An independent Python calculation matched the header fields using the payments and the pool weights reported by that node.
+
+The [longer synchronization trial](#longer-chains-on-simulated-links) repeats the comparison over 8,194 blocks and measures intermediate progress on both links.
+
+### Memory
+
+The [original build](readiness/schedule/summary.json) stored the last pool key and the intermediate hashes as byte strings. Rollback history keeps hundreds of partial computations reachable. A 32-byte hash can keep an entire pinned allocation block live. The [compact build](readiness/compact/summary.json) stores the retained values in short byte strings that can move during garbage collection. It preserves the hashing rules, header format and snapshot encoding.
+
+The table reports paired changes from the commitments-disabled baseline. Peak resident memory (RSS) is the high-water mark of the whole process. The last two columns show additional live heap bytes after a forced major collection at block 1,026 in separate profiling runs.
+
+| Comparison | Original median peak RSS | Compact median peak RSS | Original extra live bytes | Compact extra live bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated baseline | +0.06% | +0.27% | −10,240 | −2,804 |
+| Transactions | +0.25% | +0.34% | 192,724 | 156,488 |
+| Stake | +2.36% | +0.98% | 2,357,336 | 157,324 |
+| Combined | +2.52% | +1.35% | 2,475,512 | 294,748 |
+
+Peak RSS exceeded the 2% limit in nine of ten combined comparisons before the change and one of ten after it. The largest increases were 4.88% and 2.13%. The [measurements at all eleven heights](readiness/compact/comparison.json) show the memory reduction throughout the run. The largest sampled total for constructors named directly by the commitment modules was under 45 KB in both builds. These constructor counts exclude referenced arrays and unused space in the allocator. The paired experiment supports the pinned memory explanation but does not directly measure which objects share a page.
+
+The smaller retained state has a cost. For a cold streaming root from decoded pool rows the median time rose from 1.678 to 1.800 ms. Cumulative allocation rose from 9.34 to 9.88 MB per root. All 1,200 measurements across two implementations, two builds and 30 archived mainnet epochs agreed with the replay roots. In the scheduled combined runs total heap allocation over baseline rose from 1.62% to 1.65%. Peak memory and cumulative allocation answer different questions.
+
+### Validation and forging
+
+The [separate interleaved trial](readiness/validation/summary.json) collected all 51,300 validation intervals. Each entry gives the median difference in p99 across ten pairs and the largest increase in parentheses. The final column reports the corresponding peak RSS changes. Validation runs from the start of the ledger push to the valid candidate event for the same block. The earlier timing trials measure the wider interval through ChainDB adoption.
+
+| Comparison | Forging p99 | Validation p99 | Peak RSS |
+| --- | ---: | ---: | ---: |
+| Repeated original baseline | +0.010 (+0.059) ms | −0.340 (+0.518) ms | +0.08% (+2.96%) |
+| Original combined | +0.107 (+0.128) ms | +0.179 (+0.765) ms | +2.08% (+3.27%) |
+| Compact combined | +0.084 (+0.131) ms | +0.740 (+1.216) ms | +0.53% (+1.42%) |
+| Compact baseline versus original baseline | +0.007 (+0.092) ms | −0.245 (+0.936) ms | +0.07% (+1.28%) |
+
+The compact build exceeded the 1 ms validation limit in two of ten comparisons. Both baseline comparisons also varied considerably. The data do not establish how much of the change in validation latency came from the new representation. The interleaved run includes additional trace work and is reported separately from the earlier memory results.
+
+### Cold synchronization and recovery
+
+All 72 fresh peers recovered the expected tip and stake root. The table gives the median of the six paired time changes per simulated link. The range shows how far apart two runs of the identical baseline could be. Each link was limited to 100 Mbit/s.
+
+| Build | Round trip | Repeated baseline range | Combined median | Combined range |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 90.84 ms | −4.59% to +5.11% | +1.40% | −0.39% to +4.79% |
+| Original | 209.39 ms | −1.52% to +10.10% | +1.75% | −3.34% to +3.52% |
+| Compact | 90.84 ms | −3.52% to +2.29% | −0.01% | −3.87% to +3.03% |
+| Compact | 209.39 ms | −4.74% to +3.40% | +3.25% | −0.50% to +7.42% |
+
+The [previous Linux report](#stake-preparation-on-linux) compared the two median times directly. Using that statistic on the compact runs gives +0.79% and +2.72%. The longer link missed the 1% target under both summaries. Even identical baselines varied by more than the target. A longer chain would help separate connection setup and scheduling effects from the cost per block. Four epochs on a private chain with accelerated slots cannot resolve a sub-percent mainnet effect.
+
+The compact node [rejected both invalid headers](readiness/validation/scenarios.json) before adoption. It resumed from a snapshot and switched chains across an epoch boundary with a 19-block rollback. Three [stake-changing forks](readiness/validation/divergence.json) rolled back 68, 71 and 64 blocks. Each removed a 100 ADA payment. The node recovered the winning tip and active stake root after each restart.
+
+### Check the exports
+
+The [original design](https://github.com/jtranq/cardano-consensus-commitments/blob/af3e4da/SCHEDULE.md), [cache comparison](https://github.com/jtranq/cardano-consensus-commitments/blob/398265b/SCHEDULE.md) and [validation protocol](https://github.com/jtranq/cardano-consensus-commitments/blob/22ef4fb/SCHEDULE.md) describe the three stages. One Ryzen 9 7900 host ran the jobs under Linux with one logical CPU per physical core and a 119.95 GiB memory limit. No measured run recorded swap traffic or CPU quota throttling. The fixture uses mainnet pool weights and synthetic payments. The 30-epoch [mainnet ledger replay](#optimized-linux-replay) used an earlier build. This trial used simulated links on a single host. The compact build still needs a full mainnet replay and a live multi-host trial.
+
+The exports share one copy of the signed headers, synthetic transactions and stake vectors under `schedule`. The checker verifies payment signatures, header linkage, matched block body hashes, commitment values and measured endpoints. It relies on the node for KES and ledger validation. Repeating that validation requires rerunning the trial. The [peer digests](readiness/validation/peers.sha256) identify the stock and wrong-network fixtures used for rejection tests.
+
+```sh
+base=results/readiness
+for d in schedule compact validation
+do
+  (cd "$base/$d" && shasum -a 256 -c SHA256SUMS)
+done
+python3 readiness/scheduled_memory.py "$base/schedule" "$base/compact"
+python3 readiness/scheduled_validation.py "$base/schedule" "$base/validation"
+```
+
+### Fixed schedule design
+
+Use the existing private Conway rules for baseline, transaction only, stake only and combined. Include a second baseline called `repeat` that runs the same executable on the same fixture as `off`. Compare each mode to `off` within the same round. Keep the full [acceptance criteria](#thirty-mainnet-epochs-and-local-relays) unchanged.
+
+Forge 1,026 signed blocks at intervals of 42 slots starting at slot zero. Use the 8,919 synthetic payments from the [existing workload](#private-network-design). Include one empty block before and after the 1,024 batches. Keep the 2,875 pool weights, 14,000-slot epochs and security parameter of 700. Set the private genesis active slot coefficient to one so the signing pool can forge at every scheduled slot. This is a laboratory setting. The effort of winning slots on a live network is outside this measurement.
+
+The database synthesizer validates the scheduled payments through the mempool ledger interface. It calls the existing block forger and waits for ChainDB to adopt each block. Reject a missed slot, failed adoption or change to the ordered payments. Require the same body hashes and active stake weights in every mode. Require repeated runs within a mode to reproduce the same header bytes. The header chains across modes differ because the field and network magic differ.
+
+Run ten rounds of five fresh processes. Each mode appears twice at each position and follows every other mode twice. Measure the time from entry into block forging to evaluation of the signed header hash. Measure the interval from that point through synchronous ChainDB adoption separately. Adoption includes queuing, validation and storage work. It differs from the live validation trace interval. Record per-process peak RSS, heap allocation and maximum residency. Use nearest-rank p99 within a run. Report the full range and median of paired differences. Whole-process elapsed time includes transaction validation and setup.
+
+Run two further rounds with a major collection after every 100 blocks and at the tip. Measure live bytes and heap capacity at the same heights. Capture GHC heap profiles by closure type. Exclude these runs from latency comparisons. Both the forced collections and profiling change the workload.
+
+Independently replay the end of every epoch present in each chain through an ordinary private node. Check the header roots in Python. For fresh peer synchronization use all six orders of the two baselines and combined mode on each simulated link. This tests cold catch-up against the same body sequence in every run. Report paired differences and compare with baseline variability.
+
+A single shared machine and synthetic payments cannot establish mainnet readiness. An additional multi-host trial depends on resolving the controlled regressions first.
+
+### Reproduce the fixed schedule
+
+Use the [Linux prerequisites](#reproduce-the-three-host-pilot) and a cgroup with swap disabled. The [synthesizer commit](https://github.com/jtranq/ouroboros-consensus/commit/7a0b2e4e9ed71fe8735bd93f93911220ebabf558) extends the offline tool only. Use a short private temporary path for the node sockets. Select one logical CPU per physical core with `lscpu -p=CPU,CORE` and adapt the mask as needed.
+
+```sh
+set -eu
+build="$PWD/.work/schedule-build"
+lab=$(mktemp -d /tmp/cc-fixed-XXXXXXXX)
+out="$lab/results/schedule"
+mkdir "$lab/results"
+cp results/readiness/weights.json "$lab/results/"
+bash devnet/build.sh "$build" schedule
+taskset -c 0-11 python3 readiness/scheduled.py "$build/scheduled" "$build/honest" \
+  "$(command -v cardano-cli)" results/readiness "$lab/work" "$out"
+python3 readiness/scheduled_report.py "$out" --write
+python3 readiness/scheduled_report.py "$out"
+```
+
+### Compact cache comparison
+
+The first local rehearsal found higher live memory after a full collection in the stake modes. The [candidate](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58) retains the last pool key and intermediate hashes as short byte strings. This tests whether the small values retained by rollback history keep larger pinned allocations alive. It leaves the leaf encoding, tree construction and signed commitment unchanged.
+
+Repeat the full design on the same host using the original private credentials, genesis files and payments. Require identical signed header sequences for corresponding modes. Use the median difference in live bytes from the baseline at each forced collection as a diagnostic. Assess peak process RSS in the runs without profiling. For the cold root comparison use the 30 mainnet distributions in `$data/measure/0-on.pools` from the [historical replay](#reproduce-the-replay). Run both builds sequentially. Host conditions may drift between builds.
+
+```sh
+compact="$PWD/.work/compact-build"
+candidate="$lab/results/compact"
+data="$PWD/.work/mainnet"
+bash devnet/build.sh "$compact" compact
+taskset -c 0-11 python3 readiness/scheduled.py "$compact/scheduled" "$compact/honest" \
+  "$(command -v cardano-cli)" results/readiness "$lab/work2" "$candidate" --reuse "$lab/work"
+for f in "$out"/*.cbor.gz
+do
+  cmp "$f" "$candidate/$(basename "$f")"
+done
+python3 readiness/scheduled_report.py "$candidate" --inputs "$out" --write
+cp results/readiness/0-on.csv "$lab/results/"
+for b in "$build" "$compact"
+do
+  target="$out"
+  if [ "$b" = "$compact" ]
+  then
+    target="$candidate"
+  fi
+  (cd "$b" && cabal build exe:commitment-pair)
+  bench=$(cd "$b" && cabal list-bin exe:commitment-pair)
+  taskset -c 0-11 python3 readiness/pool_cost.py "$bench" "$data/measure/0-on.pools" \
+    results/readiness/0-on.csv "$target/pools.csv"
+done
+python3 readiness/scheduled_memory.py "$out" "$candidate" --write
+```
+
+### Interleaved validation measurements
+
+In a separate timing run the [ChainDB tracer](https://github.com/jtranq/ouroboros-consensus/commit/13d4c632864fe207f94de1d3dc4bac398cf03837) records the time between starting a ledger push and accepting the candidate with the same slot and hash. It rejects overlapping or mismatched events. Require one interval within the adoption window of every scheduled block. Use the same ten-round balanced order with five labels. Run the original baseline twice, original combined, compact baseline and compact combined. Compare each combined run with the baseline from its own executable. The two original baseline runs estimate variability. Comparing baselines across executables also checks for unrelated differences between builds.
+
+```sh
+old="$PWD/.work/validate-original"
+new="$PWD/.work/validate-compact"
+bash devnet/build.sh "$old" validate-original
+bash devnet/build.sh "$new" validate-compact
+taskset -c 0-11 python3 readiness/scheduled_validation.py "$out" "$lab/results/validation" \
+  --run "$old/scheduled" "$new/scheduled" "$lab/work"
+```
+
+For the recovery cases use the stock Cardano node 11.2.4 and the wrong-network fixture from the [precompute build](#reproduce-stake-preparation).
+
+```sh
+plain="$PWD/.work/plain"
+bash devnet/build.sh "$plain" precompute
+python3 devnet/scenarios.py "$compact/honest" "$(command -v cardano-cli)" "$(command -v cardano-node)" \
+  "$plain/incompatible" "$lab/results/validation"
+python3 readiness/divergence.py "$compact/honest" "$(command -v cardano-cli)" "$lab/results/validation"
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Longer chains on simulated links
+
+In the [fixed schedule trial](#fixed-block-schedule-and-compact-cache) two fresh peers running the same software differed by up to 10% in the time they took to sync the same 1,026 blocks. We tested whether a longer chain would reduce that variation enough to measure a 1% difference.
+
+**Extending the chain to 8,194 blocks did not establish synchronization overhead below 1%.** On the shorter link the measured increase was 1.63%. On the longer link it was 0.62%. Comparing with the average of the two identical baselines changed those estimates to 0.30% and 1.40%. The result on each link depends on which control we use.
+
+The [Linux repeat](#synchronization-on-separate-linux-cores) used separate CPU cores and disabled swap. Both links had median increases below 1% with either choice of baseline. The longer link still showed substantial variation.
+
+### Simulated link results
+
+We published the [comparison method](https://github.com/jtranq/cardano-consensus-commitments/blob/9cf8898d658dc7b35b7e69b2f02c70e381b62b57/LONG-SYNC.md) before starting the peers. Each row below covers six rounds. For each round we divided the time difference by the first designated baseline's time. The primary result is the median of those percentages. The last column uses the mean baseline time within each round as a sensitivity check.
+
+| Simulated round trip | Repeat baseline, median (range) | Both commitments, median (range) | Both commitments vs mean baseline |
+| --- | ---: | ---: | ---: |
+| 90.84 ms | +1.49% (−0.54% to +5.87%) | +1.63% (−1.52% to +2.37%) | +0.30% |
+| 209.39 ms | +0.72% (−4.48% to +2.92%) | +0.62% (−0.09% to +3.85%) | +1.40% |
+
+![Individual paired changes for the two links at each checkpoint](readiness/long-sync/paired.svg)
+
+The dark ticks show medians. The dashed line marks the proposed limit. See the [36 peer measurements](readiness/long-sync/runs.json) and [paired comparisons](readiness/long-sync/summary.json).
+
+On the 209.39 ms link the median absolute difference between the two identical baselines fell from 2.45% at 1,026 blocks to 1.02% at 4,098 blocks and 0.99% at 8,194 blocks. On the 90.84 ms link it rose from 0.29% to 0.68% and then 1.49%. Removing the first 1,026 blocks left median increases of 2.24% and 1.14% for the shorter and longer links respectively. The remaining variation cannot be explained by connection setup alone.
+
+The traffic measurement was more consistent. Adding 34 bytes to each signed header grew the header sequence by 278,596 bytes. The proxy counted both directions over the lifetime of each connection. Median additional traffic was 559,454 bytes on the shorter link and 557,758 bytes on the longer one. Every paired increase fell between 0.69% and 0.71%. The proxy did not classify messages by protocol, so the byte counts alone cannot tell us how much each protocol contributed to elapsed time.
+
+### Coverage and limitations
+
+All 36 fresh peers reached the expected tip and active stake root. We recorded 294,984 candidate timestamps with no missing blocks. An independent Python implementation verified the payment signatures and reconstructed the body hashes of both chains. It also reproduced all 8,194 commitments using pool weights queried from the node at the end of each of the 25 private epochs. The signed bodies measured 65.06 MB against a sampled demand of 65.27 MB.
+
+The first attempt to replay each epoch prefix used a single volatile file. A local query failed and the node timed out during shutdown. We repeated the audit with complete chunks in the immutable store. All prefixes passed before timing began. No timed peers were discarded.
+
+This experiment ran on one Apple M5 with 16 GB of memory. The host recorded swap reads in all 36 peer runs and swap writes in five. Those counts cover the entire machine. The proxy sometimes delivered data late by up to 78.1 ms. These observations could affect the timings. They do not establish a cause. The chain used private Conway rules, accelerated slots and payment transactions. The [30-epoch mainnet replay](#optimized-linux-replay) used an earlier build.
+
+The next measurement should repeat these controls on a dedicated Linux host with swap disabled and separate CPU cores for the two sources, the peer and the proxy. Record queue delays and node garbage collection against the block timestamps. A repeatable difference between identical baselines would warrant fixing the measurement setup before another multi-host trial.
+
+### Longer chain design
+
+Use the compact stake cache and keep the [acceptance criteria](#thirty-mainnet-epochs-and-local-relays) unchanged. Draw 8,192 block demands from the same 30 consecutive mainnet epochs using the existing stratified sampler. Match their transaction counts with 71,511 synthetic signed payments. Approximate their body sizes with metadata. Bracket these batches with two empty blocks. The two chains must have the same body hashes, slots and payment sequence. Require matching active stake at the tip and check the signed commitments against an independent calculation.
+
+Use a single machine. Hold the two frozen sources open after loading their respective chains from block files. Start one fresh peer at a time with an empty database. Allow no snapshot transfers. Use the same two simulated round trips of 90.84 and 209.39 ms with the same jitter and 100 Mbit/s cap. Run all six permutations of baseline, identical baseline and combined commitments on each link. Alternate which link runs first each round. Retain every completed measurement and report host swap activity.
+
+Keep the original timing window from the first read on the link through the peer's valid candidate event for the final block. Compare each run with the baseline in its own round on its own link. Use the median of these six paired percentage changes as the primary estimate on each link. Report the full range and the repeated baseline by the same method. Also compare the combined run to the mean of the two controls in its round to check sensitivity to the choice of baseline.
+
+Measure progress at 1,026 and 4,098 blocks within the same catch-up. Report elapsed time after the first 1,026 blocks separately to check the influence of startup. These checkpoints share a connection and a workload. They are correlated and cannot be counted as additional trials. Compare median absolute differences between the two baseline runs across distances. A small median alone cannot establish a sub-percent effect if baseline variability remains large.
+
+This is a test of measurement precision. A shared host, simulated links and synthetic payments limit what it can establish about live network performance.
+
+### Reproduce the longer chains
+
+Use the [private network prerequisites](#reproduce-the-three-host-pilot). This trial uses the [validation synthesizer](https://github.com/jtranq/ouroboros-consensus/commit/13d4c632864fe207f94de1d3dc4bac398cf03837) and the [compact cache](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58). The node uses the normal tracing configuration. The extra validation tracer runs only during offline block synthesis.
+
+The verifier reads exported payments, headers, pool weights, relative validation timestamps and peer measurements. It checks payment signatures, rebuilds the four Conway body components from the original bytes and verifies the body hashes in each chain. It checks each commitment using the active weights reported by a node replaying the corresponding prefix. KES and ledger validation require the node. No signing keys are published.
+
+```sh
+out=results/readiness/long-sync
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/long_sync_report.py "$out"
+```
+
+For a new run use an empty build directory and a short path for private node sockets. The build script prepares the pinned sources and synthesizer. Build the full node in the same project. On a Mac with a separate Cardano libsodium archive set `VRF_ARCHIVE` to its absolute path. Run the following commands in Bash.
+
+```sh
+set -eu
+build="$PWD/.work/long-build"
+bash devnet/build.sh "$build" validate-compact
+(
+  cd "$build"
+  opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
+        --disable-library-profiling --disable-executable-profiling)
+  if [[ -n ${VRF_ARCHIVE:-} ]]
+  then
+    opts+=("--ghc-option=-optl$VRF_ARCHIVE")
+  fi
+  cabal build exe:cardano-node "${opts[@]}"
+  cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" honest
+)
+lab=$(mktemp -d /tmp/cc-long-XXXXXXXX)
+mkdir "$lab/fixture"
+cp results/readiness/weights.json "$lab/fixture/"
+cp results/readiness/long-sync/traffic.csv "$lab/fixture/"
+cp results/readiness/weights.json "$lab/"
+python3 readiness/long_sync.py "$build/scheduled" "$build/honest" \
+  "$(command -v cardano-cli)" "$lab/fixture" "$lab/work" "$lab/output"
+python3 readiness/long_sync_report.py "$lab/output" --write
+python3 readiness/long_sync_report.py "$lab/output"
+```
+
+To regenerate the demand sample from the [archived mainnet data](#reproduce-the-replay) use the following commands. New private credentials change the block hashes between experiments.
+
+```sh
+python3 readiness/traffic.py "$data" "$data/measure/0-on.pools" "$lab/sample" --blocks 8192
+cmp "$lab/sample/traffic.csv" results/readiness/long-sync/traffic.csv
+cmp "$lab/sample/weights.json" results/readiness/weights.json
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Synchronization on separate Linux cores
+
+In the [Mac trial](#longer-chains-on-simulated-links) the estimated overhead on the 90.84 ms link changed from 1.63% to 0.30% when we used the mean of the two identical controls. The host read from swap during every run. This repeat asks whether the comparison is stable with swap disabled and each process assigned to separate physical cores.
+
+See the [longer three-host trial](#longer-trials-across-three-hosts) for the compact implementation on two real network routes.
+
+**Median synchronization overhead was below 1% on both simulated links.** The [specified comparison](https://github.com/jtranq/cardano-consensus-commitments/blob/2d922cb758f37dd970f9cacd054b3b62d813e5d0/SYNC-LINUX.md) gave +0.05% on the shorter link and +0.76% on the longer one. Both estimates also stayed below 1% when we used the mean of the two baselines. Four of twelve individual comparisons exceeded 1%. On the longer link the two identical baselines differed by about as much as the proposed limit.
+
+### Synchronization on Linux
+
+Each row covers six rounds of three fresh peers. We computed each change within a round before taking the median. The baseline difference column gives the median absolute percentage difference between two runs of the same disabled node.
+
+| Round trip | Baseline difference | Commitments vs designated baseline | Range | Commitments vs mean baseline |
+| --- | ---: | ---: | ---: | ---: |
+| 90.84 ms | 0.216% | +0.053% | −0.85% to +1.97% | −0.031% |
+| 209.39 ms | 0.995% | +0.761% | −1.56% to +2.30% | +0.005% |
+
+![Changes in synchronization time by round, link and checkpoint](readiness/linux-sync/paired.svg)
+
+The dark ticks mark medians. The dashed line marks the 1% limit. The comparisons at 1,026 and 4,098 blocks are intermediate observations on the same 36 connections. See the [paired changes](readiness/linux-sync/summary.json) and [per-peer measurements](readiness/linux-sync/runs.json).
+
+On the shorter link the typical gap between identical baselines fell from 1.487% on the Mac to 0.216% on Linux. On the longer link it barely changed, from 0.988% to 0.995%. Three of the six longer-link comparisons exceeded 1%, including one at +2.30%. Excluding the first 1,026 blocks gave median increases of 0.42% and 0.20% on the shorter and longer links respectively. We retained the full interval as the primary measure.
+
+### Operator costs
+
+The table shows additional costs for the receiving peer over 8,194 blocks. The proxy counted bytes in both directions. Resource counters cover the whole peer process including startup and shutdown. The synchronization criterion measures elapsed time, which includes waiting for network data.
+
+| Round trip | Traffic | CPU time | Time in garbage collection | Peak RSS |
+| --- | ---: | ---: | ---: | ---: |
+| 90.84 ms | +0.56 MB (+0.70%) | +0.268 s (+1.23%) | +0.043 s | +1.67% |
+| 209.39 ms | +0.56 MB (+0.70%) | +0.294 s (+1.18%) | +0.041 s | +0.86% |
+
+Four of twelve peak memory comparisons exceeded 2%, with a maximum of +3.48%. Three of twelve repeated baseline comparisons also exceeded 2%. These measurements cannot establish a reliable memory bound. The time reported for garbage collection comes from the runtime at shutdown. It cannot identify the cause of an individual slow block.
+
+### Checks and interpretation
+
+The independent verifier checked all 71,511 payment signatures and reconstructed the hashes of both chains' block bodies. It reproduced all 8,194 signed commitments using active pool weights obtained from 25 private epoch replays. The ordered block slots and body sizes matched the Mac trial exactly. All 36 fresh peers reached the expected tip and stake root. All 294,984 block timestamps were present.
+
+The [host records](readiness/linux-sync/environment.json) and 72 observations around the peer runs showed no swap activity or CPU quota throttling. Maximum proxy lateness fell from 78.1 ms on the Mac to 3.16 ms on Linux. We cannot isolate the contribution of core placement from the other changes between hosts.
+
+The Linux repeat gives more consistent median results across the two baseline choices. Six rounds per link leave substantial uncertainty about a sub-percent effect. More independent rounds on the longer link would help establish how precisely we can measure that effect. The compact build still needs a 30-epoch mainnet replay and a live multi-host trial. This experiment did not measure live forging, relay validation or mainnet script execution. The [acceptance criteria](#thirty-mainnet-epochs-and-local-relays) remain unchanged.
+
+### CPU and swap controls
+
+Repeat the [published method](#longer-chain-design) on Linux. Keep the [acceptance criteria](#thirty-mainnet-epochs-and-local-relays) unchanged. The primary estimate is the median of six paired percentage differences in elapsed time relative to the designated baseline on each link. Report the entire range. Also report the median absolute difference between the two identical controls and the result using their mean as the baseline. The threshold for additional synchronization time remains strictly below 1%.
+
+Use the same software revisions, 8,192 sampled block demands, 71,511 private payments, 2,875 initial pool weights, slot schedule and two empty blocks. Generate fresh private credentials. Compare the ordered block body sizes and slots across hosts. The signed header hashes will differ across hosts. Within each trial the two modes must have identical body hashes. Independently check every signed body and commitment. Require each fresh peer to reproduce the expected tip and active stake root.
+
+Keep the two sources open. Run one fresh peer at a time through the same 100 Mbit/s simulated links with the same jitter settings. Use all six orders of baseline, repeated baseline and combined commitments on both links. Record progress at 1,026, 4,098 and 8,194 blocks. Record the interval after 1,026 blocks separately. Keep the original interval from the first proxy read to validation of the last block as the primary measurement. Include all 36 peers.
+
+Use the full advertised allocation on a single Ryzen 9 9950X host. Assign CPU IDs 1 and 2 to the baseline source, 3 and 4 to the enabled source, 9 and 10 to the fresh peer, 11 to the proxy thread and 13 to the driver. Check for shared physical cores using the package and core IDs. The nodes each have two GHC capabilities and a 512 MiB heap limit. Check their thread affinity at startup and before shutdown. Record cgroup counters before and after each peer and check that no swap traffic or CPU quota throttling occurred. Record whole-process CPU and garbage collection times after shutdown using the existing runtime reports.
+
+Affinity limits where these processes run. It does not exclude host services, interrupts or other activity on the same cores. This is one machine with simulated links. Hardware, operating system and scheduling all change relative to the Mac trial. The comparison cannot attribute a difference to any one of them.
+
+### Reproduce the Linux synchronization trial
+
+Use the [long chain build instructions](#reproduce-the-longer-chains) through the step that creates the fixture. The Linux run used Ubuntu 24.04, GHC 9.6.7, Cabal 3.12.1.0 and the [native libraries](#build-and-acquire-the-fixture). Install the Ubuntu packages `liburing-dev`, `libsnappy-dev`, `protobuf-compiler` and `util-linux` as well. The pinned build includes the protocol and commitment tests.
+
+Use a Linux cgroup v2 allocation with `memory.swap.max` set to `0`. Check `lscpu -p=CPU,CORE,SOCKET` and the CPU mask allowed for your process. Change the eight CPU IDs below to select one hardware thread from each of eight different physical cores. The arguments select the baseline source, enabled source and receiving peer in pairs followed by one CPU each for the proxy and driver. Start in a fresh private directory and keep the temporary signing credentials out of the exports.
+
+```sh
+python3 readiness/long_sync.py "$build/scheduled" "$build/honest" \
+  "$(command -v cardano-cli)" "$lab/fixture" "$lab/work" "$lab/linux-sync" \
+  --linux-cpus 1 2 3 4 9 10 11 13
+python3 readiness/long_sync_report.py "$lab/linux-sync" --write
+python3 readiness/long_sync_report.py "$lab/linux-sync"
+```
+
+To verify the published results without a node, install the [Python dependencies](#reproduce-the-replay) and run the following commands from the repository root.
+
+```sh
+out=results/readiness/linux-sync
+(cd "$out" && sha256sum -c SHA256SUMS)
+python3 readiness/long_sync_report.py "$out"
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Longer trials across three hosts
+
+A fresh peer in the [single-host trial](#synchronization-on-separate-linux-cores) took a median 0.76% longer to synchronize over the slower simulated link. Two runs of the disabled node differed by 0.995% on that link. Can we distinguish the cost of the commitments from ordinary variation on a real network? The [earlier live test](#three-host-pilot) also found unusually slow blocks around epoch changes. We repeated it with the compact implementation and twice as many slots.
+
+### Fixed-chain results
+
+**The Japan comparison missed the 1% synchronization target.** In the [specified comparison](https://github.com/jtranq/cardano-consensus-commitments/blob/f6c13f3/WAN-LONG.md) the median paired change was +5.76% in Japan and −0.03% in the UK. The median absolute gap between identical baselines exceeded 1% on both routes. This experiment cannot isolate how much of the difference came from the commitments.
+
+The source in Virginia used a Ryzen 9 5900XT. Peers in the UK and Japan used a Ryzen 7 5800X and Ryzen 9 9950X3D respectively. The node and CLI hashes matched the previous Linux trial. Round trips below are medians of the fastest of nine probes before each completed attempt.
+
+| Receiver | Round trip | Baseline gap | Enabled vs baseline | Range | Enabled vs mean of controls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UK | 86.0 ms | 1.34% | −0.03% | −0.94% to +1.77% | +0.01% |
+| Japan | 186.9 ms | 2.78% | +5.76% | −4.33% to +23.82% | +5.52% |
+
+![All completed comparisons at each checkpoint](readiness/wan-long-sync/paired.svg)
+
+One of the 36 scheduled peers required a retry. The first enabled attempt at index 17 in Japan did not report validation of the tip within the 240-second wait. Its temporary log was deleted on shutdown so the cause is unknown. We changed the failure handler to retain logs on any subsequent timeout. The retry at the same position completed in 61.85 seconds. The table and chart describe the 36 completions out of [37 attempts](readiness/wan-long-sync/attempts.json). Excluding the entire round with the timeout raises the Japan estimate to +9.43%. This sensitivity check was added after the timeout.
+
+Five of twelve completed pairs exceeded 1%. In the slowest relative comparison in Japan the enabled peer took 84.6 seconds against 68.3 seconds for the control. Its process used about one additional CPU second. The two identical controls in another round took 79.3 and 67.8 seconds. The receiver, route and SSH transport can all affect the elapsed time. We did not instrument transport retransmissions.
+
+#### Peer costs
+
+| Receiver | Traffic | CPU time | Time in garbage collection | Peak RSS | Largest peak RSS increase |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UK | +0.70% | −0.109 s | −0.153 s | −0.64% | +1.93% |
+| Japan | +0.70% | +0.478 s | +0.075 s | −1.23% | +0.87% |
+
+These are medians of paired changes except for the final column. Each header grew by 34 bytes. Both routes carried about 0.56 MB more application traffic over 8,194 blocks counting both directions. The proxy excludes SSH framing. All twelve completed comparisons stayed below the memory limit for receiving peers. The benchmark allocations had zero swap use and no CPU throttling. Host counters recorded 84 pages read from swap during 15 peer intervals and no pages written. The [summary](readiness/wan-long-sync/summary.json) also includes host activity between peers.
+
+All 36 completed peers reproduced the source tip and active stake root. The [peer records](readiness/wan-long-sync/runs.json) have all 294,984 candidate timestamps in the accompanying compressed files. The independent checker reconstructed all 8,194 commitments and both chains' body hashes from 71,511 signed payments and 25 sets of pool weights.
+
+### Live results
+
+**Forging stayed within the proposed limit in the one completed planned pair. Validation and peak memory exceeded their limits on some nodes. The second planned pair failed the convergence check.** Both enabled networks converged. Python reproduced all 4,414 signed commitments on their adopted chains. No node needed an additional persistent database.
+
+The [30-epoch mainnet replay](#optimized-linux-replay) measured an earlier implementation on historical blocks. This trial used the compact implementation on a private network. It exercised signing, block transfer, verification, competing forks and observer restarts. The two experiments together do not establish that the compact implementation meets the targets at mainnet scale.
+
+#### Convergence and recovery
+
+Each run used all 17,865 signed payments and reached the eighth private epoch. The table gives the adopted chain length and time for the observer in the UK to recover from Virginia. The [results](readiness/wan-long/summary.json) keep the extra control separate.
+
+| Run in execution order | Blocks | Final tips agreed | Resume (s) | Two cold starts (s) |
+| --- | ---: | --- | ---: | ---: |
+| Control 0 | 2,227 | Yes | 8.45 | 12.20, 12.07 |
+| Enabled 0 | 2,180 | Yes | 8.41 | 13.31, 11.97 |
+| Enabled 1 | 2,234 | Yes | 9.15 | 12.26, 13.11 |
+| Control 1 | 2,281 | No | See diagnostic | See diagnostic |
+| Additional control | 2,098 | Yes | 8.15 | 11.39, 11.85 |
+
+In control 1 the three relays agreed through 2,280 blocks. Virginia and the UK then selected an empty block at slot 29,991. Japan selected an empty block at slot 29,998 with the same parent. All sites reported the same active stake. The observer recovered Virginia's tip three times. The verifier rejected the run because the final tips differed. We preserved [both headers and all site exports](readiness/wan-long/1-off-divergent.json.gz). No further blocks were forged to resolve the tie. This test does not show whether the next block would have resolved it.
+
+We ran an extra control after this failure. Its comparison to enabled 1 is supplementary. The original second pair remains incomplete. We kept a short rehearsal separate. One monitoring connection timed out during enabled 0. The remote workers finished that run and we verified the transferred exports before starting enabled 1.
+
+#### Latency and memory
+
+The table gives enabled minus control p99 in milliseconds by site. The proposed limit is strictly less than +1 ms for each role. The first three rows are the planned pair. The last three use the extra control.
+
+| Comparison | Site | Forging | Producer validation | Relay validation |
+| --- | --- | ---: | ---: | ---: |
+| Pair 0 | Virginia | +0.209 | +3.398 | −1.643 |
+| Pair 0 | UK | +0.867 | +0.688 | +21.303 |
+| Pair 0 | Japan | +0.032 | −2.116 | −1.033 |
+| Supplementary | Virginia | +0.057 | −0.055 | +0.408 |
+| Supplementary | UK | −0.238 | −3.030 | +1.878 |
+| Supplementary | Japan | +0.030 | +1.591 | −2.258 |
+
+The UK relay's validation p99 rose from 46.163 to 67.466 ms in pair 0. Its median rose from 1.396 to 1.435 ms. The much smaller p99 difference in the supplementary comparison limits what we can attribute to the new field. Leadership, block packing and forks varied across runs. The four converged runs had 48,251 paired validation intervals. Another 4,183 of 52,434 possible intervals lacked a matching event and were excluded. Batching may affect this sample. The [validation follow-up](#validation-during-competing-forks) examines branch switches and the timing of reward calculations.
+
+All 12,240 forge intervals in the converged runs were present. Of the six initial local forges with commitments enabled, five took over 1 ms. The slowest took 6.90 ms. The first local forge in each subsequent private epoch took under 1 ms on all three enabled producers in both runs. The primary p99 includes initial forges and losing forks.
+
+In pair 0 the largest increase in peak RSS among producers and relays was 0.89%. The two fresh UK observers rose from 332.9 to 359.4 MiB (+7.96%) and from 342.6 to 355.4 MiB (+3.74%). The resumed observer increased by 0.60%. No role exceeded +2% in the supplementary comparison. Live chains differed in height. The [fixed-chain experiment](#fixed-chain-results) remains the primary synchronization comparison.
+
+#### Network and storage
+
+In the four converged networks the fastest round trip of each probe series ranged from 85 to 256 ms. The estimated median time between forging and a remote relay's validation ranged from 278 to 806 ms by route and run. Route p99 ranged from 0.54 to 1.78 seconds. These estimates include block retrieval and validation. Asymmetric routes and clock error limit their precision. We use only local intervals to evaluate the 1 ms target.
+
+Relay databases occupied 27.01 to 27.56 MiB in the four converged runs. The database directories were unchanged. The additional 34 bytes per signed header still consume storage. Retaining a proof index would be a separate operator decision. These trials did not measure proof serving.
+
+The [event counts](readiness/wan-long/events.json) and [build dependencies](readiness/wan-long/packages.json.gz) accompany the site records. The five full runs had no cgroup swap use or CPU throttling. Other processes on the UK and Japan hosts read pages from swap. Vast.ai reported $3.911 for this experiment including the build, rehearsal, failed provisioning attempt and extra control. Compute cost $3.610, disk $0.268 and transfers $0.033. All rentals were removed.
+
+### Verify the published measurements
+
+Install the [Python dependencies](#reproduce-the-replay) and run these commands from the repository root. The checker verifies the conflicting tips separately. A successful archive check means the observations agree with the report. It does not certify that all runs converged or met the performance limits.
+
+```sh
+cold=results/readiness/wan-long-sync
+live=results/readiness/wan-long
+(cd "$cold" && shasum -a 256 -c SHA256SUMS)
+(cd "$live" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/wan_long_report.py "$cold" --live "$live"
+```
+
+### Three-host trial design
+
+Keep the [proposed limits](#thirty-mainnet-epochs-and-local-relays) unchanged. Additional synchronization time must be below 1%. Additional p99 latency must be below 1 ms for both forging and validation. Additional memory must be below 2%. The design must require no new persistent database. A private trial cannot establish readiness on its own. The separate requirement for at least 30 consecutive mainnet epochs still applies.
+
+Use three separate Linux hosts with swap disabled. Use one compact node binary for both private network identifiers. Match CLI and node hashes across hosts. Assign two distinct physical cores to each node. Reserve separate cores for the proxy threads and driver. Check CPU affinity and record swap and throttling counters. Host activity outside our allocation remains uncontrolled. Route traffic over private SSH tunnels with a 100 Mbit/s limit per proxied connection and direction. Record clock probes and round trips. Use local clocks for all acceptance measurements.
+
+In setup the Japanese host read pages from swap outside the allocation. Report host-wide swap page deltas for each live run and for the entire cold series on each machine. Flag affected intervals and keep them in the results. Reject any swap use in a benchmark cgroup, any nonzero cgroup swap allowance and any increase in CPU throttling. The single-host analysis continues to require zero host activity as well.
+
+#### Cold synchronization
+
+At A prepare two signed chains with the [Linux trial workload](#reproduce-the-linux-synchronization-trial). Use 8,194 blocks spanning 25 private epochs. Require the same slots, 71,511 signed payments and body hashes in both modes. Keep the two source nodes up. Run one fresh peer at a time at B or C. Use all six permutations of disabled, repeated disabled and enabled on each link. Alternate which site goes first each round. Keep all 36 observations. Require the expected tip and active stake root at every peer.
+
+For each link use the median of six within-round percentage changes from the designated disabled run. Measure from the first proxy read to local validation of block 8,194. Report the full range, differences between the identical baselines and sensitivity to using their mean. Also report progress at 1,026 and 4,098 blocks, traffic, process CPU time, garbage collection and peak resident memory. Treat a result close to the noise level as inconclusive.
+
+#### Live forging and validation
+
+Run three producer and relay pairs with an observer at B. Use the same 2,875 initial stake weights and 17,865 signed payments in 2,048 batches. Use 75 ms slots, a security parameter of 200 and 4,000 slots per epoch. Each run lasts 2,250 seconds and reaches the eighth private epoch. Use the order `0-off`, `0-on`, `1-on`, `1-off`. Keep any short rehearsal separate. Stop the observer after 38% of the interval. Require it to resume and to synchronize twice from empty stores. Compare all final tips and stake roots.
+
+Report each pair by site and role. Include losing forks and the first local forge in each epoch in the primary forging p99. Measure from the mempool snapshot event to the forged block event. For validation pair the ledger push and valid candidate events by adopted block hash on each node. Count missing intervals separately. Report changes in p99 latency and peak resident memory. Describe propagation and chain switches separately. Live height and packing can vary with leadership. Use the fixed chains for the primary synchronization comparison.
+
+Independently reconstruct the payment IDs, block body hashes, active stake roots and header commitments in Python. Check payment signatures and parent links. The nodes validate KES signatures and execute the ledger rules. The offline checker relies on exported pool weights. Synthetic payments exercise sampled mainnet transaction counts and sizes. They do not reproduce mainnet script execution, state size or topology.
+
+### Reproduce the longer three-host trial
+
+Use the [Linux prerequisites](#reproduce-the-linux-synchronization-trial) and [long-chain build](#reproduce-the-longer-chains) through the step that creates the fixture. The experiments use `validate-compact` and the same executable for both modes. See [devnet/build.sh](../devnet/build.sh) for the source pins. Use matching copies of the executable, native libraries and CLI on three x86-64 hosts. Set `node` and `cli` to the executable paths. Use a private working directory `lab` on each host. Select eight CPU IDs on distinct physical cores in the Bash array `cpus`. We used `(1 2 3 4 9 10 11 13)` at A and `(0 1 2 3 4 5 6 7)` at B and C.
+
+Use the [private relay and clock tunnels](#reproduce-the-three-host-pilot) for all three hosts. Forward A's loopback ports `24300` and `24301` to the same local ports on both B and C. Keep signing keys private. Allow each tunnel to reach only its peer's loopback services.
+
+#### Fixed chains
+
+On A use the fixture with the 8,192-row trace and the common weights. Run the following commands in order.
+
+```sh
+python3 readiness/wan_long.py prepare "$build/scheduled" "$node" "$cli" \
+  "$lab/fixture" "$lab/srv" "$lab/cold"
+python3 readiness/wan_long.py serve "$build/scheduled" "$node" "$cli" \
+  "$lab/srv" "$lab/cold" --cpus "${cpus[@]}"
+```
+
+Once `$lab/srv/shared/ready.json` appears, copy only `$lab/srv/shared` to `$lab/shared` on B and C. List the receiver order from the repository root.
+
+```sh
+PYTHONPATH=readiness python3 -c 'from scheduled import sync_order
+for i, item in enumerate(sync_order()):
+    print(i, item)'
+```
+
+For indices 0 through 35 run the following command once per index. Use B for `near` and C for `far`. Wait for each command to finish before starting the next.
+
+```sh
+python3 readiness/wan_long.py receive "$node" "$cli" \
+  "$lab/shared" "$lab/cold" "$index" --cpus "${cpus[@]}"
+```
+
+Keep an ordered [attempt log](readiness/wan-long-sync/attempts.json) with the UTC launch time for every invocation. Match the index, trial, role and mode to the printed order. For successful peers copy `elapsedUs` from the result and set `outcome` to `complete`. For a tip timeout record `timeoutSeconds` of 240 and `outcome` of `timeout`. Record any retry separately at the same index. Save the log as `attempts.json` alongside the other exports.
+
+On A run `touch "$lab/srv/done"` and wait for the sources to stop. Merge the three `cold` directories into a fresh directory `cold` on the analysis machine. Place a copy of [weights.json](readiness/weights.json) in its parent. Build the ordered run list and verify the results.
+
+```sh
+PYTHONPATH=readiness python3 - "$cold" <<'PY'
+import sys
+from pathlib import Path
+from scheduled import read, write, sync_order
+p = Path(sys.argv[1])
+write(p / "runs.json", [read(p / f"{i}-{r}-{m}.json") for i, r, m in sync_order()])
+PY
+python3 readiness/wan_long_report.py "$cold" --write
+```
+
+#### Live network
+
+On the analysis machine make a separate `demand` directory with the same `weights.json` and the 2,048-row [live trace](readiness/wan-long/traffic.csv). Use `python3 readiness/wan.py prepare "$cli" "$demand" "$fixture" --extended`. Distribute the fixture as in the [original pilot](#reproduce-the-three-host-pilot). Use a new working directory per run and the same Unix start time on all hosts within a run. Launch each site at least 30 seconds before that time. Use lower case site names and the order above.
+
+```sh
+python3 readiness/wan.py trial "$node" "$cli" "$fixture" "$runs/$label" \
+  "$site" "$mode" "$start" --extended --cpus "${cpus[@]}"
+```
+
+For the separate 100-second rehearsal use `smoke-on`, mode `on` and append `--quick`. Save each `worker.json` in `$exports/$label/$site/`. Put a copy of the live `traffic.csv` in a fresh output directory `$live` beside `$cold`. For a converged series, generate the reports and then recompute them without writing.
+
+To preserve a final-block split like the one observed in `1-off`, run `python3 readiness/wan_long.py export-tip "$runs/1-off" end.json` on each site before discarding its database. Put each `end.json` beside the corresponding `worker.json`. Keep all the original exports. Use a separate label `retry-off` for the additional control. The checker requires the two different empty tips to extend the same parent and verifies both branches. It only includes the first planned pair in `pairs`.
+
+```sh
+python3 readiness/wan_long_report.py "$cold" --live "$live" --pack "$exports" "$fixture" --write
+python3 readiness/wan_long_report.py "$cold" --live "$live"
+```
+
+[Back to the experiment index](#experiment-index)
+
+## Validation during competing forks
+
+The UK relay took 46.163 ms at p99 in the first [distributed control](#longer-trials-across-three-hosts). The corresponding enabled run took 67.466 ms. The interval starts when ChainDB pushes a block and ends when it reports a valid candidate. It includes ledger work and changes to the selected chain. A slow observation alone cannot tell us how much of that time went into checking commitments.
+
+**The delay persisted on blocks with no apparent branch switch.** When we restrict both runs to apparent chain extensions away from the reward deadline, the UK relay still took 19.290 ms longer at p99 with commitments enabled. The original limit applies to the change in p99 over the full sample. These subsets help locate the delays and do not change the result.
+
+### Rechecking the distributed runs
+
+| UK relay in the planned pair | Control p99 | Enabled p99 | Difference |
+| --- | ---: | ---: | ---: |
+| All measured intervals | 46.163 ms | 67.466 ms | +21.303 ms |
+| Excluding the first block after each reward deadline | 34.318 ms | 56.788 ms | +22.470 ms |
+| Also excluding inferred branch switches | 29.339 ms | 48.629 ms | +19.290 ms |
+
+We reproduced all 24 sets of validation statistics from the four converged [three-host runs](#live-results). They include the supplementary control. The divergent control remains separate. We could match 48,251 intervals and lacked a matching endpoint for 4,183 others.
+
+The previous valid tip suggested a switch in 7,382 of the measured intervals (15.3%). We saw a similar proportion among the slowest intervals on each node (83 of 495 or 16.8%). All 170 measured first blocks past the reward deadline were in that tail. Another 22 had no matching endpoint. Of the 495 slow intervals, 34 met both conditions and 276 met neither.
+
+The deadline is a useful place to look for expensive ledger work in this accelerated testnet. We identified that pattern while inspecting these same records. We cannot tell from these logs how much reward work was left or whether garbage collection coincided with it.
+
+### Six nodes on one host
+
+All three relays agreed on the final tip and stake root in each run. The independent checker reproduced all 1,753 commitments in the two enabled chains. Each network included the same 8,919 signed payments. Their placement in blocks varied.
+
+| Execution order | Blocks | Range of validation p99 across nodes | Highest p99 inside commitment markers | Host swap pages read |
+| --- | ---: | ---: | ---: | ---: |
+| Control 0 | 896 | 25.363 to 31.511 ms | Disabled | 6,173 |
+| Enabled 0 | 874 | 28.745 to 39.221 ms | 0.802 ms | 5,279 |
+| Enabled 1 | 879 | 26.954 to 35.522 ms | 0.266 ms | 2,563 |
+| Control 1 | 842 | 29.834 to 55.517 ms | Disabled | 2,045 |
+
+Five of six nodes exceeded the proposed 1 ms increase in the first pair. In the second pair five of six were faster with commitments and one was 0.902 ms slower. The two controls differed substantially. The host read 16 KiB pages from swap in every run and wrote none. Those counters cover the entire machine. The table reports time inside the final block's commitment markers separately because it cannot establish the total cost of enabling commitments.
+
+#### Which blocks were slow?
+
+We matched 20,633 intervals on the adopted chains. In all of them the previous-tip inference agreed with the explicit selection history. A switch occurred in 1,880 measured intervals (9.1%) and 19 of the 216 slow intervals (8.8%). Of 94 measured blocks just past the reward deadline, 92 were in that tail. These observations support the pattern seen in the distributed trial.
+
+We compared identical blocks on nodes that switched branches and nodes that extended their chain. The median extra time for the final block ranged from 0.090 to 0.112 ms for producers and 0.130 to 0.176 ms for relays across the four local runs. Some individual differences exceeded 20 ms. In the distributed runs the medians ranged from −0.102 to +0.024 ms across both roles. This comparison cannot capture the time required to push earlier blocks on a competing branch.
+
+The distinction matters for 425 local measurements that ended a candidate containing multiple blocks. In enabled run 1 the largest per-node p99 for those candidates was 63.532 ms measured from the first push. The largest p99 measured from the last push was 10.167 ms. These small groups have fewer than 100 observations per node so p99 is their maximum. The [summary](readiness/fork-latency/summary.json) preserves both measurements. Another 313 adopted block observations lack an interval. We found a push without a matching tip event for 307 of them. Six had no push on a producer before shutdown.
+
+#### Collection pauses and measurement limits
+
+Of the 108 slow intervals with commitments enabled, two spent at least 1 ms inside the commitment markers. In one case the markers covered 1.025 ms of a 31.626 ms interval. In the other they covered 24.485 ms of 26.954 ms. Garbage collection overlapped 0.727 and 24.052 ms respectively.
+
+In the full interval from the final push to a valid candidate, 101 of 108 slow enabled observations overlapped at least 1 ms of collection. In 37 it covered more than half the elapsed time. The corresponding counts for control 0 were 47 and 20 of 54. The association was present with the feature disabled too.
+
+**Control 1 failed the clock alignment check.** Starting at slot 10,642 all six processes showed a discrepancy of about 116 ms between the node timestamps and the runtime event clock. We retained the raw timing series and made no adjustment. We withheld every comparison between those clocks for that run. Its node timings remain in the table and the clock change limits their interpretation.
+
+Using only the runtime clock we can also examine the narrower span from the beginning of ledger application through the last validation marker. In that span 38 of 108 slow enabled intervals and 33 of 108 slow control intervals overlapped at least 1 ms of collection. The enabled span includes commitment work. This comparison cannot establish what caused the pauses on the distributed network.
+
+#### Replaying identical arrivals
+
+The [Linux replay](#replaying-fixed-arrivals-on-linux) held the arrival order fixed across 36 processes. The UK relay’s 21.303 ms gap did not recur. Identical controls sometimes differed by more than 1 ms. Stake preparation showed a repeatable allocation cost on empty blocks. Its effect on live validation remains uncertain. The [readiness criteria](#thirty-mainnet-epochs-and-local-relays) remain unchanged.
+
+### Fork analysis design
+
+We published the [local trial plan](https://github.com/jtranq/cardano-consensus-commitments/blob/97244a6/VALIDATION.md) before the four timed runs.
+
+The original exports kept the first push and candidate timestamp by hash. They retained switch counts but did not identify each switch. On inspection the largest intervals recur just beyond slot 1,618 within each private epoch. The [ledger rule](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/eras/shelley/impl/src/Cardano/Ledger/Shelley/Rules/Rupd.hs#L101-L151) requires an unfinished reward calculation to complete after twice the [randomness stabilisation window](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/eras/shelley/impl/src/Cardano/Ledger/Shelley/StabilityWindow.hs#L28-L35). For the private parameters that is twice the ceiling of 800 divided by 0.99. The first adopted block strictly after this point is a timing marker. The reward calculation could have finished earlier.
+
+We classified an observation on the final chain as a likely switch if the previous valid tip was outside that chain. This inference depends on the recorded sequence of valid tips. The original exports do not let us check it directly.
+
+For the local diagnostic we ran three pairs of producers and relays on a 16 GiB Apple M5 with macOS 26.4. We used one traced compact executable in both modes. Each process ran with `-N2 -M768m -T -s -l-agu`. We started a fresh private network for each run and reused the [1,024-batch trace](readiness/traffic.csv) and [2,875 pool weights](readiness/weights.json).
+
+Each run had 15,000 slots of 25 ms and reached four private epochs. We retained 4,000 slots per epoch, a security parameter of 200 and an active slot coefficient of 0.99. We configured relay links for 100 Mbit/s with round trips of 30, 62 and 82 ms to approximate the distributed delays in slots. We excluded the startup rehearsals. The faster clock, tracing, common host and simulated links limit comparisons with the distributed runs.
+
+### Reading the measurements
+
+Each producer and relay has its own p99 for each run. We take the observation at rank `ceil(0.99 × count)` after sorting from fastest to slowest. We call all intervals at or above that value the tail. We count how often an event occurs there and how often it occurs across all observations. Multiple nodes observe the same block. These counts are descriptive and the observations are correlated.
+
+One [candidate](https://github.com/jtranq/ouroboros-consensus/blob/13d4c632864fe207f94de1d3dc4bac398cf03837/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/Storage/ChainDB/Impl/ChainSel.hs#L1304-L1352) can contain several blocks. Only the tip gets a `ValidCandidate` timestamp. We retain the published definition of validation time from the first push of that hash to the first matching `ValidCandidate`. This includes [chain selection](https://github.com/jtranq/ouroboros-consensus/blob/13d4c632864fe207f94de1d3dc4bac398cf03837/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/Storage/ChainDB/Impl/ChainSel.hs#L903-L979). We leave missing endpoints out. In the new runs we also measure from the first push of the entire candidate to that same end event. Both intervals exclude work before the first push they measure.
+
+In the local runs we replay each node's selection history from the parent links of forged blocks. We check that a rollback to a common ancestor agrees with an explicit `SwitchedToAFork` event. For the same-block comparison we require a measurement on all three producers or all three relays. For each hash with both paths we subtract the median for nodes that extended their chain from the median for nodes that switched. Hardware, arrival order and prior work can still differ.
+
+We align GHC events to the node clock using the runtime's wall clock record. We match each set of validation markers to a push by slot and order. If a span falls outside its push interval by more than one microsecond we withhold every overlap that needs both clocks for that process. We sum disjoint spans for the transaction trie, stake cache hit or rebuild, combined root and preparation of the next stake root. These times include any pauses within those markers. We merge overlapping collection windows across runtime threads before measuring overlap. Memory allocated while building a commitment can trigger collection later. The markers cannot measure this indirect cost.
+
+### Reproduce the six-node trial
+
+Use the [Python dependencies](#reproduce-the-replay) and run the following from the repository root. The [export](readiness/fork-latency) includes the signed payments, adopted headers, stake inputs, selection events and runtime intervals. The report also reads the [prior distributed measurements](readiness/wan-long). The Python checker verifies payment signatures, body hashes and commitments. It uses the exported stake snapshots. The nodes perform KES and ledger validation.
+
+```sh
+out=results/readiness/fork-latency
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/fork_report.py "$out"
+```
+
+To collect new evidence use the [build prerequisites](#reproduce-the-three-host-pilot) and a fresh directory. Use Bash with GHC 9.6.7 and `cardano-cli` 11.7.0.0. Set `VRF_ARCHIVE` if the [pinned compact build](#reproduce-the-longer-chains) needs a separate libsodium archive.
+
+```sh
+set -eu
+umask 077
+build="$PWD/.work/fork-build"
+bash devnet/build.sh "$build" validate-compact
+(
+  cd "$build"
+  printf '\npackage ouroboros-consensus\n  flags: +commitment-trace\n' >> cabal.project
+  opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
+        --disable-library-profiling --disable-executable-profiling)
+  if [[ -n ${VRF_ARCHIVE:-} ]]
+  then
+    opts+=("--ghc-option=-optl$VRF_ARCHIVE")
+  fi
+  cabal build exe:cardano-node "${opts[@]}"
+  cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" traced
+)
+lab=$(mktemp -d /tmp/cc-fork-XXXXXXXX)
+cli=$(command -v cardano-cli)
+python3 readiness/wan.py prepare "$cli" results/readiness "$lab/fixture"
+trial=("$build/traced" "$cli" "$lab/fixture" "$lab/work")
+python3 readiness/fork_trial.py "${trial[@]}" --quick
+python3 readiness/fork_trial.py "${trial[@]}"
+cp results/readiness/weights.json "$lab/"
+ln -s "$PWD/results/readiness/wan-long" "$lab/wan-long"
+python3 readiness/fork_report.py "$lab/output" --pack "$lab/work" "$lab/fixture" --write
+python3 readiness/fork_report.py "$lab/output"
+```
+
+Keep the fixture and working directory private. A fresh fixture changes the signing keys and block hashes. The short rehearsal is excluded from the export.
+
+[Back to the experiment index](#experiment-index)
+
+## Replaying fixed arrivals on Linux
+
+The [live fork trial](#validation-during-competing-forks) saw a 21.303 ms validation p99 increase on one relay. In that experiment the enabled and control nodes saw different arrivals. In the local follow-up one machine's wall clock also moved relative to the runtime clock. Can we reproduce a validation penalty with the arrival order fixed and measure where the time goes?
+
+### Fixed arrival results
+
+**Replaying identical arrivals did not reproduce the UK relay’s 21.303 ms increase. The 1 ms limit remains unproven.** Without the extra commitment and ledger timing markers, two of six pairs exceeded 1 ms from the first ledger push. One of six exceeded it from the last push, the interval used in the live trial. Identical controls also differed by more than 1 ms. This test leaves the cause of the distributed delay open.
+
+All 36 processes selected the expected tip after every arrival, including 4,680 switches across 41,616 arrivals. The independent Python implementation reproduced the commitments on 1,026 main blocks and all 130 competing blocks using the recovered pool weights. Repetitions reuse the same signed inputs. The four short private epochs use simple payments and omit mainnet script execution and network traffic.
+
+The table reports medians of six p99 differences in milliseconds. Parentheses give the smallest and largest differences. A positive value means the enabled run or the second control took longer than the first control in the same round. The [original plan](https://github.com/jtranq/cardano-consensus-commitments/commit/59f1c50bf59d93feadd8318c4cc1aeddd7b3e38a) and the [second build](https://github.com/jtranq/cardano-consensus-commitments/commit/eb9b7b2dfdfcb11732c1133660ece5638e5b5fb2) were specified before Linux timing.
+
+| Interval | Enabled minus control | Identical controls |
+| --- | ---: | ---: |
+| First push, all markers | +0.336 (−1.985 to +1.299) | +1.703 (−1.000 to +2.471) |
+| Last push, all markers | +0.704 (−1.985 to +2.260) | +1.514 (−0.209 to +2.487) |
+| First push, fewer markers | −0.428 (−1.908 to +1.723) | −0.966 (−1.584 to −0.348) |
+| Last push, fewer markers | −0.0001 (−1.908 to +2.362) | −0.288 (−1.584 to +1.647) |
+| Ordinary extensions, fewer markers | −0.590 (−2.804 to +0.409) | −1.513 (−3.167 to +0.828) |
+| Branch switches, fewer markers | −4.215 (−6.521 to +0.163) | −3.095 (−5.636 to +3.747) |
+
+Each process made 1,026 candidate decisions. The p99 for the 130 switches alone is the second slowest observation. The repeated controls show why a negative difference here gives little evidence of a speedup. With fewer markers the p99 for the selection change itself rose at most 0.013 ms. The median elapsed time difference for the entire process including startup and shutdown was +29 ms. Each process ran for about 1.8 seconds and read local files. This does not measure synchronization overhead.
+
+#### What happened during slow validations
+
+The 11 slowest candidates per process give 396 observations across both builds. All 108 forced reward completions fell in this group. Garbage collection overlapped at least 1 ms of 269 observations and more than half the duration of 53. These counts overlap. They do not identify which allocations triggered a collection. Of the 396 observations, 111 involved a branch switch.
+
+Across the six enabled processes with all markers the p99 of the measured commitment work ranged from 0.084 to 0.137 ms. None of their 66 slow candidates spent 1 ms inside the commitment markers. This measurement excludes indirect effects such as collection pauses later in the block.
+
+#### Allocation and peak memory
+
+The [paired results](readiness/fork-replay/summary.json) distinguish the cumulative bytes allocated during a run from peak resident memory. The memory target applies to peak usage. With fewer markers the median enabled process allocated 4.12 GB over its lifetime and peaked at 245 MB resident.
+
+| Median paired change | All markers | Fewer markers | Identical controls with fewer markers |
+| --- | ---: | ---: | ---: |
+| Allocation on the validation thread between first push and valid candidate | +4.15% | +3.27% | −0.0004% |
+| Whole process heap allocation | +2.28% | +1.81% | −0.013% |
+| Peak resident memory | −1.55% | −1.34% | −0.92% |
+
+No enabled pair exceeded the 2% peak memory limit. The largest increase was 0.40%. Identical controls differed by up to +7.40%, so a live node memory claim would be premature. With fewer markers the validation thread allocated 72.19 MB more at the median. The change ranged from +3.2706% to +3.2730%. This was the most repeatable cost.
+
+After timing we compared the 130 empty siblings to look for the source of that allocation. All six marked runs agreed on the 638 slots where the node prepared part of the next stake root. We used those slots to group the runs with fewer markers. For each slot we took the median of six paired differences and then the median across slots in the group.
+
+The 72 siblings with preparation allocated an extra 64,736 bytes each at the median. The other 58 allocated an extra 5,124 bytes. Both groups had zero median difference between identical controls. The first block separately allocated an extra 10.81 MB while building the initial root. The [preparation loop](https://github.com/jtranq/ouroboros-consensus/blob/ffb274155a356fc5444ecaaccbe5dd15733a2637/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs#L93-L112) processes up to 16 pools per block. Reducing its temporary allocations is worth testing on the same schedules. The groups cover different slots and cannot establish that preparation caused the live delay.
+
+#### Host and cost
+
+Both builds ran on one rented AMD Ryzen 9 7900 host running x86-64 Linux 6.8.0-149 with GHC 9.6.7. CPUs 6 and 7 were on different physical cores. The cgroup disabled swap. We saw no change in host swap counters or cgroup throttling counters during any run. Other workloads could still share the host. The first build attempt required rebuilding the static native libraries with `-fPIC`. Both rehearsals were excluded. All planned measurements completed. The provider charged $0.134 in total including $0.125 for compute, $0.008 for disk and $0.001 for transfer. The host was destroyed after export.
+
+### Replay design
+
+Use the [compact implementation](#longer-chains-on-simulated-links) with the [fixed workload](#fixed-block-schedule-and-compact-cache). Generate a private enabled chain and a disabled chain once. Use the same 8,919 signed payments, 2,875 initial pool weights, 1,026 main blocks at 42-slot intervals and four private epochs in both. Each epoch lasts 14,000 slots. The active slot coefficient is one and the security parameter is 700. Check that both modes have identical transaction bodies, slots and parent relationships. The two networks have different genesis hashes and signed headers. Within a mode require byte-identical blocks across repetitions.
+
+At each positive height divisible by eight and at the first height of each new epoch, first deliver an empty sibling signed for the preceding slot. Deliver the next main block before its parent. The sibling should remain selected. Then deliver the parent. The longer branch should cause a one-block rollback and two ledger pushes. Check the tip after every arrival and require explicit switch events. These 130 switches include a change of branch from the previous epoch at slot 42,000. This schedule tests short forks. It does not reproduce a particular live fork.
+
+Use six rounds. Each round uses a control, a second identical control and an enabled replay. Cover each permutation once in lexicographic order of the labels `off`, `on`, `repeat`. Start each replay in a fresh process and database on the same two Linux CPUs with swap disabled. Use two GHC capabilities and a 512 MiB heap limit. Record CPU and memory conditions. Separate build checks and rehearsals from measured runs. Keep failed measurements visible.
+
+Measure each candidate from its first ledger push to `ValidCandidate`. Separately report the interval from its last push to that endpoint for comparison with the live trial. Include all candidates, even those later orphaned. Compute p99 per process by nearest rank. Compare enabled p99 against control p99 and report the median and range of the six paired differences. Also compare the two identical controls. Report ordinary extensions and switches separately.
+
+Use GHC event time for ledger application, forced reward completion, commitment computation, selection and collection pauses. Count only the union of overlapping collection intervals. Record the chain selection thread's allocation counter and whole-process heap allocation and peak resident memory. Check the same thread before subtracting counters. The trace itself has a cost. Correlation with a collection cannot identify which allocation caused it.
+
+This experiment isolates validation in ChainDB. It excludes network transport, live forging and synchronization. It cannot certify the [mainnet acceptance criteria](#thirty-mainnet-epochs-and-local-relays).
+
+### Checking the cost of the markers
+
+The local rehearsal reproduced the selected tip after each arrival. It also recorded the three forced reward completions. Before the Linux comparisons we added a sensitivity check. Repeat all six rounds with the same source, binary options and inputs except for disabling the ledger application and commitment phase markers in the consensus package. Keep the ChainDB, allocation, collection and reward measurements. Run the original design first and report the two builds separately. Commitment markers run more often with the feature enabled and can change allocation and collection timing themselves.
+
+The [ledger marker](https://github.com/jtranq/cardano-ledger/commit/1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d) is off by default. The [block exporter and replay driver](https://github.com/jtranq/ouroboros-consensus/commit/ffb274155a356fc5444ecaaccbe5dd15733a2637) are confined to the database synthesizer. The inputs contain signed blocks and public genesis configuration. Replaying them requires no signing keys.
+
+### Reproduce the fork replay
+
+Use the [Python dependencies](#reproduce-the-replay) to check the [exported schedules and event records](readiness/fork-replay) from the repository root. The checker verifies the payment signatures and reconstructs every body hash. It checks parent links, the main and competing commitments against recovered stake snapshots, all adoption events and the timing arithmetic. Node replay performs KES and ledger validation. The Python checks do not independently execute the reward or stake rules.
+
+```sh
+out=results/readiness/fork-replay
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/fork_compare.py "$out"
+```
+
+To run the experiment again use a fresh Linux build directory and the [native build prerequisites](#build-and-acquire-the-fixture). Use GHC 9.6.7 and Cabal 3.12.1.0. Install the Protocol Buffers compiler and development packages for Snappy and liburing. For static libraries build the Cardano fork of libsodium and libsecp256k1 with `-fPIC`. Put their `pkg-config` files and BLST's on `PKG_CONFIG_PATH`. On Linux the examples below assume the pinned libsodium provides the VRF functions directly.
+
+Use Bash and select two allowed CPU numbers on separate physical cores. The machine or its cgroup must have swap disabled. Each fresh replay uses the same exported schedule. The runner excludes the rehearsal. The second build keeps the reward and ChainDB markers. Verify the results with the same checker.
+
+```sh
+set -eu
+umask 077
+build="$PWD/.work/replay-build"
+lab=$(mktemp -d)
+cp results/readiness/{traffic.csv,weights.json} "$lab/"
+out="$lab/evidence"
+mkdir "$out"
+cp results/readiness/fork-replay/*.cbor.gz "$out/"
+python3 readiness/fork_schedule.py "$out" --unpack "$lab/data"
+bash devnet/build.sh "$build" fork-replay
+cp "$build/scheduled" "$build/marked"
+cpus=6,7
+run_series() {
+  taskset -c "$cpus" python3 readiness/fork_runner.py "$build/$1" "$lab/data" "$lab/test-$1" --smoke
+  taskset -c "$cpus" python3 readiness/fork_runner.py "$build/$1" "$lab/data" "$out/$1"
+}
+run_series marked
+(
+  cd "$build"
+  sed -i 's/flags: +commitment-trace/flags: -commitment-trace/' cabal.project
+  opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
+        --disable-library-profiling --disable-executable-profiling)
+  cabal build exe:db-synthesizer "${opts[@]}"
+  cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" reduced
+)
+run_series reduced
+python3 readiness/fork_compare.py "$out" --write
+python3 readiness/fork_compare.py "$out"
+```
+
+To generate new private blocks use a short path for sockets. Supply the [compact node without extra markers](#reproduce-the-longer-chains) as `$node` and use `cardano-cli` 11.7.0.0. Keep the private workspace separate from the export. The generator recovers active pool weights by restarting the node on the signed main chain at each epoch. Disposable keys change the hashes between generations.
+
+```sh
+private=$(mktemp -d /tmp/cc-replay-XXXXXXXX)
+cp results/readiness/{traffic.csv,weights.json} "$private/"
+python3 readiness/fork_schedule.py "$private/export" \
+  --generate "$build/marked" "$node" "$(command -v cardano-cli)" "$private/work" \
+  --unpack "$private/data"
+```
+
+[Back to the experiment index](#experiment-index)
