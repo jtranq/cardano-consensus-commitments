@@ -6,6 +6,8 @@ In the [live Linux trial](LINUX.md) the baseline and combined producers saw the 
 
 Both builds reproduced the same signed chains across 170 measured runs. Each process forged and adopted 1,026 blocks containing all 8,919 synthetic payments. All four modes had identical body hashes and active stake weights. Each enabled header added 34 bytes. The ordinary private node replayed 16 prefixes per build. An independent Python calculation matched the header fields using the payments and the pool weights reported by that node.
 
+The [longer synchronization trial](LONG-SYNC.md) repeats the comparison over 8,194 blocks and measures intermediate progress on both links.
+
 ## Memory
 
 The [original build](results/readiness/schedule/summary.json) stored the last pool key and the intermediate hashes as byte strings. Rollback history keeps hundreds of partial computations reachable. A 32-byte hash can keep an entire pinned allocation block live. The [compact build](results/readiness/compact/summary.json) stores the retained values in short byte strings that can move during garbage collection. It preserves the hashing rules, header format and snapshot encoding.

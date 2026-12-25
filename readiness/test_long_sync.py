@@ -108,3 +108,13 @@ class LongSync(unittest.TestCase):
         svg = ElementTree.fromstring(plot(dict(near=link, far=link)))
         points = svg.findall(".//{http://www.w3.org/2000/svg}circle")
         self.assertEqual(len(points), 2 * 3 * 2 * 6 + 2)
+
+    def test_published_measurements(self):
+        from long_sync_report import measurements, read
+
+        folder = Path(__file__).resolve().parents[1] / "results/readiness/long-sync"
+        saved = read(folder / "summary.json")
+        stats = measurements(folder, saved["chains"])
+        self.assertEqual(stats, {k: saved[k] for k in stats})
+        self.assertEqual(stats["peers"], 36)
+        self.assertEqual(stats["missingEvents"], 0)

@@ -1,0 +1,9 @@
+{
+  "os": "Darwin",
+  "kernel": "25.4.0",
+  "cpu": "Apple M5",
+  "python": "3.11.8",
+  "nodeSha256": "60d041fa285d356067792c0b0f322f0dc3cc03f44d85f8aec39ecf8f731a3e76",
+  "synthSha256": "c80cc33c34995b097e0ad588f89e6ecc01d0b171e39bdc46664fcbbcb0f69a29",
+  "cliSha256": "92fb56f8c96dab3728c756a8ff5ac9c4ef32afad3791cbc5087f63ae1992b5b9"
+}

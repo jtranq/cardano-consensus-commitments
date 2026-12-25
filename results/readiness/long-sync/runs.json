@@ -1,0 +1,686 @@
+[
+  {
+    "trial": 0,
+    "role": "near",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 34043103,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79773963,
+      "writes": 11508,
+      "maxLateMs": 5.0011249259114265
+    },
+    "peakRss": 487047168,
+    "swapIn": 112,
+    "swapOut": 0
+  },
+  {
+    "trial": 0,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 35382233,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79769351,
+      "writes": 11181,
+      "maxLateMs": 26.30281849997118
+    },
+    "peakRss": 483950592,
+    "swapIn": 291,
+    "swapOut": 0
+  },
+  {
+    "trial": 0,
+    "role": "near",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 34553504,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80338653,
+      "writes": 12440,
+      "maxLateMs": 10.453647235408425
+    },
+    "peakRss": 477872128,
+    "swapIn": 562,
+    "swapOut": 0
+  },
+  {
+    "trial": 0,
+    "role": "far",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65100102,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79784728,
+      "writes": 12889,
+      "maxLateMs": 15.014527656603605
+    },
+    "peakRss": 478298112,
+    "swapIn": 1373,
+    "swapOut": 0
+  },
+  {
+    "trial": 0,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65582001,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79789664,
+      "writes": 13096,
+      "maxLateMs": 64.73528756760061
+    },
+    "peakRss": 480378880,
+    "swapIn": 1108,
+    "swapOut": 0
+  },
+  {
+    "trial": 0,
+    "role": "far",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65211085,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80345146,
+      "writes": 13045,
+      "maxLateMs": 17.752416722942144
+    },
+    "peakRss": 473907200,
+    "swapIn": 914,
+    "swapOut": 0
+  },
+  {
+    "trial": 1,
+    "role": "far",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65480659,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79782728,
+      "writes": 13136,
+      "maxLateMs": 7.441284251399338
+    },
+    "peakRss": 471351296,
+    "swapIn": 2335,
+    "swapOut": 0
+  },
+  {
+    "trial": 1,
+    "role": "far",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 67262547,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80340980,
+      "writes": 13005,
+      "maxLateMs": 41.07883857795969
+    },
+    "peakRss": 477052928,
+    "swapIn": 320,
+    "swapOut": 1304
+  },
+  {
+    "trial": 1,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65934840,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79785230,
+      "writes": 12845,
+      "maxLateMs": 17.085161875002086
+    },
+    "peakRss": 469106688,
+    "swapIn": 290,
+    "swapOut": 84
+  },
+  {
+    "trial": 1,
+    "role": "near",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33779823,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79784305,
+      "writes": 12570,
+      "maxLateMs": 15.481436683330685
+    },
+    "peakRss": 468959232,
+    "swapIn": 199,
+    "swapOut": 0
+  },
+  {
+    "trial": 1,
+    "role": "near",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 34377669,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80338289,
+      "writes": 12333,
+      "maxLateMs": 15.236292383633554
+    },
+    "peakRss": 475725824,
+    "swapIn": 60,
+    "swapOut": 0
+  },
+  {
+    "trial": 1,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33996830,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79782125,
+      "writes": 12609,
+      "maxLateMs": 2.5573186576366425
+    },
+    "peakRss": 492224512,
+    "swapIn": 119,
+    "swapOut": 0
+  },
+  {
+    "trial": 2,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 37290204,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79779529,
+      "writes": 12356,
+      "maxLateMs": 78.10027647064999
+    },
+    "peakRss": 479379456,
+    "swapIn": 328,
+    "swapOut": 17480
+  },
+  {
+    "trial": 2,
+    "role": "near",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 35221816,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79781397,
+      "writes": 12693,
+      "maxLateMs": 5.122012225911021
+    },
+    "peakRss": 463486976,
+    "swapIn": 323,
+    "swapOut": 20212
+  },
+  {
+    "trial": 2,
+    "role": "near",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 35044897,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80341889,
+      "writes": 12729,
+      "maxLateMs": 36.29955573705956
+    },
+    "peakRss": 479494144,
+    "swapIn": 1136,
+    "swapOut": 0
+  },
+  {
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 64120257,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79782720,
+      "writes": 12447,
+      "maxLateMs": 28.12693960731849
+    },
+    "peakRss": 484884480,
+    "swapIn": 575,
+    "swapOut": 0
+  },
+  {
+    "trial": 2,
+    "role": "far",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 67127078,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79781468,
+      "writes": 12751,
+      "maxLateMs": 34.12472509080544
+    },
+    "peakRss": 476069888,
+    "swapIn": 1809,
+    "swapOut": 13496
+  },
+  {
+    "trial": 2,
+    "role": "far",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 67063369,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80338732,
+      "writes": 12772,
+      "maxLateMs": 47.604800725821406
+    },
+    "peakRss": 479772672,
+    "swapIn": 3233,
+    "swapOut": 0
+  },
+  {
+    "trial": 3,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65634836,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79785228,
+      "writes": 12727,
+      "maxLateMs": 31.346298928838223
+    },
+    "peakRss": 478756864,
+    "swapIn": 577,
+    "swapOut": 0
+  },
+  {
+    "trial": 3,
+    "role": "far",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 66225670,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80339086,
+      "writes": 12598,
+      "maxLateMs": 3.2806091476231813
+    },
+    "peakRss": 480460800,
+    "swapIn": 461,
+    "swapOut": 0
+  },
+  {
+    "trial": 3,
+    "role": "far",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 63772953,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79786088,
+      "writes": 12542,
+      "maxLateMs": 3.4471473773010075
+    },
+    "peakRss": 473202688,
+    "swapIn": 614,
+    "swapOut": 0
+  },
+  {
+    "trial": 3,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33899913,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79781131,
+      "writes": 11965,
+      "maxLateMs": 2.5089416303671896
+    },
+    "peakRss": 486850560,
+    "swapIn": 283,
+    "swapOut": 0
+  },
+  {
+    "trial": 3,
+    "role": "near",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33565989,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80342001,
+      "writes": 12540,
+      "maxLateMs": 2.2559318458661437
+    },
+    "peakRss": 483852288,
+    "swapIn": 136,
+    "swapOut": 0
+  },
+  {
+    "trial": 3,
+    "role": "near",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 34084946,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79783019,
+      "writes": 12478,
+      "maxLateMs": 11.519094870891422
+    },
+    "peakRss": 488046592,
+    "swapIn": 132,
+    "swapOut": 0
+  },
+  {
+    "trial": 4,
+    "role": "near",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33936012,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80337311,
+      "writes": 12100,
+      "maxLateMs": 2.2462328779511154
+    },
+    "peakRss": 498384896,
+    "swapIn": 148,
+    "swapOut": 0
+  },
+  {
+    "trial": 4,
+    "role": "near",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33151893,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79783549,
+      "writes": 12501,
+      "maxLateMs": 29.939905914943665
+    },
+    "peakRss": 477462528,
+    "swapIn": 240,
+    "swapOut": 0
+  },
+  {
+    "trial": 4,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33507027,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79782313,
+      "writes": 12263,
+      "maxLateMs": 2.269690507091582
+    },
+    "peakRss": 477429760,
+    "swapIn": 308,
+    "swapOut": 0
+  },
+  {
+    "trial": 4,
+    "role": "far",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65488261,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80344126,
+      "writes": 12687,
+      "maxLateMs": 2.944609150290489
+    },
+    "peakRss": 475054080,
+    "swapIn": 836,
+    "swapOut": 0
+  },
+  {
+    "trial": 4,
+    "role": "far",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 64865624,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79787014,
+      "writes": 12585,
+      "maxLateMs": 7.151392404921353
+    },
+    "peakRss": 480854016,
+    "swapIn": 463,
+    "swapOut": 0
+  },
+  {
+    "trial": 4,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65318751,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79782630,
+      "writes": 12431,
+      "maxLateMs": 10.95710729714483
+    },
+    "peakRss": 466960384,
+    "swapIn": 552,
+    "swapOut": 0
+  },
+  {
+    "trial": 5,
+    "role": "far",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65415699,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80340790,
+      "writes": 12656,
+      "maxLateMs": 4.166358441580087
+    },
+    "peakRss": 477986816,
+    "swapIn": 371,
+    "swapOut": 0
+  },
+  {
+    "trial": 5,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 66041010,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79783502,
+      "writes": 12509,
+      "maxLateMs": 4.021538072265685
+    },
+    "peakRss": 477921280,
+    "swapIn": 371,
+    "swapOut": 0
+  },
+  {
+    "trial": 5,
+    "role": "far",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 65235040,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79781698,
+      "writes": 12439,
+      "maxLateMs": 15.645568317268044
+    },
+    "peakRss": 473563136,
+    "swapIn": 243,
+    "swapOut": 0
+  },
+  {
+    "trial": 5,
+    "role": "near",
+    "mode": "on",
+    "tip": "d06bd269492169d42c34200a939b9066fdb3926a47212ea070c85173c5679ddb",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33990843,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80341671,
+      "writes": 12562,
+      "maxLateMs": 12.092021701391786
+    },
+    "peakRss": 486244352,
+    "swapIn": 115,
+    "swapOut": 0
+  },
+  {
+    "trial": 5,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33952556,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79781411,
+      "writes": 12408,
+      "maxLateMs": 3.054043685551733
+    },
+    "peakRss": 493715456,
+    "swapIn": 56,
+    "swapOut": 0
+  },
+  {
+    "trial": 5,
+    "role": "near",
+    "mode": "off",
+    "tip": "5fb1c4519abce3c48143b3a1962f84045a0969fa39c70f3070438d2bfa8edb4b",
+    "stakeRoot": "56fa1c0e02321bdf784ba415ad28773e3e3a4b4ff64ad7184faf0f70b62c7d16",
+    "elapsedUs": 33318853,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79781745,
+      "writes": 12317,
+      "maxLateMs": 15.36976546049118
+    },
+    "peakRss": 476839936,
+    "swapIn": 380,
+    "swapOut": 0
+  }
+]
