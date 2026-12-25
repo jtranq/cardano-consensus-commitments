@@ -34,7 +34,11 @@ case ${2:-original} in
     checkout consensus jtranq/ouroboros-consensus 190331c15fd401472fcbb68a40034fde99bc68dd
     checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688
     ;;
-  *) echo "Expected original, root-only, precompute or trace" >&2; exit 1 ;;
+  schedule)
+    checkout consensus jtranq/ouroboros-consensus 7a0b2e4e9ed71fe8735bd93f93911220ebabf558
+    checkout pair jtranq/cardano-ledger 241b6e53af5721e3bc0934fc19e558c5ea8ba688
+    ;;
+  *) echo "Expected original, root-only, precompute, trace or schedule" >&2; exit 1 ;;
 esac
 
 # The standalone v1 library predates the protocol package pinned by this node.
@@ -71,6 +75,12 @@ build_node() {
 }
 
 build_node honest
+
+if [[ ${2:-original} == schedule ]]; then
+  cabal build -j"${JOBS:-4}" exe:db-synthesizer "${opts[@]}"
+  cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" scheduled
+  exit 0
+fi
 
 # The negative producer signs a root for a different network while using the
 # same genesis, KES and network handshake. Never add a node flag for this.

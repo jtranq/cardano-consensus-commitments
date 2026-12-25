@@ -1,0 +1,37 @@
+# Signed blocks on a fixed schedule
+
+In the [live Linux trial](LINUX.md) the baseline and combined producers saw the same payments. They often packed those payments into different blocks. The producers also won different slots. A slow block in one run could have no equivalent in the other. To estimate the cost of commitments we first need to measure how much the same baseline varies across runs.
+
+## Design
+
+Use the existing private Conway rules for baseline, transaction only, stake only and combined. Include a second baseline called `repeat` that runs the same executable on the same fixture as `off`. Compare each mode to `off` within the same round. Keep the full [acceptance criteria](READINESS.md) unchanged.
+
+Forge 1,026 signed blocks every 42 slots starting at slot zero. Use the 8,919 synthetic payments from the [existing workload](READINESS.md#private-network-design). Include one empty block before and after the 1,024 batches. Keep the 2,875 pool weights, 14,000-slot epochs and security parameter of 700. Set the private genesis active slot coefficient to one so the signing pool can forge at every scheduled slot. This is a laboratory setting. The effort of winning slots on a live network is outside this measurement.
+
+The database synthesizer validates the scheduled payments through the mempool ledger interface. It calls the existing block forger and waits for ChainDB to adopt each block. Reject a missed slot, failed adoption or change to the ordered payments. Require the same body hashes and active stake weights in every mode. Require repeated runs within a mode to reproduce the same header bytes. The header chains across modes differ because the field and network magic differ.
+
+Run ten rounds of five fresh processes. Each mode appears twice at each position and follows every other mode twice. Measure the time from entry into block forging to evaluation of the signed header hash. Measure the interval from that point through synchronous ChainDB adoption separately. Adoption includes queuing, validation and storage work. It differs from the live validation trace interval. Record per-process peak RSS, heap allocation and maximum residency. Use nearest-rank p99 within a run. Report the full range and median of paired differences. Whole-process elapsed time includes transaction validation and setup.
+
+Run two further rounds with a major collection after every 100 blocks and at the tip. Measure live bytes and heap capacity at the same heights. Capture GHC heap profiles by closure type. Exclude these runs from latency comparisons. Both the forced collections and profiling change the workload.
+
+Independently replay the end of every epoch present in each chain through an ordinary private node. Check the header roots in Python. For fresh peer synchronization use all six orders of the two baselines and combined mode on each simulated link. This tests cold catch-up against the same body sequence in every run. Report paired differences and compare with baseline variability.
+
+A single shared machine and synthetic payments cannot establish mainnet readiness. An additional multi-host trial depends on resolving the controlled regressions first.
+
+## Reproduction
+
+Use the [Linux prerequisites](WAN.md#reproduction) and a cgroup with swap disabled. The [synthesizer commit](https://github.com/jtranq/ouroboros-consensus/commit/7a0b2e4e9ed71fe8735bd93f93911220ebabf558) extends the offline tool only. Use a short private temporary path for the node sockets. Select one logical CPU per physical core with `lscpu -p=CPU,CORE` and adapt the mask as needed.
+
+```sh
+set -eu
+build="$PWD/.work/schedule-build"
+lab=$(mktemp -d /tmp/cc-fixed-XXXXXXXX)
+out="$lab/results/schedule"
+mkdir "$lab/results"
+cp results/readiness/weights.json "$lab/results/"
+bash devnet/build.sh "$build" schedule
+taskset -c 0-11 python3 readiness/scheduled.py "$build/scheduled" "$build/honest" \
+  "$(command -v cardano-cli)" results/readiness "$lab/work" "$out"
+python3 readiness/scheduled_report.py "$out" --write
+python3 readiness/scheduled_report.py "$out"
+```
