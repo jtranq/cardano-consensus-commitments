@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This research explores a tentative Cardano Improvement Proposal (CIP) for light clients to verify transaction inclusion and [a pool’s active stake](https://github.com/cardano-foundation/CIPs/pull/1377) against one Merkle root in an authenticated header. Haskell and Python agreed on all 638,103 roots over 30 mainnet epochs. Two Linux replays took 0.20% and 0.45% longer with commitments. Our proposed limits are less than 1% extra synchronization time, less than 2% extra peak resident memory and less than 1 ms additional p99 latency for both forging and validation. Validation needs no additional persistent database. **Mainnet readiness remains unproven.** Live trials exceeded each performance limit in at least one comparison. A new encoder reduced extra allocation on the validation thread by 45% on both Mac and Linux. One of ten Linux pairs still exceeded the validation limit.
+This research evaluates a tentative Cardano Improvement Proposal (CIP) for authenticating transaction inclusion and [active pool stake](https://github.com/cardano-foundation/CIPs/pull/1377) under one header commitment. Haskell and Python agreed on 638,103 roots over 30 consecutive mainnet epochs. Our targets are less than 1% extra synchronization time, less than 2% extra peak resident memory and less than 1 ms additional p99 latency for both forging and validation. Validation must work without an additional persistent database. **Mainnet readiness remains unproven.** A new encoder reduced extra allocation on the validation thread by 45%. The latest UK trial exceeded the synchronization limit in three of six pairs and also recorded validation and memory overruns. The Japan route stalled during a disabled control after two rounds.
 
 <!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
 
@@ -59,6 +59,7 @@ Current mainnet headers do not authenticate this root. The proposed design lets 
 | [Linux encoder without swap](results/readiness/encoding-linux/summary.json) | Peak memory rose at most 1.22%. Extra p99 validation time was 0.153 ms at the median and 1.266 ms at worst. Total fork replay time rose 2.23%. |
 | [Header reuse](results/benchmarks.md#reusing-the-signed-header) | All 2,312 blocks reconstructed byte for byte. Reusing headers could reduce traffic overhead from 0.70% to 0.38% in the model. Live timing is untested. |
 | [Repeated controls](results/benchmarks.md#synchronization-variability) | Identical controls differed by at least 1% in 19 of 36 comparisons. Choosing the other control changed the verdict in ten. |
+| [Block arrival and validation](results/benchmarks.md#results-by-receiver) | UK median sync changed by −0.38%. Validation p99 rose by up to 3.17 ms and peak RSS by 2.99%. Japan completed two of six rounds. Waiting for requested blocks accounted for 10.06 s of a 10.37 s slowdown in one round. |
 
 Private trials used synthetic payments and omitted mainnet script execution and the full UTxO set. Independent checks used ledger-supplied pool weights. Light clients still need to authenticate headers.
 

@@ -118,12 +118,17 @@ def comparison(rounds):
             repeat=median(repeat),
             delta=bounds(diffs),
             paired=diffs,
+            medianDeltaVsRepeat=median(x - y for x, y in zip(on, repeat, strict=True)),
+            medianDeltaVsMean=median(
+                x - (y + z) / 2 for x, y, z in zip(on, off, repeat, strict=True)
+            ),
         )
     return dict(
         syncPct={
             k: bounds([sample[k] for sample in totals])
             for k in ("primary", "alternate", "meanControl", "repeat")
         },
+        atLeastOnePercent=sum(sample["primary"] >= 1 for sample in totals),
         aboveBoth=sum(sample["aboveBoth"] for sample in totals),
         belowBoth=sum(sample["belowBoth"] for sample in totals),
         measurements=comparisons,
@@ -131,28 +136,70 @@ def comparison(rounds):
     )
 
 
-def report(folder):
-    data = cold(folder)
-    groups = {role: [{} for _ in range(6)] for role in data["links"]}
-    attempts = iter(
-        r for r in read(folder / "attempts.json") if r["outcome"] == "complete"
+def check_recovery(record, peers):
+    samples = record["failedPeerSamples"]
+    if len(samples) < 2:
+        raise ValueError("incomplete failure evidence")
+    for k in ("utc", "candidates", "sent", "retransmitted"):
+        values = [s[k] for s in samples]
+        if sorted(values) != values:
+            raise ValueError("nonmonotone tunnel observations")
+    sent, retransmitted = (
+        samples[-1][k] - samples[0][k] for k in ("sent", "retransmitted")
     )
-    for (trial, role, mode), run in zip(
-        sync_order(), read(folder / "runs.json"), strict=True
-    ):
+    if not 0 <= retransmitted <= sent or not sent:
+        raise ValueError("inconsistent tunnel counts")
+    checks = record["afterUK"]
+    available = any(
+        p["bytes"] == 1024**2 and 0 < p["elapsedSeconds"] <= 3 for p in checks
+    )
+    if not checks or (peers > 24 and not available):
+        raise ValueError("missing route recovery check")
+    return dict(
+        sampledRetransmissionPct=100 * retransmitted / sent, routeRecovered=available
+    )
+
+
+def report(folder):
+    rows = read(folder / "attempts.json")
+    recovery = (folder / "recovery.json").exists()
+    data = cold(folder, recovery=recovery)
+    if recovery:
+        data["recovery"].update(
+            check_recovery(read(folder / "recovery.json"), data["peers"])
+        )
+    groups = {role: [] for role in data["links"]}
+    plan = list(sync_order())
+    attempts = (r for r in rows if r["outcome"] == "complete")
+    for attempt, run in zip(attempts, read(folder / "runs.json"), strict=True):
+        trial, role, mode = plan[attempt["index"]]
+        if trial == len(groups[role]):
+            groups[role].append({})
         name = f"{trial}-{role}-{mode}"
         trace = read_cbor(folder, name + "-fetch")
         result = breakdown(trace, read_cbor(folder, name))
-        tcp = next(attempts)["sourceTcp"]
+        tcp = attempt["sourceTcp"]
         if not (
             0 <= tcp["retransmitted"] <= tcp["sent"]
             and tcp["sent"] >= run["link"]["bytes"] / 2
         ):
             raise ValueError("unexpected source socket counters")
-        result.update(sentBytes=tcp["sent"], retransmittedBytes=tcp["retransmitted"])
+        result.update(
+            sentBytes=tcp["sent"],
+            retransmittedBytes=tcp["retransmitted"],
+            peakRssBytes=run["peakRss"],
+        )
         groups[role][trial][mode] = result
     for role, rounds in groups.items():
-        data["links"][role]["timing"] = comparison(rounds)
+        timing = comparison(rounds)
+        timing["atLeastTwoPercentRss"] = sum(
+            r["on"]["peakRssBytes"] * 100 >= r["off"]["peakRssBytes"] * 102
+            for r in rounds
+        )
+        timing["atLeastOneMsValidation"] = sum(
+            delta >= 1000 for delta in timing["measurements"]["ledgerP99Us"]["paired"]
+        )
+        data["links"][role]["timing"] = timing
     return data
 
 

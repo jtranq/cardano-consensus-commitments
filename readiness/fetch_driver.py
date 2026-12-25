@@ -40,7 +40,7 @@ def transfer(before, after):
     return bulk[0]
 
 
-def run(config, output, source, near, far):
+def run(config, output, source, near, far, route=None):
     def remote(site, command):
         return subprocess.run(
             ["ssh", "-F", config, site, command],
@@ -55,9 +55,9 @@ def run(config, output, source, near, far):
         return sockets(result.stdout)
 
     attempts = read(output) if output.exists() else []
-    first = sum(row["outcome"] == "complete" for row in attempts)
+    finished = {r["index"] for r in attempts if r["outcome"] == "complete"}
     for index, (trial, role, mode) in enumerate(sync_order()):
-        if index < first:
+        if index in finished or (route and route != role):
             continue
         name = f"{trial}-{role}-{mode}"
         while True:
@@ -73,7 +73,9 @@ def run(config, output, source, near, far):
                     "TimeoutError: peer failed to validate the source tip"
                     not in result.stderr
                 ):
-                    result.check_returncode()
+                    record.update(outcome="error", exitCode=result.returncode)
+                    write(output, [*attempts, record])
+                    raise RuntimeError(result.stderr.strip())
                 record.update(outcome="timeout", timeoutSeconds=240)
             else:
                 key, elapsed, _ = result.stdout.strip().splitlines()[-1].split()
@@ -97,6 +99,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("config", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--route", choices=("near", "far"))
     for name in ("source", "near", "far"):
         cli.add_argument(name)
     run(**vars(cli.parse_args()))

@@ -1,0 +1,350 @@
+[
+  {
+    "index": 0,
+    "trial": 0,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T22:49:58.598477+00:00",
+    "outcome": "complete",
+    "elapsedUs": 48804312,
+    "sourceTcp": {
+      "sent": 80165484,
+      "retransmitted": 51884
+    }
+  },
+  {
+    "index": 1,
+    "trial": 0,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T22:50:52.255525+00:00",
+    "outcome": "complete",
+    "elapsedUs": 46500888,
+    "sourceTcp": {
+      "sent": 80103120,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 2,
+    "trial": 0,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T22:51:43.452635+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47309132,
+    "sourceTcp": {
+      "sent": 80660976,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 3,
+    "trial": 0,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T22:52:35.545493+00:00",
+    "outcome": "complete",
+    "elapsedUs": 67317949,
+    "sourceTcp": {
+      "sent": 80461700,
+      "retransmitted": 346296
+    }
+  },
+  {
+    "index": 4,
+    "trial": 0,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T22:53:47.048126+00:00",
+    "outcome": "complete",
+    "elapsedUs": 66704690,
+    "sourceTcp": {
+      "sent": 80515780,
+      "retransmitted": 390504
+    }
+  },
+  {
+    "index": 5,
+    "trial": 0,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T22:54:57.837006+00:00",
+    "outcome": "complete",
+    "elapsedUs": 77690470,
+    "sourceTcp": {
+      "sent": 81359184,
+      "retransmitted": 724196
+    }
+  },
+  {
+    "index": 6,
+    "trial": 1,
+    "role": "far",
+    "mode": "off",
+    "launchUtc": "2026-12-25T22:56:20.315207+00:00",
+    "outcome": "complete",
+    "elapsedUs": 68323005,
+    "sourceTcp": {
+      "sent": 80674820,
+      "retransmitted": 550144
+    }
+  },
+  {
+    "index": 7,
+    "trial": 1,
+    "role": "far",
+    "mode": "on",
+    "launchUtc": "2026-12-25T22:57:34.799306+00:00",
+    "outcome": "complete",
+    "elapsedUs": 66466985,
+    "sourceTcp": {
+      "sent": 80831072,
+      "retransmitted": 176832
+    }
+  },
+  {
+    "index": 8,
+    "trial": 1,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T22:58:46.090135+00:00",
+    "outcome": "complete",
+    "elapsedUs": 67559752,
+    "sourceTcp": {
+      "sent": 80378992,
+      "retransmitted": 278756
+    }
+  },
+  {
+    "index": 9,
+    "trial": 1,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T22:59:58.201241+00:00",
+    "outcome": "complete",
+    "elapsedUs": 46832652,
+    "sourceTcp": {
+      "sent": 80120176,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 10,
+    "trial": 1,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T23:00:51.188450+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47320775,
+    "sourceTcp": {
+      "sent": 80643824,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 11,
+    "trial": 1,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:01:43.931138+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47449169,
+    "sourceTcp": {
+      "sent": 80086468,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 12,
+    "trial": 2,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:02:36.878637+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47301876,
+    "sourceTcp": {
+      "sent": 80124336,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 13,
+    "trial": 2,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T23:03:29.831889+00:00",
+    "outcome": "complete",
+    "elapsedUs": 48412914,
+    "sourceTcp": {
+      "sent": 80093996,
+      "retransmitted": 3940
+    }
+  },
+  {
+    "index": 14,
+    "trial": 2,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T23:04:23.853112+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47536707,
+    "sourceTcp": {
+      "sent": 80659828,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 15,
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:05:16.313649+00:00",
+    "outcome": "timeout",
+    "timeoutSeconds": 240
+  },
+  {
+    "index": 15,
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:09:23.979774+00:00",
+    "outcome": "error",
+    "exitCode": 1
+  },
+  {
+    "index": 15,
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:10:15.138921+00:00",
+    "outcome": "timeout",
+    "timeoutSeconds": 240
+  },
+  {
+    "index": 15,
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:14:39.901609+00:00",
+    "outcome": "timeout",
+    "timeoutSeconds": 240
+  },
+  {
+    "index": 21,
+    "trial": 3,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:20:40.786622+00:00",
+    "outcome": "complete",
+    "elapsedUs": 48146891,
+    "sourceTcp": {
+      "sent": 80113548,
+      "retransmitted": 26064
+    }
+  },
+  {
+    "index": 22,
+    "trial": 3,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T23:21:36.613646+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47496982,
+    "sourceTcp": {
+      "sent": 80661216,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 23,
+    "trial": 3,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T23:22:28.829565+00:00",
+    "outcome": "complete",
+    "elapsedUs": 50633347,
+    "sourceTcp": {
+      "sent": 80150904,
+      "retransmitted": 46260
+    }
+  },
+  {
+    "index": 24,
+    "trial": 4,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T23:23:24.327410+00:00",
+    "outcome": "complete",
+    "elapsedUs": 48333729,
+    "sourceTcp": {
+      "sent": 80640244,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 25,
+    "trial": 4,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T23:24:17.569489+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47327654,
+    "sourceTcp": {
+      "sent": 80125728,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 26,
+    "trial": 4,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:25:09.798654+00:00",
+    "outcome": "complete",
+    "elapsedUs": 56940288,
+    "sourceTcp": {
+      "sent": 80114492,
+      "retransmitted": 2292
+    }
+  },
+  {
+    "index": 33,
+    "trial": 5,
+    "role": "near",
+    "mode": "on",
+    "launchUtc": "2026-12-25T23:26:11.775694+00:00",
+    "outcome": "complete",
+    "elapsedUs": 48963020,
+    "sourceTcp": {
+      "sent": 80660028,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 34,
+    "trial": 5,
+    "role": "near",
+    "mode": "repeat",
+    "launchUtc": "2026-12-25T23:27:05.703427+00:00",
+    "outcome": "complete",
+    "elapsedUs": 47248447,
+    "sourceTcp": {
+      "sent": 80090124,
+      "retransmitted": 0
+    }
+  },
+  {
+    "index": 35,
+    "trial": 5,
+    "role": "near",
+    "mode": "off",
+    "launchUtc": "2026-12-25T23:27:57.878439+00:00",
+    "outcome": "complete",
+    "elapsedUs": 46789006,
+    "sourceTcp": {
+      "sent": 80107476,
+      "retransmitted": 0
+    }
+  }
+]

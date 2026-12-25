@@ -31,9 +31,9 @@ def check_build(first, other):
         raise ValueError("inconsistent binaries")
 
 
-def check_cold_order(records):
+def check_cold_order(records, *, order=None):
     previous = None
-    for trial, row in zip(sync_order(), records, strict=True):
+    for trial, row in zip(sync_order() if order is None else order, records, strict=True):
         if trial != (row["trial"], row["role"], row["mode"]):
             raise ValueError("unexpected peer order")
         start, stop = [
@@ -48,16 +48,32 @@ def check_cold_order(records):
         previous = stop
 
 
-def check_attempts(attempts, runs):
-    # A retry has its own row. Never assign a failed peer the retry's time.
-    index = 0
+def check_attempts(attempts, runs, *, recovery=False):
+    # The index identifies the original position, including after a route pause.
+    plan = list(sync_order())
+    permitted = list(range(len(plan)))
+    if recovery:
+        remaining = range(15, len(plan))
+        permitted = list(range(15)) + [
+            i for role in ("near", "far") for i in remaining if plan[i][1] == role
+        ]
+        if len(runs) not in range(24, 37, 3):
+            raise ValueError("recovery requires all UK runs and whole Japan rounds")
+        paused = attempts[15:19]
+        if [a["outcome"] for a in paused] != ["timeout", "error", "timeout", "timeout"]:
+            raise ValueError("missing route interruption")
+    completed = 0
     failed = {role: [] for role in PATHS}
     previous = None
-    for attempt in attempts:
-        if index >= len(runs) or attempt["index"] != index:
+    for position, attempt in enumerate(attempts):
+        paused = recovery and 15 <= position < 19
+        if completed >= len(permitted) or (not recovery and completed >= len(runs)):
+            raise ValueError("unexpected extra attempt")
+        index = 15 if paused else permitted[completed]
+        if attempt["index"] != index:
             raise ValueError("unexpected attempt index")
-        row = runs[index]
-        if any(attempt[k] != row[k] for k in ("trial", "role", "mode")):
+        key = tuple(attempt[k] for k in ("trial", "role", "mode"))
+        if key != plan[index]:
             raise ValueError("unexpected attempt configuration")
         start = datetime.fromisoformat(attempt["launchUtc"])
         if previous is not None and start <= previous:
@@ -66,29 +82,46 @@ def check_attempts(attempts, runs):
         if attempt["outcome"] == "timeout":
             if attempt.get("timeoutSeconds") != 240 or "elapsedUs" in attempt:
                 raise ValueError("invalid timeout record")
-            failed[row["role"]].append(index)
-        elif (
-            attempt["outcome"] == "complete"
-            and attempt["elapsedUs"] == row["elapsedUs"]
-        ):
-            index += 1
+            failed[key[1]].append(index)
+        elif attempt["outcome"] == "error":
+            code = attempt.get("exitCode")
+            if type(code) is not int or code == 0 or "elapsedUs" in attempt:
+                raise ValueError("invalid worker error record")
+            failed[key[1]].append(index)
+        elif attempt["outcome"] == "complete" and completed < len(runs):
+            row = runs[completed]
+            if (
+                (row["trial"], row["role"], row["mode"]) != key
+                or attempt["elapsedUs"] != row["elapsedUs"]
+            ):
+                raise ValueError("inconsistent completion")
+            completed += 1
         else:
             raise ValueError("inconsistent attempt result")
-    if index != len(runs):
+    if completed != len(runs):
         raise ValueError("incomplete attempt list")
     return failed
 
 
-def cold(folder):
+def cold(folder, *, recovery=False):
     source = read(folder / "source.json")
     data = verify(folder)
     for mode, chain in data["chains"].items():
         if any(chain[k] != source["expected"][mode][k] for k in ("tip", "stakeRoot")):
             raise ValueError("source tip or active stake disagreement")
     runs = read(folder / "runs.json")
-    check_cold_order(runs)
-    failures = check_attempts(read(folder / "attempts.json"), runs)
-    data.update(measurements(folder, data["chains"], paths=PATHS))
+    attempts = read(folder / "attempts.json")
+    failures = check_attempts(attempts, runs, recovery=recovery)
+    plan = list(sync_order())
+    order = (
+        [plan[a["index"]] for a in attempts if a["outcome"] == "complete"]
+        if recovery else plan
+    )
+    check_cold_order(runs, order=order)
+    data.update(measurements(folder, data["chains"], paths=PATHS, order=order))
+    if recovery:
+        data["recovery"] = dict(planned=len(plan), completed=len(order), interruptedIndex=15)
+
     data["source"] = check_observations(
         source["plan"], [source["before"], source["after"]], report_host_swap=True
     )
@@ -102,8 +135,14 @@ def cold(folder):
         if min(probes) <= 0:
             raise ValueError("invalid route probe")
         info["rttUs"] = bounds(probes)
-        info["timeoutIndices"] = failures[role]
-        affected = {runs[i]["trial"] for i in failures[role]}
+        for kind in ("timeout", "error"):
+            indices = [
+                a["index"] for a in attempts
+                if a["role"] == role and a["outcome"] == kind
+            ]
+            if indices or kind == "timeout":
+                info[kind + "Indices"] = indices
+        affected = {plan[i][0] for i in failures[role]}
         clean = [
             r["combined"]
             for i, r in enumerate(info["8194"]["paired"])
@@ -111,7 +150,7 @@ def cold(folder):
         ]
         info["medianPctWithoutRetriedRounds"] = median(clean) if clean else None
         info["resources"] = {}
-    for role, field, delta, pct in peer_costs(runs):
+    for role, field, delta, pct in peer_costs(runs, order=order):
         data["links"][role]["resources"][field] = dict(delta=delta, percent=pct)
     return data
 

@@ -1,13 +1,16 @@
 """Check stream framing, timing attribution and failure handling."""
 
+from datetime import datetime, timedelta, timezone
 import unittest
 
 import cbor2
 
 from fetch_driver import sockets, transfer
-from fetch_report import breakdown
+from fetch_report import breakdown, check_recovery
 from fetch_trace import FETCH, MUX, parse
 from measure import h
+from scheduled import sync_order
+from wan_long_report import check_attempts
 
 
 def segment(number, raw):
@@ -83,3 +86,53 @@ class FetchTest(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 breakdown(self.sample() | edit, [9, 15, 25])
+
+
+class RecoveryTest(unittest.TestCase):
+    def fixture(self):
+        order = list(sync_order())
+        attempts, runs = [], []
+        pending = range(15, len(order))
+        delayed = [
+            i for role in ("near", "far") for i in pending if order[i][1] == role
+        ]
+        for n, index in enumerate([*range(15), 15, 15, 15, 15, *delayed]):
+            trial, role, mode = order[index]
+            row = dict(trial=trial, role=role, mode=mode)
+            t = datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(minutes=5 * n)
+            item = dict(row, index=index, launchUtc=t.isoformat())
+            if n == 16:
+                item.update(outcome="error", exitCode=1)
+            elif 15 <= n < 19:
+                item.update(outcome="timeout", timeoutSeconds=240)
+            else:
+                item.update(outcome="complete", elapsedUs=700000)
+                runs.append(dict(row, elapsedUs=700000))
+            attempts.append(item)
+        return attempts, runs
+
+    def test_paused_route_is_explicit(self):
+        attempts, runs = self.fixture()
+        for end in (24, 36):
+            records = attempts[: end + 4]
+            with self.assertRaises(ValueError):
+                check_attempts(records, runs[:end])
+            failed = check_attempts(records, runs[:end], recovery=True)
+            self.assertEqual(failed, dict(far=[15] * 4, near=[]))
+        for records in (attempts[:15] + attempts[19:], attempts[:21] + attempts[22:]):
+            with self.assertRaises(ValueError):
+                check_attempts(records, runs, recovery=True)
+
+    def test_must_not_resume_on_failed_probe(self):
+        info = dict(
+            failedPeerSamples=[
+                dict(utc="a", candidates=0, sent=20, retransmitted=0),
+                dict(utc="b", candidates=10, sent=120, retransmitted=20),
+            ],
+            afterUK=[dict(bytes=8192, elapsedSeconds=8)],
+        )
+        self.assertEqual(check_recovery(info, 24)["sampledRetransmissionPct"], 20)
+        with self.assertRaises(ValueError):
+            check_recovery(info, 36)
+        info["afterUK"].append(dict(bytes=1048576, elapsedSeconds=2))
+        self.assertTrue(check_recovery(info, 36)["routeRecovered"])

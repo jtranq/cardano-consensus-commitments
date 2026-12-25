@@ -163,11 +163,11 @@ def contrasts(triples):
     )
 
 
-def measurements(folder, chains, paths=PATHS):
+def measurements(folder, chains, paths=PATHS, *, order=None):
     runs = read(folder / "runs.json")
     durations = {role: {} for role in PATHS}
     missed = 0
-    for trial, rec in zip(sync_order(), runs, strict=True):
+    for trial, rec in zip(sync_order() if order is None else order, runs, strict=True):
         i, role, mode = trial
         times = read_cbor(folder, f"{i}-{role}-{mode}")
         data = checked(trial, rec, chains["off" if mode == "repeat" else mode], times, paths)
@@ -206,10 +206,10 @@ def measurements(folder, chains, paths=PATHS):
     )
 
 
-def peer_costs(runs):
+def peer_costs(runs, *, order=None):
     """Pair process counters and link bytes within the same trial and path."""
     groups = {role: {} for role in PATHS}
-    for key, run in zip(sync_order(), runs, strict=True):
+    for key, run in zip(sync_order() if order is None else order, runs, strict=True):
         i, role, mode = key
         if (run["trial"], run["role"], run["mode"]) != key:
             raise ValueError("wrong trial order")

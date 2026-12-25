@@ -30,6 +30,7 @@ The first format includes UTxOs. The [transaction and stake format](#research-en
 | [Reusing the signed header](#reusing-the-signed-header) | [Check the transport model](#check-the-transport-model) |
 | [Synchronization variability](#synchronization-variability) | [Recompute the control comparisons](#check-the-transport-model) |
 | [Linux encoder and network timing pilot](#linux-encoder-and-network-timing-pilot) | [Check the Linux records](#linux-encoder-results) |
+| [Block arrival and validation](#results-by-receiver) | [Check the three-host traces](#reproduce-the-fetch-measurements) |
 
 ## Original three-subtree format
 
@@ -2104,7 +2105,7 @@ python3 readiness/sync_diagnostics.py results/readiness
 
 ## Linux encoder and network timing pilot
 
-We fixed the following design before collecting new timings. This is a diagnostic pilot. The [acceptance criteria](#analysis-and-reporting) and the earlier results remain in force.
+We [fixed the design](https://github.com/jtranq/cardano-consensus-commitments/commit/3b01463576639b9a0b4820b47d358361b30d8bdd) before collecting new timings. This is a diagnostic pilot. The [acceptance criteria](#analysis-and-reporting) and the earlier results remain in force.
 
 First repeat the [encoder comparison](#reproduce-the-encoder-comparison) on two distinct physical cores on Linux. Disable swap and check for CPU throttling. Keep all ten rounds. Compare allocation on the validation thread, process allocation, peak RSS and both p99 validation intervals within each round. Require all 600 roots and all 50 fork replays to match their fixtures. Only start the network trial after those checks pass.
 
@@ -2141,4 +2142,103 @@ python3 readiness/encoding.py "$base" "$base/encoding-linux"
 
 The first 15 peers completed in the planned order. At position 15 the second disabled Japan peer in round three timed out three times. Another attempt exited before producing a measurement. A fresh tunnel between the same hosts did not restore throughput. An independent 1 MiB transfer through the original route delivered only 98,304 bytes in eight seconds at 23:20 UTC. The peer normally requires about 80 MB in 240 seconds.
 
-We are amending the order before collecting further timings. Finish the remaining UK peers in their original order with the Japan receiver idle. Then recheck the Japan tunnel. Resume at position 15 if a 1 MiB probe finishes within three seconds. Keep the same hosts, signed blocks, settings, timeout, controls and order within each route. Never overlap measured runs. Record all failed attempts. If the Japan route remains unusable, present its completed rounds separately as an incomplete series. A recovery after checking throughput would condition subsequent timings on route availability. This pilot cannot establish reliability on an arbitrary route.
+We [amended the order](https://github.com/jtranq/cardano-consensus-commitments/commit/2bcdaf28af9e6753550e43b5a5f7ad390065b96c) before collecting further timings. We finished the UK peers in their original order with the Japan receiver idle. We required a 1 MiB transfer in three seconds to resume at position 15. The hosts, signed blocks, settings, timeout, controls and order within each route stayed the same. No two measured runs overlapped.
+
+### Results by receiver
+
+**The UK median was below 1% but the trial did not establish a bound on synchronization overhead.** The Japan route did not finish. All 24 completed peers reproduced the expected tip and stake root. We matched all 196,656 block arrivals to their signed headers and found the corresponding ledger push and valid candidate for every one. The source replayed the enabled chain at 25 accelerated epochs to recover the pool weights. The fixture has 71,511 synthetic payments and 65,058,449 body bytes per chain. It does not exercise mainnet scripts or a mainnet-sized UTxO set.
+
+| Enabled vs designated disabled control | UK | Japan |
+| --- | ---: | ---: |
+| Complete rounds out of six | 6 | 2 |
+| Median minimum round trip time | 112 ms | 167 ms |
+| Paired synchronization change | −3.06%, +1.04%, −1.81%, −6.19%, +2.13%, +4.65% | +15.41%, −2.72% |
+| Median absolute difference between disabled controls | 3.51% | 1.01% |
+| Median extra traffic at the proxy | +0.70% | +0.69% |
+| Median peak RSS change | +0.54% | +1.30% |
+| Largest peak RSS increase | +2.99% | +2.59% |
+| Median validation p99 change | +0.444 ms | +0.124 ms |
+| Largest validation p99 increase | +3.169 ms | +0.358 ms |
+
+The [UK results](readiness/fetch-timing/summary.json) show a median synchronization change of −0.38% against the designated control, +0.11% against the repeat and −0.70% against their mean. Three of six comparisons exceeded 1% against the designated control. Only one exceeded it against both controls. Two UK pairs exceeded 1 ms of extra p99 validation time. One pair on each route exceeded 2% extra peak RSS. The controls themselves differed by up to 20.31% in synchronization time. These results cannot justify a claim that commitments improve synchronization. The earlier 30-epoch replay used different code. We did not repeat live forging in this pilot.
+
+#### Where the extra time appeared
+
+We timestamped both directions immediately before the receiver proxy wrote each chunk. After the peer exited, we reconstructed BlockFetch messages across multiplexed segments and matched the signed header in every returned block to the requested range. The receiver's local clock also supplied the ledger events. The proxy kept the byte stream in its own memory until decoding. The reported peak RSS covers the node process only. The timing instrumentation and runtime event log were enabled in all three modes.
+
+Each interval ends when the node reports a valid candidate. We split it into time before issuing the request, time still waiting for the required block and the time left after it was available. A pipelined fetch can finish while the node processes the preceding block. Only the portion after the previous candidate counts toward that interval. The final portion includes scheduling and queueing. Validation p99 measures a narrower interval from the first ledger push to a valid candidate. Runtime collection pauses can overlap any of these intervals.
+
+In the UK the time after block availability increased in six of six pairs. The median increase was 483 ms per chain against the designated control and only 22 ms against the repeat. Median waiting time fell 454 ms against the designated control. These are separate paired medians and do not add up to a median total. The measurement leaves room for a receiver cost even when the total is flat.
+
+In the first Japan round the enabled peer took 10.37 seconds longer. The split was +0.20 seconds before requests, +10.06 seconds awaiting blocks and +0.11 seconds after availability. In the second round the enabled peer finished 1.86 seconds sooner. Waiting fell by 2.19 seconds while time after availability grew by 0.13 seconds. The first trial also had 0.38 MB more TCP retransmissions and the second had 0.37 MB fewer. Two observations cannot distinguish a source delay, a transport problem or a change in request scheduling.
+
+#### Failed attempts and cost
+
+We recorded 28 attempts at 25 distinct positions in the 36-peer plan. There were 24 completions, three timeouts at 240 seconds and one exit with code 1. All failures occurred at the same disabled Japan position. The original controller discarded the error text for that exit. We recovered the start time and exit code from the controller log. Subsequent runs retain error details locally. There is no reliable diagnosis for that exit.
+
+After reconnecting the tunnel, the last timed-out attempt advanced from 54 to 265 observed candidates over the sampled interval. Retransmitted bytes accounted for 19.87% of the change in TCP bytes sent during that interval. The [recovery observations](readiness/fetch-timing/recovery.json) include four final transfers through the same tunnel. Each moved 65,331 to 131,072 bytes in eight seconds. None met the condition for resuming. The remaining 11 positions in Japan were never started. The two complete rounds predate the stall and cannot represent the full route. The failure of a disabled peer also prevents attributing the stall to the commitment rule.
+
+All three containers had swap disabled and reported no CPU throttling. The UK host recorded 26 page swap-ins across 13 peer timing windows. Those counters cover the entire machine. The two trials cost $0.955 in reported compute, storage and bandwidth charges across three temporary hosts. The source was in Texas. The receivers were in the UK and Japan. All three were deleted after export. These charges cover the pilot only. Monthly operator costs remain unmeasured.
+
+### Reproduce the fetch measurements
+
+Check the exported records from the research repository with the [Python dependencies](#reproduce-the-replay). The report reconstructs the transaction bodies, compares the headers and stake roots, checks the run order, and recomputes the timing summaries. The [attempt log](readiness/fetch-timing/attempts.json) includes failed attempts. Only a completed peer has an elapsed time.
+
+```sh
+folder=results/readiness/fetch-timing
+(cd "$folder" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/fetch_report.py "$folder"
+```
+
+For a fresh pilot use the [Linux build prerequisites](#reproduce-the-linux-synchronization-trial). First build the new encoder and its scheduled producer. Build the node in the same project. The two modes must share a single node binary. Our source and both receivers ran Ubuntu 24.04 on x86-64 with GHC 9.6.7, Cabal 3.12.1.0 and `cardano-cli` 11.7.0.0. The [source](readiness/fetch-timing/source.json), [UK](readiness/fetch-timing/near.json) and [Japan](readiness/fetch-timing/far.json) records include the binary hashes and CPU assignments.
+
+```sh
+build=$(mktemp -d)
+bash devnet/build.sh "$build" encoding-new
+(
+  cd "$build"
+  opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
+        --disable-library-profiling --disable-executable-profiling)
+  cabal build exe:cardano-node "${opts[@]}"
+  cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" honest
+)
+node="$build/honest"
+```
+
+Follow the [three-host procedure](#reproduce-the-longer-three-host-trial) for the two fixed chains. Use `results/readiness/wan-long-sync/traffic.csv` and `results/readiness/weights.json` as the fixture. Keep one SSH tunnel from each receiver to the source with local forwards for the clock and the two sources. The source SSH server listens on port 22 inside the container. Use an isolated source with no other bulk transfers.
+
+On each receiver put the following invocation in `receive.sh` in the SSH login directory. Set the absolute paths and the eight CPU IDs there. Run from the repository root. The first argument is the original schedule index.
+
+```sh
+python3 readiness/wan_long.py receive "$node" "$cli" \
+  "$lab/shared" "$lab/cold" "$1" --cpus "${cpus[@]}" --trace-fetch
+```
+
+Use SSH aliases for the source and the two receivers on the controller. The controller reads Linux TCP counters with `ss` before and after each peer. It requires a unique existing connection with at least 8 MiB sent during that attempt. It exports only the changes in bytes sent and retransmitted. These include SSH overhead. No socket addresses or packet payloads are needed in the public records.
+
+```sh
+python3 readiness/fetch_driver.py "$sshconfig" attempts.json source near far
+```
+
+When the driver finishes, create `$lab/srv/done` on the source and wait for `source.json`. Copy the public files from each `cold` directory and `attempts.json` into a new directory under `results/readiness`. Do not copy the private workspace. Assemble the completed rows in collection order and run the verifier.
+
+```sh
+PYTHONPATH=readiness python3 - "$folder" <<'PY'
+from pathlib import Path
+import sys
+from scheduled import read, write
+
+folder = Path(sys.argv[1])
+runs = []
+for row in read(folder / "attempts.json"):
+    if row["outcome"] == "complete":
+        name = "{trial}-{role}-{mode}.json".format(**row)
+        runs.append(read(folder / name))
+write(folder / "runs.json", runs)
+PY
+python3 readiness/fetch_report.py "$folder" --write
+```
+
+The normal plan requires all 36 peers. The controller accepts `--route near` or `--route far` to resume a single route from the same attempt log. The published [recovery record](readiness/fetch-timing/recovery.json) documents the interruption specific to this run. The checker verifies the recorded failure sequence and the amended order separately. A new run should use the original plan.
+
+[Back to the experiment index](#experiment-index)

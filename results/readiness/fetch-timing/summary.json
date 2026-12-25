@@ -1,0 +1,1837 @@
+{
+  "blocks": 8194,
+  "payments": 71511,
+  "epochs": 25,
+  "targetBytes": 65267620,
+  "bodyBytes": 65058449,
+  "chains": {
+    "off": {
+      "headers": "02943625c1e8927d7c97918a9d119ca059ecb0ca2f67ff630190e9d1ff073ea9",
+      "tip": "c7ed8e4535fea485b67eda33dbfd41c6547d0eb051679547dd3ce2ec0fe2dc51",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "bytes": 7000473
+    },
+    "on": {
+      "headers": "9144d8e2d81ec4dc74a55ebc0e424f16f6938419022e8f550a947af784ec4b18",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "bytes": 7279069
+    }
+  },
+  "peers": 24,
+  "missingEvents": 0,
+  "links": {
+    "near": {
+      "1026": {
+        "baselineMedianUs": 5738352.5,
+        "combinedMedianUs": 5937646.0,
+        "paired": [
+          {
+            "repeated": -4.300038243623226,
+            "combined": -7.595547320977461,
+            "bothControls": -5.565180647244975
+          },
+          {
+            "repeated": -0.7376171628504561,
+            "combined": 4.607801722010849,
+            "bothControls": 4.995032411615085
+          },
+          {
+            "repeated": -3.8708196704464584,
+            "combined": -1.4504055404594156,
+            "bothControls": 0.49457637455973325
+          },
+          {
+            "repeated": 4.448899644019112,
+            "combined": 3.7518871511870233,
+            "bothControls": 1.4941996086425509
+          },
+          {
+            "repeated": 5.99483252602981,
+            "combined": 4.644975497764424,
+            "bothControls": 1.5996121985645746
+          },
+          {
+            "repeated": 0.3817220156318437,
+            "combined": 9.269222648199756,
+            "bothControls": 9.061067595452272
+          }
+        ],
+        "medianAbsBaselinePct": 4.085428957034843,
+        "repeated": {
+          "min": -4.300038243623226,
+          "median": -0.1779475736093062,
+          "max": 5.99483252602981
+        },
+        "combined": {
+          "min": -7.595547320977461,
+          "median": 4.179844436598936,
+          "max": 9.269222648199756
+        },
+        "bothControls": {
+          "min": -5.565180647244975,
+          "median": 1.5469059036035628,
+          "max": 9.061067595452272
+        }
+      },
+      "4098": {
+        "baselineMedianUs": 23339379.0,
+        "combinedMedianUs": 23790620.0,
+        "paired": [
+          {
+            "repeated": -7.560526510437063,
+            "combined": -6.7486166581226765,
+            "bothControls": -3.0849735234441242
+          },
+          {
+            "repeated": 1.237466065971961,
+            "combined": 3.636769232043524,
+            "bothControls": 2.999477441311188
+          },
+          {
+            "repeated": -0.489020421039623,
+            "combined": -0.10068735921039773,
+            "bothControls": 0.14417537482190856
+          },
+          {
+            "repeated": -0.5795690770144165,
+            "combined": -3.0665637064111935,
+            "bothControls": -2.7848492303944052
+          },
+          {
+            "repeated": 2.4282680486793122,
+            "combined": 3.6351960694526,
+            "bothControls": 2.392019719825627
+          },
+          {
+            "repeated": -0.7977804658821122,
+            "combined": 8.201175140652763,
+            "bothControls": 8.634507580996972
+          }
+        ],
+        "medianAbsBaselinePct": 1.0176232659270366,
+        "repeated": {
+          "min": -7.560526510437063,
+          "median": -0.5342947490270198,
+          "max": 2.4282680486793122
+        },
+        "combined": {
+          "min": -6.7486166581226765,
+          "median": 1.7672543551211013,
+          "max": 8.201175140652763
+        },
+        "bothControls": {
+          "min": -3.0849735234441242,
+          "median": 1.2680975473237677,
+          "max": 8.634507580996972
+        }
+      },
+      "8194": {
+        "baselineMedianUs": 47870284.0,
+        "combinedMedianUs": 47516844.5,
+        "paired": [
+          {
+            "repeated": -4.719714110507285,
+            "combined": -3.063622738908808,
+            "bothControls": -0.7207749419758838
+          },
+          {
+            "repeated": 1.3164255571091725,
+            "combined": 1.0422706790125829,
+            "bothControls": 0.38154651255622224
+          },
+          {
+            "repeated": -2.294920731274304,
+            "combined": -1.8098621371975254,
+            "bothControls": -0.6700907978798261
+          },
+          {
+            "repeated": -4.910708351948371,
+            "combined": -6.194267584167407,
+            "bothControls": -3.8330278167582468
+          },
+          {
+            "repeated": 20.310818702317253,
+            "combined": 2.1257656253149584,
+            "bothControls": -7.289377592203747
+          },
+          {
+            "repeated": 0.981942210954428,
+            "combined": 4.646420571533406,
+            "bothControls": 4.135147088681783
+          }
+        ],
+        "medianAbsBaselinePct": 3.5073174208907947,
+        "repeated": {
+          "min": -4.910708351948371,
+          "median": -0.656489260159938,
+          "max": 20.310818702317253
+        },
+        "combined": {
+          "min": -6.194267584167407,
+          "median": -0.3837957290924713,
+          "max": 4.646420571533406
+        },
+        "bothControls": {
+          "min": -7.289377592203747,
+          "median": -0.6954328699278549,
+          "max": 4.135147088681783
+        }
+      },
+      "after1026": {
+        "baselineMedianUs": 42125473.0,
+        "combinedMedianUs": 41777036.5,
+        "paired": [
+          {
+            "repeated": -4.778464753439501,
+            "combined": -2.429196259031174,
+            "bothControls": -0.04094208383409154
+          },
+          {
+            "repeated": 1.6018903565017606,
+            "combined": 0.5467436901982748,
+            "bothControls": -0.2521816512762747
+          },
+          {
+            "repeated": -2.078807482682848,
+            "combined": -1.8591567530626203,
+            "bothControls": -0.8283630482364558
+          },
+          {
+            "repeated": -6.10884800878432,
+            "combined": -7.4674921066676125,
+            "bothControls": -4.552108806363055
+          },
+          {
+            "repeated": 22.251990370505112,
+            "combined": 1.7841741505538236,
+            "bothControls": -8.40651282278773
+          },
+          {
+            "repeated": 1.065716254478134,
+            "combined": 4.001205989634861,
+            "bothControls": 3.4499644464559944
+          }
+        ],
+        "medianAbsBaselinePct": 3.428636118061174,
+        "repeated": {
+          "min": -6.10884800878432,
+          "median": -0.5065456141023571,
+          "max": 22.251990370505112
+        },
+        "combined": {
+          "min": -7.4674921066676125,
+          "median": -0.6562065314321728,
+          "max": 4.001205989634861
+        },
+        "bothControls": {
+          "min": -8.40651282278773,
+          "median": -0.5402723497563653,
+          "max": 3.4499644464559944
+        }
+      },
+      "proxy": {
+        "off": {
+          "bytes": {
+            "min": 79786487,
+            "median": 79793247.0,
+            "max": 79796062
+          },
+          "maxLateMs": {
+            "min": 1.5538218431174755,
+            "median": 3.859743243083358,
+            "max": 4.327068105340004
+          }
+        },
+        "repeat": {
+          "bytes": {
+            "min": 79787447,
+            "median": 79790056.0,
+            "max": 79794526
+          },
+          "maxLateMs": {
+            "min": 1.08664995059371,
+            "median": 3.9379880763590336,
+            "max": 24.40548688173294
+          }
+        },
+        "on": {
+          "bytes": {
+            "min": 80342705,
+            "median": 80347797.0,
+            "max": 80349592
+          },
+          "maxLateMs": {
+            "min": 1.3494244776666164,
+            "median": 3.8461077492684126,
+            "max": 24.363295175135136
+          }
+        }
+      },
+      "host": {
+        "observations": 36,
+        "hostSwapPages": {
+          "pswpin": 66,
+          "pswpout": 0
+        },
+        "physicalCores": 8,
+        "roles": {
+          "off": [
+            0,
+            1
+          ],
+          "on": [
+            2,
+            3
+          ],
+          "peer": [
+            4,
+            5
+          ],
+          "proxy": [
+            6
+          ],
+          "driver": [
+            7
+          ]
+        },
+        "throttledUs": 0
+      },
+      "rttUs": {
+        "min": 111408.959,
+        "median": 111927.1175,
+        "max": 119284.116
+      },
+      "timeoutIndices": [],
+      "medianPctWithoutRetriedRounds": -0.3837957290924713,
+      "resources": {
+        "bytes": {
+          "delta": 555328.5,
+          "percent": {
+            "min": 0.6850500968330994,
+            "median": 0.6959541725327842,
+            "max": 0.7031416234681445
+          }
+        },
+        "cpuSeconds": {
+          "delta": 0.3496155000000023,
+          "percent": {
+            "min": -0.03683623424098266,
+            "median": 0.6182951632508265,
+            "max": 2.2898570485319607
+          }
+        },
+        "gcSeconds": {
+          "delta": 0.00649999999999995,
+          "percent": {
+            "min": -1.0326449033977247,
+            "median": 0.05781884981018523,
+            "max": 3.6797655980696433
+          }
+        },
+        "peakRss": {
+          "delta": 2652160.0,
+          "percent": {
+            "min": -0.6269435249272746,
+            "median": 0.5385950659576899,
+            "max": 2.9936672423719055
+          }
+        }
+      },
+      "timing": {
+        "syncPct": {
+          "primary": {
+            "min": -6.194267584167407,
+            "median": -0.3837957290924713,
+            "max": 4.646420571533406
+          },
+          "alternate": {
+            "min": -15.115060534994132,
+            "median": 0.11292952117199037,
+            "max": 3.6288451978114753
+          },
+          "meanControl": {
+            "min": -7.289377592203747,
+            "median": -0.6954328699278549,
+            "max": 4.135147088681783
+          },
+          "repeat": {
+            "min": -4.910708351948371,
+            "median": -0.656489260159938,
+            "max": 20.310818702317253
+          }
+        },
+        "atLeastOnePercent": 3,
+        "aboveBoth": 1,
+        "belowBoth": 2,
+        "measurements": {
+          "elapsedUs": {
+            "on": 47516844.5,
+            "off": 47870284.0,
+            "repeat": 47375522.5,
+            "delta": {
+              "min": -3136365,
+              "median": -194042.0,
+              "max": 2174014
+            },
+            "paired": [
+              -1495180,
+              488123,
+              -876207,
+              -3136365,
+              1006075,
+              2174014
+            ],
+            "medianDeltaVsRepeat": 53218.5,
+            "medianDeltaVsMean": -332078.0
+          },
+          "beforeRequestUs": {
+            "on": 465999.0,
+            "off": 462714.5,
+            "repeat": 463392.0,
+            "delta": {
+              "min": -5913,
+              "median": 2842.0,
+              "max": 34956
+            },
+            "paired": [
+              5099,
+              585,
+              -1509,
+              7546,
+              -5913,
+              34956
+            ],
+            "medianDeltaVsRepeat": 1822.0,
+            "medianDeltaVsMean": 2943.75
+          },
+          "waitingUs": {
+            "on": 10199640.5,
+            "off": 10443395.0,
+            "repeat": 10077901.5,
+            "delta": {
+              "min": -3749520,
+              "median": -453615.5,
+              "max": 1611746
+            },
+            "paired": [
+              -2941758,
+              210861,
+              -1118092,
+              -3749520,
+              572512,
+              1611746
+            ],
+            "medianDeltaVsRepeat": 29804.5,
+            "medianDeltaVsMean": -996100.0
+          },
+          "readyUs": {
+            "on": 36914802.5,
+            "off": 36253320.0,
+            "repeat": 36751370.5,
+            "delta": {
+              "min": 243394,
+              "median": 483394.0,
+              "max": 1441479
+            },
+            "paired": [
+              1441479,
+              276677,
+              243394,
+              605609,
+              439476,
+              527312
+            ],
+            "medianDeltaVsRepeat": 21902.5,
+            "medianDeltaVsMean": 293110.5
+          },
+          "unassignedUs": {
+            "on": 0.0,
+            "off": 0.0,
+            "repeat": 0.0,
+            "delta": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "paired": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": 0.0
+          },
+          "gcReadyUs": {
+            "on": 11357944.0,
+            "off": 11062336.5,
+            "repeat": 11370795.5,
+            "delta": {
+              "min": -116359,
+              "median": 106778.5,
+              "max": 662720
+            },
+            "paired": [
+              662720,
+              -116359,
+              -94183,
+              381560,
+              107684,
+              105873
+            ],
+            "medianDeltaVsRepeat": -47096.0,
+            "medianDeltaVsMean": -6330.75
+          },
+          "gcUs": {
+            "on": 11706972.5,
+            "off": 11583180.5,
+            "repeat": 11867030.5,
+            "delta": {
+              "min": -154218,
+              "median": 40699.0,
+              "max": 380610
+            },
+            "paired": [
+              350957,
+              -50324,
+              -154218,
+              131722,
+              -70699,
+              380610
+            ],
+            "medianDeltaVsRepeat": -218357.0,
+            "medianDeltaVsMean": -52580.5
+          },
+          "missingPushes": {
+            "on": 0.0,
+            "off": 0.0,
+            "repeat": 0.0,
+            "delta": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "paired": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": 0.0
+          },
+          "missingCandidates": {
+            "on": 0.0,
+            "off": 0.0,
+            "repeat": 0.0,
+            "delta": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "paired": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": 0.0
+          },
+          "batches": {
+            "on": 563.0,
+            "off": 566.0,
+            "repeat": 562.5,
+            "delta": {
+              "min": -36,
+              "median": 1.5,
+              "max": 20
+            },
+            "paired": [
+              -1,
+              20,
+              4,
+              7,
+              -36,
+              -26
+            ],
+            "medianDeltaVsRepeat": -3.5,
+            "medianDeltaVsMean": 1.0
+          },
+          "peakOutstanding": {
+            "on": 10.0,
+            "off": 10.0,
+            "repeat": 10.0,
+            "delta": {
+              "min": -2,
+              "median": 0.0,
+              "max": 1
+            },
+            "paired": [
+              1,
+              -1,
+              0,
+              0,
+              1,
+              -2
+            ],
+            "medianDeltaVsRepeat": -0.5,
+            "medianDeltaVsMean": -0.25
+          },
+          "batchResponseP99Us": {
+            "on": 347803.0,
+            "off": 351081.5,
+            "repeat": 349144.0,
+            "delta": {
+              "min": -20461,
+              "median": -2430.5,
+              "max": 29710
+            },
+            "paired": [
+              -1289,
+              -3700,
+              -2857,
+              -20461,
+              -2004,
+              29710
+            ],
+            "medianDeltaVsRepeat": -1341.0,
+            "medianDeltaVsMean": -2309.75
+          },
+          "queueP99Us": {
+            "on": 334475.5,
+            "off": 325278.0,
+            "repeat": 330515.0,
+            "delta": {
+              "min": -61148,
+              "median": -4249.0,
+              "max": 48780
+            },
+            "paired": [
+              -2200,
+              -6298,
+              -26065,
+              -61148,
+              31522,
+              48780
+            ],
+            "medianDeltaVsRepeat": 11388.0,
+            "medianDeltaVsMean": 4932.75
+          },
+          "ledgerP99Us": {
+            "on": 38342.0,
+            "off": 37407.5,
+            "repeat": 37617.0,
+            "delta": {
+              "min": -1518,
+              "median": 443.5,
+              "max": 3169
+            },
+            "paired": [
+              15,
+              3013,
+              -1518,
+              872,
+              3169,
+              -293
+            ],
+            "medianDeltaVsRepeat": 1196.0,
+            "medianDeltaVsMean": 436.5
+          },
+          "arrivalToValidP99Us": {
+            "on": 338217.5,
+            "off": 329292.5,
+            "repeat": 333478.5,
+            "delta": {
+              "min": -61488,
+              "median": -3095.5,
+              "max": 47795
+            },
+            "paired": [
+              -2515,
+              -3676,
+              -20809,
+              -61488,
+              34831,
+              47795
+            ],
+            "medianDeltaVsRepeat": 10485.0,
+            "medianDeltaVsMean": 5632.75
+          },
+          "sentBytes": {
+            "on": 80659928.0,
+            "off": 80122952.0,
+            "repeat": 80108334.0,
+            "delta": {
+              "min": 495492,
+              "median": 519082.0,
+              "max": 565832
+            },
+            "paired": [
+              495492,
+              523648,
+              565832,
+              510312,
+              514516,
+              552552
+            ],
+            "medianDeltaVsRepeat": 552512.0,
+            "medianDeltaVsMean": 534746.0
+          },
+          "retransmittedBytes": {
+            "on": 0.0,
+            "off": 1970.0,
+            "repeat": 0.0,
+            "delta": {
+              "min": -51884,
+              "median": -1970.0,
+              "max": 0
+            },
+            "paired": [
+              -51884,
+              0,
+              -3940,
+              -46260,
+              0,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": -1558.0
+          },
+          "peakRssBytes": {
+            "on": 490366976.0,
+            "off": 490457088.0,
+            "repeat": 484556800.0,
+            "delta": {
+              "min": -3072000,
+              "median": 2652160.0,
+              "max": 14696448
+            },
+            "paired": [
+              -3072000,
+              2998272,
+              14696448,
+              2306048,
+              6311936,
+              -2953216
+            ],
+            "medianDeltaVsRepeat": 5253120.0,
+            "medianDeltaVsMean": 3466240.0
+          }
+        },
+        "rounds": [
+          {
+            "off": {
+              "elapsedUs": 48804312,
+              "beforeRequestUs": 462161,
+              "waitingUs": 12681705,
+              "readyUs": 35660446,
+              "unassignedUs": 0,
+              "gcReadyUs": 10737168,
+              "gcUs": 11369633,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 571,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 355177,
+              "queueP99Us": 325012,
+              "ledgerP99Us": 36844,
+              "arrivalToValidP99Us": 330417,
+              "sentBytes": 80165484,
+              "retransmittedBytes": 51884,
+              "peakRssBytes": 489996288
+            },
+            "repeat": {
+              "elapsedUs": 46500888,
+              "beforeRequestUs": 457047,
+              "waitingUs": 9876838,
+              "readyUs": 36167003,
+              "unassignedUs": 0,
+              "gcReadyUs": 10885995,
+              "gcUs": 11278006,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 551,
+              "peakOutstanding": 11,
+              "batchResponseP99Us": 347597,
+              "queueP99Us": 251637,
+              "ledgerP99Us": 40780,
+              "arrivalToValidP99Us": 257613,
+              "sentBytes": 80103120,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 489553920
+            },
+            "on": {
+              "elapsedUs": 47309132,
+              "beforeRequestUs": 467260,
+              "waitingUs": 9739947,
+              "readyUs": 37101925,
+              "unassignedUs": 0,
+              "gcReadyUs": 11399888,
+              "gcUs": 11720590,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 570,
+              "peakOutstanding": 11,
+              "batchResponseP99Us": 353888,
+              "queueP99Us": 322812,
+              "ledgerP99Us": 36859,
+              "arrivalToValidP99Us": 327902,
+              "sentBytes": 80660976,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 486924288
+            }
+          },
+          {
+            "off": {
+              "elapsedUs": 46832652,
+              "beforeRequestUs": 464153,
+              "waitingUs": 10035091,
+              "readyUs": 36333408,
+              "unassignedUs": 0,
+              "gcReadyUs": 11190233,
+              "gcUs": 11604728,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 554,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 349287,
+              "queueP99Us": 309907,
+              "ledgerP99Us": 38382,
+              "arrivalToValidP99Us": 311797,
+              "sentBytes": 80120176,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 495308800
+            },
+            "on": {
+              "elapsedUs": 47320775,
+              "beforeRequestUs": 464738,
+              "waitingUs": 10245952,
+              "readyUs": 36610085,
+              "unassignedUs": 0,
+              "gcReadyUs": 11073874,
+              "gcUs": 11554404,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 574,
+              "peakOutstanding": 9,
+              "batchResponseP99Us": 345587,
+              "queueP99Us": 303609,
+              "ledgerP99Us": 41395,
+              "arrivalToValidP99Us": 308121,
+              "sentBytes": 80643824,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 498307072
+            },
+            "repeat": {
+              "elapsedUs": 47449169,
+              "beforeRequestUs": 463959,
+              "waitingUs": 10049452,
+              "readyUs": 36935758,
+              "unassignedUs": 0,
+              "gcReadyUs": 11565953,
+              "gcUs": 12019299,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 561,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 349046,
+              "queueP99Us": 333877,
+              "ledgerP99Us": 39034,
+              "arrivalToValidP99Us": 335290,
+              "sentBytes": 80086468,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 481640448
+            }
+          },
+          {
+            "repeat": {
+              "elapsedUs": 47301876,
+              "beforeRequestUs": 456249,
+              "waitingUs": 9403612,
+              "readyUs": 37442015,
+              "unassignedUs": 0,
+              "gcReadyUs": 11793840,
+              "gcUs": 12156845,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 569,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 349242,
+              "queueP99Us": 330150,
+              "ledgerP99Us": 36852,
+              "arrivalToValidP99Us": 333813,
+              "sentBytes": 80124336,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 482336768
+            },
+            "off": {
+              "elapsedUs": 48412914,
+              "beforeRequestUs": 457716,
+              "waitingUs": 10734045,
+              "readyUs": 37221153,
+              "unassignedUs": 0,
+              "gcReadyUs": 11671514,
+              "gcUs": 12114632,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 561,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 352876,
+              "queueP99Us": 325544,
+              "ledgerP99Us": 39540,
+              "arrivalToValidP99Us": 328168,
+              "sentBytes": 80093996,
+              "retransmittedBytes": 3940,
+              "peakRssBytes": 490917888
+            },
+            "on": {
+              "elapsedUs": 47536707,
+              "beforeRequestUs": 456207,
+              "waitingUs": 9615953,
+              "readyUs": 37464547,
+              "unassignedUs": 0,
+              "gcReadyUs": 11577331,
+              "gcUs": 11960414,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 565,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 350019,
+              "queueP99Us": 299479,
+              "ledgerP99Us": 38022,
+              "arrivalToValidP99Us": 307359,
+              "sentBytes": 80659828,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 505614336
+            }
+          },
+          {
+            "repeat": {
+              "elapsedUs": 48146891,
+              "beforeRequestUs": 613108,
+              "waitingUs": 10824351,
+              "readyUs": 36709432,
+              "unassignedUs": 0,
+              "gcReadyUs": 11178343,
+              "gcUs": 11682429,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 564,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 354813,
+              "queueP99Us": 330880,
+              "ledgerP99Us": 37440,
+              "arrivalToValidP99Us": 333144,
+              "sentBytes": 80113548,
+              "retransmittedBytes": 26064,
+              "peakRssBytes": 488882176
+            },
+            "on": {
+              "elapsedUs": 47496982,
+              "beforeRequestUs": 615973,
+              "waitingUs": 10153329,
+              "readyUs": 36727680,
+              "unassignedUs": 0,
+              "gcReadyUs": 11316000,
+              "gcUs": 11693355,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 561,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 345211,
+              "queueP99Us": 346139,
+              "ledgerP99Us": 38662,
+              "arrivalToValidP99Us": 348533,
+              "sentBytes": 80661216,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 491024384
+            },
+            "off": {
+              "elapsedUs": 50633347,
+              "beforeRequestUs": 608427,
+              "waitingUs": 13902849,
+              "readyUs": 36122071,
+              "unassignedUs": 0,
+              "gcReadyUs": 10934440,
+              "gcUs": 11561633,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 554,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 365672,
+              "queueP99Us": 407287,
+              "ledgerP99Us": 37790,
+              "arrivalToValidP99Us": 410021,
+              "sentBytes": 80150904,
+              "retransmittedBytes": 46260,
+              "peakRssBytes": 488718336
+            }
+          },
+          {
+            "on": {
+              "elapsedUs": 48333729,
+              "beforeRequestUs": 456487,
+              "waitingUs": 10636412,
+              "readyUs": 37240830,
+              "unassignedUs": 0,
+              "gcReadyUs": 11516277,
+              "gcUs": 11785524,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 540,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 343874,
+              "queueP99Us": 361905,
+              "ledgerP99Us": 39752,
+              "arrivalToValidP99Us": 367987,
+              "sentBytes": 80640244,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 489709568
+            },
+            "off": {
+              "elapsedUs": 47327654,
+              "beforeRequestUs": 462400,
+              "waitingUs": 10063900,
+              "readyUs": 36801354,
+              "unassignedUs": 0,
+              "gcReadyUs": 11408593,
+              "gcUs": 11856223,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 576,
+              "peakOutstanding": 9,
+              "batchResponseP99Us": 345878,
+              "queueP99Us": 330383,
+              "ledgerP99Us": 36583,
+              "arrivalToValidP99Us": 333156,
+              "sentBytes": 80125728,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 483397632
+            },
+            "repeat": {
+              "elapsedUs": 56940288,
+              "beforeRequestUs": 609373,
+              "waitingUs": 19537606,
+              "readyUs": 36793309,
+              "unassignedUs": 0,
+              "gcReadyUs": 11393960,
+              "gcUs": 13001600,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 589,
+              "peakOutstanding": 12,
+              "batchResponseP99Us": 685755,
+              "queueP99Us": 302964,
+              "ledgerP99Us": 37794,
+              "arrivalToValidP99Us": 305943,
+              "sentBytes": 80114492,
+              "retransmittedBytes": 2292,
+              "peakRssBytes": 486776832
+            }
+          },
+          {
+            "on": {
+              "elapsedUs": 48963020,
+              "beforeRequestUs": 497985,
+              "waitingUs": 11764491,
+              "readyUs": 36700544,
+              "unassignedUs": 0,
+              "gcReadyUs": 10986434,
+              "gcUs": 11474479,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 547,
+              "peakOutstanding": 8,
+              "batchResponseP99Us": 378142,
+              "queueP99Us": 351622,
+              "ledgerP99Us": 36732,
+              "arrivalToValidP99Us": 354631,
+              "sentBytes": 80660028,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 487997440
+            },
+            "repeat": {
+              "elapsedUs": 47248447,
+              "beforeRequestUs": 462825,
+              "waitingUs": 10106351,
+              "readyUs": 36679271,
+              "unassignedUs": 0,
+              "gcReadyUs": 11347631,
+              "gcUs": 11714762,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 558,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 346120,
+              "queueP99Us": 344105,
+              "ledgerP99Us": 36922,
+              "arrivalToValidP99Us": 349050,
+              "sentBytes": 80090124,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 480423936
+            },
+            "off": {
+              "elapsedUs": 46789006,
+              "beforeRequestUs": 463029,
+              "waitingUs": 10152745,
+              "readyUs": 36173232,
+              "unassignedUs": 0,
+              "gcReadyUs": 10880561,
+              "gcUs": 11093869,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 573,
+              "peakOutstanding": 10,
+              "batchResponseP99Us": 348432,
+              "queueP99Us": 302842,
+              "ledgerP99Us": 37025,
+              "arrivalToValidP99Us": 306836,
+              "sentBytes": 80107476,
+              "retransmittedBytes": 0,
+              "peakRssBytes": 490950656
+            }
+          }
+        ],
+        "atLeastTwoPercentRss": 1,
+        "atLeastOneMsValidation": 2
+      }
+    },
+    "far": {
+      "1026": {
+        "baselineMedianUs": 9291749.5,
+        "combinedMedianUs": 10183198.0,
+        "paired": [
+          {
+            "repeated": 4.622668342067351,
+            "combined": 28.151997777729807,
+            "bothControls": 25.256892421614147
+          },
+          {
+            "repeated": -11.572038401253842,
+            "combined": -5.817326818932239,
+            "bothControls": -0.03323033167655622
+          }
+        ],
+        "medianAbsBaselinePct": 8.097353371660596,
+        "repeated": {
+          "min": -11.572038401253842,
+          "median": -3.474685029593245,
+          "max": 4.622668342067351
+        },
+        "combined": {
+          "min": -5.817326818932239,
+          "median": 11.167335479398783,
+          "max": 28.151997777729807
+        },
+        "bothControls": {
+          "min": -0.03323033167655622,
+          "median": 12.611831044968795,
+          "max": 25.256892421614147
+        }
+      },
+      "4098": {
+        "baselineMedianUs": 33853360.5,
+        "combinedMedianUs": 35897906.0,
+        "paired": [
+          {
+            "repeated": 9.448870527601985,
+            "combined": 21.158651072277255,
+            "bothControls": 15.692818745766882
+          },
+          {
+            "repeated": -7.087207881880501,
+            "combined": -7.43406085591013,
+            "bothControls": -4.033384071894799
+          }
+        ],
+        "medianAbsBaselinePct": 8.268039204741243,
+        "repeated": {
+          "min": -7.087207881880501,
+          "median": 1.1808313228607417,
+          "max": 9.448870527601985
+        },
+        "combined": {
+          "min": -7.43406085591013,
+          "median": 6.862295108183563,
+          "max": 21.158651072277255
+        },
+        "bothControls": {
+          "min": -4.033384071894799,
+          "median": 5.829717336936041,
+          "max": 15.692818745766882
+        }
+      },
+      "8194": {
+        "baselineMedianUs": 67820477.0,
+        "combinedMedianUs": 72078727.5,
+        "paired": [
+          {
+            "repeated": -0.9109888359789452,
+            "combined": 15.40825463948701,
+            "bothControls": 15.936338188356372
+          },
+          {
+            "repeated": -1.1171244590310394,
+            "combined": -2.716537423961373,
+            "bothControls": -2.170096534028964
+          }
+        ],
+        "medianAbsBaselinePct": 1.0140566475049924,
+        "repeated": {
+          "min": -1.1171244590310394,
+          "median": -1.0140566475049924,
+          "max": -0.9109888359789452
+        },
+        "combined": {
+          "min": -2.716537423961373,
+          "median": 6.3458586077628185,
+          "max": 15.40825463948701
+        },
+        "bothControls": {
+          "min": -2.170096534028964,
+          "median": 6.883120827163704,
+          "max": 15.936338188356372
+        }
+      },
+      "after1026": {
+        "baselineMedianUs": 58528727.5,
+        "combinedMedianUs": 61895529.5,
+        "paired": [
+          {
+            "repeated": -1.7032590813740998,
+            "combined": 13.583694826955746,
+            "bothControls": 14.559315801933984
+          },
+          {
+            "repeated": 0.7075679772112763,
+            "combined": -2.175357746476549,
+            "bothControls": -2.520225580501629
+          }
+        ],
+        "medianAbsBaselinePct": 1.205413529292688,
+        "repeated": {
+          "min": -1.7032590813740998,
+          "median": -0.49784555208141174,
+          "max": 0.7075679772112763
+        },
+        "combined": {
+          "min": -2.175357746476549,
+          "median": 5.704168540239598,
+          "max": 13.583694826955746
+        },
+        "bothControls": {
+          "min": -2.520225580501629,
+          "median": 6.0195451107161775,
+          "max": 14.559315801933984
+        }
+      },
+      "proxy": {
+        "off": {
+          "bytes": {
+            "min": 79783792,
+            "median": 79784657.0,
+            "max": 79785522
+          },
+          "maxLateMs": {
+            "min": 1.5313350595533848,
+            "median": 1.5986539656296372,
+            "max": 1.6659728717058897
+          }
+        },
+        "repeat": {
+          "bytes": {
+            "min": 79780402,
+            "median": 79784101.0,
+            "max": 79787800
+          },
+          "maxLateMs": {
+            "min": 1.4166870387271047,
+            "median": 1.616291468963027,
+            "max": 1.8158958991989493
+          }
+        },
+        "on": {
+          "bytes": {
+            "min": 80331726,
+            "median": 80336436.0,
+            "max": 80341146
+          },
+          "maxLateMs": {
+            "min": 1.3312539085745811,
+            "median": 1.3612654292955995,
+            "max": 1.3912769500166178
+          }
+        }
+      },
+      "host": {
+        "observations": 12,
+        "hostSwapPages": {
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "physicalCores": 12,
+        "roles": {
+          "off": [
+            4,
+            5
+          ],
+          "on": [
+            6,
+            7
+          ],
+          "peer": [
+            8,
+            9
+          ],
+          "proxy": [
+            10
+          ],
+          "driver": [
+            11
+          ]
+        },
+        "throttledUs": 0
+      },
+      "rttUs": {
+        "min": 166925.311,
+        "median": 167184.53100000002,
+        "max": 167722.941
+      },
+      "timeoutIndices": [
+        15,
+        15,
+        15
+      ],
+      "errorIndices": [
+        15
+      ],
+      "medianPctWithoutRetriedRounds": 6.3458586077628185,
+      "resources": {
+        "bytes": {
+          "delta": 551779.0,
+          "percent": {
+            "min": 0.6867735742618,
+            "median": 0.6915852986352804,
+            "max": 0.6963970230087609
+          }
+        },
+        "cpuSeconds": {
+          "delta": 0.7893094999999999,
+          "percent": {
+            "min": 0.684912213721308,
+            "median": 3.107347572478552,
+            "max": 5.529782931235796
+          }
+        },
+        "gcSeconds": {
+          "delta": 0.14400000000000013,
+          "percent": {
+            "min": -3.91782130912565,
+            "median": 3.3350692002040994,
+            "max": 10.587959709533848
+          }
+        },
+        "peakRss": {
+          "delta": 6258688.0,
+          "percent": {
+            "min": 0.014251701820864491,
+            "median": 1.302743176967731,
+            "max": 2.5912346521145975
+          }
+        }
+      },
+      "timing": {
+        "syncPct": {
+          "primary": {
+            "min": -2.716537423961373,
+            "median": 6.3458586077628185,
+            "max": 15.40825463948701
+          },
+          "alternate": {
+            "min": -1.6174822548194079,
+            "median": 7.425897246593683,
+            "max": 16.469276748006774
+          },
+          "meanControl": {
+            "min": -2.170096534028964,
+            "median": 6.883120827163704,
+            "max": 15.936338188356372
+          },
+          "repeat": {
+            "min": -1.1171244590310394,
+            "median": -1.0140566475049924,
+            "max": -0.9109888359789452
+          }
+        },
+        "atLeastOnePercent": 1,
+        "aboveBoth": 1,
+        "belowBoth": 1,
+        "measurements": {
+          "elapsedUs": {
+            "on": 72078727.5,
+            "off": 67820477.0,
+            "repeat": 67132221.0,
+            "delta": {
+              "min": -1856020,
+              "median": 4258250.5,
+              "max": 10372521
+            },
+            "paired": [
+              10372521,
+              -1856020
+            ],
+            "medianDeltaVsRepeat": 4946506.5,
+            "medianDeltaVsMean": 4602378.5
+          },
+          "beforeRequestUs": {
+            "on": 882699.5,
+            "off": 675767.5,
+            "repeat": 777204.5,
+            "delta": {
+              "min": 204352,
+              "median": 206932.0,
+              "max": 209512
+            },
+            "paired": [
+              204352,
+              209512
+            ],
+            "medianDeltaVsRepeat": 105495.0,
+            "medianDeltaVsMean": 156213.5
+          },
+          "waitingUs": {
+            "on": 55551345.5,
+            "off": 51619386.5,
+            "repeat": 51037813.0,
+            "delta": {
+              "min": -2193134,
+              "median": 3931959.0,
+              "max": 10057052
+            },
+            "paired": [
+              10057052,
+              -2193134
+            ],
+            "medianDeltaVsRepeat": 4513532.5,
+            "medianDeltaVsMean": 4222745.75
+          },
+          "readyUs": {
+            "on": 15644682.5,
+            "off": 15525323.0,
+            "repeat": 15317203.5,
+            "delta": {
+              "min": 111117,
+              "median": 119359.5,
+              "max": 127602
+            },
+            "paired": [
+              111117,
+              127602
+            ],
+            "medianDeltaVsRepeat": 327479.0,
+            "medianDeltaVsMean": 223419.25
+          },
+          "unassignedUs": {
+            "on": 0.0,
+            "off": 0.0,
+            "repeat": 0.0,
+            "delta": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "paired": [
+              0,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": 0.0
+          },
+          "gcReadyUs": {
+            "on": 2855582.0,
+            "off": 2979818.0,
+            "repeat": 2814709.0,
+            "delta": {
+              "min": -128250,
+              "median": -124236.0,
+              "max": -120222
+            },
+            "paired": [
+              -120222,
+              -128250
+            ],
+            "medianDeltaVsRepeat": 40873.0,
+            "medianDeltaVsMean": -41681.5
+          },
+          "gcUs": {
+            "on": 4256441.0,
+            "off": 4125859.5,
+            "repeat": 4198403.5,
+            "delta": {
+              "min": -163543,
+              "median": 130581.5,
+              "max": 424706
+            },
+            "paired": [
+              424706,
+              -163543
+            ],
+            "medianDeltaVsRepeat": 58037.5,
+            "medianDeltaVsMean": 94309.5
+          },
+          "missingPushes": {
+            "on": 0.0,
+            "off": 0.0,
+            "repeat": 0.0,
+            "delta": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "paired": [
+              0,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": 0.0
+          },
+          "missingCandidates": {
+            "on": 0.0,
+            "off": 0.0,
+            "repeat": 0.0,
+            "delta": {
+              "min": 0,
+              "median": 0.0,
+              "max": 0
+            },
+            "paired": [
+              0,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": 0.0
+          },
+          "batches": {
+            "on": 489.0,
+            "off": 484.5,
+            "repeat": 479.5,
+            "delta": {
+              "min": 1,
+              "median": 4.5,
+              "max": 8
+            },
+            "paired": [
+              8,
+              1
+            ],
+            "medianDeltaVsRepeat": 9.5,
+            "medianDeltaVsMean": 7.0
+          },
+          "peakOutstanding": {
+            "on": 9.0,
+            "off": 8.5,
+            "repeat": 9.0,
+            "delta": {
+              "min": 0,
+              "median": 0.5,
+              "max": 1
+            },
+            "paired": [
+              1,
+              0
+            ],
+            "medianDeltaVsRepeat": 0.0,
+            "medianDeltaVsMean": 0.25
+          },
+          "batchResponseP99Us": {
+            "on": 655178.0,
+            "off": 594561.5,
+            "repeat": 674409.0,
+            "delta": {
+              "min": -147801,
+              "median": 60616.5,
+              "max": 269034
+            },
+            "paired": [
+              269034,
+              -147801
+            ],
+            "medianDeltaVsRepeat": -19231.0,
+            "medianDeltaVsMean": 20692.75
+          },
+          "queueP99Us": {
+            "on": 75655.0,
+            "off": 74369.5,
+            "repeat": 79607.0,
+            "delta": {
+              "min": -6684,
+              "median": 1285.5,
+              "max": 9255
+            },
+            "paired": [
+              -6684,
+              9255
+            ],
+            "medianDeltaVsRepeat": -3952.0,
+            "medianDeltaVsMean": -1333.25
+          },
+          "ledgerP99Us": {
+            "on": 13377.5,
+            "off": 13253.5,
+            "repeat": 13462.5,
+            "delta": {
+              "min": -110,
+              "median": 124.0,
+              "max": 358
+            },
+            "paired": [
+              358,
+              -110
+            ],
+            "medianDeltaVsRepeat": -85.0,
+            "medianDeltaVsMean": 19.5
+          },
+          "arrivalToValidP99Us": {
+            "on": 76716.0,
+            "off": 75789.5,
+            "repeat": 81984.5,
+            "delta": {
+              "min": -7493,
+              "median": 926.5,
+              "max": 9346
+            },
+            "paired": [
+              -7493,
+              9346
+            ],
+            "medianDeltaVsRepeat": -5268.5,
+            "medianDeltaVsMean": -2171.0
+          },
+          "sentBytes": {
+            "on": 81095128.0,
+            "off": 80568260.0,
+            "repeat": 80447386.0,
+            "delta": {
+              "min": 156252,
+              "median": 526868.0,
+              "max": 897484
+            },
+            "paired": [
+              897484,
+              156252
+            ],
+            "medianDeltaVsRepeat": 647742.0,
+            "medianDeltaVsMean": 587305.0
+          },
+          "retransmittedBytes": {
+            "on": 450514.0,
+            "off": 448220.0,
+            "repeat": 334630.0,
+            "delta": {
+              "min": -373312,
+              "median": 2294.0,
+              "max": 377900
+            },
+            "paired": [
+              377900,
+              -373312
+            ],
+            "medianDeltaVsRepeat": 115884.0,
+            "medianDeltaVsMean": 59089.0
+          },
+          "peakRssBytes": {
+            "on": 490741760.0,
+            "off": 484483072.0,
+            "repeat": 479971328.0,
+            "delta": {
+              "min": 69632,
+              "median": 6258688.0,
+              "max": 12447744
+            },
+            "paired": [
+              12447744,
+              69632
+            ],
+            "medianDeltaVsRepeat": 10770432.0,
+            "medianDeltaVsMean": 8514560.0
+          }
+        },
+        "rounds": [
+          {
+            "off": {
+              "elapsedUs": 67317949,
+              "beforeRequestUs": 678724,
+              "waitingUs": 51019092,
+              "readyUs": 15620133,
+              "unassignedUs": 0,
+              "gcReadyUs": 3011081,
+              "gcUs": 4167214,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 487,
+              "peakOutstanding": 8,
+              "batchResponseP99Us": 532849,
+              "queueP99Us": 79777,
+              "ledgerP99Us": 13028,
+              "arrivalToValidP99Us": 81607,
+              "sentBytes": 80461700,
+              "retransmittedBytes": 346296,
+              "peakRssBytes": 480378880
+            },
+            "repeat": {
+              "elapsedUs": 66704690,
+              "beforeRequestUs": 882149,
+              "waitingUs": 50420240,
+              "readyUs": 15402301,
+              "unassignedUs": 0,
+              "gcReadyUs": 2899376,
+              "gcUs": 4252705,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 483,
+              "peakOutstanding": 9,
+              "batchResponseP99Us": 674016,
+              "queueP99Us": 81254,
+              "ledgerP99Us": 13382,
+              "arrivalToValidP99Us": 82949,
+              "sentBytes": 80515780,
+              "retransmittedBytes": 390504,
+              "peakRssBytes": 485490688
+            },
+            "on": {
+              "elapsedUs": 77690470,
+              "beforeRequestUs": 883076,
+              "waitingUs": 61076144,
+              "readyUs": 15731250,
+              "unassignedUs": 0,
+              "gcReadyUs": 2890859,
+              "gcUs": 4591920,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 495,
+              "peakOutstanding": 9,
+              "batchResponseP99Us": 801883,
+              "queueP99Us": 73093,
+              "ledgerP99Us": 13386,
+              "arrivalToValidP99Us": 74114,
+              "sentBytes": 81359184,
+              "retransmittedBytes": 724196,
+              "peakRssBytes": 492826624
+            }
+          },
+          {
+            "off": {
+              "elapsedUs": 68323005,
+              "beforeRequestUs": 672811,
+              "waitingUs": 52219681,
+              "readyUs": 15430513,
+              "unassignedUs": 0,
+              "gcReadyUs": 2948555,
+              "gcUs": 4084505,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 482,
+              "peakOutstanding": 9,
+              "batchResponseP99Us": 656274,
+              "queueP99Us": 68962,
+              "ledgerP99Us": 13479,
+              "arrivalToValidP99Us": 69972,
+              "sentBytes": 80674820,
+              "retransmittedBytes": 550144,
+              "peakRssBytes": 488587264
+            },
+            "on": {
+              "elapsedUs": 66466985,
+              "beforeRequestUs": 882323,
+              "waitingUs": 50026547,
+              "readyUs": 15558115,
+              "unassignedUs": 0,
+              "gcReadyUs": 2820305,
+              "gcUs": 3920962,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 483,
+              "peakOutstanding": 9,
+              "batchResponseP99Us": 508473,
+              "queueP99Us": 78217,
+              "ledgerP99Us": 13369,
+              "arrivalToValidP99Us": 79318,
+              "sentBytes": 80831072,
+              "retransmittedBytes": 176832,
+              "peakRssBytes": 488656896
+            },
+            "repeat": {
+              "elapsedUs": 67559752,
+              "beforeRequestUs": 672260,
+              "waitingUs": 51655386,
+              "readyUs": 15232106,
+              "unassignedUs": 0,
+              "gcReadyUs": 2730042,
+              "gcUs": 4144102,
+              "missingPushes": 0,
+              "missingCandidates": 0,
+              "batches": 476,
+              "peakOutstanding": 9,
+              "batchResponseP99Us": 674802,
+              "queueP99Us": 77960,
+              "ledgerP99Us": 13543,
+              "arrivalToValidP99Us": 81020,
+              "sentBytes": 80378992,
+              "retransmittedBytes": 278756,
+              "peakRssBytes": 474451968
+            }
+          }
+        ],
+        "atLeastTwoPercentRss": 1,
+        "atLeastOneMsValidation": 0
+      }
+    }
+  },
+  "swapIn": 26,
+  "swapOut": 0,
+  "peersWithSwap": 13,
+  "recovery": {
+    "planned": 36,
+    "completed": 24,
+    "interruptedIndex": 15,
+    "sampledRetransmissionPct": 19.865270396999062,
+    "routeRecovered": false
+  },
+  "source": {
+    "observations": 2,
+    "hostSwapPages": {
+      "pswpin": 0,
+      "pswpout": 0
+    },
+    "physicalCores": 16,
+    "roles": {
+      "off": [
+        8,
+        9
+      ],
+      "on": [
+        10,
+        11
+      ],
+      "peer": [
+        12,
+        13
+      ],
+      "proxy": [
+        14
+      ],
+      "driver": [
+        15
+      ]
+    },
+    "throttledUs": 0
+  }
+}
