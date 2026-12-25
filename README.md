@@ -1,6 +1,14 @@
 # Cardano Consensus Commitments
 
-A Cardano light client should be able to [verify a pool’s active stake](https://github.com/cardano-foundation/CIPs/pull/1377) or a transaction’s inclusion using an authenticated block header and a small Merkle proof. This research explores a tentative Cardano Improvement Proposal (CIP) for a single BLAKE2b-256 root verified by full nodes.
+## Abstract
+
+This research evaluates a tentative Cardano Improvement Proposal (CIP) that would let light clients verify transaction inclusion and [a pool’s active stake](https://github.com/cardano-foundation/CIPs/pull/1377) against a single Merkle root in an authenticated block header. Independent Haskell and Python implementations agreed on all 638,103 roots across 30 consecutive mainnet epochs. Computing the roots added 0.20% and 0.45% to offline replay time in two optimized Linux trials. **The prototype is not ready for mainnet.** Live trials exceeded our synchronization, latency and memory targets. In controlled fork replays, nodes allocated more memory while preparing the next epoch’s stake root. Whether this explains the live validation delays remains unclear.
+
+<!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
+
+## Proposed commitment and performance targets
+
+Current mainnet headers do not authenticate this root. The proposed design lets full nodes verify several commitments under one BLAKE2b-256 root.
 
 ```text
                      commitment_root
@@ -12,7 +20,7 @@ A Cardano light client should be able to [verify a pool’s active stake](https:
 
 **The UTxO commitment should be considered separately.** It accounted for 98% of commitment work over 13,535 mainnet blocks. The private network prototype commits to transactions and active stake. It adds 34 bytes per signed header and needs no extra database for validation. Historical proof servers still need the underlying data.
 
-**The prototype is not ready for mainnet.** Live trials exceeded our proposed limits. We are targeting less than 1% additional synchronization time, less than 1 ms additional p99 latency for both forging and validation, and less than 2% additional peak memory. Current mainnet headers do not authenticate this root.
+Our targets are less than 1% additional synchronization time, less than 1 ms additional p99 latency for both forging and validation, and less than 2% additional peak memory.
 
 ## Mainnet replay and proof costs
 
