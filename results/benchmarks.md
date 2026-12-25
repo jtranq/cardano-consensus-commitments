@@ -2100,3 +2100,13 @@ python3 readiness/sync_diagnostics.py results/readiness
 ```
 
 [Back to the experiment index](#experiment-index)
+
+## Linux encoder and network timing pilot
+
+We fixed the following design before collecting new timings. This is a diagnostic pilot. The [acceptance criteria](#analysis-and-reporting) and the earlier results remain in force.
+
+First repeat the [encoder comparison](#reproduce-the-encoder-comparison) on two distinct physical cores on Linux. Disable swap and check for CPU throttling. Keep all ten rounds. Compare allocation on the validation thread, process allocation, peak RSS and both p99 validation intervals within each round. Require all 600 roots and all 50 fork replays to match their fixtures. Only start the network trial after those checks pass.
+
+Use the new encoder for the network trial. Generate the same 8,194-block payment schedule as the [previous three-host trial](readiness/wan-long-sync). Run one source and two receivers on separate machines. Rotate the order of the two disabled peers and the enabled peer over six rounds per route. Start each receiver with an empty database. Run one receiver at a time. Preserve timeouts separately and retry the same position. The primary estimate is the median paired percentage change in time to the final valid candidate against the designated first control on each route. Also report the repeat, the mean of both controls and the full range. Keep all stalls in the total.
+
+Record the receiver's block requests, block arrivals at the forwarding proxy and ledger timestamps. Partition elapsed time at the point where the next required block is available. Report the remaining delay to candidate validation separately. This split describes the observed timeline. A delayed request can originate in the receiver and a late reply can include source processing. Neither observation alone identifies a network or consensus defect. The peer comparison covers synchronization. It cannot certify forging latency or replace the 30-epoch replay.
