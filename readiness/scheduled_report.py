@@ -21,7 +21,8 @@ def load(folder, name):
 
 
 def check_chain(record, ids, magic):
-    if record["magic"] != magic or set(record["weights"]) != {0, 1, 2, 3}:
+    last = (len(ids) - 1) * STEP // EPOCH
+    if last < 2 or record["magic"] != magic or set(record["weights"]) != set(range(last + 1)):
         raise ValueError("unexpected network or epochs")
     stakes = {}
     for epoch, pools in record["weights"].items():
@@ -56,7 +57,7 @@ def check_chain(record, ids, magic):
     return bodies, dict(
         headers=sha256(b"".join(record["headers"])).hexdigest(),
         tip=parent.hex(),
-        stakeRoot=stakes[3].hex(),
+        stakeRoot=stakes[last].hex(),
         bytes=sum(map(len, record["headers"])),
     )
 

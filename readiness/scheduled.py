@@ -25,7 +25,7 @@ from testnet import (
     transfers,
     header_fields,
 )
-from workload import EPOCH, digest
+from workload import EPOCH, SLOT, digest
 from measure import blocks, distribution, resources
 from cluster import node, ports, query
 from wan_sync import prefix
@@ -52,14 +52,14 @@ FIELDS = (
 )
 
 
-def prepare(cli, fixture, work):
+def prepare(cli, fixture, work, *, count=COUNT, modes=MODES):
     work.mkdir(mode=0o700)
     seed = work / "seed"
     generate(cli, seed)
     weights = read(fixture / "weights.json")
     details = populate(seed, weights)
-    batches = transfers(cli, seed, details, fixture / "traffic.csv", COUNT - 2)
-    if len(batches) != COUNT - 2:
+    batches = transfers(cli, seed, details, fixture / "traffic.csv", count - 2)
+    if len(batches) != count - 2:
         raise ValueError("short workload")
     folder = work / "payments"
     folder.mkdir()
@@ -76,8 +76,8 @@ def prepare(cli, fixture, work):
         ids.append([p.txid.hex() for p in batch])
     write(work / "ids.json", ids)
     # The node needs to see every synthesized slot in its past.
-    start = int(time.time()) - 3600
-    for magic, name in MODES.items():
+    start = int(time.time()) - max(3600, int(count * STEP * SLOT) + 600)
+    for magic, name in modes.items():
         byron = seed if magic == MAGIC else work / f"cert-{name}"
         if byron != seed:
             generate(cli, byron, magic=magic)
@@ -185,7 +185,7 @@ def inspect(db, ids):
     return chain
 
 
-def snapshots(binary, cli, root, chain, magic):
+def snapshots(binary, cli, root, chain, magic, *, restore=prefix):
     # Recover the active distribution at each epoch from an ordinary node
     # independently opening the signed block prefix without any snapshot.
     ends = {b[1] // EPOCH: i for i, (_, b, _, _) in enumerate(chain)}
@@ -194,7 +194,7 @@ def snapshots(binary, cli, root, chain, magic):
     for epoch, i in ends.items():
         with tempfile.TemporaryDirectory(dir=root) as folder:
             base = Path(folder)
-            prefix(root / "edge/db", base / "db", [x[0] for x in chain[: i + 1]])
+            restore(root / "edge/db", base / "db", [x[0] for x in chain[: i + 1]])
             with node(
                 binary, None, root, base.name, ports(1)[0], [], heap_mib=512, ipc=True
             ) as log:

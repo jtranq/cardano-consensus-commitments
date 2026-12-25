@@ -22,7 +22,7 @@ from readiness_report import change, percentile
 NODES = ("producer", "relay")
 
 
-def check_payments(raw, batches):
+def check_payments(raw, batches, *, counts=(1024, 8919)):
     """Check the disposable workload without assuming the exported IDs are correct."""
     previous = balance = address = None
     seen = set()
@@ -57,7 +57,7 @@ def check_payments(raw, batches):
             if balance is not None and balance != change[1] + body[2] + sum(amounts):
                 raise ValueError("unexpected payment balance")
             previous, balance, address = txid, change[1], change[0]
-    if len(batches) != 1024 or len(seen) != 8919:
+    if (len(batches), len(seen)) != counts:
         raise ValueError("expected the full demand trace")
 
 
