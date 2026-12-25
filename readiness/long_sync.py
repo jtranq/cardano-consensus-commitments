@@ -17,7 +17,7 @@ from links import link
 from cluster import node, ports, query, wait_for
 from measure import distribution, micros, h
 from scenarios import find_event
-from testnet import MAGIC, CONTROL, read, write, timings
+from testnet import MAGIC, CONTROL, PUSH, read, write, timings
 
 BLOCKS = 8194
 TXS = 71511
@@ -109,9 +109,12 @@ def endpoint(cli, log, magic, tip):
     return distribution(snapshot).hex()
 
 
-def progress(log, keys, first_ns):
+def progress(log, keys, first_ns, trace=None):
     start = datetime.fromtimestamp(first_ns / 1e9, timezone.utc)
     observed = timings(log)
+    if trace is not None:
+        pushed = observed[PUSH]
+        trace["push"] = [micros(pushed[k], start) if k in pushed else None for k in keys]
     accepted = observed["ValidCandidate"]
     if observed["InvalidBlock"] or not accepted.keys() <= set(keys):
         raise ValueError("invalid or unknown block")
@@ -132,13 +135,18 @@ def await_validation(log, key):
         wait_for(validated, 240, "peer failed to validate the source tip")
 
 
-def measure(binary, cli, root, magic, source, keys, role, placement, *, paths=PATHS):
+def measure(
+    binary, cli, root, magic, source, keys, role, placement, *, paths=PATHS, trace=None
+):
     port = ports(1)[0]
     usage = {}
     before = vm()
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         name = Path(tmp).name
-        with link(source, *paths[role], cpus=placement.get("proxy")) as (proxy, stats):
+        chunks = ([], []) if trace is not None else None
+        with link(
+            source, *paths[role], cpus=placement.get("proxy"), capture=chunks
+        ) as (proxy, stats):
             with node(
                 binary,
                 None,
@@ -148,12 +156,19 @@ def measure(binary, cli, root, magic, source, keys, role, placement, *, paths=PA
                 [proxy],
                 heap_mib=512,
                 usage=usage,
+                eventlog=trace is not None,
                 cpus=placement.get("peer"),
             ) as log:
                 await_validation(log, keys[-1])
                 stake = endpoint(cli, log, magic, keys[-1])
         after = vm()
-        times = progress(log, keys, stats.pop("firstReadNs"))
+        origin = stats.pop("firstReadNs")
+        times = progress(log, keys, origin, trace)
+        if trace is not None:
+            from fetch_trace import parse, pauses
+
+            trace.update(parse(chunks, keys, origin))
+            trace["gc"] = pauses(Path(tmp) / "node.eventlog", origin)
         record = dict(
             tip=keys[-1],
             stakeRoot=stake,

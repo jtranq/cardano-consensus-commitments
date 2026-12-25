@@ -9,7 +9,7 @@ import threading
 import time
 
 
-async def forward(reader, writer, latency_ms, jitter_ms, mbps, seed, stats):
+async def forward(reader, writer, latency_ms, jitter_ms, mbps, seed, stats, capture=None):
     queue = asyncio.Queue(maxsize=256)
     loop = asyncio.get_running_loop()
     rng = random.Random(seed)
@@ -31,6 +31,8 @@ async def forward(reader, writer, latency_ms, jitter_ms, mbps, seed, stats):
         while item := await queue.get():
             when, payload = item
             await asyncio.sleep(max(0, when - loop.time()))
+            if capture is not None:
+                capture.append((time.time_ns(), payload))
             writer.write(payload)
             await writer.drain()
             stats["bytes"] += len(payload)
@@ -45,7 +47,7 @@ async def forward(reader, writer, latency_ms, jitter_ms, mbps, seed, stats):
 
 
 @contextmanager
-def link(target, rtt_ms, jitter_ms, mbps=100, *, cpus=None):
+def link(target, rtt_ms, jitter_ms, mbps=100, *, cpus=None, capture=None):
     """Run an isolated bidirectional link until both endpoints have shut down."""
     if min(target, rtt_ms, mbps) <= 0 or jitter_ms < 0:
         raise ValueError("invalid link")
@@ -76,6 +78,7 @@ def link(target, rtt_ms, jitter_ms, mbps=100, *, cpus=None):
                             mbps,
                             i + int(rtt_ms),
                             stats,
+                            capture[i] if capture is not None else None,
                         )
                     )
         except* (ConnectionError, BrokenPipeError):

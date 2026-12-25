@@ -13,7 +13,7 @@ import tempfile
 import time
 
 from fork_compare import candidates, summarize
-from fork_runner import once, schedule
+from fork_runner import check_environment, counters, once, schedule
 from fork_schedule import audit, plan
 from linux_trial import digest
 from pool_cost import fixture
@@ -54,6 +54,24 @@ def roots_order():
             yield i, key
 
 
+def check_linux(before, after):
+    for record in (before, after):
+        check_environment(record)
+    for key in (
+        "cpus",
+        "cores",
+        "cpuLimit",
+        "memoryLimit",
+        "swapLimit",
+        "throttled",
+        "throttledUs",
+    ):
+        if before[key] != after[key]:
+            raise ValueError(f"Linux environment changed: {key}")
+    if any(after[k] < before[k] for k in ("swapIn", "swapOut")):
+        raise ValueError("host swap counter reset")
+
+
 def run(base, out, pools, old_root, new_root, old, new):
     out.mkdir()
     binaries = dict(old=old, new=new, oldRoot=old_root, newRoot=new_root)
@@ -64,7 +82,9 @@ def run(base, out, pools, old_root, new_root, old, new):
         builds={k: digest(v) for k, v in binaries.items()},
         pools=digest(pools),
     )
-    write(out / "host.json", manifest)
+    if manifest["os"] == "Linux":
+        manifest["before"] = counters()
+        check_environment(manifest["before"])
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         inputs = audit(base / "fork-replay", tmp / "blocks")
@@ -111,6 +131,9 @@ def run(base, out, pools, old_root, new_root, old, new):
                 )
             record(out / f"{i}-{label}.json.gz", trace)
             print(i, label, len(trace["marks"]), flush=True)
+    if manifest["os"] == "Linux":
+        manifest["after"] = counters()
+    write(out / "host.json", manifest)
 
 
 def check_roots(samples, reference):
@@ -188,6 +211,8 @@ def replay_sample(trace, i, label, host, inputs):
 def report(base, out):
     inputs = audit(base / "fork-replay")
     host = read(out / "host.json")
+    if host["os"] == "Linux":
+        check_linux(host["before"], host["after"])
     if len(set(host["builds"].values())) != 4:
         raise ValueError("four distinct builds required")
     with tempfile.TemporaryDirectory() as tmp:

@@ -6,13 +6,37 @@ import unittest
 
 import cbor2
 
-from encoding import compare, design, NETWORK, roots_order
+from encoding import check_linux, compare, design, NETWORK, roots_order
 from long_sync_report import payment_block
 from measure import h
 from sync_diagnostics import contrast, gaps, pack, PREFIX, restore, route
 
 
 class EncoderTest(unittest.TestCase):
+    def test_linux_placement_and_throttling(self):
+        start = dict(
+            cpus=[0, 1],
+            cores=["0,8", "1,9"],
+            swapKiB=0,
+            swapLimit="0",
+            swapBytes="0",
+            swapIn=0,
+            swapOut=0,
+            throttled=2,
+            throttledUs=100,
+            cpuLimit="max 100000",
+            memoryLimit="max",
+        )
+        check_linux(start, start.copy())
+        for change in (
+            dict(cores=["0,8", "0,8"]),
+            dict(throttled=3),
+            dict(swapKiB=100, swapLimit="max"),
+            dict(throttledUs=101),
+        ):
+            with self.assertRaises(ValueError):
+                check_linux(start, start | change)
+
     def test_balanced_replays(self):
         rows = [
             [name for i, name in group]

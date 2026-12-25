@@ -80,7 +80,7 @@ def serve(synth, binary, cli, work, output, cpus):
     )
 
 
-def receive(binary, cli, work, output, cpus, index):
+def receive(binary, cli, work, output, cpus, index, trace_fetch=False):
     from linux_trial import digest
     import platform
 
@@ -113,6 +113,7 @@ def receive(binary, cli, work, output, cpus, index):
         raise ValueError("unexpected source headers")
     before = observation()
     clocks = probe(0)
+    trace = {} if trace_fetch else None
     rec, times = measure(
         binary,
         cli,
@@ -123,6 +124,7 @@ def receive(binary, cli, work, output, cpus, index):
         role,
         host["plan"]["roles"],
         paths=PATHS,
+        trace=trace,
     )
     if rec["stakeRoot"] != expected["stakeRoot"] or not times[-1]:
         raise ValueError("peer did not reconstruct source")
@@ -135,6 +137,8 @@ def receive(binary, cli, work, output, cpus, index):
         probe=clocks,
     )
     encode(output / f"{key}.cbor.gz", times)
+    if trace_fetch:
+        encode(output / f"{key}-fetch.cbor.gz", trace)
     write(path, rec)
     print(key, rec["elapsedUs"], times.count(None), flush=True)
 
@@ -181,6 +185,7 @@ if __name__ == "__main__":
         if fn != prepare:
             sub.add_argument("--cpus", type=int, nargs=8, required=True)
         if fn == receive:
+            sub.add_argument("--trace-fetch", action="store_true")
             sub.add_argument("index", type=int, choices=range(len(list(sync_order()))))
         sub.set_defaults(fn=fn)
     args = vars(parser.parse_args())
