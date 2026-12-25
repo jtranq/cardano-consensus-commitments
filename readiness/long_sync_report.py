@@ -208,7 +208,13 @@ def measurements(folder, chains):
 
 def report(folder):
     data = verify(folder)
-    return dict(**data, **measurements(folder, data["chains"]))
+    result = dict(**data, **measurements(folder, data["chains"]))
+    host = read(folder / "environment.json")
+    if "isolation" in host:
+        from sync_affinity import check_host
+
+        result["isolation"] = check_host(host["isolation"], read(folder / "runs.json"))
+    return result
 
 
 if __name__ == "__main__":

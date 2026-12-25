@@ -153,8 +153,25 @@ def events(log):
                     yield event
 
 
+def check_cpus(pid, cpus):
+    allowed = set(cpus)
+    if os.sched_getaffinity(pid) != allowed:
+        raise ValueError("unexpected node CPU affinity")
+    for tid in os.listdir(f"/proc/{pid}/task"):
+        try:
+            mask = os.sched_getaffinity(int(tid))
+        except ProcessLookupError:
+            # A runtime worker can exit between listing and reading its mask.
+            continue
+        if not mask <= allowed:
+            raise ValueError("worker escaped its assigned CPU set")
+
+
 @contextmanager
-def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usage=None, ipc=False, eventlog=False):
+def node(
+    binary, seed, root, name, port, peers, pool=None, *,
+    heap_mib=128, usage=None, ipc=False, eventlog=False, cpus=None,
+):
     folder = root / name
     folder.mkdir(exist_ok=True)
     sock = folder / "node.socket"
@@ -198,6 +215,8 @@ def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usag
     if eventlog:
         args += ["-l-agu", "-olnode.eventlog"]
     args += ["-RTS"]
+    if cpus is not None:
+        args = ["taskset", "--cpu-list", ",".join(map(str, cpus)), *args]
     log = folder / "events.jsonl"
     with log.open("a") as out, (folder / "stderr").open("a") as err:
         process = subprocess.Popen(
@@ -211,7 +230,11 @@ def node(binary, seed, root, name, port, peers, pool=None, *, heap_mib=128, usag
                 return sock.exists()
 
             wait_for(ready, 30, f"{name} did not create a socket")
+            if cpus is not None:
+                check_cpus(process.pid, cpus)
             yield log
+            if cpus is not None:
+                check_cpus(process.pid, cpus)
         finally:
             if process.poll() is None:
                 if ipc:

@@ -3,6 +3,7 @@
 import asyncio
 from contextlib import contextmanager
 from concurrent.futures import Future
+import os
 import random
 import threading
 import time
@@ -44,7 +45,7 @@ async def forward(reader, writer, latency_ms, jitter_ms, mbps, seed, stats):
 
 
 @contextmanager
-def link(target, rtt_ms, jitter_ms, mbps=100):
+def link(target, rtt_ms, jitter_ms, mbps=100, *, cpus=None):
     """Run an isolated bidirectional link until both endpoints have shut down."""
     if min(target, rtt_ms, mbps) <= 0 or jitter_ms < 0:
         raise ValueError("invalid link")
@@ -94,6 +95,11 @@ def link(target, rtt_ms, jitter_ms, mbps=100):
 
     def run():
         try:
+            if cpus is not None:
+                os.sched_setaffinity(0, cpus)
+                stats["cpus"] = sorted(os.sched_getaffinity(0))
+                if stats["cpus"] != list(cpus):
+                    raise ValueError("unexpected proxy affinity")
             asyncio.run(serve())
         except Exception as exc:
             if not ready.done():

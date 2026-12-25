@@ -132,15 +132,23 @@ def await_validation(log, key):
         wait_for(validated, 240, "peer failed to validate the source tip")
 
 
-def measure(binary, cli, root, magic, source, keys, role):
+def measure(binary, cli, root, magic, source, keys, role, placement):
     port = ports(1)[0]
     usage = {}
     before = vm()
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         name = Path(tmp).name
-        with link(source, *PATHS[role]) as (proxy, stats):
+        with link(source, *PATHS[role], cpus=placement.get("proxy")) as (proxy, stats):
             with node(
-                binary, None, root, name, port, [proxy], heap_mib=512, usage=usage
+                binary,
+                None,
+                root,
+                name,
+                port,
+                [proxy],
+                heap_mib=512,
+                usage=usage,
+                cpus=placement.get("peer"),
             ) as log:
                 await_validation(log, keys[-1])
                 stake = endpoint(cli, log, magic, keys[-1])
@@ -156,6 +164,11 @@ def measure(binary, cli, root, magic, source, keys, role):
             swapIn=after[0] - before[0],
             swapOut=after[1] - before[1],
         )
+        if placement:
+            from sync_affinity import gc_elapsed
+
+            record["gcSeconds"] = gc_elapsed((Path(tmp) / "stderr").read_text())
+            record["cpuSeconds"] = usage[name].ru_utime + usage[name].ru_stime
         return record, times
 
 
@@ -187,7 +200,7 @@ def environment(synth, binary, cli):
     )
 
 
-def sources(stack, binary, cli, work, output):
+def sources(stack, binary, cli, work, output, placement):
     ready = {}
     for magic, mode in MODES.items():
         root = work / mode
@@ -199,7 +212,16 @@ def sources(stack, binary, cli, work, output):
         shutil.copyfile(db / "protocolMagicId", base / "db/protocolMagicId")
         port = ports(1)[0]
         log = stack.enter_context(
-            node(binary, None, root, base.name, port, [], heap_mib=512)
+            node(
+                binary,
+                None,
+                root,
+                base.name,
+                port,
+                [],
+                heap_mib=512,
+                cpus=placement.get(mode),
+            )
         )
         if not find_event(log, "ReplayFromGenesis"):
             raise ValueError("source did not start from genesis")
@@ -211,16 +233,29 @@ def sources(stack, binary, cli, work, output):
     return ready
 
 
-def trials(synth, binary, cli, work, output):
+def trials(synth, binary, cli, work, output, *, cpus=None):
+    from sync_affinity import observation, pin
+
     if (output / "runs.json").exists():
         raise FileExistsError("use a fresh results directory")
-    write(output / "environment.json", environment(synth, binary, cli))
+    host = environment(synth, binary, cli)
+    placement = {}
+    if cpus:
+        host["isolation"] = pin(cpus)
+        placement = host["isolation"]["roles"]
+    write(output / "environment.json", host)
     records = []
     with ExitStack() as stack:
-        ready = sources(stack, binary, cli, work, output)
+        ready = sources(stack, binary, cli, work, output, placement)
         for i, role, mode in sync_order():
             root, magic, port, keys, stake = ready["off" if mode == "repeat" else mode]
-            record, times = measure(binary, cli, root, magic, port, keys, role)
+            if cpus:
+                before = observation()
+            record, times = measure(
+                binary, cli, root, magic, port, keys, role, placement
+            )
+            if cpus:
+                record.update(before=before, after=observation())
             if record["stakeRoot"] != stake or not times[-1]:
                 raise ValueError("peer did not reproduce source results")
             records.append(dict(trial=i, role=role, mode=mode, **record))
@@ -233,6 +268,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("synth", "binary", "cli", "fixture", "work", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--linux-cpus",
+        nargs=8,
+        type=int,
+        metavar="CPU",
+        help="Eight distinct physical cores in order: off x2, on x2, peer x2, proxy, driver",
+    )
     args = parser.parse_args()
     forge(
         args.synth.resolve(),
@@ -248,4 +290,5 @@ if __name__ == "__main__":
         args.cli.resolve(),
         args.work.resolve(),
         args.output,
+        cpus=args.linux_cpus,
     )
