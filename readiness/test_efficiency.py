@@ -6,13 +6,20 @@ import unittest
 
 import cbor2
 
-from encoding import check_linux, compare, design, NETWORK, roots_order
+from encoding import check_builds, check_linux, compare, design, NETWORK, roots_order
 from long_sync_report import payment_block
 from measure import h
 from sync_diagnostics import contrast, gaps, pack, PREFIX, restore, route
 
 
 class EncoderTest(unittest.TestCase):
+    def test_cached_builds_are_not_a_comparison(self):
+        builds = dict(old="a", new="b", oldRoot="c", newRoot="d")
+        check_builds(dict(builds=builds))
+        for change in (dict(new="a"), dict(newRoot="c")):
+            with self.assertRaises(ValueError):
+                check_builds(dict(builds=builds | change))
+
     def test_linux_placement_and_throttling(self):
         start = dict(
             cpus=[0, 1],

@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This research explores a tentative Cardano Improvement Proposal (CIP) for light clients to verify transaction inclusion and [a pool’s active stake](https://github.com/cardano-foundation/CIPs/pull/1377) against one Merkle root in an authenticated header. Haskell and Python agreed on all 638,103 roots over 30 mainnet epochs. Two Linux replays took 0.20% and 0.45% longer with commitments. Our proposed limits are less than 1% extra synchronization time, less than 2% extra peak resident memory and less than 1 ms additional p99 latency for both forging and validation. Validation needs no additional persistent database. **Mainnet readiness remains unproven.** Live trials exceeded each performance limit in at least one comparison. A new encoder reduced extra validation allocations by 45% in local fork replays. The cause of the live delays remains unresolved.
+This research explores a tentative Cardano Improvement Proposal (CIP) for light clients to verify transaction inclusion and [a pool’s active stake](https://github.com/cardano-foundation/CIPs/pull/1377) against one Merkle root in an authenticated header. Haskell and Python agreed on all 638,103 roots over 30 mainnet epochs. Two Linux replays took 0.20% and 0.45% longer with commitments. Our proposed limits are less than 1% extra synchronization time, less than 2% extra peak resident memory and less than 1 ms additional p99 latency for both forging and validation. Validation needs no additional persistent database. **Mainnet readiness remains unproven.** Live trials exceeded each performance limit in at least one comparison. A new encoder reduced extra allocation on the validation thread by 45% on both Mac and Linux. One of ten Linux pairs still exceeded the validation limit.
 
 <!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
 
@@ -56,6 +56,7 @@ Current mainnet headers do not authenticate this root. The proposed design lets 
 | [Six-node fork analysis](results/readiness/fork-latency/summary.json) | Switches occurred in 8.8% of slow validations and 9.1% overall. The UK delay remains unexplained. |
 | [36 Linux replays with fixed arrivals](results/readiness/fork-replay/summary.json) | All 4,680 switches were correct. With fewer timing markers, validation thread allocation rose 3.27%. Two of six pairs exceeded the 1 ms p99 limit. |
 | [Fixed-width encoding](results/readiness/encoding/summary.json) | Allocation per stake root fell 64%. Extra allocation on the validation thread fell from 3.27% to 1.81%. All 50 replays recorded host swap activity. |
+| [Linux encoder without swap](results/readiness/encoding-linux/summary.json) | Peak memory rose at most 1.22%. Extra p99 validation time was 0.153 ms at the median and 1.266 ms at worst. Total fork replay time rose 2.23%. |
 | [Header reuse](results/benchmarks.md#reusing-the-signed-header) | All 2,312 blocks reconstructed byte for byte. Reusing headers could reduce traffic overhead from 0.70% to 0.38% in the model. Live timing is untested. |
 | [Repeated controls](results/benchmarks.md#synchronization-variability) | Identical controls differed by at least 1% in 19 of 36 comparisons. Choosing the other control changed the verdict in ten. |
 

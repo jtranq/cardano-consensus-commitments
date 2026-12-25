@@ -72,6 +72,13 @@ def check_linux(before, after):
         raise ValueError("host swap counter reset")
 
 
+def check_builds(manifest):
+    expected = {"old", "new", "oldRoot", "newRoot"}
+    builds = manifest["builds"]
+    if set(builds) != expected or len(set(builds.values())) != len(expected):
+        raise ValueError("four distinct builds required")
+
+
 def run(base, out, pools, old_root, new_root, old, new):
     out.mkdir()
     binaries = dict(old=old, new=new, oldRoot=old_root, newRoot=new_root)
@@ -82,6 +89,7 @@ def run(base, out, pools, old_root, new_root, old, new):
         builds={k: digest(v) for k, v in binaries.items()},
         pools=digest(pools),
     )
+    check_builds(manifest)
     if manifest["os"] == "Linux":
         manifest["before"] = counters()
         check_environment(manifest["before"])
@@ -213,8 +221,7 @@ def report(base, out):
     host = read(out / "host.json")
     if host["os"] == "Linux":
         check_linux(host["before"], host["after"])
-    if len(set(host["builds"].values())) != 4:
-        raise ValueError("four distinct builds required")
+    check_builds(host)
     with tempfile.TemporaryDirectory() as tmp:
         pools = Path(tmp) / "pools.bin"
         pools.write_bytes(gzip.decompress((out / "pools.bin.gz").read_bytes()))

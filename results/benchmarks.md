@@ -29,6 +29,7 @@ The first format includes UTxOs. The [transaction and stake format](#research-en
 | [Allocation comparison](#allocation-comparison-design) | [Reproduce the encoder comparison](#reproduce-the-encoder-comparison) |
 | [Reusing the signed header](#reusing-the-signed-header) | [Check the transport model](#check-the-transport-model) |
 | [Synchronization variability](#synchronization-variability) | [Recompute the control comparisons](#check-the-transport-model) |
+| [Linux encoder and network timing pilot](#linux-encoder-and-network-timing-pilot) | [Check the Linux records](#linux-encoder-results) |
 
 ## Original three-subtree format
 
@@ -2110,3 +2111,28 @@ First repeat the [encoder comparison](#reproduce-the-encoder-comparison) on two 
 Use the new encoder for the network trial. Generate the same 8,194-block payment schedule as the [previous three-host trial](readiness/wan-long-sync). Run one source and two receivers on separate machines. Rotate the order of the two disabled peers and the enabled peer over six rounds per route. Start each receiver with an empty database. Run one receiver at a time. Preserve timeouts separately and retry the same position. The primary estimate is the median paired percentage change in time to the final valid candidate against the designated first control on each route. Also report the repeat, the mean of both controls and the full range. Keep all stalls in the total.
 
 Record the receiver's block requests, block arrivals at the forwarding proxy and ledger timestamps. Partition elapsed time at the point where the next required block is available. Report the remaining delay to candidate validation separately. This split describes the observed timeline. A delayed request can originate in the receiver and a late reply can include source processing. Neither observation alone identifies a network or consensus defect. The peer comparison covers synchronization. It cannot certify forging latency or replace the 30-epoch replay.
+
+### Linux encoder results
+
+All 600 stake roots matched the reference. Each of the 50 replays accepted all 1,156 signed arrivals and made the expected 130 chain switches. The [host record](readiness/encoding-linux/host.json) shows two separate physical cores on a Ryzen 9 9950X3D2. Swap was disabled and the CPU throttle counters did not change. We caught identical cached binaries before timing, rebuilt the changed library and checked all four executable digests. The comparison below uses only the distinct builds.
+
+| Median paired change across ten rounds | Original enabled vs disabled | New enabled vs disabled | Identical disabled controls |
+| --- | ---: | ---: | ---: |
+| Validation thread allocation | +3.27% | +1.81% | 0.00% |
+| Process allocation | +1.79% | +1.00% | 0.00% |
+| Peak resident memory | −0.18% | −0.01% | +0.14% |
+| Validation p99 from first ledger push | −0.424 ms | +0.153 ms | −0.127 ms |
+| Validation p99 from last ledger push | −0.375 ms | +0.025 ms | −0.266 ms |
+| Total fork replay time | +1.51% | +2.23% | +0.01% |
+
+Allocation per cold stake root fell from 9.88 MB to 3.60 MB. Median paired root time fell 26.91%. The optimized build reduced extra allocation on the validation thread by about 45% on both platforms. That saving did not translate to a consistent latency improvement. Comparing the two enabled builds directly gave a median change of −0.03% in total replay time and +0.530 ms in first-push p99. The short local replay includes process startup and database work. It does not measure network synchronization.
+
+The new implementation added at most 1.22% to peak RSS in the ten paired comparisons. An identical disabled control rose 5.42% in one round. The first optimized pair added 1.266 ms to p99 from both starts. The other nine stayed below 1 ms. We retained every pair in the [results](readiness/encoding-linux/summary.json). These observations do not establish a production bound.
+
+To collect a fresh sample follow the [encoder procedure](#reproduce-the-encoder-comparison) with a swap-free Linux host. Use separate build directories for the two versions. Prefix the measurement command with `taskset -c 2,3` after selecting two distinct physical cores. To recheck the archive run the following commands.
+
+```sh
+base=results/readiness
+(cd "$base/encoding-linux" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/encoding.py "$base" "$base/encoding-linux"
+```

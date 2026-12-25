@@ -1,0 +1,52 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "kernel": "6.8.0-138-generic",
+  "builds": {
+    "old": "eec3b35037c8a99a308268e3fc264c57b35cf2a6b94d41a3b6883a9a9d0c88f7",
+    "new": "6970e898115e67ea41ea8488d3d08eb2ce78e4b82de40ad4c799f9fc76ed6b8c",
+    "oldRoot": "09bbd6f0c8103b8f9fffabd31bc8f3e8ecb42037495641b9bcdfedca518ca385",
+    "newRoot": "269b8394cd8eb81d29050f8eb399d50af5e563b12043611cb6aa976403d29cf2"
+  },
+  "pools": "52e7946a6b1285ce2bb7a5ac8b9be598c11b77715d37bbb9b8eb1c191928ef6c",
+  "before": {
+    "swapLimit": "0",
+    "swapBytes": "0",
+    "memoryLimit": "96314851328",
+    "cpuLimit": "3071999 100000",
+    "cpuModel": "AMD Ryzen 9 9950X3D2 16-Core Processor",
+    "cores": [
+      "2,18",
+      "3,19"
+    ],
+    "swapKiB": 0,
+    "swapIn": 0,
+    "swapOut": 0,
+    "throttled": 0,
+    "throttledUs": 0,
+    "cpus": [
+      2,
+      3
+    ]
+  },
+  "after": {
+    "swapLimit": "0",
+    "swapBytes": "0",
+    "memoryLimit": "96314851328",
+    "cpuLimit": "3071999 100000",
+    "cpuModel": "AMD Ryzen 9 9950X3D2 16-Core Processor",
+    "cores": [
+      "2,18",
+      "3,19"
+    ],
+    "swapKiB": 0,
+    "swapIn": 0,
+    "swapOut": 0,
+    "throttled": 0,
+    "throttledUs": 0,
+    "cpus": [
+      2,
+      3
+    ]
+  }
+}
