@@ -6,6 +6,8 @@ The [Mac experiment](ISOLATION.md) showed occasional large differences in valida
 
 We ran the [published design](https://github.com/jtranq/cardano-consensus-commitments/blob/8822cfb61ae6755f944ffc599a1bc08149eb80c0/LINUX.md) on one Vast.ai Linux host. A Ryzen 9 7900 provided 12 physical cores. We used one hardware thread per core and a container with a 119.95 GiB memory limit. The rental covered the full advertised machine. We could not independently exclude host background activity. Both [plain](results/readiness/linux-plain/environment.json) and [trace](results/readiness/linux-trace/environment.json) runs recorded zero host swap traffic and zero CPU quota throttling. The cgroup prohibited swap throughout.
 
+The [fixed schedule follow-up](SCHEDULE.md) compares both cache representations with the same signed workload.
+
 ## Live node results
 
 Each of 16 runs processed 8,919 synthetic payments in 1,026 measured blocks. The producer and two relays agreed on each measured header sequence. An independent Python implementation checked the selected rule in all three databases. Across both builds we observed all 16,416 forging and 49,248 validation intervals.

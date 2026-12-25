@@ -42,9 +42,7 @@ The [Linux replay](PILOT.md) matched all 638,103 commitments across 30 consecuti
 
 **The prototype has yet to establish mainnet readiness.** In the [seven-node pilot](WAN.md) across Japan, Canada and Italy, the independent verifier reproduced all 1,533 signed commitments. At equal block counts, median cold synchronization took 3.48% and 3.91% longer. Both pairs exceeded the proposed latency and memory limits on some nodes.
 
-The [follow-up experiment](ISOLATION.md) prepares the next stake root over several blocks. In two combined runs on one machine, all six epoch transitions used a prepared root. Forging p99 increased by 0.143 ms and 0.151 ms. Relay validation and peak memory still exceeded the proposed limits in some comparisons. The new implementation has yet to repeat the three-host synchronization trial.
-
-The [Linux repeat without swap](LINUX.md) also exceeded the validation and memory limits with timing markers compiled out. Forging p99 rose by at most 0.084 ms. All 32 fresh peers recovered the expected tip and stake root. One of four median synchronization comparisons exceeded the 1% limit. The links were simulated on one host.
+The [stake preparation experiment](ISOLATION.md) and its [Linux repeat](LINUX.md) identified persistent memory and latency concerns. On a [fixed block schedule](SCHEDULE.md) a compact stake cache reduced median peak RSS overhead from 2.52% to 1.35%. Some comparisons still exceeded the original memory, validation and synchronization limits. All 72 fresh peers recovered the expected tip and stake root on simulated links.
 
 ## First prototype
 

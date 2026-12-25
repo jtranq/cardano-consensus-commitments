@@ -8,6 +8,8 @@ The [three-host pilot](WAN.md) measured live forging, validation and synchroniza
 
 The [local follow-up](ISOLATION.md) precomputed stake roots on the current branch and separated the transaction and stake costs. It also checked cold fallback, invalid commitments and recovery from stake-changing forks. The [Linux repeat](LINUX.md) used the same four modes with swap disabled. Both plain-build pairs exceeded the validation and memory limits. The original limits still apply.
 
+The [fixed schedule trials](SCHEDULE.md) use repeated baselines and identical block bodies. The compact representation reduced live memory at the final checkpoint. Validation and synchronization still need work.
+
 ## Mainnet results
 
 The [optimized Linux replay](PILOT.md) repeated this workload twice in opposite orders. Both pairs met the three offline targets on that host. Elapsed time increased by 0.20% and 0.45%. Validation p99 increased by 0.159 ms and 0.157 ms. Peak RSS changed by +0.76% and −4.25%. There was no swap activity. The earlier Mac run below used a different root implementation and remains part of the evidence.

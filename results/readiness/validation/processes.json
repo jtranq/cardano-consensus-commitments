@@ -1,0 +1,1452 @@
+[
+  {
+    "trial": 0,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:52:42.231584+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:52:45.240634+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072774192,
+    "maxResidencyBytes": 74514808,
+    "memoryMiB": 200,
+    "cpuSeconds": 3.159,
+    "peakRss": 294268928,
+    "elapsedNs": 3006569510
+  },
+  {
+    "trial": 0,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:52:45.306639+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:52:48.324099+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072679672,
+    "maxResidencyBytes": 74569672,
+    "memoryMiB": 200,
+    "cpuSeconds": 3.171,
+    "peakRss": 294551552,
+    "elapsedNs": 3014925823
+  },
+  {
+    "trial": 0,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:52:48.394555+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:52:51.453053+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6170209016,
+    "maxResidencyBytes": 79299088,
+    "memoryMiB": 197,
+    "cpuSeconds": 3.206,
+    "peakRss": 290861056,
+    "elapsedNs": 3055667174
+  },
+  {
+    "trial": 0,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:52:51.522386+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:52:54.522037+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073891088,
+    "maxResidencyBytes": 73391896,
+    "memoryMiB": 198,
+    "cpuSeconds": 3.157,
+    "peakRss": 291393536,
+    "elapsedNs": 2996633885
+  },
+  {
+    "trial": 0,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:52:54.581900+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:52:57.628819+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6173812152,
+    "maxResidencyBytes": 76741952,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.205,
+    "peakRss": 287281152,
+    "elapsedNs": 3044060240
+  },
+  {
+    "trial": 1,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:52:57.697658+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:00.755773+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6172801664,
+    "maxResidencyBytes": 76989192,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.212,
+    "peakRss": 287272960,
+    "elapsedNs": 3055493998
+  },
+  {
+    "trial": 1,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:00.826568+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:03.844089+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072630128,
+    "maxResidencyBytes": 72633320,
+    "memoryMiB": 195,
+    "cpuSeconds": 3.168,
+    "peakRss": 288710656,
+    "elapsedNs": 3014732292
+  },
+  {
+    "trial": 1,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:53:03.908212+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:06.966373+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6170401448,
+    "maxResidencyBytes": 79309192,
+    "memoryMiB": 197,
+    "cpuSeconds": 3.207,
+    "peakRss": 290861056,
+    "elapsedNs": 3055136968
+  },
+  {
+    "trial": 1,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:07.035335+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:10.073158+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072862224,
+    "maxResidencyBytes": 75872632,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.187,
+    "peakRss": 286507008,
+    "elapsedNs": 3034896006
+  },
+  {
+    "trial": 1,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:10.135540+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:13.163125+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073276032,
+    "maxResidencyBytes": 75598360,
+    "memoryMiB": 192,
+    "cpuSeconds": 3.188,
+    "peakRss": 285048832,
+    "elapsedNs": 3024806137
+  },
+  {
+    "trial": 2,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:13.223683+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:16.251393+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073400096,
+    "maxResidencyBytes": 75854792,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.183,
+    "peakRss": 286191616,
+    "elapsedNs": 3025008025
+  },
+  {
+    "trial": 2,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:16.311874+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:19.330701+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073538048,
+    "maxResidencyBytes": 75586712,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.168,
+    "peakRss": 286208000,
+    "elapsedNs": 3015850073
+  },
+  {
+    "trial": 2,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:19.391759+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:22.441029+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072148448,
+    "maxResidencyBytes": 76721776,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.189,
+    "peakRss": 286875648,
+    "elapsedNs": 3046378205
+  },
+  {
+    "trial": 2,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:53:22.502691+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:25.571263+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6173088784,
+    "maxResidencyBytes": 77235440,
+    "memoryMiB": 195,
+    "cpuSeconds": 3.221,
+    "peakRss": 287920128,
+    "elapsedNs": 3065616518
+  },
+  {
+    "trial": 2,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:53:25.644996+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:28.683120+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6170827088,
+    "maxResidencyBytes": 80541008,
+    "memoryMiB": 200,
+    "cpuSeconds": 3.195,
+    "peakRss": 293855232,
+    "elapsedNs": 3035438991
+  },
+  {
+    "trial": 3,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:53:28.752551+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:31.801115+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6170824824,
+    "maxResidencyBytes": 79360152,
+    "memoryMiB": 198,
+    "cpuSeconds": 3.206,
+    "peakRss": 292102144,
+    "elapsedNs": 3045546827
+  },
+  {
+    "trial": 3,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:53:31.870887+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:34.930731+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6172980088,
+    "maxResidencyBytes": 77183256,
+    "memoryMiB": 195,
+    "cpuSeconds": 3.209,
+    "peakRss": 289120256,
+    "elapsedNs": 3056938335
+  },
+  {
+    "trial": 3,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:34.999479+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:38.008834+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6074039792,
+    "maxResidencyBytes": 75584920,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.17,
+    "peakRss": 286011392,
+    "elapsedNs": 3006328710
+  },
+  {
+    "trial": 3,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:38.069222+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:41.056453+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073709736,
+    "maxResidencyBytes": 76087408,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.147,
+    "peakRss": 286052352,
+    "elapsedNs": 2984327780
+  },
+  {
+    "trial": 3,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:41.118746+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:44.186527+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072704200,
+    "maxResidencyBytes": 76096304,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.214,
+    "peakRss": 286158848,
+    "elapsedNs": 3064667179
+  },
+  {
+    "trial": 4,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:44.246509+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:47.253601+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072761432,
+    "maxResidencyBytes": 76563576,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.165,
+    "peakRss": 286781440,
+    "elapsedNs": 3004319010
+  },
+  {
+    "trial": 4,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:53:47.316715+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:50.366005+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6173207224,
+    "maxResidencyBytes": 76048808,
+    "memoryMiB": 192,
+    "cpuSeconds": 3.202,
+    "peakRss": 286289920,
+    "elapsedNs": 3046413803
+  },
+  {
+    "trial": 4,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:50.435994+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:53.434286+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073075040,
+    "maxResidencyBytes": 77101624,
+    "memoryMiB": 195,
+    "cpuSeconds": 3.155,
+    "peakRss": 288583680,
+    "elapsedNs": 2995292434
+  },
+  {
+    "trial": 4,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:53:53.494108+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:56.564639+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6171523536,
+    "maxResidencyBytes": 79315352,
+    "memoryMiB": 198,
+    "cpuSeconds": 3.232,
+    "peakRss": 291823616,
+    "elapsedNs": 3067647888
+  },
+  {
+    "trial": 4,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:56.633998+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:53:59.641612+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073229336,
+    "maxResidencyBytes": 76077352,
+    "memoryMiB": 192,
+    "cpuSeconds": 3.161,
+    "peakRss": 285655040,
+    "elapsedNs": 3004662857
+  },
+  {
+    "trial": 5,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:53:59.702156+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:02.741324+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073525216,
+    "maxResidencyBytes": 74631864,
+    "memoryMiB": 199,
+    "cpuSeconds": 3.187,
+    "peakRss": 292196352,
+    "elapsedNs": 3036023178
+  },
+  {
+    "trial": 5,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:02.802909+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:05.882923+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6170182912,
+    "maxResidencyBytes": 79371456,
+    "memoryMiB": 198,
+    "cpuSeconds": 3.226,
+    "peakRss": 292093952,
+    "elapsedNs": 3077154314
+  },
+  {
+    "trial": 5,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:05.952609+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:08.981644+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6074301192,
+    "maxResidencyBytes": 76076856,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.183,
+    "peakRss": 286265344,
+    "elapsedNs": 3026114468
+  },
+  {
+    "trial": 5,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:09.047593+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:12.107220+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6173384704,
+    "maxResidencyBytes": 77236376,
+    "memoryMiB": 195,
+    "cpuSeconds": 3.215,
+    "peakRss": 288059392,
+    "elapsedNs": 3056608456
+  },
+  {
+    "trial": 5,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:12.177026+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:15.195363+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073777696,
+    "maxResidencyBytes": 71187384,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.174,
+    "peakRss": 287252480,
+    "elapsedNs": 3015240287
+  },
+  {
+    "trial": 6,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:15.255712+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:18.344122+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6172652456,
+    "maxResidencyBytes": 77251704,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.241,
+    "peakRss": 287768576,
+    "elapsedNs": 3085365345
+  },
+  {
+    "trial": 6,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:18.414282+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:21.442049+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6172096400,
+    "maxResidencyBytes": 80169856,
+    "memoryMiB": 199,
+    "cpuSeconds": 3.193,
+    "peakRss": 293580800,
+    "elapsedNs": 3024959338
+  },
+  {
+    "trial": 6,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:21.511771+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:24.528739+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073080144,
+    "maxResidencyBytes": 75772912,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.177,
+    "peakRss": 285958144,
+    "elapsedNs": 3014090982
+  },
+  {
+    "trial": 6,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:24.590129+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:27.617846+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073169216,
+    "maxResidencyBytes": 75595816,
+    "memoryMiB": 192,
+    "cpuSeconds": 3.18,
+    "peakRss": 285224960,
+    "elapsedNs": 3024881136
+  },
+  {
+    "trial": 6,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:27.680138+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:30.680908+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072555336,
+    "maxResidencyBytes": 74517784,
+    "memoryMiB": 200,
+    "cpuSeconds": 3.147,
+    "peakRss": 293654528,
+    "elapsedNs": 2997906849
+  },
+  {
+    "trial": 7,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:30.747348+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:33.786743+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073254056,
+    "maxResidencyBytes": 76339960,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.187,
+    "peakRss": 286494720,
+    "elapsedNs": 3036561685
+  },
+  {
+    "trial": 7,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:33.847161+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:36.886078+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072709288,
+    "maxResidencyBytes": 75772496,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.182,
+    "peakRss": 286294016,
+    "elapsedNs": 3035948706
+  },
+  {
+    "trial": 7,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:36.947035+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:39.984265+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073205928,
+    "maxResidencyBytes": 75863144,
+    "memoryMiB": 192,
+    "cpuSeconds": 3.195,
+    "peakRss": 284925952,
+    "elapsedNs": 3034242576
+  },
+  {
+    "trial": 7,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:40.045715+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:43.094413+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6171262680,
+    "maxResidencyBytes": 79316464,
+    "memoryMiB": 197,
+    "cpuSeconds": 3.207,
+    "peakRss": 290557952,
+    "elapsedNs": 3045718943
+  },
+  {
+    "trial": 7,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:43.165770+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:46.264606+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6172922288,
+    "maxResidencyBytes": 77248104,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.254,
+    "peakRss": 287477760,
+    "elapsedNs": 3095962531
+  },
+  {
+    "trial": 8,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:46.333348+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:49.402774+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6170968368,
+    "maxResidencyBytes": 79322680,
+    "memoryMiB": 197,
+    "cpuSeconds": 3.223,
+    "peakRss": 291307520,
+    "elapsedNs": 3066343989
+  },
+  {
+    "trial": 8,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:49.473355+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:52.476157+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072707672,
+    "maxResidencyBytes": 76722448,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.151,
+    "peakRss": 287309824,
+    "elapsedNs": 2996049497
+  },
+  {
+    "trial": 8,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:54:52.537293+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:55.605110+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6174017176,
+    "maxResidencyBytes": 77037680,
+    "memoryMiB": 195,
+    "cpuSeconds": 3.219,
+    "peakRss": 288976896,
+    "elapsedNs": 3064564388
+  },
+  {
+    "trial": 8,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:55.674621+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:54:58.704275+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073102992,
+    "maxResidencyBytes": 76577912,
+    "memoryMiB": 193,
+    "cpuSeconds": 3.177,
+    "peakRss": 286822400,
+    "elapsedNs": 3026616189
+  },
+  {
+    "trial": 8,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:54:58.765975+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:55:01.774246+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6074104032,
+    "maxResidencyBytes": 72179312,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.167,
+    "peakRss": 287666176,
+    "elapsedNs": 3005126214
+  },
+  {
+    "trial": 9,
+    "mode": "compactOff",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:55:01.836069+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:55:04.854445+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072884216,
+    "maxResidencyBytes": 76407120,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.17,
+    "peakRss": 287145984,
+    "elapsedNs": 3015491447
+  },
+  {
+    "trial": 9,
+    "mode": "repeat",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:55:04.916355+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:55:07.915887+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6073459384,
+    "maxResidencyBytes": 71707344,
+    "memoryMiB": 194,
+    "cpuSeconds": 3.155,
+    "peakRss": 287109120,
+    "elapsedNs": 2996560528
+  },
+  {
+    "trial": 9,
+    "mode": "compactOn",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:55:07.977438+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:55:11.047586+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6173026256,
+    "maxResidencyBytes": 78309960,
+    "memoryMiB": 198,
+    "cpuSeconds": 3.22,
+    "peakRss": 291209216,
+    "elapsedNs": 3067085218
+  },
+  {
+    "trial": 9,
+    "mode": "off",
+    "headers": "767a07d5ee323c6ca9b947753645392f5363c1e2929a1784a7535a11434a5613",
+    "before": {
+      "utc": "2026-12-25T04:55:11.119512+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:55:14.137719+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6072991928,
+    "maxResidencyBytes": 75597432,
+    "memoryMiB": 191,
+    "cpuSeconds": 3.174,
+    "peakRss": 284704768,
+    "elapsedNs": 3015209097
+  },
+  {
+    "trial": 9,
+    "mode": "on",
+    "headers": "36e41f855bc018d5291f7358739105b13233e025b3d736cb4f7f7c6ea6d215a3",
+    "before": {
+      "utc": "2026-12-25T04:55:14.199850+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "utc": "2026-12-25T04:55:17.219114+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "allocatedBytes": 6170950120,
+    "maxResidencyBytes": 80225928,
+    "memoryMiB": 200,
+    "cpuSeconds": 3.169,
+    "peakRss": 294002688,
+    "elapsedNs": 3016225120
+  }
+]

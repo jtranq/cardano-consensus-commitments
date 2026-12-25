@@ -128,14 +128,30 @@ class LinuxEvidence(unittest.TestCase):
         self.assertEqual(fallback["prepared"], 0)
         self.assertEqual(fallback["stakeMisses"], len(fallback["firstSlots"]))
         self.assertEqual(fallback["active"][2] - fallback["active"][0], 100_000_000)
-        cases = read(folder / "linux-plain/scenarios.json")
+        self.check_recovery(folder / "linux-plain")
+
+    def test_compact_recovery(self):
+        folder = Path(__file__).resolve().parents[1] / "results/readiness"
+        self.check_recovery(folder / "validation")
+
+    def check_recovery(self, path):
+        cases = read(path / "scenarios.json")
+        self.assertIsNone(cases["missing"]["supplied"])
+        self.assertIsNotNone(cases["wrong"]["supplied"])
+        self.assertNotEqual(cases["wrong"]["supplied"], cases["wrong"]["expected"])
         for name in ("missing", "wrong"):
             self.assertEqual(cases[name]["error"], "InvalidCommitment")
             self.assertEqual(cases[name]["adopted"], 0)
         self.assertTrue(cases["restart"]["replayFromSnapshot"])
         self.assertGreater(cases["restart"]["after"], cases["restart"]["before"])
-        self.assertTrue(cases["fork"]["switched"])
-        forks = read(folder / "linux-plain/divergence.json")
+        fork = cases["fork"]
+        self.assertTrue(fork["switched"])
+        self.assertLess(fork["commonSlot"], fork["boundary"])
+        self.assertGreaterEqual(fork["beforeSlot"], fork["boundary"])
+        self.assertGreaterEqual(fork["afterSlot"], fork["boundary"])
+        self.assertGreater(fork["rolledBack"], 0)
+        forks = read(path / "divergence.json")
+        self.assertEqual(len(forks), 3)
         self.assertEqual(len({r["removedPayment"] for r in forks}), 3)
         for row in forks:
             self.assertTrue(row["matchedAfterRestart"])

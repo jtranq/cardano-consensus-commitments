@@ -1,0 +1,24 @@
+{
+  "cpu": "AMD Ryzen 9 7900 12-Core Processor",
+  "kernel": "6.8.0-149-generic",
+  "python": "3.12.3",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "memoryLimit": "128790298624",
+  "cpuLimit": "2304000 100000",
+  "synthSha256": "01d2915a2afd449acaab9b6d6b0fcfd8156db73fc77f9b7c0ec5f700728f713a",
+  "nodeSha256": "7c028e6bb695bd74ab3daa9d84718ffe3e6b3306e916c6f711fc094a5d79980d",
+  "cliSha256": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb"
+}
