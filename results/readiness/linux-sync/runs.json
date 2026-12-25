@@ -1,0 +1,1730 @@
+[
+  {
+    "trial": 0,
+    "role": "near",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30494665,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79777361,
+      "writes": 13222,
+      "maxLateMs": 2.6580043195281178,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 486092800,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.926,
+    "cpuSeconds": 21.722666,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:04:34.280122+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:05:05.310827+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 0,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30542488,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79780277,
+      "writes": 13175,
+      "maxLateMs": 2.8745190211338922,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 482693120,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.935,
+    "cpuSeconds": 21.734257,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:05:05.312985+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:05:36.435654+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 0,
+    "role": "near",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30324608,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80331753,
+      "writes": 13198,
+      "maxLateMs": 3.00641666399315,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 489172992,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.877,
+    "cpuSeconds": 21.79983,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:05:36.443130+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:06:07.331826+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 0,
+    "role": "far",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62533048,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79770340,
+      "writes": 12647,
+      "maxLateMs": 2.601515006972477,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 480391168,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.443,
+    "cpuSeconds": 24.859414,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:06:07.334147+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:07:10.442407+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 0,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 63991923,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79776442,
+      "writes": 12921,
+      "maxLateMs": 2.665607855306007,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 491749376,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.616,
+    "cpuSeconds": 25.173051,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:07:10.444365+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:08:15.043091+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 0,
+    "role": "far",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 63217331,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80336246,
+      "writes": 12873,
+      "maxLateMs": 2.578523912234232,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 484847616,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.424,
+    "cpuSeconds": 25.045108000000003,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:08:15.045023+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:09:18.788331+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 1,
+    "role": "far",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 64116851,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79776664,
+      "writes": 13100,
+      "maxLateMs": 2.6539148529991508,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 485838848,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.718,
+    "cpuSeconds": 25.45395,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:09:18.790440+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:10:23.417649+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 1,
+    "role": "far",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 63119766,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80331920,
+      "writes": 12864,
+      "maxLateMs": 2.567720686784014,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 490074112,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.554,
+    "cpuSeconds": 25.238909999999997,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:10:23.419602+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:11:27.140962+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 1,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 63581315,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79781732,
+      "writes": 13333,
+      "maxLateMs": 2.715305279707536,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 484634624,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.508,
+    "cpuSeconds": 24.929289,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:11:27.142907+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:12:31.292576+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 1,
+    "role": "near",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30735020,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79786661,
+      "writes": 13654,
+      "maxLateMs": 2.5787730555748567,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 469815296,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.968,
+    "cpuSeconds": 21.823052999999998,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:12:31.294631+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:13:02.538676+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 1,
+    "role": "near",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30921082,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80334379,
+      "writes": 13346,
+      "maxLateMs": 2.4914222449297085,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 481492992,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.001,
+    "cpuSeconds": 22.059782,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:13:02.541144+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:13:34.020138+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 1,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30772740,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79784629,
+      "writes": 13722,
+      "maxLateMs": 2.5728232722030953,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 471248896,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.918,
+    "cpuSeconds": 21.655214,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:13:34.022530+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:14:05.305051+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 2,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30781489,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79784413,
+      "writes": 13861,
+      "maxLateMs": 2.626389206852764,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 483647488,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.017,
+    "cpuSeconds": 21.871923,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:14:05.307502+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:14:36.593021+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 2,
+    "role": "near",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30594466,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79778837,
+      "writes": 13492,
+      "maxLateMs": 3.159346029860899,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 489205760,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.002,
+    "cpuSeconds": 21.783027999999998,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:14:36.595418+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:15:07.774441+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 2,
+    "role": "near",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 31195928,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80335888,
+      "writes": 13571,
+      "maxLateMs": 2.354568990995176,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 478437376,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.055,
+    "cpuSeconds": 22.192715,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:15:07.777010+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:15:39.460144+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 2,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 63727333,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79778204,
+      "writes": 13284,
+      "maxLateMs": 2.527559525333345,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 483229696,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.626,
+    "cpuSeconds": 25.173155,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:15:39.462620+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:16:43.771806+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 2,
+    "role": "far",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 63572203,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79779873,
+      "writes": 13091,
+      "maxLateMs": 2.61191681784112,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 482508800,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.456,
+    "cpuSeconds": 24.844255,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:16:43.773903+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:17:47.893043+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 2,
+    "role": "far",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62757388,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80334514,
+      "writes": 13225,
+      "maxLateMs": 2.5446807412663475,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 477265920,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.166,
+    "cpuSeconds": 24.603519,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:17:47.895202+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:18:51.140323+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 3,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62551645,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79775788,
+      "writes": 12940,
+      "maxLateMs": 2.677461103303358,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 484433920,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.516,
+    "cpuSeconds": 25.049046999999998,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:18:51.142512+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:19:54.232001+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 3,
+    "role": "far",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62604783,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80336898,
+      "writes": 13156,
+      "maxLateMs": 2.560831286245957,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 483471360,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.588,
+    "cpuSeconds": 25.205728999999998,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:19:54.234168+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:20:57.412436+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 3,
+    "role": "far",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 61837492,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79782898,
+      "writes": 13074,
+      "maxLateMs": 2.5566309777786955,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 479387648,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.349,
+    "cpuSeconds": 24.596723,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:20:57.414608+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:21:59.778113+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 3,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30941876,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79780617,
+      "writes": 13413,
+      "maxLateMs": 2.9142336279619485,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 493027328,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.997,
+    "cpuSeconds": 21.822418,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:21:59.780320+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:22:31.275507+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 3,
+    "role": "near",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30241675,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80336237,
+      "writes": 13280,
+      "maxLateMs": 2.5404362968401983,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 496504832,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.932,
+    "cpuSeconds": 21.895086,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:22:31.277998+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:23:02.021352+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 3,
+    "role": "near",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30500097,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79782235,
+      "writes": 13579,
+      "maxLateMs": 2.718026633374393,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 479797248,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.801,
+    "cpuSeconds": 21.511682,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:23:02.024109+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:23:33.110427+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 4,
+    "role": "near",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30958813,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80335999,
+      "writes": 13426,
+      "maxLateMs": 3.070618666242808,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 493465600,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.998,
+    "cpuSeconds": 22.079741000000002,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:23:33.113179+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:24:04.605812+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 4,
+    "role": "near",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30686287,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79777764,
+      "writes": 13203,
+      "maxLateMs": 2.475901346770115,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 481579008,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.017,
+    "cpuSeconds": 21.78046,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:24:04.608410+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:24:35.870175+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 4,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30619276,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79776391,
+      "writes": 13123,
+      "maxLateMs": 2.918604455771856,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 484806656,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.925,
+    "cpuSeconds": 21.724435,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:24:35.872836+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:25:07.061450+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 4,
+    "role": "far",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62419342,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80335620,
+      "writes": 12966,
+      "maxLateMs": 2.7513165696291253,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 482344960,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.494,
+    "cpuSeconds": 25.155479,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:25:07.064281+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:26:10.055572+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 4,
+    "role": "far",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62152979,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79772382,
+      "writes": 12812,
+      "maxLateMs": 2.6015063194790855,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 472186880,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.241,
+    "cpuSeconds": 24.483407,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:26:10.057807+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:27:12.754935+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 4,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62583997,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79776924,
+      "writes": 12656,
+      "maxLateMs": 2.9091567848809063,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 483586048,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.564,
+    "cpuSeconds": 25.026554,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:27:12.757423+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:28:15.880516+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 5,
+    "role": "far",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 64690300,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 80339087,
+      "writes": 13091,
+      "maxLateMs": 2.5401859602425247,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 476614656,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.571,
+    "cpuSeconds": 25.295917000000003,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:28:15.882945+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:29:21.142213+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 5,
+    "role": "far",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 62124036,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79774754,
+      "writes": 12746,
+      "maxLateMs": 2.637676414451562,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 487653376,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.276,
+    "cpuSeconds": 24.557465999999998,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:29:21.144582+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:30:23.852999+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 5,
+    "role": "far",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 63235750,
+    "link": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 79779724,
+      "writes": 13039,
+      "maxLateMs": 2.7006383461412042,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 483774464,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 4.471,
+    "cpuSeconds": 24.894374000000003,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:30:23.855535+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:31:27.668965+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 5,
+    "role": "near",
+    "mode": "on",
+    "tip": "155a3e2216f4cd1447cd61e8a27b648030b4c70bb2597c12df3d402eac9c32e9",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30536775,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 80339459,
+      "writes": 13515,
+      "maxLateMs": 2.616093333926983,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 482877440,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.982,
+    "cpuSeconds": 21.943449,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:31:27.671439+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:31:58.770780+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 5,
+    "role": "near",
+    "mode": "repeat",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30755749,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79777739,
+      "writes": 13313,
+      "maxLateMs": 2.482022551703267,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 480251904,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 3.059,
+    "cpuSeconds": 21.918377,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:31:58.773622+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:32:30.016295+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  },
+  {
+    "trial": 5,
+    "role": "near",
+    "mode": "off",
+    "tip": "fc35d839fc24c516e01c92cef42de6bb74f06dd55394d8e847c86ecf1f8157c3",
+    "stakeRoot": "92e5238d056c1f067ff703ae12a211cbd970a2883b3280c4b9342ed4a83f9aca",
+    "elapsedUs": 30690219,
+    "link": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 79777766,
+      "writes": 13210,
+      "maxLateMs": 2.5353191886097193,
+      "cpus": [
+        11
+      ]
+    },
+    "peakRss": 478658560,
+    "swapIn": 0,
+    "swapOut": 0,
+    "gcSeconds": 2.91,
+    "cpuSeconds": 21.753142999999998,
+    "before": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:32:30.019124+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    },
+    "after": {
+      "driver": [
+        13
+      ],
+      "utc": "2026-12-25T12:33:01.258145+00:00",
+      "swapBytes": 0,
+      "swapLimit": "0",
+      "pswpin": 0,
+      "pswpout": 0,
+      "nrThrottled": 0,
+      "throttledUs": 0
+    }
+  }
+]

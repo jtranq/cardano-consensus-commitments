@@ -46,6 +46,8 @@ The [stake preparation experiment](ISOLATION.md) and its [Linux repeat](LINUX.md
 
 In the [longer synchronization trial](LONG-SYNC.md) 36 fresh peers downloaded 8,194 blocks each. Both commitments added about 0.70% to network traffic. The time estimates depended on which identical baseline we used. The 1% synchronization target remains unproven.
 
+The [Linux repeat on separate physical cores](SYNC-LINUX.md) recorded no swap activity or CPU throttling. Median synchronization overhead was +0.05% and +0.76%. Four of twelve individual comparisons exceeded 1%. On the longer link the median absolute difference between identical baselines was 0.995%.
+
 ## First prototype
 
 The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.

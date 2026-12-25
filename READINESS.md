@@ -12,6 +12,8 @@ The [fixed schedule trials](SCHEDULE.md) use repeated baselines and identical bl
 
 A [longer synchronization trial](LONG-SYNC.md) increased the workload to 8,194 signed blocks. Median paired changes were +1.63% and +0.62% on the two links. Repeated baselines still varied by enough to change the conclusion on both links.
 
+In the [Linux repeat with CPU affinity](SYNC-LINUX.md) the primary median stayed below 1% on both simulated links. Four of twelve individual comparisons exceeded 1%. Four peak memory comparisons exceeded 2%. The original thresholds still apply.
+
 ## Mainnet results
 
 The [optimized Linux replay](PILOT.md) repeated this workload twice in opposite orders. Both pairs met the three offline targets on that host. Elapsed time increased by 0.20% and 0.45%. Validation p99 increased by 0.159 ms and 0.157 ms. Peak RSS changed by +0.76% and −4.25%. There was no swap activity. The earlier Mac run below used a different root implementation and remains part of the evidence.

@@ -4,6 +4,8 @@ In the [fixed schedule trial](SCHEDULE.md) two fresh peers running the same soft
 
 **Extending the chain to 8,194 blocks did not establish synchronization overhead below 1%.** On the shorter link the measured increase was 1.63%. On the longer link it was 0.62%. Comparing with the average of the two identical baselines changed those estimates to 0.30% and 1.40%. The result on each link depends on which control we use.
 
+The [Linux repeat](SYNC-LINUX.md) used separate CPU cores and disabled swap. Both links had median increases below 1% with either choice of baseline. The longer link still showed substantial variation.
+
 ## Results
 
 We published the [comparison method](https://github.com/jtranq/cardano-consensus-commitments/blob/9cf8898d658dc7b35b7e69b2f02c70e381b62b57/LONG-SYNC.md) before starting the peers. Each row below covers six rounds. For each round we divided the time difference by the first designated baseline's time. The primary result is the median of those percentages. The last column uses the mean baseline time within each round as a sensitivity check.

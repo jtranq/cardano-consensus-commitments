@@ -76,3 +76,63 @@ class Affinity(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             gc_elapsed("Total time    5.8s  (  7.6s elapsed)")
+
+    def test_costs_use_paired_changes(self):
+        from long_sync_report import peer_costs, sync_order
+
+        runs = []
+        for i, role, mode in sync_order():
+            value = (i + 1) * 100
+            if mode == "on":
+                value += i + 1
+            if mode == "repeat":
+                value *= 2
+            runs.append(
+                dict(
+                    trial=i,
+                    role=role,
+                    mode=mode,
+                    link=dict(bytes=value),
+                    cpuSeconds=value,
+                    gcSeconds=value,
+                    peakRss=value,
+                )
+            )
+        costs = list(peer_costs(runs))
+        self.assertEqual(len(costs), 8)
+        for _, _, delta, pct in costs:
+            self.assertEqual(delta, 3.5)
+            self.assertEqual(pct, dict(min=1, median=1, max=1))
+
+    def test_published_linux_repeat(self):
+        from pathlib import Path
+        import cbor2
+        from long_sync import BLOCKS, read_cbor
+        from long_sync_report import measurements, read
+
+        base = Path(__file__).resolve().parents[1] / "results/readiness"
+        linux, mac = base / "linux-sync", base / "long-sync"
+        self.assertEqual(
+            (mac / "traffic.csv").read_bytes(), (linux / "traffic.csv").read_bytes()
+        )
+
+        def schedule(folder):
+            for raw in read_cbor(folder, "on"):
+                header, _ = cbor2.loads(raw)
+                yield header[1], header[6]
+
+        reference = list(schedule(mac))
+        self.assertEqual(len(reference), BLOCKS)
+        self.assertEqual(reference, list(schedule(linux)))
+        saved = read(linux / "summary.json")
+        stats = measurements(linux, saved["chains"])
+        self.assertEqual(stats, {k: saved[k] for k in stats})
+        self.assertEqual(stats["peers"], 36)
+        self.assertEqual(stats["missingEvents"], 0)
+        plan = read(linux / "environment.json")["isolation"]
+        runs = read(linux / "runs.json")
+        self.assertEqual(check_host(plan, runs), saved["isolation"])
+        self.assertEqual(saved["isolation"]["observations"], 72)
+        for r in runs:
+            self.assertGreater(r["gcSeconds"], 0)
+            self.assertGreater(r["cpuSeconds"], 0)

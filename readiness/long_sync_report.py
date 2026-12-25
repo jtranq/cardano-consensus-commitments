@@ -206,6 +206,30 @@ def measurements(folder, chains):
     )
 
 
+def peer_costs(runs):
+    """Pair process counters and link bytes within the same trial and path."""
+    groups = {role: {} for role in PATHS}
+    for key, run in zip(sync_order(), runs, strict=True):
+        i, role, mode = key
+        if (run["trial"], run["role"], run["mode"]) != key:
+            raise ValueError("wrong trial order")
+        groups[role].setdefault(i, {})[mode] = {
+            "bytes": run["link"]["bytes"],
+            "cpuSeconds": run["cpuSeconds"],
+            "gcSeconds": run["gcSeconds"],
+            "peakRss": run["peakRss"],
+        }
+    for role, trials in groups.items():
+        for field in trials[0]["off"]:
+            deltas = []
+            percentages = []
+            for pair in trials.values():
+                off, on = pair["off"][field], pair["on"][field]
+                deltas.append(on - off)
+                percentages.append(change(on, off))
+            yield role, field, median(deltas), bounds(percentages)
+
+
 def report(folder):
     data = verify(folder)
     result = dict(**data, **measurements(folder, data["chains"]))
@@ -234,3 +258,10 @@ if __name__ == "__main__":
     print(
         "Verified signed block bodies, stake commitments and synchronization measurements."
     )
+
+    if "isolation" in result:
+        for role, field, delta, pct in peer_costs(read(args.folder / "runs.json")):
+            print(
+                f"{role} {field} median change {delta:+.6g} "
+                f"({pct['median']:+.3f}%, range {pct['min']:+.3f}% to {pct['max']:+.3f}%)"
+            )
