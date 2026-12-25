@@ -1,0 +1,15 @@
+# Validation latency during competing forks
+
+The UK relay took 46.163 ms at p99 in the first [distributed control](WAN-LONG.md). The corresponding enabled run took 67.466 ms. The interval starts when ChainDB pushes a block and ends when it reports a valid candidate. It includes ledger work and changes to the selected chain. A slow observation alone cannot tell us how much of that time went into checking commitments.
+
+## Diagnostic design
+
+The original exports kept the first push and candidate timestamp by hash. They retained switch counts but did not identify each switch. On inspection the largest intervals recur just beyond slot 1,618 within each private epoch. The [ledger rule](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/eras/shelley/impl/src/Cardano/Ledger/Shelley/Rules/Rupd.hs#L101-L151) requires an unfinished reward calculation to complete after twice the [randomness stabilisation window](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/eras/shelley/impl/src/Cardano/Ledger/Shelley/StabilityWindow.hs#L28-L35). For the private parameters that is twice the ceiling of 800 divided by 0.99. The first adopted block strictly after this point is a timing marker. The reward calculation could have finished earlier.
+
+Recompute the original measurements. Check the first block after the reward deadline separately. Also check whether the previous recorded valid tip was outside the final chain. If the new valid tip is on that chain, the node appears to have changed branches. Test this inference against explicit switch events in new runs. Report missing observations and keep the original limits and all original measurements.
+
+For a local diagnostic run six node processes as three pairs of producers and relays. Reuse the three-host stake weights and the [1,024-batch trace](results/readiness/traffic.csv). Use the compact node with phase markers in both modes. Run disabled, enabled, enabled, disabled. Each run has 15,000 slots and reaches four private epochs. Keep the 4,000-slot epoch, security parameter 200 and active slot coefficient 0.99. Use 25 ms slots and simulated round trips of 30, 62 and 82 ms to put a similar number of slots in each round trip. Use the same signed payments throughout. Keep a short startup check separate.
+
+Retain the block hashes and parent links, candidate boundaries, actual switch events and runtime phase spans. Identify the selected chain independently at each relay. Distinguish the time spent pushing the final block from the time spent pushing the whole candidate. Compare the same block on nodes that switched branches and nodes that extended their chain. Measure time inside commitment markers and check whether long intervals coincide with garbage collection. Report host swap activity.
+
+This is a follow-up investigation. The faster clock, tracing, common host and simulated links change the workload. These observations cannot substitute for a real network acceptance trial.
