@@ -69,6 +69,38 @@ class IsolationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing ledger"):
             profile(dict(data, spans=data["spans"][:1]), samples, resource)
 
+    def test_validation_percentile_uses_per_block_sums(self):
+        resource = dict(
+            mode="on",
+            role="relay",
+            gcWindows=0,
+            gcNs=0,
+            stakeHits=1,
+            stakeMisses=1,
+            partial=1,
+            prepared=1,
+            allocatedBytes=120,
+        )
+        samples = [dict(slot=1, epoch=0), dict(slot=8, epoch=1)]
+        spans = [
+            [1, "validate.ledger", 0, 300],
+            [1, "validate.tx", 301, 303],
+            [1, "validate.miss", 304, 400],
+            [1, "validate.combine", 401, 405],
+            [1, "prepare.complete", 410, 417],
+            [8, "validate.ledger", 500, 900],
+            [8, "validate.tx", 901, 910],
+            [8, "validate.hit", 911, 912],
+            [8, "validate.combine", 913, 918],
+            [8, "prepare.partial", 919, 927],
+        ]
+        raw = dict(spans=spans, gc=[])
+        stats = profile(raw, samples, resource)
+        self.assertEqual(stats["markedValidationP99Ns"], 109)
+        self.assertEqual(stats["firstBlockCacheMissEpochs"], [0])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            profile(raw, samples * 2, resource)
+
     def test_unmatched_phase_is_not_a_sample(self):
         start, end = (1, "validate.miss", 19, "begin"), (2, "validate.miss", 19, "end")
         for bad in [[start], [end], [start, start, end], [end, end], [start, (*end[:3], "x")]]:

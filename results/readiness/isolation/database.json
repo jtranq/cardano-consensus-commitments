@@ -1,0 +1,666 @@
+[
+  {
+    "trial": 0,
+    "mode": "off",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3401180,
+      "ledger": 9443096,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9335137
+    },
+    "snapshots": [
+      {
+        "slot": 14437,
+        "epoch": 1,
+        "stateBytes": 4400749,
+        "tableBytes": 320520
+      },
+      {
+        "slot": 14548,
+        "epoch": 1,
+        "stateBytes": 4400749,
+        "tableBytes": 320940
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "off",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3401180,
+      "ledger": 9443096,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9335137
+    },
+    "snapshots": [
+      {
+        "slot": 14437,
+        "epoch": 1,
+        "stateBytes": 4400749,
+        "tableBytes": 320520
+      },
+      {
+        "slot": 14548,
+        "epoch": 1,
+        "stateBytes": 4400749,
+        "tableBytes": 320940
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "off",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3401180,
+      "ledger": 9443096,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9335137
+    },
+    "snapshots": [
+      {
+        "slot": 14437,
+        "epoch": 1,
+        "stateBytes": 4400749,
+        "tableBytes": 320520
+      },
+      {
+        "slot": 14548,
+        "epoch": 1,
+        "stateBytes": 4400749,
+        "tableBytes": 320940
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "tx",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3411432,
+      "ledger": 9225563,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9371048
+    },
+    "snapshots": [
+      {
+        "slot": 13329,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320415
+      },
+      {
+        "slot": 13452,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "tx",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3411432,
+      "ledger": 9225563,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9371048
+    },
+    "snapshots": [
+      {
+        "slot": 13329,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320415
+      },
+      {
+        "slot": 13452,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "tx",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3408740,
+      "ledger": 9225247,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370156
+    },
+    "snapshots": [
+      {
+        "slot": 13264,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320310
+      },
+      {
+        "slot": 13383,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320520
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "stake",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3409385,
+      "ledger": 9225038,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9371926
+    },
+    "snapshots": [
+      {
+        "slot": 12353,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320100
+      },
+      {
+        "slot": 12448,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320520
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "stake",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3409385,
+      "ledger": 9225038,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9371926
+    },
+    "snapshots": [
+      {
+        "slot": 12353,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320100
+      },
+      {
+        "slot": 12448,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320520
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "stake",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3404791,
+      "ledger": 9225038,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370142
+    },
+    "snapshots": [
+      {
+        "slot": 12353,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320100
+      },
+      {
+        "slot": 12448,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320520
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "on",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3414396,
+      "ledger": 9442698,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370134
+    },
+    "snapshots": [
+      {
+        "slot": 14907,
+        "epoch": 1,
+        "stateBytes": 4400655,
+        "tableBytes": 320415
+      },
+      {
+        "slot": 15017,
+        "epoch": 1,
+        "stateBytes": 4400656,
+        "tableBytes": 320835
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "on",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3414396,
+      "ledger": 9442698,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370134
+    },
+    "snapshots": [
+      {
+        "slot": 14907,
+        "epoch": 1,
+        "stateBytes": 4400655,
+        "tableBytes": 320415
+      },
+      {
+        "slot": 15017,
+        "epoch": 1,
+        "stateBytes": 4400656,
+        "tableBytes": 320835
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "on",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3414396,
+      "ledger": 9442698,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370134
+    },
+    "snapshots": [
+      {
+        "slot": 14907,
+        "epoch": 1,
+        "stateBytes": 4400655,
+        "tableBytes": 320415
+      },
+      {
+        "slot": 15017,
+        "epoch": 1,
+        "stateBytes": 4400656,
+        "tableBytes": 320835
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "off",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3397283,
+      "ledger": 9225353,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9336844
+    },
+    "snapshots": [
+      {
+        "slot": 12077,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320205
+      },
+      {
+        "slot": 12375,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "off",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3395399,
+      "ledger": 9225353,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9335986
+    },
+    "snapshots": [
+      {
+        "slot": 12077,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320205
+      },
+      {
+        "slot": 12375,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "off",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3392997,
+      "ledger": 9225353,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9335128
+    },
+    "snapshots": [
+      {
+        "slot": 12077,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320205
+      },
+      {
+        "slot": 12375,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "tx",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3406148,
+      "ledger": 9225667,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370975
+    },
+    "snapshots": [
+      {
+        "slot": 12266,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320310
+      },
+      {
+        "slot": 12399,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320940
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "tx",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3406148,
+      "ledger": 9225457,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370975
+    },
+    "snapshots": [
+      {
+        "slot": 12062,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320100
+      },
+      {
+        "slot": 12399,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320940
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "tx",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3403696,
+      "ledger": 9224933,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370083
+    },
+    "snapshots": [
+      {
+        "slot": 11959,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 319995
+      },
+      {
+        "slot": 12320,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320520
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "stake",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3413888,
+      "ledger": 9226193,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9372829
+    },
+    "snapshots": [
+      {
+        "slot": 12957,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320835
+      },
+      {
+        "slot": 12974,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320940
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "stake",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3405971,
+      "ledger": 9225563,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370153
+    },
+    "snapshots": [
+      {
+        "slot": 12545,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320310
+      },
+      {
+        "slot": 12957,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320835
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "stake",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3405971,
+      "ledger": 9225878,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370153
+    },
+    "snapshots": [
+      {
+        "slot": 12912,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320625
+      },
+      {
+        "slot": 12957,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320835
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "on",
+    "role": "producer",
+    "bytes": {
+      "clean": 0,
+      "immutable": 3407843,
+      "ledger": 9225352,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370072
+    },
+    "snapshots": [
+      {
+        "slot": 13250,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320205
+      },
+      {
+        "slot": 13347,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "on",
+    "role": "relay",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3407843,
+      "ledger": 9225352,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370072
+    },
+    "snapshots": [
+      {
+        "slot": 13250,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320205
+      },
+      {
+        "slot": 13347,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "on",
+    "role": "edge",
+    "bytes": {
+      "clean": 0,
+      "gsm": 0,
+      "immutable": 3407843,
+      "ledger": 9225562,
+      "lock": 0,
+      "protocolMagicId": 8,
+      "volatile": 9370072
+    },
+    "snapshots": [
+      {
+        "slot": 13309,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320415
+      },
+      {
+        "slot": 13347,
+        "epoch": 0,
+        "stateBytes": 4292140,
+        "tableBytes": 320730
+      }
+    ]
+  }
+]

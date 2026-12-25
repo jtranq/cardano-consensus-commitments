@@ -42,6 +42,8 @@ The [Linux replay](PILOT.md) matched all 638,103 commitments across 30 consecuti
 
 **The prototype has yet to establish mainnet readiness.** In the [seven-node pilot](WAN.md) across Japan, Canada and Italy, the independent verifier reproduced all 1,533 signed commitments. At equal block counts, median cold synchronization took 3.48% and 3.91% longer. Both pairs exceeded the proposed latency and memory limits on some nodes.
 
+The [follow-up experiment](ISOLATION.md) prepares the next stake root over several blocks. In two combined runs on one machine, all six epoch transitions used a prepared root. Forging p99 increased by 0.143 ms and 0.151 ms. Relay validation and peak memory still exceeded the proposed limits in some comparisons. The new implementation has yet to repeat the three-host synchronization trial.
+
 ## First prototype
 
 The [experimental ledger package](https://github.com/jtranq/cardano-ledger/tree/4df1acf4d21a5e6cea92176bdcd04521ef3c4cfb/experimental/commitments) computes the three roots. The [consensus adapter](https://github.com/jtranq/ouroboros-consensus/tree/001bd30eded9f3736a7cf61659145612ff680ac4) measures them in `db-analyser`. For the published mainnet replay we used the [release-compatible adapter](https://github.com/jtranq/ouroboros-consensus/tree/99d6c1cea40313237b0c44112fdc46fb60d07b2d) to read the node 11.2.4 snapshot.

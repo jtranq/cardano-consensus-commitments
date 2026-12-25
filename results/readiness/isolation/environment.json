@@ -1,0 +1,41 @@
+{
+  "hardware": "Apple M5",
+  "memoryGiB": 16,
+  "os": "macOS 26.4",
+  "ghc": "9.6.7",
+  "cabal": "3.12.1.0",
+  "node": "11.2.4",
+  "nodeCommit": "206291115de9cc2c6661827e60748468062f421b",
+  "protocolCommit": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+  "ledgerLibraryCommit": "241b6e53af5721e3bc0934fc19e558c5ea8ba688",
+  "consensusCommit": "190331c15fd401472fcbb68a40034fde99bc68dd",
+  "trialHarnessCommit": "ef2cfdc",
+  "order": [
+    "off",
+    "tx",
+    "stake",
+    "on",
+    "on",
+    "stake",
+    "tx",
+    "off"
+  ],
+  "hostSwapPageCounters": {
+    "before": {
+      "swapins": 185702708,
+      "swapouts": 193525486
+    },
+    "after": {
+      "swapins": 185789892,
+      "swapouts": 193552311
+    }
+  },
+  "binarySha256": {
+    "profile": "8a6a0199efb5a70ea0b1542968b1af797bbb154058e8cf05f284f88a962d75a3",
+    "plain": "9f99c5e7102422cab55e265fbf8c8baa1fe6114fa138bb3de4805a51f02efacd",
+    "bench": "42837cac82ce56e96334187b43f788d21e4eec793e94cf60fb6c4cabb4529d72",
+    "stock": "75cf2d77361b45e842400686bedd3187e86d97f32eb74da0c3448b618e962f30",
+    "cli": "92fb56f8c96dab3728c756a8ff5ac9c4ef32afad3791cbc5087f63ae1992b5b9",
+    "wrongNetworkFixture": "6967a57c6b6c0c9fe867ef5bdbd1bcfe94da526d5067fa6dcb673539d583547e"
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "trial": 0,
+    "mode": "off",
+    "frozenTip": "a90a54023e8f3cd2fb5f3c03542fc7feb18b7caad72219981427c3ab33fc334e",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "da496924bd73795562cc5646608b7bfc23885d321afe064a210aaa248929f475",
+    "measuredBlocks": 1026,
+    "tip": "a90a54023e8f3cd2fb5f3c03542fc7feb18b7caad72219981427c3ab33fc334e",
+    "headerSequenceSha256": "4e84fc4efa8ad62b311217c7f2c847d1c702040c6dd99966d069fecdca106565",
+    "commitmentSequenceSha256": null,
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "6c80e97d5976d520022df9bb63e3acaa9a23516a62a9fc0bca61bfad44d76176",
+      "3": "da496924bd73795562cc5646608b7bfc23885d321afe064a210aaa248929f475"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428720970431788,
+      "3": 21476348822897537
+    }
+  },
+  {
+    "trial": 0,
+    "mode": "tx",
+    "frozenTip": "9354b1a9a2fbbfeecac3c1411b7bc13cc7397db65887fb48094cdb554a7bdd70",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "49a55672a1628cf46c29297ce382dd17d874d211da643a4e761d5dc5e706c7fe",
+    "measuredBlocks": 1026,
+    "tip": "9354b1a9a2fbbfeecac3c1411b7bc13cc7397db65887fb48094cdb554a7bdd70",
+    "headerSequenceSha256": "a3245d18ba0bb972c416639be9881f4aab9945d4446b050b22efaeb93ac37349",
+    "commitmentSequenceSha256": "0bce55a414654089e021c171260f4b296ec409e9323c5e5e47e8740cc095f9f3",
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "49a55672a1628cf46c29297ce382dd17d874d211da643a4e761d5dc5e706c7fe"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428722570431788
+    }
+  },
+  {
+    "trial": 0,
+    "mode": "stake",
+    "frozenTip": "56e7a5af6ba21c07185b8a67eb6d89baf2fe6714435f2a637f5b1a03f85a0cb5",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "ef802414f0133a11d0814e3177dc7b0ecbd28a86f42c91b042426ccc525ef58e",
+    "measuredBlocks": 1026,
+    "tip": "56e7a5af6ba21c07185b8a67eb6d89baf2fe6714435f2a637f5b1a03f85a0cb5",
+    "headerSequenceSha256": "bb92e6f9e7852b32da377199e2176f8f7794a3f4abf91d65633ef9b0652efd90",
+    "commitmentSequenceSha256": "f889065d05a264f828324a8611ad2dbe4cefb8d23757c883caf57db1d7aef21d",
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "9f12ffd54995dfeeedb9359ad592e27bfd3d217ab57d00051419db437d07bc85",
+      "3": "ef802414f0133a11d0814e3177dc7b0ecbd28a86f42c91b042426ccc525ef58e"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428724870431788,
+      "3": 21482977387482266
+    }
+  },
+  {
+    "trial": 0,
+    "mode": "on",
+    "frozenTip": "ecaa89b50b7bb3c92ec17acda12aece48250186f9ea0ebc1926357a9fb511ec6",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "9e7bdff6a069a4df5843f2d90c9fec1ff80fbed0b003438d9616d87fc985c06b",
+    "measuredBlocks": 1026,
+    "tip": "ecaa89b50b7bb3c92ec17acda12aece48250186f9ea0ebc1926357a9fb511ec6",
+    "headerSequenceSha256": "83d28b3320bef1effe18b03319c1e0b1fd6785ddbff13edcf578bd3581f2916a",
+    "commitmentSequenceSha256": "378034056f66a8f43be22494dec3f749b657cc2368ffd1089dc1f9a47bc6cf6f",
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "8e33d2c4b15130445efec3c36b8efb364697d12b56200db49696ec4d97007481",
+      "3": "9e7bdff6a069a4df5843f2d90c9fec1ff80fbed0b003438d9616d87fc985c06b"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428719270431788,
+      "3": 21473637058264729
+    }
+  },
+  {
+    "trial": 1,
+    "mode": "off",
+    "frozenTip": "ab51e79db2f2e9a196b92375294ea21439a929cfee5e520a18d0eea9b66b0878",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "c7f22c95da847e03ee28e19f3cb13882fb94166b1c3249d912d9755af33c721f",
+    "measuredBlocks": 1026,
+    "tip": "ab51e79db2f2e9a196b92375294ea21439a929cfee5e520a18d0eea9b66b0878",
+    "headerSequenceSha256": "5f906528fbaf9e5621c9d592f867b4ce728a05620b305bdd8c2e75804cdfb981",
+    "commitmentSequenceSha256": null,
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "c7f22c95da847e03ee28e19f3cb13882fb94166b1c3249d912d9755af33c721f"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428725470431788
+    }
+  },
+  {
+    "trial": 1,
+    "mode": "tx",
+    "frozenTip": "667935f1904f3fd12a53e69edc6b26b49702aa2bdde0329d4c0062e6421fd47a",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "03e8c95d20dfcb886784fd1f98a3be737bde495864b70dddf5f8d8564340ccca",
+    "measuredBlocks": 1026,
+    "tip": "667935f1904f3fd12a53e69edc6b26b49702aa2bdde0329d4c0062e6421fd47a",
+    "headerSequenceSha256": "5fa21ab20cd6bbbdfdf82363c3aca5441e3f0f410a984673da3e61e855613d0f",
+    "commitmentSequenceSha256": "e2ca8fefbe0ec1da9f70f033ae46cf2c81eba82ec487686320c17736fa9c8de5",
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "03e8c95d20dfcb886784fd1f98a3be737bde495864b70dddf5f8d8564340ccca"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428725170431788
+    }
+  },
+  {
+    "trial": 1,
+    "mode": "stake",
+    "frozenTip": "ebcbb2d708b756b1b81fb67805a4db17673ffec93d2ed1a1f177a22421dfff69",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "d86c6128c5a7919b3e6fd3a3d31bfd59b6981c8316bcf9412450f541f6858682",
+    "measuredBlocks": 1026,
+    "tip": "ebcbb2d708b756b1b81fb67805a4db17673ffec93d2ed1a1f177a22421dfff69",
+    "headerSequenceSha256": "d23d9db9ccfa81be5612d285da32dbb4f0962c79ede75d890dd8c8c9e4becfe0",
+    "commitmentSequenceSha256": "5010c3c56a3726538e5e5b409d5ce8b00d28bc483d46d40fb16a795c66cda0e6",
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "d86c6128c5a7919b3e6fd3a3d31bfd59b6981c8316bcf9412450f541f6858682"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428724170431788
+    }
+  },
+  {
+    "trial": 1,
+    "mode": "on",
+    "frozenTip": "fec89d39f7bb87612c1231c285745e22338eb79b2edf1993aa48cd50d7461d49",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "b15f8bcf373297a1c9a51e1fad4c2dda164a5f6d904e6d5f784118961dd48d73",
+    "measuredBlocks": 1026,
+    "tip": "fec89d39f7bb87612c1231c285745e22338eb79b2edf1993aa48cd50d7461d49",
+    "headerSequenceSha256": "22df87e3a26fb0cbb19b74f3d8215b584cc8d6241daf937bd799fbe25568843d",
+    "commitmentSequenceSha256": "c002683170b9c636f3dc1b9b7fb973aa34025bb129189ea07f3a3e4dc6d41309",
+    "stakeRoots": {
+      "0": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "1": "a9221c57a1915c5f984d53a7c7323f46c948c42503c9eda30054a836a7414028",
+      "2": "8cdcf643624e9cec0e1a3896d2d5c1d9546b9a6d71b6c38056c9c4a685dac2ca",
+      "3": "b15f8bcf373297a1c9a51e1fad4c2dda164a5f6d904e6d5f784118961dd48d73"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428722670431788,
+      "3": 21479212847676924
+    }
+  }
+]

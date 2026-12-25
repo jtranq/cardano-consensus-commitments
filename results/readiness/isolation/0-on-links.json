@@ -1,0 +1,18 @@
+{
+  "relay": {
+    "targetRttMs": 90.84,
+    "oneWayJitterMs": 0.17,
+    "mbps": 100,
+    "bytes": 10478356,
+    "writes": 5072,
+    "maxLateMs": 15.829276177100837
+  },
+  "edge": {
+    "targetRttMs": 209.39,
+    "oneWayJitterMs": 2.53,
+    "mbps": 100,
+    "bytes": 10473496,
+    "writes": 4707,
+    "maxLateMs": 15.911486989352852
+  }
+}

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from network_report import describe, load, ROLES
+from network_report import describe, load, ROLES, delta
 from readiness_report import percentile
 from testnet import MODES
 
@@ -49,6 +49,8 @@ def profile(raw, samples, resource):
         slot = int(row["slot"])
         first.setdefault(int(row["epoch"]), slot)
         slots.add(slot)
+    if len(samples) != len(slots):
+        raise ValueError("duplicate block slot")
     windows = raw["gc"]
     if any(a > b or (i and a <= windows[i - 1][1]) for i, (a, b) in enumerate(windows)):
         raise ValueError("invalid GC windows")
@@ -94,9 +96,26 @@ def profile(raw, samples, resource):
                 any(start < b and end > a for a, b in windows) for _, start, end in events
             ),
         )
+    # Sum the actual marked intervals per slot before taking the percentile.
+    # Summing per-phase p99 values would combine different blocks.
+    per_slot = {slot: 0 for slot in slots}
+    for phase, events in by_phase.items():
+        if phase.startswith("prepare.") or phase in {
+            "validate.tx",
+            "validate.combine",
+            "validate.hit",
+            "validate.miss",
+        }:
+            for slot, start, end in events:
+                per_slot[slot] += end - start
     misses = {x[0] for x in by_phase.get("validate.miss", [])}
+    forge_misses = {x[0] for x in by_phase.get("forge.miss", [])}
     return dict(
         phases=phases,
+        firstForgeCacheMissEpochs=[e for e, s in first.items() if s in forge_misses],
+        markedValidationP99Ns=percentile(list(per_slot.values()), 0.99),
+        markedValidationMaxNs=max(per_slot.values()),
+        markedValidationAtLeast1ms=sum(v >= 1_000_000 for v in per_slot.values()),
         firstBlockCacheMissEpochs=[e for e, s in first.items() if s in misses],
         gcNs=int(resource["gcNs"]),
         allocatedBytes=int(resource["allocatedBytes"]),
@@ -117,9 +136,15 @@ def report(folder):
             raise ValueError("incomplete trial")
         if any(r["mode"] != mode or int(r["trial"]) != index for r in samples + resources):
             raise ValueError("mismatched mode")
+        if bool(chain["commitmentSequenceSha256"]) != (mode != "off"):
+            raise ValueError("wrong commitment mode")
         trial = describe(samples, resources)
         raw = json.loads(gzip.decompress((folder / f"{label}-phases.json.gz").read_bytes()))
         trial["diagnostics"] = {r["role"]: profile(raw[r["role"]], samples, r) for r in resources}
+        first = {}
+        for row in samples:
+            first.setdefault(row["epoch"], int(row["forgeUs"]))
+        trial["firstForgeUs"] = first
         trials[label] = trial
     order = [f"{i}-{m}" for i in range(len(trials) // 4) for m in MODES.values()]
     if (
@@ -128,7 +153,15 @@ def report(folder):
         or len({(t["blocks"], t["transactions"]) for t in trials.values()}) != 1
     ):
         raise ValueError("missing controls or unmatched demand")
-    return dict(cold=pool_costs(folder), trials=trials)
+    comparisons = [
+        {
+            mode: delta(trials[f"{i}-{mode}"], trials[f"{i}-off"])
+            for mode in MODES.values()
+            if mode != "off"
+        }
+        for i in range(len(trials) // 4)
+    ]
+    return dict(cold=pool_costs(folder), trials=trials, comparisons=comparisons)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2048 @@
+{
+  "cold": {
+    "PoolTree": {
+      "measurements": 300,
+      "medianNs": 3469500.0,
+      "medianAllocatedBytes": 10924792.0
+    },
+    "PoolRoot": {
+      "measurements": 300,
+      "medianNs": 2996000.0,
+      "medianAllocatedBytes": 9341360.0
+    }
+  },
+  "trials": {
+    "0-off": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 274,
+      "bodyBytes": 8457595,
+      "headerBytes": 874464,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 145.0,
+          "p99Us": 626,
+          "maxUs": 12440
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1895.0,
+          "p99Us": 19862,
+          "maxUs": 55608
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 145590.5,
+          "p99Us": 294244,
+          "maxUs": 1080320
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 337932.0,
+          "p99Us": 758523,
+          "maxUs": 2218742
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1305.0,
+          "p99Us": 17310,
+          "maxUs": 55282
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1443.0,
+          "p99Us": 18796,
+          "maxUs": 48649
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1496.5,
+          "p99Us": 19290,
+          "maxUs": 51266
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 413646848,
+          "maxResidencyBytes": 82714888,
+          "dbBytes": 22179421
+        },
+        "relay": {
+          "peakRss": 431357952,
+          "maxResidencyBytes": 88551504,
+          "dbBytes": 22179421
+        },
+        "edge": {
+          "peakRss": 431308800,
+          "maxResidencyBytes": 88768800,
+          "dbBytes": 22179421
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1155464000,
+              "medianNs": 575000.0,
+              "p99Ns": 10780000,
+              "maxNs": 24866000,
+              "gcOverlap": 28
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 0,
+          "markedValidationMaxNs": 0,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3500830000,
+          "allocatedBytes": 36313643120
+        },
+        "relay": {
+          "phases": {
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1336819000,
+              "medianNs": 668000.0,
+              "p99Ns": 12451000,
+              "maxNs": 32655000,
+              "gcOverlap": 34
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 0,
+          "markedValidationMaxNs": 0,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3177992000,
+          "allocatedBytes": 21199007208
+        },
+        "edge": {
+          "phases": {
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1412840000,
+              "medianNs": 662000.0,
+              "p99Ns": 15176000,
+              "maxNs": 33857000,
+              "gcOverlap": 32
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 0,
+          "markedValidationMaxNs": 0,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3200559000,
+          "allocatedBytes": 21760956976
+        }
+      },
+      "firstForgeUs": {
+        "0": 110,
+        "1": 273,
+        "2": 116,
+        "3": 169
+      }
+    },
+    "0-tx": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 115,
+      "txMax": 331,
+      "bodyBytes": 8457677,
+      "headerBytes": 909401,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 180.0,
+          "p99Us": 704,
+          "maxUs": 2097
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 2006.0,
+          "p99Us": 22618,
+          "maxUs": 69904
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 145538.0,
+          "p99Us": 290255,
+          "maxUs": 969028
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 341721.0,
+          "p99Us": 742282,
+          "maxUs": 2273172
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1418.0,
+          "p99Us": 19610,
+          "maxUs": 69056
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1516.5,
+          "p99Us": 20664,
+          "maxUs": 47497
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1470.0,
+          "p99Us": 18491,
+          "maxUs": 52490
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 411631616,
+          "maxResidencyBytes": 83391904,
+          "dbBytes": 22008051
+        },
+        "relay": {
+          "peakRss": 415875072,
+          "maxResidencyBytes": 87805896,
+          "dbBytes": 22008051
+        },
+        "edge": {
+          "peakRss": 421019648,
+          "maxResidencyBytes": 87835240,
+          "dbBytes": 22004151
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "forge.combine": {
+              "count": 1026,
+              "totalNs": 5894000,
+              "medianNs": 5000.0,
+              "p99Ns": 13000,
+              "maxNs": 19000,
+              "gcOverlap": 0
+            },
+            "forge.tx": {
+              "count": 1026,
+              "totalNs": 20215000,
+              "medianNs": 14000.0,
+              "p99Ns": 131000,
+              "maxNs": 433000,
+              "gcOverlap": 1
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 4627000,
+              "medianNs": 3000.0,
+              "p99Ns": 11000,
+              "maxNs": 462000,
+              "gcOverlap": 1
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1253062000,
+              "medianNs": 586000.0,
+              "p99Ns": 12006000,
+              "maxNs": 28983000,
+              "gcOverlap": 44
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 15027000,
+              "medianNs": 10000.0,
+              "p99Ns": 132000,
+              "maxNs": 268000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 138000,
+          "markedValidationMaxNs": 463000,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3312890000,
+          "allocatedBytes": 36117559864
+        },
+        "relay": {
+          "phases": {
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5803000,
+              "medianNs": 5000.0,
+              "p99Ns": 14000,
+              "maxNs": 19000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1415931000,
+              "medianNs": 666500.0,
+              "p99Ns": 16637000,
+              "maxNs": 41024000,
+              "gcOverlap": 31
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 18416000,
+              "medianNs": 14000.0,
+              "p99Ns": 124000,
+              "maxNs": 337000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 128000,
+          "markedValidationMaxNs": 341000,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 2804822000,
+          "allocatedBytes": 21545409216
+        },
+        "edge": {
+          "phases": {
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5954000,
+              "medianNs": 5000.0,
+              "p99Ns": 13000,
+              "maxNs": 54000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1369471000,
+              "medianNs": 672000.0,
+              "p99Ns": 12471000,
+              "maxNs": 40315000,
+              "gcOverlap": 28
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 19424000,
+              "medianNs": 14000.0,
+              "p99Ns": 106000,
+              "maxNs": 765000,
+              "gcOverlap": 1
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 110000,
+          "markedValidationMaxNs": 770000,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 2960256000,
+          "allocatedBytes": 22049846120
+        }
+      },
+      "firstForgeUs": {
+        "0": 213,
+        "1": 162,
+        "2": 224
+      }
+    },
+    "0-stake": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 123,
+      "txMax": 331,
+      "bodyBytes": 8457670,
+      "headerBytes": 909394,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 174.0,
+          "p99Us": 576,
+          "maxUs": 6013
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 2112.0,
+          "p99Us": 19821,
+          "maxUs": 57033
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 147628.0,
+          "p99Us": 283884,
+          "maxUs": 332901
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 337445.5,
+          "p99Us": 737523,
+          "maxUs": 1146617
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1467.0,
+          "p99Us": 17810,
+          "maxUs": 56446
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1660.5,
+          "p99Us": 19622,
+          "maxUs": 62459
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1707.5,
+          "p99Us": 22645,
+          "maxUs": 62553
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 416989184,
+          "maxResidencyBytes": 85431968,
+          "dbBytes": 22006357
+        },
+        "relay": {
+          "peakRss": 433487872,
+          "maxResidencyBytes": 91206232,
+          "dbBytes": 22006357
+        },
+        "edge": {
+          "peakRss": 432324608,
+          "maxResidencyBytes": 91276368,
+          "dbBytes": 21999979
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "forge.combine": {
+              "count": 1026,
+              "totalNs": 7309000,
+              "medianNs": 5500.0,
+              "p99Ns": 18000,
+              "maxNs": 33000,
+              "gcOverlap": 0
+            },
+            "forge.hit": {
+              "count": 1025,
+              "totalNs": 1548000,
+              "medianNs": 1000,
+              "p99Ns": 4000,
+              "maxNs": 11000,
+              "gcOverlap": 0
+            },
+            "forge.miss": {
+              "count": 1,
+              "totalNs": 5864000,
+              "medianNs": 5864000,
+              "p99Ns": 5864000,
+              "maxNs": 5864000,
+              "gcOverlap": 1
+            },
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 98000,
+              "medianNs": 33000,
+              "p99Ns": 35000,
+              "maxNs": 35000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 579,
+              "totalNs": 22307000,
+              "medianNs": 29000,
+              "p99Ns": 96000,
+              "maxNs": 671000,
+              "gcOverlap": 4
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5560000,
+              "medianNs": 5000.0,
+              "p99Ns": 13000,
+              "maxNs": 32000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 1089000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 20000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1332814000,
+              "medianNs": 612500.0,
+              "p99Ns": 14379000,
+              "maxNs": 28245000,
+              "gcOverlap": 31
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3175000,
+              "medianNs": 3175000,
+              "p99Ns": 3175000,
+              "maxNs": 3175000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [
+            0
+          ],
+          "markedValidationP99Ns": 93000,
+          "markedValidationMaxNs": 3202000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3747664000,
+          "allocatedBytes": 35696427984
+        },
+        "relay": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 82000,
+              "medianNs": 23000,
+              "p99Ns": 37000,
+              "maxNs": 37000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 579,
+              "totalNs": 35318000,
+              "medianNs": 29000,
+              "p99Ns": 94000,
+              "maxNs": 13716000,
+              "gcOverlap": 2
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 8530000,
+              "medianNs": 6000.0,
+              "p99Ns": 16000,
+              "maxNs": 971000,
+              "gcOverlap": 1
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 1057000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 14000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1520092000,
+              "medianNs": 722000.0,
+              "p99Ns": 14541000,
+              "maxNs": 38687000,
+              "gcOverlap": 37
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3366000,
+              "medianNs": 3366000,
+              "p99Ns": 3366000,
+              "maxNs": 3366000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 101000,
+          "markedValidationMaxNs": 13721000,
+          "markedValidationAtLeast1ms": 2,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3487850000,
+          "allocatedBytes": 20835227120
+        },
+        "edge": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 112000,
+              "medianNs": 41000,
+              "p99Ns": 46000,
+              "maxNs": 46000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 579,
+              "totalNs": 28887000,
+              "medianNs": 30000,
+              "p99Ns": 87000,
+              "maxNs": 4578000,
+              "gcOverlap": 3
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 7951000,
+              "medianNs": 6000.0,
+              "p99Ns": 18000,
+              "maxNs": 45000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 1106000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 23000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1614540000,
+              "medianNs": 745000.0,
+              "p99Ns": 15150000,
+              "maxNs": 36368000,
+              "gcOverlap": 36
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 9807000,
+              "medianNs": 9807000,
+              "p99Ns": 9807000,
+              "maxNs": 9807000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 103000,
+          "markedValidationMaxNs": 9881000,
+          "markedValidationAtLeast1ms": 4,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3683135000,
+          "allocatedBytes": 21406013104
+        }
+      },
+      "firstForgeUs": {
+        "0": 6013,
+        "1": 395,
+        "2": 322,
+        "3": 147
+      }
+    },
+    "0-on": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 124,
+      "txMax": 331,
+      "bodyBytes": 8457648,
+      "headerBytes": 909408,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 178.0,
+          "p99Us": 769,
+          "maxUs": 6864
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1952.0,
+          "p99Us": 18579,
+          "maxUs": 48787
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 145287.0,
+          "p99Us": 294530,
+          "maxUs": 553564
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 338471.0,
+          "p99Us": 748507,
+          "maxUs": 1548657
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1357.5,
+          "p99Us": 17708,
+          "maxUs": 47991
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1470.0,
+          "p99Us": 21272,
+          "maxUs": 59089
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1487.0,
+          "p99Us": 17503,
+          "maxUs": 57839
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 411598848,
+          "maxResidencyBytes": 85596040,
+          "dbBytes": 22227236
+        },
+        "relay": {
+          "peakRss": 433733632,
+          "maxResidencyBytes": 91491904,
+          "dbBytes": 22227236
+        },
+        "edge": {
+          "peakRss": 427311104,
+          "maxResidencyBytes": 91499816,
+          "dbBytes": 22227236
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "forge.combine": {
+              "count": 1026,
+              "totalNs": 5856000,
+              "medianNs": 5000.0,
+              "p99Ns": 13000,
+              "maxNs": 397000,
+              "gcOverlap": 1
+            },
+            "forge.hit": {
+              "count": 1025,
+              "totalNs": 835000,
+              "medianNs": 1000,
+              "p99Ns": 2000,
+              "maxNs": 12000,
+              "gcOverlap": 0
+            },
+            "forge.miss": {
+              "count": 1,
+              "totalNs": 3312000,
+              "medianNs": 3312000,
+              "p99Ns": 3312000,
+              "maxNs": 3312000,
+              "gcOverlap": 0
+            },
+            "forge.tx": {
+              "count": 1026,
+              "totalNs": 18032000,
+              "medianNs": 14000.0,
+              "p99Ns": 111000,
+              "maxNs": 324000,
+              "gcOverlap": 0
+            },
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 76000,
+              "medianNs": 22000,
+              "p99Ns": 32000,
+              "maxNs": 32000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 605,
+              "totalNs": 21640000,
+              "medianNs": 28000,
+              "p99Ns": 85000,
+              "maxNs": 2340000,
+              "gcOverlap": 1
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 4085000,
+              "medianNs": 3000.0,
+              "p99Ns": 11000,
+              "maxNs": 84000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 865000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 22000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1134577000,
+              "medianNs": 567000.0,
+              "p99Ns": 12035000,
+              "maxNs": 29679000,
+              "gcOverlap": 50
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 5803000,
+              "medianNs": 5803000,
+              "p99Ns": 5803000,
+              "maxNs": 5803000,
+              "gcOverlap": 1
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 14707000,
+              "medianNs": 10000.0,
+              "p99Ns": 102000,
+              "maxNs": 502000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [
+            0
+          ],
+          "markedValidationP99Ns": 152000,
+          "markedValidationMaxNs": 5835000,
+          "markedValidationAtLeast1ms": 2,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3947619000,
+          "allocatedBytes": 36346654808
+        },
+        "relay": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 80000,
+              "medianNs": 26000,
+              "p99Ns": 33000,
+              "maxNs": 33000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 605,
+              "totalNs": 24698000,
+              "medianNs": 27000,
+              "p99Ns": 86000,
+              "maxNs": 3595000,
+              "gcOverlap": 2
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5796000,
+              "medianNs": 5000.0,
+              "p99Ns": 17000,
+              "maxNs": 157000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 791000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 8000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1351805000,
+              "medianNs": 649500.0,
+              "p99Ns": 13457000,
+              "maxNs": 58263000,
+              "gcOverlap": 32
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3479000,
+              "medianNs": 3479000,
+              "p99Ns": 3479000,
+              "maxNs": 3479000,
+              "gcOverlap": 0
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 18382000,
+              "medianNs": 14000.0,
+              "p99Ns": 131000,
+              "maxNs": 515000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 190000,
+          "markedValidationMaxNs": 3621000,
+          "markedValidationAtLeast1ms": 4,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3852861000,
+          "allocatedBytes": 21514774728
+        },
+        "edge": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 69000,
+              "medianNs": 22000,
+              "p99Ns": 25000,
+              "maxNs": 25000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 605,
+              "totalNs": 19915000,
+              "medianNs": 27000,
+              "p99Ns": 83000,
+              "maxNs": 638000,
+              "gcOverlap": 2
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5647000,
+              "medianNs": 5000.0,
+              "p99Ns": 16000,
+              "maxNs": 79000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 796000,
+              "medianNs": 1000,
+              "p99Ns": 2000,
+              "maxNs": 11000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1301019000,
+              "medianNs": 661500.0,
+              "p99Ns": 13062000,
+              "maxNs": 44484000,
+              "gcOverlap": 42
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3598000,
+              "medianNs": 3598000,
+              "p99Ns": 3598000,
+              "maxNs": 3598000,
+              "gcOverlap": 0
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 17407000,
+              "medianNs": 14000.0,
+              "p99Ns": 102000,
+              "maxNs": 353000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 161000,
+          "markedValidationMaxNs": 3628000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3655524000,
+          "allocatedBytes": 21826269704
+        }
+      },
+      "firstForgeUs": {
+        "0": 3449,
+        "1": 222,
+        "2": 210,
+        "3": 149
+      }
+    },
+    "1-off": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 124,
+      "txMax": 226,
+      "bodyBytes": 8457551,
+      "headerBytes": 874499,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 139.0,
+          "p99Us": 630,
+          "maxUs": 8914
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1814.0,
+          "p99Us": 20686,
+          "maxUs": 66529
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 145310.5,
+          "p99Us": 303910,
+          "maxUs": 1065243
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 365024.5,
+          "p99Us": 776519,
+          "maxUs": 2280976
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1251.5,
+          "p99Us": 16486,
+          "maxUs": 53134
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1417.0,
+          "p99Us": 24332,
+          "maxUs": 140764
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1432.0,
+          "p99Us": 21418,
+          "maxUs": 120478
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 374816768,
+          "maxResidencyBytes": 72551832,
+          "dbBytes": 21959488
+        },
+        "relay": {
+          "peakRss": 390332416,
+          "maxResidencyBytes": 78506608,
+          "dbBytes": 21956746
+        },
+        "edge": {
+          "peakRss": 387317760,
+          "maxResidencyBytes": 78130952,
+          "dbBytes": 21953486
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1132219000,
+              "medianNs": 528500.0,
+              "p99Ns": 11839000,
+              "maxNs": 24565000,
+              "gcOverlap": 39
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 0,
+          "markedValidationMaxNs": 0,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 4060818000,
+          "allocatedBytes": 34563712888
+        },
+        "relay": {
+          "phases": {
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1448679000,
+              "medianNs": 652500.0,
+              "p99Ns": 16487000,
+              "maxNs": 93293000,
+              "gcOverlap": 34
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 0,
+          "markedValidationMaxNs": 0,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3463174000,
+          "allocatedBytes": 20291946560
+        },
+        "edge": {
+          "phases": {
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1404872000,
+              "medianNs": 659000.0,
+              "p99Ns": 14901000,
+              "maxNs": 38965000,
+              "gcOverlap": 37
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 0,
+          "markedValidationMaxNs": 0,
+          "markedValidationAtLeast1ms": 0,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 4068469000,
+          "allocatedBytes": 20774358192
+        }
+      },
+      "firstForgeUs": {
+        "0": 126,
+        "1": 157,
+        "2": 116
+      }
+    },
+    "1-tx": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 99,
+      "txMax": 331,
+      "bodyBytes": 8457615,
+      "headerBytes": 909390,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 191.5,
+          "p99Us": 738,
+          "maxUs": 2084
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 2089.0,
+          "p99Us": 16690,
+          "maxUs": 57201
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 145894.0,
+          "p99Us": 297950,
+          "maxUs": 946805
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 341009.5,
+          "p99Us": 729751,
+          "maxUs": 2220249
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1442.0,
+          "p99Us": 14965,
+          "maxUs": 56454
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1533.0,
+          "p99Us": 19333,
+          "maxUs": 56476
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1569.5,
+          "p99Us": 24656,
+          "maxUs": 61924
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 395116544,
+          "maxResidencyBytes": 82596072,
+          "dbBytes": 22002798
+        },
+        "relay": {
+          "peakRss": 415596544,
+          "maxResidencyBytes": 87690912,
+          "dbBytes": 22002588
+        },
+        "edge": {
+          "peakRss": 409518080,
+          "maxResidencyBytes": 87701976,
+          "dbBytes": 21998720
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "forge.combine": {
+              "count": 1026,
+              "totalNs": 6638000,
+              "medianNs": 5000.0,
+              "p99Ns": 14000,
+              "maxNs": 486000,
+              "gcOverlap": 1
+            },
+            "forge.tx": {
+              "count": 1026,
+              "totalNs": 21400000,
+              "medianNs": 15000.0,
+              "p99Ns": 107000,
+              "maxNs": 718000,
+              "gcOverlap": 2
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 4421000,
+              "medianNs": 4000.0,
+              "p99Ns": 11000,
+              "maxNs": 119000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1278836000,
+              "medianNs": 601000.0,
+              "p99Ns": 10212000,
+              "maxNs": 29431000,
+              "gcOverlap": 37
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 16671000,
+              "medianNs": 10000.0,
+              "p99Ns": 96000,
+              "maxNs": 1434000,
+              "gcOverlap": 1
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 101000,
+          "markedValidationMaxNs": 1440000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3567391000,
+          "allocatedBytes": 35174246256
+        },
+        "relay": {
+          "phases": {
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 6032000,
+              "medianNs": 5000.0,
+              "p99Ns": 15000,
+              "maxNs": 35000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1416466000,
+              "medianNs": 673000.0,
+              "p99Ns": 12249000,
+              "maxNs": 39863000,
+              "gcOverlap": 38
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 20136000,
+              "medianNs": 15000.0,
+              "p99Ns": 100000,
+              "maxNs": 1208000,
+              "gcOverlap": 1
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 103000,
+          "markedValidationMaxNs": 1219000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3199039000,
+          "allocatedBytes": 20765303200
+        },
+        "edge": {
+          "phases": {
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 6105000,
+              "medianNs": 5000.0,
+              "p99Ns": 16000,
+              "maxNs": 23000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1566139000,
+              "medianNs": 715000.0,
+              "p99Ns": 14379000,
+              "maxNs": 61004000,
+              "gcOverlap": 36
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 21226000,
+              "medianNs": 15000.0,
+              "p99Ns": 119000,
+              "maxNs": 1033000,
+              "gcOverlap": 2
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 126000,
+          "markedValidationMaxNs": 1039000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [],
+          "gcNs": 3299677000,
+          "allocatedBytes": 21117433064
+        }
+      },
+      "firstForgeUs": {
+        "0": 171,
+        "1": 166,
+        "2": 176
+      }
+    },
+    "1-stake": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 104,
+      "txMax": 334,
+      "bodyBytes": 8457656,
+      "headerBytes": 909419,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 160.0,
+          "p99Us": 683,
+          "maxUs": 14242
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1984.5,
+          "p99Us": 26888,
+          "maxUs": 126156
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 146567.0,
+          "p99Us": 271789,
+          "maxUs": 949678
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 350665.5,
+          "p99Us": 742342,
+          "maxUs": 2117430
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1322.0,
+          "p99Us": 25046,
+          "maxUs": 81728
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1482.0,
+          "p99Us": 21957,
+          "maxUs": 51368
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1501.5,
+          "p99Us": 25188,
+          "maxUs": 57348
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 399015936,
+          "maxResidencyBytes": 84720040,
+          "dbBytes": 22012918
+        },
+        "relay": {
+          "peakRss": 412696576,
+          "maxResidencyBytes": 89817176,
+          "dbBytes": 22001695
+        },
+        "edge": {
+          "peakRss": 414482432,
+          "maxResidencyBytes": 90071592,
+          "dbBytes": 22002010
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "forge.combine": {
+              "count": 1026,
+              "totalNs": 8574000,
+              "medianNs": 5000.0,
+              "p99Ns": 17000,
+              "maxNs": 1968000,
+              "gcOverlap": 0
+            },
+            "forge.hit": {
+              "count": 1025,
+              "totalNs": 1346000,
+              "medianNs": 1000,
+              "p99Ns": 4000,
+              "maxNs": 14000,
+              "gcOverlap": 0
+            },
+            "forge.miss": {
+              "count": 1,
+              "totalNs": 3408000,
+              "medianNs": 3408000,
+              "p99Ns": 3408000,
+              "maxNs": 3408000,
+              "gcOverlap": 0
+            },
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 151000,
+              "medianNs": 51000,
+              "p99Ns": 74000,
+              "maxNs": 74000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 537,
+              "totalNs": 20491000,
+              "medianNs": 27000,
+              "p99Ns": 87000,
+              "maxNs": 2616000,
+              "gcOverlap": 1
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5699000,
+              "medianNs": 4000.0,
+              "p99Ns": 15000,
+              "maxNs": 372000,
+              "gcOverlap": 1
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 935000,
+              "medianNs": 1000,
+              "p99Ns": 2000,
+              "maxNs": 6000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1178956000,
+              "medianNs": 569000.0,
+              "p99Ns": 12268000,
+              "maxNs": 37630000,
+              "gcOverlap": 32
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3505000,
+              "medianNs": 3505000,
+              "p99Ns": 3505000,
+              "maxNs": 3505000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [
+            0
+          ],
+          "markedValidationP99Ns": 89000,
+          "markedValidationMaxNs": 3531000,
+          "markedValidationAtLeast1ms": 2,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3774905000,
+          "allocatedBytes": 36398430992
+        },
+        "relay": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 114000,
+              "medianNs": 31000,
+              "p99Ns": 53000,
+              "maxNs": 53000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 537,
+              "totalNs": 18392000,
+              "medianNs": 27000,
+              "p99Ns": 91000,
+              "maxNs": 1059000,
+              "gcOverlap": 0
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 7863000,
+              "medianNs": 6000.0,
+              "p99Ns": 17000,
+              "maxNs": 828000,
+              "gcOverlap": 1
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 1578000,
+              "medianNs": 1000,
+              "p99Ns": 4000,
+              "maxNs": 559000,
+              "gcOverlap": 1
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1329197000,
+              "medianNs": 669500.0,
+              "p99Ns": 13265000,
+              "maxNs": 29255000,
+              "gcOverlap": 36
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3968000,
+              "medianNs": 3968000,
+              "p99Ns": 3968000,
+              "maxNs": 3968000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 99000,
+          "markedValidationMaxNs": 4013000,
+          "markedValidationAtLeast1ms": 2,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3387888000,
+          "allocatedBytes": 21885440800
+        },
+        "edge": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 84000,
+              "medianNs": 28000,
+              "p99Ns": 34000,
+              "maxNs": 34000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 537,
+              "totalNs": 20710000,
+              "medianNs": 28000,
+              "p99Ns": 78000,
+              "maxNs": 2704000,
+              "gcOverlap": 2
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 7265000,
+              "medianNs": 6000.0,
+              "p99Ns": 20000,
+              "maxNs": 45000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 967000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 12000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1497170000,
+              "medianNs": 679000.0,
+              "p99Ns": 18677000,
+              "maxNs": 56038000,
+              "gcOverlap": 44
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3841000,
+              "medianNs": 3841000,
+              "p99Ns": 3841000,
+              "maxNs": 3841000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 90000,
+          "markedValidationMaxNs": 3874000,
+          "markedValidationAtLeast1ms": 2,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3502585000,
+          "allocatedBytes": 22086825376
+        }
+      },
+      "firstForgeUs": {
+        "0": 3550,
+        "1": 325,
+        "2": 216
+      }
+    },
+    "1-on": {
+      "blocks": 1026,
+      "transactions": 8919,
+      "txP99": 114,
+      "txMax": 274,
+      "bodyBytes": 8457601,
+      "headerBytes": 909393,
+      "timings": {
+        "forge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 174.0,
+          "p99Us": 781,
+          "maxUs": 3778
+        },
+        "adoption": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1981.5,
+          "p99Us": 18329,
+          "maxUs": 54951
+        },
+        "relay": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 146182.0,
+          "p99Us": 276531,
+          "maxUs": 972465
+        },
+        "edge": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 353068.5,
+          "p99Us": 731799,
+          "maxUs": 2293193
+        },
+        "producerValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1372.0,
+          "p99Us": 16919,
+          "maxUs": 54368
+        },
+        "relayValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1528.0,
+          "p99Us": 21422,
+          "maxUs": 51783
+        },
+        "edgeValidation": {
+          "observed": 1026,
+          "missing": 0,
+          "medianUs": 1579.5,
+          "p99Us": 26352,
+          "maxUs": 75530
+        }
+      },
+      "processes": {
+        "producer": {
+          "peakRss": 417267712,
+          "maxResidencyBytes": 85487392,
+          "dbBytes": 22003275
+        },
+        "relay": {
+          "peakRss": 432652288,
+          "maxResidencyBytes": 90913152,
+          "dbBytes": 22003275
+        },
+        "edge": {
+          "peakRss": 426164224,
+          "maxResidencyBytes": 90970216,
+          "dbBytes": 22003485
+        }
+      },
+      "diagnostics": {
+        "producer": {
+          "phases": {
+            "forge.combine": {
+              "count": 1026,
+              "totalNs": 5451000,
+              "medianNs": 4000.0,
+              "p99Ns": 14000,
+              "maxNs": 38000,
+              "gcOverlap": 0
+            },
+            "forge.hit": {
+              "count": 1025,
+              "totalNs": 897000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 16000,
+              "gcOverlap": 0
+            },
+            "forge.miss": {
+              "count": 1,
+              "totalNs": 3608000,
+              "medianNs": 3608000,
+              "p99Ns": 3608000,
+              "maxNs": 3608000,
+              "gcOverlap": 0
+            },
+            "forge.tx": {
+              "count": 1026,
+              "totalNs": 18959000,
+              "medianNs": 14000.0,
+              "p99Ns": 115000,
+              "maxNs": 337000,
+              "gcOverlap": 0
+            },
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 112000,
+              "medianNs": 39000,
+              "p99Ns": 49000,
+              "maxNs": 49000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 556,
+              "totalNs": 18528000,
+              "medianNs": 27000.0,
+              "p99Ns": 83000,
+              "maxNs": 527000,
+              "gcOverlap": 1
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 3922000,
+              "medianNs": 3000.0,
+              "p99Ns": 9000,
+              "maxNs": 15000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 865000,
+              "medianNs": 1000,
+              "p99Ns": 2000,
+              "maxNs": 24000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1229579000,
+              "medianNs": 565000.0,
+              "p99Ns": 13061000,
+              "maxNs": 38556000,
+              "gcOverlap": 33
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3668000,
+              "medianNs": 3668000,
+              "p99Ns": 3668000,
+              "maxNs": 3668000,
+              "gcOverlap": 0
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 14325000,
+              "medianNs": 10000.0,
+              "p99Ns": 98000,
+              "maxNs": 261000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [
+            0
+          ],
+          "markedValidationP99Ns": 147000,
+          "markedValidationMaxNs": 3698000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3660176000,
+          "allocatedBytes": 36002753296
+        },
+        "relay": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 78000,
+              "medianNs": 23000,
+              "p99Ns": 34000,
+              "maxNs": 34000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 556,
+              "totalNs": 18098000,
+              "medianNs": 27000.0,
+              "p99Ns": 87000,
+              "maxNs": 355000,
+              "gcOverlap": 0
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5751000,
+              "medianNs": 5000.0,
+              "p99Ns": 15000,
+              "maxNs": 43000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 857000,
+              "medianNs": 1000,
+              "p99Ns": 2000,
+              "maxNs": 27000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1347838000,
+              "medianNs": 668000.0,
+              "p99Ns": 12501000,
+              "maxNs": 33326000,
+              "gcOverlap": 29
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3511000,
+              "medianNs": 3511000,
+              "p99Ns": 3511000,
+              "maxNs": 3511000,
+              "gcOverlap": 0
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 19177000,
+              "medianNs": 14000.0,
+              "p99Ns": 145000,
+              "maxNs": 702000,
+              "gcOverlap": 1
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 191000,
+          "markedValidationMaxNs": 3544000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3219170000,
+          "allocatedBytes": 21266760744
+        },
+        "edge": {
+          "phases": {
+            "prepare.complete": {
+              "count": 3,
+              "totalNs": 87000,
+              "medianNs": 25000,
+              "p99Ns": 41000,
+              "maxNs": 41000,
+              "gcOverlap": 0
+            },
+            "prepare.partial": {
+              "count": 556,
+              "totalNs": 18851000,
+              "medianNs": 28000.0,
+              "p99Ns": 85000,
+              "maxNs": 626000,
+              "gcOverlap": 1
+            },
+            "validate.combine": {
+              "count": 1026,
+              "totalNs": 5872000,
+              "medianNs": 5000.0,
+              "p99Ns": 15000,
+              "maxNs": 32000,
+              "gcOverlap": 0
+            },
+            "validate.hit": {
+              "count": 1025,
+              "totalNs": 916000,
+              "medianNs": 1000,
+              "p99Ns": 3000,
+              "maxNs": 33000,
+              "gcOverlap": 0
+            },
+            "validate.ledger": {
+              "count": 1026,
+              "totalNs": 1559321000,
+              "medianNs": 700000.0,
+              "p99Ns": 21716000,
+              "maxNs": 47944000,
+              "gcOverlap": 49
+            },
+            "validate.miss": {
+              "count": 1,
+              "totalNs": 3995000,
+              "medianNs": 3995000,
+              "p99Ns": 3995000,
+              "maxNs": 3995000,
+              "gcOverlap": 0
+            },
+            "validate.tx": {
+              "count": 1026,
+              "totalNs": 18316000,
+              "medianNs": 14000.0,
+              "p99Ns": 117000,
+              "maxNs": 231000,
+              "gcOverlap": 0
+            }
+          },
+          "firstForgeCacheMissEpochs": [],
+          "markedValidationP99Ns": 156000,
+          "markedValidationMaxNs": 4030000,
+          "markedValidationAtLeast1ms": 1,
+          "firstBlockCacheMissEpochs": [
+            0
+          ],
+          "gcNs": 3284555000,
+          "allocatedBytes": 21654089008
+        }
+      },
+      "firstForgeUs": {
+        "0": 3778,
+        "1": 185,
+        "2": 141,
+        "3": 185
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "tx": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 78,
+          "adoption": 2756,
+          "relay": -3989,
+          "edge": -16241,
+          "producerValidation": 2300,
+          "relayValidation": 1868,
+          "edgeValidation": -799
+        },
+        "peakRssPercent": {
+          "producer": -0.4871865964272983,
+          "relay": -3.589334548769371,
+          "edge": -2.385565052231719
+        }
+      },
+      "stake": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": -50,
+          "adoption": -41,
+          "relay": -10360,
+          "edge": -21000,
+          "producerValidation": 500,
+          "relayValidation": 826,
+          "edgeValidation": 3355
+        },
+        "peakRssPercent": {
+          "producer": 0.8080167940745435,
+          "relay": 0.4937708903068976,
+          "edge": 0.2355175688509022
+        }
+      },
+      "on": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 143,
+          "adoption": -1283,
+          "relay": 286,
+          "edge": -10016,
+          "producerValidation": 398,
+          "relayValidation": 2476,
+          "edgeValidation": -1787
+        },
+        "peakRssPercent": {
+          "producer": -0.49510832970253893,
+          "relay": 0.5507444545730781,
+          "edge": -0.9268755935422602
+        }
+      }
+    },
+    {
+      "tx": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 108,
+          "adoption": -3996,
+          "relay": -5960,
+          "edge": -46768,
+          "producerValidation": -1521,
+          "relayValidation": -4999,
+          "edgeValidation": 3238
+        },
+        "peakRssPercent": {
+          "producer": 5.415919919569873,
+          "relay": 6.472464741437206,
+          "edge": 5.731810490693739
+        }
+      },
+      "stake": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 53,
+          "adoption": 6202,
+          "relay": -32121,
+          "edge": -34177,
+          "producerValidation": 8560,
+          "relayValidation": -2375,
+          "edgeValidation": 3770
+        },
+        "peakRssPercent": {
+          "producer": 6.4562661188092845,
+          "relay": 5.729516453995971,
+          "edge": 7.013536379018612
+        }
+      },
+      "on": {
+        "headerBytesAdded": 34884,
+        "p99DeltaUs": {
+          "forge": 151,
+          "adoption": -2357,
+          "relay": -27379,
+          "edge": -44720,
+          "producerValidation": 433,
+          "relayValidation": -2910,
+          "edgeValidation": 4934
+        },
+        "peakRssPercent": {
+          "producer": 11.325785723652578,
+          "relay": 10.842008059100067,
+          "edge": 10.029610829103214
+        }
+      }
+    }
+  ]
+}
