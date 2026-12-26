@@ -35,3 +35,5 @@ jobs:
       - name: Regenerate the Python vectors and verify the corpus
         working-directory: scripts
         run: python3 -m unittest -v test_v1.V1
+      - name: Recompute the published reports from the archived inputs
+        run: python3 scripts/check_review.py --archives
