@@ -2242,3 +2242,35 @@ python3 readiness/fetch_report.py "$folder" --write
 The normal plan requires all 36 peers. The controller accepts `--route near` or `--route far` to resume a single route from the same attempt log. The published [recovery record](readiness/fetch-timing/recovery.json) documents the interruption specific to this run. The checker verifies the recorded failure sequence and the amended order separately. A new run should use the original plan.
 
 [Back to the experiment index](#experiment-index)
+
+## Full ledger replay with the fixed-width encoder
+
+The [first Linux pilot](#optimized-linux-replay) still built a proof tree at the first block of every epoch. This follow-up asks how much the current transaction and stake computation adds to full validation of the same 638,103 blocks in epochs 640 through 669. It cannot measure network synchronization, header verification or forging. Historical blocks contain no such header field.
+
+The [analyser](https://github.com/jtranq/ouroboros-consensus/commit/720ed9293cd3ebbc492c1de3488817c3ae55f910) uses the [fixed-width encoder](https://github.com/jtranq/cardano-ledger/tree/9c414333f2e89983ae17d399ba921d9fc4216f9a/experimental/commitments) and mirrors the private node's preparation schedule. The first block computes the active root from scratch. After validation the analyser takes up to 16 pools from the mark snapshot per block. It must promote the prepared root at all 29 subsequent transitions. A missing root stops this experiment. The node can recompute it. The replay uses the same binary and fixed-size output records in both modes. It requires the [independent reference checks](#analysis-and-reporting) for every enabled pass.
+
+### Design fixed before measurement
+
+Use one Linux host with an Intel Core Ultra 7 265K. Select CPUs 0 through 7 and one GHC capability. Run two 128-block checks against the original proof tree before measurement. Use eight consecutive pairs of fresh processes within a fixed rental budget. Four pair indices drawn without replacement start enabled, numbered 2, 4, 5 and 6 from zero. Retain every attempt and do not replace outliers. Report incomplete runs separately. The two previous pairs on a different CPU are excluded.
+
+For this container require a zero swap limit and zero swap usage throughout the replay. Stop on a change in cgroup memory events or CPU throttling time. Also record host swap counters for every interval. Unlike the first pilot, continue collecting diagnostics if the host pages outside the container. Report both all pairs and the subset with no host paging in either arm. If any pair records host paging, the original whole-host condition remains unmet. Keep the original stop rules for failed runs, changed binaries and the time limit.
+
+For each pair compute the change in replay time and peak RSS relative to its control. Subtract control validation p99 from enabled p99 using the [same timing definition](#analysis-and-reporting). Count individual misses at or above 1%, 2% and 1 ms respectively. Replay time is an offline comparison only. For each metric report the median and a one-sided upper confidence bound for the paired median using the exact sign test. With eight independent pairs and a common continuous distribution the seventh smallest change gives 247/256 coverage (96.48%). Fewer than five pairs give no finite 95% bound. Shared hardware and time trends can violate independence. These are exploratory bounds on one host. They cannot establish consistent performance across operators or bound individual worst cases.
+
+### Reproduce the eight pairs
+
+Follow the [pilot prerequisites](#reproduce-the-pilot) with fresh paths and choose equivalent physical cores for the host. Set `REPLAY_STOP_AT` to an absolute Unix time that leaves room for export and cleanup.
+
+```sh
+set -eu
+build="$PWD/.work/encoder-build"
+data="$PWD/.work/encoder-input"
+run="$PWD/.work/encoder-run"
+: "${REPLAY_STOP_AT:?Set the absolute replay cutoff in Unix seconds}"
+JOBS=16 bash scripts/build.sh "$build" cloud-encoder
+python3 readiness/fixtures.py "$data" --jobs 6
+python3 readiness/archive.py "$data" --keep-from 8844
+taskset -c 0-7 python3 readiness/pilot.py "$build/db-analyser" "$data" "$run" --encoder --deadline "$REPLAY_STOP_AT"
+python3 readiness/pilot_timings.py "$run/results" --export-from "$run"
+python3 readiness/pilot_timings.py "$run/results"
+```

@@ -18,7 +18,33 @@ from replay_mainnet import FINAL, INITIAL, replay
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "results/readiness/0-on.csv"
 ORDER = ("0-off", "0-on", "1-on", "1-off")
+# Draw four of eight pair indices once, before observing any timings.
+ENCODER_ORDER = tuple(
+    f"{i}-{mode}"
+    for i in range(8)
+    for mode in (("on", "off") if i in (2, 4, 5, 6) else ("off", "on"))
+)
 PROCS = Path("/proc")
+
+
+def cgroup(root=Path("/sys/fs/cgroup")):
+    def values(name):
+        return dict(line.split() for line in (root / name).read_text().splitlines())
+
+    return {
+        "swapMax": (root / "memory.swap.max").read_text().strip(),
+        "swapBytes": int((root / "memory.swap.current").read_text()),
+        "throttledUs": int(values("cpu.stat")["throttled_usec"]),
+        "events": {k: int(v) for k, v in values("memory.events").items()},
+    }
+
+
+def check_cgroup(before, after):
+    for sample in (before, after):
+        if sample["swapMax"] != "0" or sample["swapBytes"] != 0:
+            raise ValueError("the replay cgroup must have swap disabled")
+    if before != after:
+        raise ValueError("CPU throttling or memory pressure in the replay cgroup")
 
 
 def digest(path):
@@ -73,13 +99,13 @@ def verify_smoke(directory, count):
             for s, e, _, tx, stake, root in SAMPLE.iter_unpack(p.read_bytes())
         ]
 
-    if roots("original") != roots("root") or digest(directory / "warmup-original.pools") != digest(
-        directory / "warmup-root.pools"
-    ):
+    if roots("original") != roots("root") or digest(
+        directory / "warmup-original.pools"
+    ) != digest(directory / "warmup-root.pools"):
         raise ValueError("optimized warmup disagrees with original")
 
 
-def compare_reference(output, reference=REFERENCE):
+def compare_reference(output, reference=REFERENCE, rounds=2):
     def rows(path):
         with path.open() as f:
             return [
@@ -101,12 +127,14 @@ def compare_reference(output, reference=REFERENCE):
 
     expected = rows(reference)
     if len(expected) != END - FIRST or any(
-        rows(output / f"{i}-on.csv") != expected for i in range(2)
+        rows(output / f"{i}-on.csv") != expected for i in range(rounds)
     ):
         raise ValueError("optimized replay disagrees with the published epoch commitments")
 
 
-def run(binary, work, directory, deadline):
+def run(binary, work, directory, deadline, *, encoder=False):
+    order = ENCODER_ORDER if encoder else ORDER
+    rounds = len(order) // 2
     if platform.system() != "Linux" or not shutil.which("timeout"):
         raise RuntimeError("use Linux with GNU timeout")
     if deadline <= time.time():
@@ -138,13 +166,15 @@ def run(binary, work, directory, deadline):
         kernel=platform.release(),
         architecture=platform.machine(),
         deadlineUtc=datetime.fromtimestamp(deadline, timezone.utc).isoformat(),
-        order=ORDER,
+        order=order,
+        encoder=encoder,
+        affinity=sorted(os.sched_getaffinity(0)),
         samples={},
         verified=False,
     )
     manifest = results / "pilot.json"
     write(manifest, metadata)
-    for label in ("warmup-original", "warmup-root", *ORDER):
+    for label in ("warmup-original", "warmup-root", *order):
         seconds = int(deadline - time.time())
         if seconds < 60 or shutil.disk_usage(directory).free < 3 * 2**30:
             raise RuntimeError("time or disk budget exhausted")
@@ -152,6 +182,10 @@ def run(binary, work, directory, deadline):
             raise ValueError("binary changed")
         warmup = label.startswith("warmup")
         sample = dict(before=counters(), complete=False)
+        if encoder:
+            group = cgroup()
+            check_cgroup(group, group)
+            sample["cgroupBefore"] = group
         metadata["samples"][label] = sample
         write(manifest, metadata)
         try:
@@ -162,10 +196,13 @@ def run(binary, work, directory, deadline):
                 not label.endswith("-off"),
                 128 if warmup else count,
                 root_only=label != "warmup-original",
+                encoder=encoder and label != "warmup-original",
                 timeout=seconds,
             )
             sample["complete"] = True
         finally:
+            if encoder:
+                sample["cgroupAfter"] = cgroup()
             sample["after"] = counters()
             sample["host"] = window(sample["before"], sample["after"])
             write(manifest, metadata)
@@ -174,10 +211,12 @@ def run(binary, work, directory, deadline):
             write(manifest, metadata)
         if label == "warmup-root":
             verify_smoke(directory, 128)
-        if not warmup and sample["host"]["pagingObserved"]:
+        if encoder:
+            check_cgroup(sample["cgroupBefore"], sample["cgroupAfter"])
+        elif not warmup and sample["host"]["pagingObserved"]:
             raise RuntimeError("swap activity during measured replay, retain diagnostics")
-    report(work, directory, results, 2)
-    compare_reference(results)
+    report(work, directory, results, rounds)
+    compare_reference(results, rounds=rounds)
     metadata["verified"] = True
     write(manifest, metadata)
 
@@ -189,5 +228,14 @@ if __name__ == "__main__":
     cli.add_argument(
         "--deadline", required=True, type=int, help="absolute Unix time to stop ledger work"
     )
+    cli.add_argument(
+        "--encoder", action="store_true", help="run the eight-pair fixed-width encoder trial"
+    )
     args = cli.parse_args()
-    run(args.binary.resolve(), args.work.resolve(), args.output.resolve(), args.deadline)
+    run(
+        args.binary.resolve(),
+        args.work.resolve(),
+        args.output.resolve(),
+        args.deadline,
+        encoder=args.encoder,
+    )

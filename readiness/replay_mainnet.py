@@ -15,7 +15,7 @@ INITIAL = "dc0ddf012ab72b81a89f2a4c2f8047e4bb829b2e49ad61e00eca10ff446c4f55"
 FINAL = "005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e"
 
 
-def replay(binary, work, prefix, enabled, count, *, root_only=False, timeout=None):
+def replay(binary, work, prefix, enabled, count, *, root_only=False, encoder=False, timeout=None):
     snapshot = work / "full/db/ledger" / str(START)
     for filename in ("state", "tables", "meta"):
         if not (snapshot / filename).is_file():
@@ -25,6 +25,8 @@ def replay(binary, work, prefix, enabled, count, *, root_only=False, timeout=Non
     mode = "readiness-off"
     if enabled:
         mode = "readiness-root" if root_only else "readiness-on"
+        if encoder:
+            mode = "readiness-encoder"
     env.update(CARDANO_COMMITMENT_BENCH=mode, CARDANO_COMMITMENT_OUTPUT=str(prefix))
     args = [
         "/usr/bin/time",

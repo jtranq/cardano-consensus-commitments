@@ -83,6 +83,7 @@ process_seconds=35.403
             child.assert_not_called()
             child.return_value.returncode = 1
             for mode, enabled, fast in (
+                ("encoder", True, True),
                 ("on", True, False),
                 ("off", False, True),
                 ("root", True, True),
@@ -95,6 +96,7 @@ process_seconds=35.403
                         enabled,
                         1,
                         root_only=fast,
+                        encoder=mode == "encoder",
                         timeout=100,
                     )
                 self.assertEqual(
@@ -103,6 +105,27 @@ process_seconds=35.403
                 self.assertEqual(
                     child.call_args.kwargs["env"]["CARDANO_COMMITMENT_BENCH"], "readiness-" + mode
                 )
+
+    def test_encoder_stops_on_throttling_or_memory_pressure(self):
+        clean = dict(swapMax="0", swapBytes=0, throttledUs=0, events={"oom": 0})
+        pilot.check_cgroup(clean, clean)
+        for delta in (
+            dict(swapMax="max"),
+            dict(swapBytes=1),
+            dict(throttledUs=1),
+            dict(events={"oom": 1}),
+        ):
+            with self.assertRaises(ValueError):
+                pilot.check_cgroup(clean, clean | delta)
+
+    def test_all_encoder_sequences_are_checked(self):
+        for i in range(8):
+            shutil.copyfile(pilot.REFERENCE, self.path / f"{i}-on.csv")
+        pilot.compare_reference(self.path, rounds=8)
+        bad = self.path / "7-on.csv"
+        bad.write_text(bad.read_text().rstrip()[:-1] + "x\n")
+        with self.assertRaisesRegex(ValueError, "epoch commitments"):
+            pilot.compare_reference(self.path, rounds=8)
 
     def test_pilot_keeps_failed_run_and_stops_on_swap(self):
         binary = self.path / "binary"
@@ -122,7 +145,9 @@ process_seconds=35.403
             )
             stack.enter_context(
                 patch.object(
-                    pilot.shutil, "disk_usage", return_value=type("Usage", (), {"free": 5 * 2**30})
+                    pilot.shutil,
+                    "disk_usage",
+                    return_value=type("Usage", (), {"free": 5 * 2**30}),
                 )
             )
             stack.enter_context(patch.object(pilot, "counters", side_effect=samples))
