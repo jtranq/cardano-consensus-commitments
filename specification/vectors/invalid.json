@@ -1,0 +1,438 @@
+[
+  {
+    "reason": "wrong network",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261225,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "wrong slot",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 200,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "wrong epoch",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "wrong parent",
+    "request": {
+      "root": "0000000000000000000000000000000000000000000000000000000000000000",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "other position",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 1,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "other transaction",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "ad2b9b57308c29663294e2264cd27f7d7821d94a42b2e87ba251b35a2f63bfce"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "wrong stake root",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "missing leaf",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "extra leaf",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8301410058202a585e5e464dc8ba669e963e85f0d7fc9f64a5b2d13ae38813e734d406c70980",
+          "820090582017419397c4cb1f7bc19127d9d780fb85d487003aadb60b608dbc41499e21ac4958202f13f41990456957373d09cc6b9fa80b40184cd4b7d515c54bed39cf243a366df6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad",
+          "8302405820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "empty opening",
+    "request": {
+      "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": []
+      }
+    }
+  },
+  {
+    "reason": "nonminimal leaf tag",
+    "request": {
+      "root": "b0640dd020b3953f19675bcb3a26bee95f35535592e4dc5ddce4f8778b99c9a3",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "8318024200005820f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "empty extension",
+    "request": {
+      "root": "74b7a4699977eb2451283feac871a96cae542a200add534353e273e1bc844785",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "83014058200000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "one-child branch",
+    "request": {
+      "root": "d83058fd8cede6eb806457c4d21a512223e431dda27aa67f63ef89e51b98ec5e",
+      "context": {
+        "network": 20261224,
+        "slot": 199,
+        "epoch": 1
+      },
+      "claim": {
+        "index": 0,
+        "txId": "f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad"
+      },
+      "proof": {
+        "stakeRoot": "c0118a13f03989b28b6f94916936ece9be1ca4c2305a3a7a595df152a83a51b3",
+        "nodes": [
+          "82009058200000000000000000000000000000000000000000000000000000000000000000f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6"
+        ]
+      }
+    }
+  },
+  {
+    "reason": "other pool",
+    "request": {
+      "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c",
+      "context": {
+        "network": 20261224,
+        "slot": 201,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 0,
+        "poolId": "00000000000000000000000000000000000000000000000000000000",
+        "amount": 720004400000000,
+        "total": 720004400000000
+      },
+      "proof": {
+        "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "opening": "04000000000000000100028ed7167fac000000000000000000"
+      }
+    }
+  },
+  {
+    "reason": "different weight",
+    "request": {
+      "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c",
+      "context": {
+        "network": 20261224,
+        "slot": 201,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 0,
+        "poolId": "87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68",
+        "amount": 720004399999999,
+        "total": 720004400000000
+      },
+      "proof": {
+        "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "opening": "04000000000000000100028ed7167fac000000000000000000"
+      }
+    }
+  },
+  {
+    "reason": "different denominator",
+    "request": {
+      "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c",
+      "context": {
+        "network": 20261224,
+        "slot": 201,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 0,
+        "poolId": "87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68",
+        "amount": 720004400000000,
+        "total": 720004400000001
+      },
+      "proof": {
+        "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "opening": "04000000000000000100028ed7167fac000000000000000000"
+      }
+    }
+  },
+  {
+    "reason": "index outside tree",
+    "request": {
+      "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c",
+      "context": {
+        "network": 20261224,
+        "slot": 201,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 1,
+        "poolId": "87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68",
+        "amount": 720004400000000,
+        "total": 720004400000000
+      },
+      "proof": {
+        "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "opening": "04000000000000000100028ed7167fac000000000000000000"
+      }
+    }
+  },
+  {
+    "reason": "extra sibling",
+    "request": {
+      "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c",
+      "context": {
+        "network": 20261224,
+        "slot": 201,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 0,
+        "poolId": "87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68",
+        "amount": 720004400000000,
+        "total": 720004400000000
+      },
+      "proof": {
+        "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "opening": "04000000000000000100028ed7167fac0000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    }
+  },
+  {
+    "reason": "truncated opening",
+    "request": {
+      "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c",
+      "context": {
+        "network": 20261224,
+        "slot": 201,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 0,
+        "poolId": "87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68",
+        "amount": 720004400000000,
+        "total": 720004400000000
+      },
+      "proof": {
+        "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "opening": "04"
+      }
+    }
+  },
+  {
+    "reason": "wrong domain",
+    "request": {
+      "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c",
+      "context": {
+        "network": 20261224,
+        "slot": 201,
+        "epoch": 2
+      },
+      "claim": {
+        "index": 0,
+        "poolId": "87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68",
+        "amount": 720004400000000,
+        "total": 720004400000000
+      },
+      "proof": {
+        "txRoot": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "opening": "01000000000000000100028ed7167fac000000000000000000"
+      }
+    }
+  }
+]

@@ -144,12 +144,71 @@ def contexts(boundary, txs, pools):
     return result
 
 
+def invalid_cases(txs, pools, parents):
+    import copy
+
+    cases = []
+    tx = dict(
+        root=parents[0]["root"],
+        context=parents[0]["context"],
+        claim=dict(index=0, txId=txs[2]["ids"][0]),
+        proof=dict(stakeRoot=pools[0]["root"], nodes=txs[2]["paths"][0]["nodes"]),
+    )
+    pool = dict(
+        root=parents[1]["root"],
+        context=parents[1]["context"],
+        claim=dict(
+            index=0,
+            poolId=next(iter(pools[1]["pools"])),
+            amount=pools[1]["total"],
+            total=pools[1]["total"],
+        ),
+        proof=dict(txRoot=txs[0]["root"], opening=pools[1]["paths"][0]),
+    )
+
+    def case(base, name):
+        entry = copy.deepcopy(base)
+        cases.append(dict(reason=name, request=entry))
+        return entry
+
+    for field in ("network", "slot", "epoch"):
+        case(tx, f"wrong {field}")["context"][field] += 1
+    case(tx, "wrong parent")["root"] = "00" * 32
+    case(tx, "other position")["claim"]["index"] = 1
+    case(tx, "other transaction")["claim"]["txId"] = txs[2]["ids"][1]
+    case(tx, "wrong stake root")["proof"]["stakeRoot"] = "ff" * 32
+    case(tx, "missing leaf")["proof"]["nodes"].pop()
+    case(tx, "extra leaf")["proof"]["nodes"].append(tx["proof"]["nodes"][-1])
+    case(tx, "empty opening")["proof"]["nodes"] = []
+    # Give malformed shapes their own matching parent so hash comparison alone cannot pass.
+    for name, encoded in [
+        ("nonminimal leaf tag", "8318024200005820" + tx["claim"]["txId"]),
+        ("empty extension", "8301405820" + "00" * 32),
+        ("one-child branch", "8200905820" + "00" * 32 + "f6" * 15),
+    ]:
+        item = case(tx, name)
+        item["proof"]["nodes"] = [encoded]
+        item["root"] = combine(
+            20261224, 199, 1, h(bytes.fromhex(encoded)), bytes.fromhex(tx["proof"]["stakeRoot"])
+        ).hex()
+    case(pool, "other pool")["claim"]["poolId"] = "00" * 28
+    case(pool, "different weight")["claim"]["amount"] -= 1
+    case(pool, "different denominator")["claim"]["total"] += 1
+    case(pool, "index outside tree")["claim"]["index"] = 1
+    case(pool, "extra sibling")["proof"]["opening"] += "00" * 32
+    case(pool, "truncated opening")["proof"]["opening"] = "04"
+    case(pool, "wrong domain")["proof"]["opening"] = "01" + pool["proof"]["opening"][2:]
+    return cases
+
+
 def generate(directory):
     boundary = json.loads(BOUNDARY.read_bytes())
     txs, pools = transactions(boundary), stakes(boundary)
     write(directory, "transactions.json", txs)
     write(directory, "stakes.json", pools)
-    write(directory, "contexts.json", contexts(boundary, txs, pools))
+    parents = contexts(boundary, txs, pools)
+    write(directory, "contexts.json", parents)
+    write(directory, "invalid.json", invalid_cases(txs, pools, parents))
     write(
         directory,
         "transaction.json",
