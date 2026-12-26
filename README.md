@@ -51,7 +51,14 @@ The private prototype appends one 32-byte BLAKE2b-256 digest to the signed heade
        ordered Tx IDs    pool IDs and weights
 ```
 
-**The UTxO commitment should be considered separately.** It accounted for 98% of commitment work over 13,535 mainnet blocks. The private network prototype commits to transactions and active stake. It adds 34 bytes per signed header. Historical proof servers still need the underlying data.
+| Scope | What a verifier can establish |
+| --- | --- |
+| Transaction | An ID occurs at a particular block position. Script success and unspent status require other evidence. |
+| Active stake | A pool has a particular weight in the Praos distribution used for that block's epoch. A current delegation balance can differ. |
+| Header trust | The client supplies its network, protocol context and an independently authenticated, settled header. Pool weights alone cannot authenticate subsequent Praos headers. |
+| Proof serving | Servers need the transaction IDs or epoch distribution and the other subtree root. Historical queries require retained inputs, paths or replay. |
+
+**Evaluate UTxO commitments separately.** Updating that index accounted for [98% of commitment work in a 13,535-block experiment](results/benchmarks.md#utxo-index-updates). The current proposal excludes ledger state.
 
 ## Mainnet replay and proof costs
 
