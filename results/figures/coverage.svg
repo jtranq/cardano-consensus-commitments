@@ -1,84 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 657" width="1200" height="657" role="img" aria-labelledby="title desc">
-<title id="title">Which implementation did each trial exercise?</title><desc id="desc">A result belongs to one build and workload. Blank cells fall outside the selected comparison.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc">
+<title id="title">Experimental coverage by implementation</title><desc id="desc">Outcomes for each build and workload. Blank cells fall outside the selected comparison.</desc>
 <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
-<rect x="0" y="0" width="1200" height="657" rx="0" fill="#eef3f6"/>
-<text x="36" y="48" font-size="31" font-weight="bold" text-anchor="start" fill="#122d40">Which implementation did each trial exercise?</text>
-<text x="36" y="80" font-size="19" font-weight="normal" text-anchor="start" fill="#445d70">A result belongs to one build and workload. Blank cells fall outside the selected comparison.</text>
-<rect x="24" y="102" width="1152" height="456" rx="12" fill="white"/>
-<text x="44" y="138" font-size="18" font-weight="bold" text-anchor="start" fill="#445d70">Build profile</text>
-<text x="257" y="138" font-size="18" font-weight="bold" text-anchor="start" fill="#445d70">Workload</text>
-<text x="565" y="138" font-size="18" font-weight="bold" text-anchor="middle" fill="#445d70">Recovery</text>
-<text x="699" y="138" font-size="18" font-weight="bold" text-anchor="middle" fill="#445d70">Sync</text>
-<text x="833" y="138" font-size="18" font-weight="bold" text-anchor="middle" fill="#445d70">Forge p99</text>
-<text x="967" y="138" font-size="18" font-weight="bold" text-anchor="middle" fill="#445d70">Validate p99</text>
-<text x="1101" y="138" font-size="18" font-weight="bold" text-anchor="middle" fill="#445d70">Peak RSS</text>
-<rect x="40" y="153" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="184" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">compact</text>
-<text x="257" y="184" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">Stake-changing forks</text>
-<rect x="504" y="160" width="122" height="35" rx="6" fill="#d8f2ec"/>
-<text x="565" y="184" font-size="17" font-weight="bold" text-anchor="middle" fill="#145a4c">Checked</text>
-<rect x="40" y="202" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="233" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">validate-compact</text>
-<text x="257" y="233" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">Scheduled blocks</text>
-<rect x="772" y="209" width="122" height="35" rx="6" fill="#deeff9"/>
-<text x="833" y="233" font-size="17" font-weight="bold" text-anchor="middle" fill="#116787">Sample</text>
-<rect x="906" y="209" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="967" y="233" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="1040" y="209" width="122" height="35" rx="6" fill="#deeff9"/>
-<text x="1101" y="233" font-size="17" font-weight="bold" text-anchor="middle" fill="#116787">Sample</text>
-<rect x="40" y="251" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="282" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">validate-compact</text>
-<text x="257" y="282" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">Live network · 1 pair</text>
-<rect x="772" y="258" width="122" height="35" rx="6" fill="#deeff9"/>
-<text x="833" y="282" font-size="17" font-weight="bold" text-anchor="middle" fill="#116787">Sample</text>
-<rect x="906" y="258" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="967" y="282" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="1040" y="258" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="1101" y="282" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="40" y="300" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="331" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">encoding-new</text>
-<text x="257" y="331" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">Fixed fork arrivals</text>
-<rect x="906" y="307" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="967" y="331" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="1040" y="307" width="122" height="35" rx="6" fill="#deeff9"/>
-<text x="1101" y="331" font-size="17" font-weight="bold" text-anchor="middle" fill="#116787">Sample</text>
-<rect x="40" y="349" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="380" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">encoding-new</text>
-<text x="257" y="380" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">UK and Japan · 8/12</text>
-<rect x="638" y="356" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="699" y="380" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="906" y="356" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="967" y="380" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="1040" y="356" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="1101" y="380" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="40" y="398" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="429" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">cloud-encoder</text>
-<text x="257" y="429" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">30 epochs · 7/8 pairs</text>
-<rect x="906" y="405" width="122" height="35" rx="6" fill="#deeff9"/>
-<text x="967" y="429" font-size="17" font-weight="bold" text-anchor="middle" fill="#116787">Sample</text>
-<rect x="1040" y="405" width="122" height="35" rx="6" fill="#ffe5d9"/>
-<text x="1101" y="429" font-size="17" font-weight="bold" text-anchor="middle" fill="#a83a16">Miss</text>
-<rect x="40" y="447" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="478" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">gc-trace</text>
-<text x="257" y="478" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">Epoch 667 · 1/6 rounds</text>
-<rect x="906" y="454" width="122" height="35" rx="6" fill="#fff0ce"/>
-<text x="967" y="478" font-size="17" font-weight="bold" text-anchor="middle" fill="#83540e">Partial</text>
-<rect x="1040" y="454" width="122" height="35" rx="6" fill="#fff0ce"/>
-<text x="1101" y="478" font-size="17" font-weight="bold" text-anchor="middle" fill="#83540e">Partial</text>
-<rect x="40" y="496" width="1120" height="1" rx="0" fill="#d7e1e9"/>
-<text x="44" y="527" font-size="18" font-weight="bold" text-anchor="start" fill="#122d40">One candidate</text>
-<text x="257" y="527" font-size="17" font-weight="normal" text-anchor="start" fill="#122d40">Required production trial</text>
-<rect x="504" y="503" width="122" height="35" rx="6" fill="#e5ebf1"/>
-<text x="565" y="527" font-size="17" font-weight="bold" text-anchor="middle" fill="#122d40">Open</text>
-<rect x="638" y="503" width="122" height="35" rx="6" fill="#e5ebf1"/>
-<text x="699" y="527" font-size="17" font-weight="bold" text-anchor="middle" fill="#122d40">Open</text>
-<rect x="772" y="503" width="122" height="35" rx="6" fill="#e5ebf1"/>
-<text x="833" y="527" font-size="17" font-weight="bold" text-anchor="middle" fill="#122d40">Open</text>
-<rect x="906" y="503" width="122" height="35" rx="6" fill="#e5ebf1"/>
-<text x="967" y="527" font-size="17" font-weight="bold" text-anchor="middle" fill="#122d40">Open</text>
-<rect x="1040" y="503" width="122" height="35" rx="6" fill="#e5ebf1"/>
-<text x="1101" y="527" font-size="17" font-weight="bold" text-anchor="middle" fill="#122d40">Open</text>
-<text x="36" y="593" font-size="18" font-weight="normal" text-anchor="start" fill="#122d40">Checked = observed recovery. Sample = all displayed comparisons below the limit. Miss = at least one over or at it.</text>
-<text x="36" y="626" font-size="18" font-weight="normal" text-anchor="start" fill="#122d40">Partial = diagnostic only. Open = still required at production scale. No sample establishes a deployment bound.</text>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="46" font-size="34" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="start" fill="#171717">Experimental coverage by implementation</text>
+<text x="36" y="80" font-size="19" text-anchor="start" fill="#474747">Each row describes one workload. Blank cells indicate measures outside that comparison.</text>
+<line x1="36" y1="104" x2="1164" y2="104" stroke="#171717" stroke-width="2.5"/>
+<text x="36" y="138" font-size="21" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="start" fill="#171717">Build profile</text>
+<text x="245" y="138" font-size="21" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="start" fill="#171717">Workload</text>
+<text x="564" y="138" font-size="21" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="middle" fill="#171717">Recovery</text>
+<text x="698" y="138" font-size="21" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="middle" fill="#171717">Sync</text>
+<text x="832" y="138" font-size="21" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="middle" fill="#171717">Forge p99</text>
+<text x="966" y="138" font-size="21" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="middle" fill="#171717">Validate p99</text>
+<text x="1100" y="138" font-size="21" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="middle" fill="#171717">Peak RSS</text>
+<line x1="36" y1="154" x2="1164" y2="154" stroke="#171717" stroke-width="1.5"/>
+<text x="36" y="186" font-size="19" text-anchor="start" fill="#171717">compact</text>
+<text x="245" y="186" font-size="19" text-anchor="start" fill="#171717">Stake-changing forks</text>
+<text x="564" y="186" font-size="19" text-anchor="middle" fill="#171717">Checked</text>
+<text x="36" y="226" font-size="19" text-anchor="start" fill="#171717">validate-compact</text>
+<text x="245" y="226" font-size="19" text-anchor="start" fill="#171717">Scheduled blocks</text>
+<text x="832" y="226" font-size="19" text-anchor="middle" fill="#171717">Sample</text>
+<text x="966" y="226" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="1100" y="226" font-size="19" text-anchor="middle" fill="#171717">Sample</text>
+<text x="36" y="266" font-size="19" text-anchor="start" fill="#171717">validate-compact</text>
+<text x="245" y="266" font-size="19" text-anchor="start" fill="#171717">Live network · 1 pair</text>
+<text x="832" y="266" font-size="19" text-anchor="middle" fill="#171717">Sample</text>
+<text x="966" y="266" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="1100" y="266" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="36" y="306" font-size="19" text-anchor="start" fill="#171717">encoding-new</text>
+<text x="245" y="306" font-size="19" text-anchor="start" fill="#171717">Fixed fork arrivals</text>
+<text x="966" y="306" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="1100" y="306" font-size="19" text-anchor="middle" fill="#171717">Sample</text>
+<text x="36" y="346" font-size="19" text-anchor="start" fill="#171717">encoding-new</text>
+<text x="245" y="346" font-size="19" text-anchor="start" fill="#171717">UK and Japan · 8/12</text>
+<text x="698" y="346" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="966" y="346" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="1100" y="346" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="36" y="386" font-size="19" text-anchor="start" fill="#171717">cloud-encoder</text>
+<text x="245" y="386" font-size="19" text-anchor="start" fill="#171717">30 epochs · 7/8 pairs</text>
+<text x="966" y="386" font-size="19" text-anchor="middle" fill="#171717">Sample</text>
+<text x="1100" y="386" font-size="19" font-weight="bold" text-anchor="middle" fill="#171717">Miss</text>
+<text x="36" y="426" font-size="19" text-anchor="start" fill="#171717">gc-trace</text>
+<text x="245" y="426" font-size="19" text-anchor="start" fill="#171717">Epoch 667 · 1/6 rounds</text>
+<text x="966" y="426" font-size="19" font-style="italic" text-anchor="middle" fill="#171717">Partial</text>
+<text x="1100" y="426" font-size="19" font-style="italic" text-anchor="middle" fill="#171717">Partial</text>
+<line x1="36" y1="442" x2="1164" y2="442" stroke="#171717" stroke-width="1.5"/>
+<text x="36" y="466" font-size="19" text-anchor="start" fill="#171717">One candidate</text>
+<text x="245" y="466" font-size="19" text-anchor="start" fill="#171717">Required production trial</text>
+<text x="564" y="466" font-size="19" font-style="italic" text-anchor="middle" fill="#171717">Open</text>
+<text x="698" y="466" font-size="19" font-style="italic" text-anchor="middle" fill="#171717">Open</text>
+<text x="832" y="466" font-size="19" font-style="italic" text-anchor="middle" fill="#171717">Open</text>
+<text x="966" y="466" font-size="19" font-style="italic" text-anchor="middle" fill="#171717">Open</text>
+<text x="1100" y="466" font-size="19" font-style="italic" text-anchor="middle" fill="#171717">Open</text>
+<line x1="36" y1="486" x2="1164" y2="486" stroke="#171717" stroke-width="2.5"/>
+<text x="36" y="519" font-size="18" text-anchor="start" fill="#474747">Checked indicates observed recovery. Sample means all measured pairs were below the proposed limit.</text>
+<text x="36" y="548" font-size="18" text-anchor="start" fill="#474747">Miss indicates at least one pair at or above the limit. Partial marks an incomplete diagnostic trial.</text>
+<text x="36" y="577" font-size="18" text-anchor="start" fill="#474747">Open marks the evidence still required at production scale. No sample establishes a deployment bound.</text>
 </g>
 </svg>

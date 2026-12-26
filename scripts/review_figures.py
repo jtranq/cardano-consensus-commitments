@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results/figures"
 MANIFEST = json.loads((ROOT / "review/manifest.json").read_bytes())
-INK, MUTED, BLUE, RUST = "#122d40", "#445d70", "#116787", "#a83a16"
+INK, MUTED, GUIDE = "#171717", "#474747", "#939393"
+SERIF = "Times New Roman, Liberation Serif, Times, serif"
 
 
 def record(name):
@@ -16,78 +17,111 @@ def record(name):
 
 
 class Figure:
-    def __init__(self, height, title, subtitle):
+    def __init__(self, height, title, description):
         self.items = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {height}" width="1200" height="{height}" role="img" aria-labelledby="title desc">',
-            f'<title id="title">{escape(title)}</title><desc id="desc">{escape(subtitle)}</desc>',
+            f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>',
             '<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">',
         ]
-        self.rect(0, 0, 1200, height, "#eef3f6")
-        self.label(36, 48, title, 31, INK, True)
-        self.label(36, 80, subtitle, 19, MUTED)
+        self.items.append('<rect width="100%" height="100%" fill="white"/>')
+        self.label(36, 46, title, 34, bold=True, serif=True)
 
-    def label(self, x, y, value, size=17, color=INK, bold=False, align="start"):
-        weight = "bold" if bold else "normal"
+    def label(
+        self,
+        x,
+        y,
+        value,
+        size=18,
+        color=INK,
+        bold=False,
+        align="start",
+        *,
+        serif=False,
+        italic=False,
+    ):
+        attrs = f'font-family="{SERIF}" ' if serif else ""
+        if bold:
+            attrs += 'font-weight="bold" '
+        if italic:
+            attrs += 'font-style="italic" '
         self.items.append(
-            f'<text x="{x:g}" y="{y:g}" font-size="{size}" font-weight="{weight}" text-anchor="{align}" fill="{color}">{escape(str(value))}</text>'
+            f'<text x="{x:g}" y="{y:g}" font-size="{size}" {attrs}text-anchor="{align}" fill="{color}">{escape(str(value))}</text>'
         )
 
-    def rect(self, x, y, w, h, color, r=0):
+    def line(self, x1, y1, x2, y2, color=INK, width=1.5, *, dashed=False):
+        dash = ' stroke-dasharray="7 5"' if dashed else ""
         self.items.append(
-            f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r}" fill="{color}"/>'
+            f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" stroke="{color}" stroke-width="{width}"{dash}/>'
         )
+
+    def marker(self, x, y, missed):
+        if missed:
+            self.items.append(
+                f'<rect x="{x - 5.5:g}" y="{y - 5.5:g}" width="11" height="11" fill="{INK}"/>'
+            )
+        else:
+            self.items.append(
+                f'<circle cx="{x:g}" cy="{y:g}" r="5.5" fill="white" stroke="{INK}" stroke-width="2.2"/>'
+            )
 
     def finish(self):
         return "\n".join([*self.items, "</g>", "</svg>", ""])
 
 
-def panel(svg, x, y, title, note, series, limit, unit, lo, hi):
-    svg.rect(x, y, 566, 383, "white", 11)
-    svg.label(x + 20, y + 34, title, 23, INK, True)
-    svg.label(x + 20, y + 61, note, 17, MUTED)
-    left = x + 85
+def panel(svg, x, y, title, note, series, limit, unit, lo, hi, ticks):
+    svg.label(x, y, title, 26, bold=True, serif=True)
+    svg.label(x + 540, y, f"Limit +{limit}{unit}", 21, align="end", serif=True, italic=True)
+    svg.label(x, y + 27, note, 18, MUTED)
 
     def axis(value):
-        return left + 370 * (value - lo) / (hi - lo)
+        return x + 83 + 361 * (value - lo) / (hi - lo)
 
-    height = 24 * len(series)
-    top = y + 101
-    svg.rect(axis(limit), top, axis(hi) - axis(limit), height, "#fff1eb")
-    for val, label, color in [(0, "0", MUTED), (limit, f"Limit +{limit}{unit}", RUST)]:
-        align = "start" if val and axis(limit) - axis(0) < 55 else "middle"
-        svg.label(axis(val), y + 91, label, 16, color, True, align)
-        svg.rect(axis(val) - 0.8, top, 1.6, height, color)
+    top, height = y + 72, 250
+    svg.line(axis(lo), top, axis(hi), top, MUTED)
+    for tick in ticks:
+        pos = axis(tick)
+        svg.line(pos, top - 5, pos, top, MUTED)
+        svg.label(pos, top - 11, f"{tick:g}".replace("-", "−"), 17, MUTED, align="middle")
+    svg.line(axis(0), top, axis(0), top + height, GUIDE)
+    svg.line(axis(limit), top, axis(limit), top + height, dashed=True, width=2)
     misses = 0
     for i, (name, value) in enumerate(series):
         if not lo < value < hi:
             raise ValueError("measurement outside plot range")
-        misses += value >= limit
-        color = RUST if value >= limit else BLUE
-        cy = top + i * 24 + 12
+        missed = value >= limit
+        misses += missed
+        cy = top + (i + 0.5) * height / len(series)
         pos = axis(value)
-        svg.label(x + 20, cy + 6, name, 16, MUTED)
-        svg.rect(min(pos, axis(0)), cy - 1.5, abs(pos - axis(0)), 3, color)
-        if value >= limit:
-            svg.rect(pos - 5, cy - 5, 10, 10, color)
-        else:
-            svg.items.append(f'<circle cx="{pos:g}" cy="{cy:g}" r="5" fill="{color}"/>')
-        svg.label(x + 546, cy + 6, f"{value:+.3f}", 17, color, True, "end")
+        svg.label(x, cy + 6, name, 18, MUTED)
+        svg.line(axis(0), cy, pos, cy, MUTED)
+        svg.marker(pos, cy, missed)
+        svg.label(
+            x + 540, cy + 6, f"{value:+.3f}".replace("-", "−"), 18, bold=missed, align="end"
+        )
     svg.label(
-        x + 20,
-        y + 367,
+        x,
+        top + height + 25,
         f"{misses} of {len(series)} observations at or above the limit",
-        16,
-        RUST if misses else MUTED,
-        True,
+        20,
+        serif=True,
+        italic=True,
     )
 
 
 def performance():
     svg = Figure(
-        942,
-        "Performance against the proposed limits",
+        963,
+        "Paired changes in node performance",
         "Each row compares an enabled run with its designated control. Squares mark missed limits.",
     )
+    svg.label(36, 79, "Enabled run relative to its control", 19, MUTED)
+    svg.marker(430, 73, False)
+    svg.label(448, 79, "Below limit", 19)
+    svg.marker(642, 73, True)
+    svg.label(660, 79, "At or above limit", 19)
+    svg.line(910, 73, 956, 73, width=2, dashed=True)
+    svg.label(970, 79, "Proposed limit", 19)
+    svg.line(36, 99, 1164, 99)
     limits = MANIFEST["acceptance"]
     links = record("receivers")["links"]
     sync = [
@@ -106,56 +140,61 @@ def performance():
     ]
     panel(
         svg,
-        24,
-        104,
-        "Synchronization time (%)",
-        "encoding-new   /   8,194 blocks per receiver",
+        36,
+        136,
+        "(a)  Synchronization time (%)",
+        "encoding-new, 8,194 blocks per receiver",
         sync,
         limits["extraSyncPercentBelow"],
         "%",
         -8,
         17,
+        (-5, 0, 5, 10, 15),
     )
     panel(
         svg,
-        610,
-        104,
-        "Forging p99 (ms)",
-        "validate-compact   /   scheduled private payments",
+        624,
+        136,
+        "(b)  Forging p99 (ms)",
+        "validate-compact, scheduled private payments",
         timings("forgeNs"),
         limits["extraForgeP99MsBelow"],
         " ms",
         -0.08,
         1.2,
+        (0, 0.25, 0.5, 0.75, 1),
     )
     panel(
         svg,
-        24,
-        501,
-        "Validation p99 (ms)",
-        "validate-compact   /   scheduled private payments",
+        36,
+        534,
+        "(c)  Validation p99 (ms)",
+        "validate-compact, scheduled private payments",
         timings("validationNs"),
         limits["extraValidationP99MsBelow"],
         " ms",
         -0.52,
         1.4,
+        (-0.5, 0, 0.5, 1),
     )
     panel(
         svg,
-        610,
-        501,
-        "Peak resident memory (%)",
-        "cloud-encoder   /   mainnet epochs 640–669",
+        624,
+        534,
+        "(d)  Peak resident memory (%)",
+        "cloud-encoder, mainnet epochs 640–669",
         rss,
         limits["extraPeakRssPercentBelow"],
         "%",
         -6.2,
         5.6,
+        (-6, -4, -2, 0, 2, 4),
     )
+    svg.line(36, 904, 1164, 904)
     svg.label(
         36,
-        920,
-        "Completed pairs only. Four Japan rounds and the eighth mainnet pair are missing. No production bounds inferred.",
+        938,
+        "Four rounds in Japan and the eighth mainnet pair are missing. These results do not establish production bounds.",
         18,
         MUTED,
     )
@@ -258,45 +297,62 @@ def coverage():
         (None, "Required production trial", ["Open"] * 5),
     ]
     svg = Figure(
-        657,
-        "Which implementation did each trial exercise?",
-        "A result belongs to one build and workload. Blank cells fall outside the selected comparison.",
+        600,
+        "Experimental coverage by implementation",
+        "Outcomes for each build and workload. Blank cells fall outside the selected comparison.",
     )
-    svg.rect(24, 102, 1152, 456, "white", 12)
-    svg.label(44, 138, "Build profile", 18, MUTED, True)
-    svg.label(257, 138, "Workload", 18, MUTED, True)
+    svg.label(
+        36,
+        80,
+        "Each row describes one workload. Blank cells indicate measures outside that comparison.",
+        19,
+        MUTED,
+    )
+    svg.line(36, 104, 1164, 104, width=2.5)
+    svg.label(36, 138, "Build profile", 21, bold=True, serif=True)
+    svg.label(245, 138, "Workload", 21, bold=True, serif=True)
     for j, heading in enumerate(["Recovery", "Sync", "Forge p99", "Validate p99", "Peak RSS"]):
-        svg.label(565 + 134 * j, 138, heading, 18, MUTED, True, "middle")
-    palette = {
-        "Checked": ("#d8f2ec", "#145a4c"),
-        "Miss": ("#ffe5d9", RUST),
-        "Sample": ("#deeff9", BLUE),
-        "Partial": ("#fff0ce", "#83540e"),
-        "Open": ("#e5ebf1", INK),
-    }
+        svg.label(564 + 134 * j, 138, heading, 21, bold=True, align="middle", serif=True)
+    svg.line(36, 154, 1164, 154)
     for i, (key, title, values) in enumerate(table):
-        y = 155 + i * 49
+        y = 186 + i * 40
+        if not key:
+            svg.line(36, y - 24, 1164, y - 24)
         profile = MANIFEST["evidence"][key]["profiles"][0] if key else "One candidate"
-        svg.rect(40, y - 2, 1120, 1, "#d7e1e9")
-        svg.label(44, y + 29, profile, 18, INK, True)
-        svg.label(257, y + 29, title, 17)
+        svg.label(36, y, profile, 19)
+        svg.label(245, y, title, 19)
         for j, status in enumerate(values):
             if status:
-                bg, fg = palette[status]
-                cx = 565 + j * 134
-                svg.rect(cx - 61, y + 5, 122, 35, bg, 6)
-                svg.label(cx, y + 29, status, 17, fg, True, "middle")
+                svg.label(
+                    564 + 134 * j,
+                    y,
+                    status,
+                    19,
+                    bold=status == "Miss",
+                    align="middle",
+                    italic=status in ("Partial", "Open"),
+                )
+    svg.line(36, 486, 1164, 486, width=2.5)
     svg.label(
         36,
-        593,
-        "Checked = observed recovery. Sample = all displayed comparisons below the limit. Miss = at least one over or at it.",
+        519,
+        "Checked indicates observed recovery. Sample means all measured pairs were below the proposed limit.",
         18,
+        MUTED,
     )
     svg.label(
         36,
-        626,
-        "Partial = diagnostic only. Open = still required at production scale. No sample establishes a deployment bound.",
+        548,
+        "Miss indicates at least one pair at or above the limit. Partial marks an incomplete diagnostic trial.",
         18,
+        MUTED,
+    )
+    svg.label(
+        36,
+        577,
+        "Open marks the evidence still required at production scale. No sample establishes a deployment bound.",
+        18,
+        MUTED,
     )
     return svg.finish()
 
