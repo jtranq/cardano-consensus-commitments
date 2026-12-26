@@ -21,7 +21,11 @@ The [codec](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db7362
 
 ## Optional optimizations
 
-The [transaction encoder](https://github.com/jtranq/cardano-ledger/commit/a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee) avoids retaining proof paths. The [stake cache](https://github.com/jtranq/ouroboros-consensus/commit/190331c15fd401472fcbb68a40034fde99bc68dd) prepares the next root incrementally on each branch. [Compact storage](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58) and [fixed-width encoding](https://github.com/jtranq/cardano-ledger/commit/83081d14e3631a340ffd3ec38cf5abdfe635134e) reduce allocations. These are implementation choices. A proof server may instead retain trees or regenerate paths from historical inputs.
+The [transaction encoder](https://github.com/jtranq/cardano-ledger/commit/a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee) avoids retaining proof paths. The [stake cache](https://github.com/jtranq/ouroboros-consensus/commit/190331c15fd401472fcbb68a40034fde99bc68dd) prepares the next root incrementally on each branch. [Compact storage](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58) and [fixed-width encoding](https://github.com/jtranq/cardano-ledger/commit/83081d14e3631a340ffd3ec38cf5abdfe635134e) reduce allocations. These are implementation choices.
+
+## Serving proofs
+
+A transaction proof needs a path from the ordered transaction IDs and the stake root for that block. A pool proof needs a path from the active distribution and the transaction root. A server answering historical queries must retain those paths or regenerate them from the original inputs or ledger replay. This storage choice is separate from the data needed to validate a block.
 
 ## Research tooling
 

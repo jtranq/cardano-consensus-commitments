@@ -19,7 +19,7 @@ A partner chain that weights validators by Cardano stake needs to know which poo
 
 ## Proposed commitment
 
-The private prototype appends one 32-byte BLAKE2b-256 digest to the signed header body. Its CBOR encoding adds 34 bytes. The existing block body hash stays in place. Current mainnet headers do not contain this field.
+The prototype combines two roots in one 32-byte BLAKE2b-256 digest. Its CBOR encoding adds **34 bytes per header**. The existing block body hash stays in place. This field exists only on the private test network. Introducing it on mainnet would require a hard fork.
 
 ```text
         network magic + slot + epoch
@@ -30,14 +30,11 @@ The private prototype appends one 32-byte BLAKE2b-256 digest to the signed heade
        ordered Tx IDs    pool IDs and weights
 ```
 
-| Scope | What a verifier can establish |
-| --- | --- |
-| Transaction | An ID occurs at a particular block position. Script success and unspent status require other evidence. |
-| Active stake | A pool has a particular weight in the Praos distribution used for that block's epoch. A current delegation balance can differ. |
-| Header trust | The client supplies its network, protocol context and an independently authenticated, settled header. Pool weights alone cannot authenticate subsequent Praos headers. |
-| Proof serving | Servers need the transaction IDs or epoch distribution and the other subtree root. Historical queries require retained inputs, paths or replay. |
+A producer computes the root before signing. Full nodes recompute it from the block and ledger state and reject a missing or incorrect root. Validation requires no additional persistent database.
 
-**Evaluate UTxO commitments separately.** Updating that index accounted for [98% of timed commitment work](results/storage/summary.json) in a 13,535-block experiment (32.42 of 33.07 seconds before the final flush). The current proposal excludes ledger state.
+A transaction proof binds an ID to its position in the block. It says nothing about script success or whether an output remains unspent. A stake proof binds a pool to its weight in the active distribution Cardano uses for leader election. A delegation made today may take effect later. Pool weights alone cannot authenticate subsequent headers.
+
+The proposal excludes general ledger state. In an early experiment, maintaining the UTxO index accounted for [98% of the time spent computing commitments](results/storage/summary.json). We recommend evaluating [ledger state commitments](https://cips.cardano.org/cip/CIP-0165) separately.
 
 ## Start reviewing
 
