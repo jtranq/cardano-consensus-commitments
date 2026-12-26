@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def examples():
     # Only pass arguments to the verifier. Never execute Markdown as a shell script.
-    readme = (ROOT / "README.md").read_text()
-    for block in re.findall(r"^```sh\n(.*?)^```", readme, flags=re.M | re.S):
+    guide = (ROOT / "review/reproduction.md").read_text()
+    for block in re.findall(r"^```sh\n(.*?)^```", guide, flags=re.M | re.S):
         for line in block.replace("\\\n", " ").splitlines():
             if line.startswith("python3 scripts/verify_v1.py "):
                 yield shlex.split(line)[2:]

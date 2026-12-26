@@ -7,11 +7,11 @@
 
 A light client checking a pool's active stake needs to know which Merkle root to trust. We propose that Cardano producers sign one root covering ordered transaction IDs and active pool stake in each block header. Full nodes would recompute the root. A client with an independently authenticated, settled header could verify either claim with a compact proof. Across 30 mainnet epochs the prototype matched 638,103 reference roots. Median offline replay time rose 0.19%. Peak memory missed the 2% limit in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Mainnet readiness remains unproven.**
 
-**Reproducibility and cost.** You can [check the published results](#current-evidence) and [verify the example proofs](#verify-an-example) on a personal computer without renting infrastructure. At rates similar to those we paid on Vast.ai, we estimate **US$15–25** for compute, storage and bandwidth to rerun the [benchmark suite](results/benchmarks.md#experiment-index). No GPU acceleration or specialized hardware is required.
+**Reproducibility and cost.** You can [check the published results](#current-evidence) and [verify the example proofs](review/reproduction.md#verify-the-example-proofs) on a personal computer without renting infrastructure. At rates similar to those we paid on Vast.ai, we estimate **US$15–25** for compute, storage and bandwidth to rerun the [benchmark suite](results/benchmarks.md#experiment-index). No GPU acceleration or specialized hardware is required.
 
 **[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Start reviewing](#start-reviewing) · [Path to Active](results/benchmarks.md#path-to-active)
 
-[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Evidence](#current-evidence) · [Readiness](results/benchmarks.md#acceptance-criteria) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
+[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Evidence](#current-evidence) · [Readiness](results/benchmarks.md#acceptance-criteria) · [Example](review/reproduction.md#verify-the-example-proofs) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
 ## Problem statement
 
@@ -49,7 +49,7 @@ From the repository root, run this with Bash and Python 3.11 or later. No packag
 python3 scripts/check_review.py
 ```
 
-A successful run confirms the build pins, local links, artifact checksums, recorded recovery outcomes and generated figures. [Verify two compact proofs](#verify-an-example) with the same prerequisites or [choose a deeper check](#current-evidence).
+A successful run confirms the build pins, local links, artifact checksums, recorded recovery outcomes and generated figures. [Verify two compact proofs](review/reproduction.md#verify-the-example-proofs) with the same prerequisites or [choose a deeper check](#current-evidence).
 
 To reproduce the original snapshot, first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
 
@@ -88,27 +88,6 @@ The panels use different workloads and scales. Pair labels start at 1 in executi
 ![Build profiles and measured outcomes by workload, including missing production evidence](results/figures/coverage.svg)
 
 [Regenerate both figures](scripts/review_figures.py) with `python3 scripts/review_figures.py`. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](results/benchmarks.md#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](results/benchmarks.md#linux-encoder-results) uses recorded blocks and omits live synchronization.
-
-## Verify an example
-
-With Python 3.11 or later, check a transaction and a pool weight across a private epoch boundary. The verifier uses only the standard library. These [signed headers](results/devnet/boundary.json) supply test anchors. A live client must authenticate the headers independently.
-
-```sh
-python3 scripts/verify_v1.py specification/vectors/transaction.json \
-  --network 20261224 --slot 199 --epoch 1 --index 0 \
-  --root b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b \
-  --tx-id f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad
-
-python3 scripts/verify_v1.py specification/vectors/pool.json \
-  --network 20261224 --slot 201 --epoch 2 --index 0 \
-  --root 530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c \
-  --pool-id 87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68 \
-  --amount 720004400000000 --total 720004400000000
-```
-
-Changing a slot or amount invalidates the proof. The [v1 vectors](specification/v1.md#conformance-vectors) include multi-pool paths. The older `scripts/verify.py` checks the three-child format.
-
-[Check two private headers across an epoch boundary](results/benchmarks.md#check-two-headers-without-running-a-node) with Python. The example reconstructs both roots from complete inputs. Its fixed header hash is a test anchor. It cannot establish chain selection or settlement.
 
 ## Open questions
 

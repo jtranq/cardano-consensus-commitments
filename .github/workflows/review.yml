@@ -28,7 +28,7 @@ jobs:
         run: python3 -S scripts/check_review.py
       - name: Test the review checker
         run: python3 -S -m unittest discover -s scripts -p test_review.py -v
-      - name: Verify both README examples and reject altered claims
+      - name: Verify both proof examples from the reproduction guide and reject altered claims
         run: python3 -S -m unittest discover -s scripts -p test_examples.py -v
       - name: Install the review dependencies
         run: python3 -m pip install -r requirements.txt
