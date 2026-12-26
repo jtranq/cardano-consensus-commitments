@@ -9,11 +9,11 @@ A light client should be able to verify that a transaction appeared in a Cardano
 
 ## Problem statement
 
-A partner chain that weights validators by Cardano stake needs to know which pool weights were active at an epoch boundary. A transaction showing that someone delegated to a pool cannot establish its share of active stake. [Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes this gap.
+A partner chain that selects validators by Cardano stake needs each pool’s active weight. Finding a delegation transaction proves neither the pool’s total stake nor when that delegation became active. [Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes this gap.
 
 ## Proposed commitment
 
-The prototype combines two roots in one 32-byte BLAKE2b-256 digest. Its CBOR encoding adds **34 bytes per header**. The existing block body hash stays in place. This field exists only on the private test network. Introducing it on mainnet would require a hard fork.
+Our private test network adds a 32-byte BLAKE2b-256 digest to the signed header alongside the existing block body hash. The new field adds **34 bytes per header** after CBOR encoding. Introducing it on mainnet would require a hard fork.
 
 ```text
         network magic + slot + epoch
@@ -26,7 +26,9 @@ The prototype combines two roots in one 32-byte BLAKE2b-256 digest. Its CBOR enc
 
 A producer computes the root before signing. Full nodes recompute it from the block and ledger state and reject a missing or incorrect root. Validation requires no additional persistent database.
 
-A transaction proof binds an ID to its position in the block. It says nothing about script success or whether an output remains unspent. A stake proof binds a pool to its weight in the active distribution Cardano uses for leader election. A delegation made today may take effect later. Pool weights alone cannot authenticate subsequent headers.
+A **transaction proof** shows where an ID appears in the block. Script success and unspent outputs require separate evidence.
+
+A **stake proof** shows a pool’s weight in the distribution Cardano uses for leader election that epoch. A new delegation may take effect later. Pool weights alone cannot authenticate subsequent headers.
 
 The proposal excludes general ledger state. In an early experiment, maintaining the UTxO index accounted for [98% of the time spent computing commitments](results/storage/summary.json). We recommend evaluating [ledger state commitments](https://cips.cardano.org/cip/CIP-0165) separately.
 
@@ -46,12 +48,12 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-The trials used different prototypes. Each pair compares a run with commitments enabled against a run with them disabled.
+The trials used different prototypes. Each pair compares runs with commitments enabled and disabled.
 
 | Workload | Result |
 | --- | --- |
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
-| [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, replay time rose 0.19% at the median. The median increase in 99th percentile (p99) validation time was 0.266 ms. The eighth pair was interrupted. |
+| [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, the median increase was 0.19% for replay time and 0.266 ms for 99th percentile (p99) validation time. The eighth pair was interrupted. |
 | [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
 | [Private networks](results/benchmarks.md#cold-synchronization-and-recovery) | Nodes rejected invalid roots and recovered the winning stake root after forks, rollbacks and restarts. |
 | [Network performance](results/benchmarks.md#limits-of-the-review-evidence) | Some trials exceeded the 1% synchronization and 1 ms validation p99 limits. Only one planned pair completed in the live three-host trial. |
