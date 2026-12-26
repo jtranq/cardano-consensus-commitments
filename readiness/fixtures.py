@@ -49,8 +49,8 @@ def fetch(url, path, expected=None):
         part.rename(path)
 
 
-def ledger(work):
-    dest = work / "full/db/ledger" / str(START)
+def ledger(work, point=POINT):
+    dest = work / "full/db/ledger" / point.split(".")[0]
     dest.mkdir(parents=True, exist_ok=False)
     # Amaru stores the node's in-memory table file under tables/tvar.
     files = {"meta": "meta", "state": "state", "tables/tvar": "tables"}
@@ -59,16 +59,16 @@ def ledger(work):
         tarfile.open(fileobj=stream, mode="r|") as tar,
     ):
         for member in tar:
-            key = member.name.removeprefix(POINT + "/")
-            if member.name.startswith(POINT + "/") and member.isfile() and key in files:
+            key = member.name.removeprefix(point + "/")
+            if member.name.startswith(point + "/") and member.isfile() and key in files:
                 with (dest / files.pop(key)).open("xb") as out:
                     shutil.copyfileobj(tar.extractfile(member), out)
     if files:
         raise ValueError(f"incomplete checkpoint, missing {files}")
 
 
-def references(work):
-    for e in range(FIRST, END):
+def references(work, first, end):
+    for e in range(first, end):
         fetch(
             f"https://api.koios.rest/api/v1/epoch_info?_epoch_no={e}",
             work / f"epoch/{e}.json",
@@ -79,7 +79,7 @@ def references(work):
         time.sleep(1)
 
 
-def prepare(work, jobs):
+def prepare(work, jobs, *, first=FIRST, end=END, point=POINT, snapshot_hash=None):
     entries = {}
     for line in MANIFEST.read_text().splitlines():
         digest, name = line.split()
@@ -91,20 +91,24 @@ def prepare(work, jobs):
         fetch(f"{CLOUD}/{name}", work / key, entries[key])
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        refs = pool.submit(references, work)
-        list(pool.map(chunk, range(first_chunk(FIRST) - 4, first_chunk(END))))
+        refs = pool.submit(references, work, first, end)
+        list(pool.map(chunk, range(first_chunk(first) - 4, first_chunk(end))))
         refs.result()
     for name, digest in entries.items():
         if name.startswith("config-11.1/"):
             fetch(f"{NODE}/{Path(name).name}", work / "full" / name, digest)
-    fetch(f"{AMARU}/{POINT}.tar.zst", work / "start.tar.zst", entries["start.tar.zst"])
+    fetch(
+        f"{AMARU}/{point}.tar.zst",
+        work / "start.tar.zst",
+        snapshot_hash or entries["start.tar.zst"],
+    )
     if (work / "full/db").exists():
         raise FileExistsError("use a fresh work directory for the database")
-    ledger(work)
+    ledger(work, point)
     db = work / "full/db/immutable"
     db.mkdir()
     # The node also opens a short prefix before the first measured block.
-    for n in range(first_chunk(FIRST) - 4, first_chunk(FIRST)):
+    for n in range(first_chunk(first) - 4, first_chunk(first)):
         for suffix, data in unpack(work / f"downloads/{n:05}.tar.zst", n).items():
             (db / f"{n:05}.{suffix}").write_bytes(data)
 

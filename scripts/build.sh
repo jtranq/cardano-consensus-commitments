@@ -20,9 +20,12 @@ case "$profile" in
     ledger=3ef3f4cdfd0f52208d2363b839cd540194f9f859
     consensus=0f2f84b03d215f72a69bce1e6c2a31d957f57e72
     ;;
-  cloud-encoder)
+  cloud-encoder|gc-trace)
     ledger=9c414333f2e89983ae17d399ba921d9fc4216f9a
     consensus=720ed9293cd3ebbc492c1de3488817c3ae55f910
+    if [[ $profile == gc-trace ]]; then
+      consensus=bd36227894aef623a5c8ff76690a540fc0081772
+    fi
     ;;
   cloud)
     ledger=a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee
@@ -46,7 +49,7 @@ case "$profile" in
       consensus=b37109df4831b4841c149f1fedf0a296e5cc2faa
     fi
     ;;
-  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud, cloud-encoder, root-only, encoding-base or encoding-new" >&2; exit 1 ;;
+  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud, cloud-encoder, gc-trace, root-only, encoding-base or encoding-new" >&2; exit 1 ;;
 esac
 
 checkout() {
@@ -102,7 +105,7 @@ if [[ $profile == root-only || $profile == encoding-* ]]; then
 fi
 cabal update --project-file=cabal.project.commitments
 bench=commitment-index
-if [[ $profile == pair || $profile == pair-check || $profile == readiness || $profile == cloud || $profile == cloud-encoder ]]; then
+if [[ $profile == pair || $profile == pair-check || $profile == readiness || $profile == cloud || $profile == cloud-encoder || $profile == gc-trace ]]; then
   bench=commitment-pair
 fi
 cabal build -j"${JOBS:-4}" "${opts[@]}" exe:db-analyser "exe:$bench"

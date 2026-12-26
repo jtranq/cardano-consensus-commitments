@@ -36,7 +36,7 @@ def change(on, off):
     return 100 * (on - off) / off
 
 
-def process(path):
+def process(path, final=FINAL):
     log = path.read_text()
 
     def value(expression):
@@ -45,7 +45,7 @@ def process(path):
             raise ValueError(f"ambiguous or missing {expression!r} in {path}")
         return int(values[0].replace(",", ""))
 
-    if " LedgerApply" not in log or "s] Done" not in log or FINAL not in log:
+    if " LedgerApply" not in log or "s] Done" not in log or final not in log:
         raise ValueError(f"incomplete full validation in {path}")
     result = dict(
         replayNs=value(r"^replay_ns=(\d+)$"),
@@ -121,7 +121,7 @@ def verify_sample(raw, slot, epoch, tx, stake, enabled):
 
 def checks(work, prefix, enabled, epochs):
     mode = prefix.name
-    data = process(prefix.with_suffix(".log"))
+    data = process(prefix.with_suffix(".log"), epochs[-1]["tip"])
     summaries = []
     times = array("Q")
     hooks = array("Q")
@@ -250,7 +250,9 @@ def report(work, measurements, output, rounds):
             if pool_digest is None and initial_mark != inputs(
                 prefix.with_suffix(".pools"), FIRST, epochs[0]["activeStake"]
             ):
-                raise ValueError("initial distribution differs from independent checkpoint decode")
+                raise ValueError(
+                    "initial distribution differs from independent checkpoint decode"
+                )
             pool_digest = digest
             result[mode], metrics = checks(work, prefix, mode == "on", epochs)
             if mode == "on":

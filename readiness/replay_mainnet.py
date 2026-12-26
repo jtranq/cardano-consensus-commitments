@@ -15,8 +15,20 @@ INITIAL = "dc0ddf012ab72b81a89f2a4c2f8047e4bb829b2e49ad61e00eca10ff446c4f55"
 FINAL = "005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e"
 
 
-def replay(binary, work, prefix, enabled, count, *, root_only=False, encoder=False, timeout=None):
-    snapshot = work / "full/db/ledger" / str(START)
+def replay(
+    binary,
+    work,
+    prefix,
+    enabled,
+    count,
+    *,
+    root_only=False,
+    encoder=False,
+    timeout=None,
+    start_slot=START,
+    trace=False,
+):
+    snapshot = work / "full/db/ledger" / str(start_slot)
     for filename in ("state", "tables", "meta"):
         if not (snapshot / filename).is_file():
             raise FileNotFoundError(snapshot / filename)
@@ -38,7 +50,7 @@ def replay(binary, work, prefix, enabled, count, *, root_only=False, encoder=Fal
         "db",
         "--in-mem",
         "--analyse-from",
-        str(START),
+        str(start_slot),
         "--num-blocks-to-process",
         str(count),
         "--benchmark-ledger-ops",
@@ -53,6 +65,8 @@ def replay(binary, work, prefix, enabled, count, *, root_only=False, encoder=Fal
         "-xn",
         "-RTS",
     ]
+    if trace:
+        args[-1:-1] = ["-l-agun", "-ol" + str(prefix.with_suffix(".eventlog"))]
     if timeout is not None:
         if timeout <= 0:
             raise TimeoutError("replay time budget exhausted")

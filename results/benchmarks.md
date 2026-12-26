@@ -32,6 +32,7 @@ The first format includes UTxOs. The [transaction and stake format](#research-en
 | [Linux encoder and network timing pilot](#linux-encoder-and-network-timing-pilot) | [Check the Linux records](#linux-encoder-results) |
 | [Block arrival and validation](#results-by-receiver) | [Check the three-host traces](#reproduce-the-fetch-measurements) |
 | [Fixed-width encoder, 30 mainnet epochs](#encoder-replay-results) | [Reproduce](#reproduce-the-eight-pairs) |
+| [Two controls and the encoder in epoch 667](#matched-replays-of-epoch-667) | [Reproduce](#repeat-the-matched-replays) |
 
 ## Original three-subtree format
 
@@ -2334,3 +2335,30 @@ For each epoch and pair we marked a block when either process recorded a major c
 Across [all 210 comparisons](readiness/encoder-replay/gc-windows.csv), excluding the next 100 or 250 blocks left no increases of 1 ms or more. Excluding the next 500 introduced a miss of 1.088 ms in epoch 664. Removing blocks changes which observations determine p99. The windows were chosen after inspecting the data. **These results do not establish causation or change any acceptance result.** A follow-up could compare two identical controls and one enabled replay with recorded collection start and end times. That would show whether similar spikes occur when the commitment code is disabled in both runs.
 
 Run `python3 readiness/replay_gc.py results/readiness/encoder-replay` to recompute the table from the published timings and collection markers. With the original analyser output, append `--extract-from "$run"` to verify the raw file hashes and regenerate both CSV files.
+
+## Matched replays of epoch 667
+
+How often do two identical processes disagree by as much as an enabled and a disabled process? The previous replay found all three epoch p99 overruns in epoch 667. This follow-up tests that specific workload with a different checkpoint and a host without swap. It cannot reproduce the heap history of a 30-epoch run.
+
+Each process starts at [the last block of epoch 664](https://pub-b844360df4774bb092a2bb2043b888e5.r2.dev/mainnet/201916794.69bdf82718df550d6667f680ff7d2df7b02d24b5126146a78ccbe91afbe73e83.tar.zst) and validates 64,243 mainnet blocks containing 541,258 transactions. Epochs 665 and 666 warm up the heap and the stake cache. The main latency comparison covers all 21,517 blocks of epoch 667. Peak resident memory, maximum heap residency, cumulative allocation and replay time cover all three epochs. We retain latency results for the first two epochs as secondary measurements.
+
+A and B run the same disabled mode. X enables the fixed-width encoder. All use one executable with the same runtime flags and [event markers](https://github.com/jtranq/ouroboros-consensus/commit/bd36227894aef623a5c8ff76690a540fc0081772). After two 128-block equivalence checks, run six rounds in the order `ABX XBA BXA AXB XAB BAX`. Each mode runs twice in each position. Require identical mainnet inputs and pool distributions. Check every enabled commitment against the independent computation and the earlier 30-epoch sequence. Reject a run with swap configured on the host, observed swap activity, CPU throttling or new memory events in the container.
+
+For each round compare X with the arithmetic mean of the two controls. Report both individual comparisons and B against A to expose variation between identical runs. Use the nearest-rank p99 of each process's ledger time plus the commitment timer. Subtract the p99s in milliseconds. For process totals use percentage change from the control. Each round supplies one comparison. Individual blocks are not independent trials.
+
+Keep **all blocks** in the main comparison. Separately, mark each ledger interval that intersects a recorded concurrent mark, synchronization or sweep phase of GHC's nonmoving collector. The markers bracket the ledger timer. The commitment timer runs separately afterward. Remove the union of marked slots across A, B and X from all three series and recompute their p99s. This sensitivity check cannot establish causation or change any acceptance result. Tracing itself can affect performance. These replays do not measure live synchronization or forging.
+
+### Repeat the matched replays
+
+Use the [replay dependencies](#reproduce-the-replay), GHC 9.6.7 and a Linux host with swap disabled. Use a fresh directory and select available cores of the same type. The example allows five hours after input preparation. The script stops if the deadline expires.
+
+```sh
+work=$PWD/.work/matched
+JOBS=16 bash scripts/build.sh "$work/build" gc-trace
+python3 readiness/gc_trial.py "$work/data" --prepare
+python3 readiness/archive.py "$work/data" --first 665 --end 668 --keep-from 9344
+taskset -c 0-7 python3 readiness/gc_trial.py "$work/data" \
+  --binary "$work/build/db-analyser" --out "$work/run" \
+  --deadline "$(( $(date +%s) + 18000 ))"
+python3 readiness/gc_report.py "$work/run/results" --create
+```
