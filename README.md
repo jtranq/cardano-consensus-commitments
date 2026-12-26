@@ -5,7 +5,7 @@
 
 ## Abstract
 
-A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** The prototype reproduced the expected roots during replay but missed several [performance targets](results/benchmarks.md#acceptance-criteria).
+A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** The prototype reproduced the expected roots during replay but missed several performance targets.
 
 ## Problem statement
 
@@ -53,9 +53,10 @@ The trials used different prototypes. Each pair compares a run with commitments 
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
 | [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, replay time rose 0.19% at the median. The median increase in 99th percentile (p99) validation time was 0.266 ms. The eighth pair was interrupted. |
 | [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
-| [Private networks](results/benchmarks.md#limits-of-the-review-evidence) | Nodes rejected invalid roots and recovered after forks and restarts. Some trials exceeded the 1% synchronization or 1 ms validation p99 limits. |
+| [Private networks](results/benchmarks.md#cold-synchronization-and-recovery) | Nodes rejected invalid roots and recovered the winning stake root after forks, rollbacks and restarts. |
+| [Network performance](results/benchmarks.md#limits-of-the-review-evidence) | Some trials exceeded the 1% synchronization and 1 ms validation p99 limits. Only one planned pair completed in the live three-host trial. |
 
-The [acceptance criteria](results/benchmarks.md#acceptance-criteria) call for one implementation to meet all four limits on a multi-node testnet with mainnet-scale UTxOs, transaction loads and script execution. Offline replay cannot measure live synchronization or forging.
+Offline replay cannot measure live synchronization or forging. The [full acceptance criteria](results/benchmarks.md#acceptance-criteria) also require less than 1 ms of added p99 forging latency. One implementation must meet all targets on a multi-node testnet with realistic network conditions, mainnet-scale UTxOs and script workloads.
 
 ## Open questions
 
