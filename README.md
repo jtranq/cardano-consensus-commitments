@@ -6,6 +6,32 @@ This research evaluates a tentative Cardano Improvement Proposal (CIP) for authe
 
 <!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
 
+## Mainnet readiness checklist
+
+Checked items record what the tested prototypes demonstrated. The remaining checks must use the same candidate implementation for transaction and stake commitments.
+
+### Correctness, recovery and storage
+
+- [x] Match transaction, stake and combined roots in [independent Haskell and Python implementations](results/benchmarks.md#optimized-linux-replay) across 638,103 mainnet blocks. Both used ledger-supplied pool weights.
+- [x] [Reject missing commitments and signed but incorrect commitments](results/readiness/validation/scenarios.json) before adopting a block.
+- [x] [Recover the winning tip and active stake root](results/readiness/validation/divergence.json) after competing forks, rollbacks across epoch boundaries and node restarts in private trials.
+- [x] Validate commitments [without an additional persistent database](results/benchmarks.md#synchronization-and-storage). Each signed header grows by 34 bytes.
+
+### Production testing
+
+- [ ] Replay at least 30 consecutive mainnet epochs with full ledger validation using the latest encoder. The [earlier replay](results/readiness/linux/summary.json) covered epochs 640 through 669.
+- [ ] Sustain a multi-node testnet under realistic network conditions with mainnet-scale UTxOs, transaction loads and script execution.
+- [ ] Repeat invalid commitment and recovery tests under that load across epoch transitions, competing forks, rollbacks and restarts.
+
+### Performance
+
+For each workload and hardware class, the [one-sided 95% upper confidence bound](results/benchmarks.md#analysis-and-reporting) must fall below the proposed limit. The [latest pilot](results/benchmarks.md#results-by-receiver) did not establish those bounds.
+
+- [ ] Keep additional synchronization time below **1%**.
+- [ ] Keep additional p99 block forging latency below **1 ms**.
+- [ ] Keep additional p99 block validation latency below **1 ms**.
+- [ ] Keep additional peak resident memory below **2%**.
+
 ## Proposed commitment
 
 Current mainnet headers do not authenticate this root. The proposed design lets full nodes verify several commitments under one BLAKE2b-256 root.
