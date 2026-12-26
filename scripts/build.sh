@@ -20,7 +20,7 @@ case "$profile" in
     ledger=3ef3f4cdfd0f52208d2363b839cd540194f9f859
     consensus=0f2f84b03d215f72a69bce1e6c2a31d957f57e72
     ;;
-  cloud-encoder|gc-trace)
+  cloud-encoder|gc-trace|conformance)
     ledger=9c414333f2e89983ae17d399ba921d9fc4216f9a
     consensus=720ed9293cd3ebbc492c1de3488817c3ae55f910
     if [[ $profile == gc-trace ]]; then
@@ -49,7 +49,7 @@ case "$profile" in
       consensus=b37109df4831b4841c149f1fedf0a296e5cc2faa
     fi
     ;;
-  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud, cloud-encoder, gc-trace, root-only, encoding-base or encoding-new" >&2; exit 1 ;;
+  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud, cloud-encoder, gc-trace, conformance, root-only, encoding-base or encoding-new" >&2; exit 1 ;;
 esac
 
 checkout() {
@@ -89,7 +89,7 @@ opts=(--project-file=cabal.project.commitments --disable-benchmarks --disable-do
 if [[ -n ${VRF_ARCHIVE:-} ]]; then
   opts+=("--ghc-option=-optl$VRF_ARCHIVE")
 fi
-if [[ $profile == root-only || $profile == encoding-* ]]; then
+if [[ $profile == root-only || $profile == encoding-* || $profile == conformance ]]; then
   {
     sed -n '/^repository cardano-haskell-packages/,/^$/p' cabal.project
     sed -n '/^index-state:/,/^packages:/ { /^packages:/!p; }' cabal.project.commitments
@@ -97,6 +97,17 @@ if [[ $profile == root-only || $profile == encoding-* ]]; then
     echo "constraints: cardano-crypto-class == 2.6.0.0"
   } > cabal.project.roots
   opts[0]=--project-file=cabal.project.roots
+  if [[ $profile == conformance ]]; then
+    cabal build -j"${JOBS:-4}" "${opts[@]}" lib:cardano-commitment-poc
+    compiler=(ghc -Wall -O0 -outputdir "$work/adapter" -package cardano-commitment-poc)
+    if [[ -n ${VRF_ARCHIVE:-} ]]; then
+      compiler+=("-optl$VRF_ARCHIVE")
+    fi
+    cabal exec --project-file=cabal.project.roots -- "${compiler[@]}" \
+      -o "$work/conformance" "$root/scripts/Conformance.hs"
+    V1_HASKELL="$work/conformance" python3 "$root/scripts/test_v1.py"
+    exit 0
+  fi
   cabal update --project-file=cabal.project.roots
   cabal build -j"${JOBS:-4}" "${opts[@]}" exe:commitment-pair
   cabal test -j"${JOBS:-4}" "${opts[@]}" cardano-commitment-poc:commitment-tests
