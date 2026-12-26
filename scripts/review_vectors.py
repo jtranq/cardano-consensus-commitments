@@ -6,7 +6,8 @@ from pathlib import Path
 
 import cbor2
 
-from pair_input import h, nibbles, trie
+from pair_input import combine, h, nibbles, trie
+from vectors import rows, u64
 
 ROOT = Path(__file__).resolve().parents[1]
 VECTORS = ROOT / "specification/vectors"
@@ -75,9 +76,86 @@ def transactions(boundary):
     ]
 
 
+def stake_case(name, pools):
+    entries = [bytes.fromhex(k) + u64(v) for k, v in sorted(pools.items())]
+    total = sum(pools.values())
+    count = len(entries)
+    level = [h(b"\x04" + u64(i) + row) for i, row in enumerate(entries)]
+    paths = [b"\x04" + u64(count) + u64(total) + u64(i) for i in range(count)]
+    depth = 0
+    while len(level) > 1:
+        for i in range(count):
+            sibling = (i >> depth) ^ 1
+            if sibling < len(level):
+                paths[i] += level[sibling]
+        level = [
+            h(b"\x05" + level[i] + level[i + 1]) if i + 1 < len(level) else level[i]
+            for i in range(0, len(level), 2)
+        ]
+        depth += 1
+    root = h(b"\x06" + u64(count) + u64(total) + level[0])
+    if root != rows(4, entries, total):
+        raise ValueError("inconsistent pool tree")
+    return dict(
+        name=name,
+        pools=dict(sorted(pools.items())),
+        total=total,
+        root=root.hex(),
+        paths=[p.hex() for p in paths],
+    )
+
+
+def stakes(boundary):
+    cases = []
+    for item, slot in zip(boundary, (199, 201), strict=True):
+        weights = {k: v["stakeSet"] for k, v in item["snapshot"]["pools"].items()}
+        cases.append(stake_case(f"slot{slot}", weights))
+    for n in (2, 3, 5):
+        cases.append(
+            stake_case(f"size{n}", {f"{i:056x}": i * 1000000 for i in reversed(range(n))})
+        )
+    return cases
+
+
+def contexts(boundary, txs, pools):
+    result = []
+    for i, (t, p) in enumerate(((2, 0), (0, 1), (4, 4), (1, 2), (3, 3))):
+        slot = (199, 201, 250, 251, 252)[i]
+        context = dict(network=20261224, slot=slot, epoch=slot // 100)
+        root = combine(
+            context["network"],
+            slot,
+            context["epoch"],
+            bytes.fromhex(txs[t]["root"]),
+            bytes.fromhex(pools[p]["root"]),
+        )
+        if i < 2:
+            body, _ = cbor2.loads(bytes.fromhex(boundary[i]["header"]))
+            if body[1] != slot or body[10] != root:
+                raise ValueError("wrong signed header commitment")
+        result.append(
+            dict(
+                context=context,
+                transactions=txs[t]["name"],
+                stake=pools[p]["name"],
+                root=root.hex(),
+            )
+        )
+    return result
+
+
 def generate(directory):
     boundary = json.loads(BOUNDARY.read_bytes())
-    write(directory, "transactions.json", transactions(boundary))
+    txs, pools = transactions(boundary), stakes(boundary)
+    write(directory, "transactions.json", txs)
+    write(directory, "stakes.json", pools)
+    write(directory, "contexts.json", contexts(boundary, txs, pools))
+    write(
+        directory,
+        "transaction.json",
+        dict(stakeRoot=pools[0]["root"], nodes=txs[2]["paths"][0]["nodes"]),
+    )
+    write(directory, "pool.json", dict(txRoot=txs[0]["root"], opening=pools[1]["paths"][0]))
 
 
 if __name__ == "__main__":

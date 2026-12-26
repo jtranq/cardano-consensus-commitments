@@ -1,0 +1,52 @@
+[
+  {
+    "context": {
+      "network": 20261224,
+      "slot": 199,
+      "epoch": 1
+    },
+    "transactions": "slot199",
+    "stake": "slot199",
+    "root": "b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b"
+  },
+  {
+    "context": {
+      "network": 20261224,
+      "slot": 201,
+      "epoch": 2
+    },
+    "transactions": "empty",
+    "stake": "slot201",
+    "root": "530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c"
+  },
+  {
+    "context": {
+      "network": 20261224,
+      "slot": 250,
+      "epoch": 2
+    },
+    "transactions": "widths",
+    "stake": "size5",
+    "root": "51c4d9943ce731b64a9aef1421f22cbabb3403209161ea1a68cc06abceffe1ca"
+  },
+  {
+    "context": {
+      "network": 20261224,
+      "slot": 251,
+      "epoch": 2
+    },
+    "transactions": "singleton",
+    "stake": "size2",
+    "root": "5022715f956542d324d2246e510cc05f33780b79a6ae31926c9227f8909294f7"
+  },
+  {
+    "context": {
+      "network": 20261224,
+      "slot": 252,
+      "epoch": 2
+    },
+    "transactions": "reversed",
+    "stake": "size3",
+    "root": "df1be4ce542a3c25277d60d2300229a6f7033e3cfd03dfa4cbead2ec1994e4a4"
+  }
+]
