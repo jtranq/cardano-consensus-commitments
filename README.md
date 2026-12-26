@@ -46,8 +46,6 @@ python3 scripts/check_review.py
 
 A successful run confirms the build pins, local links, artifact checksums, recorded recovery outcomes and generated figures. [Verify two compact proofs](review/reproduction.md#verify-the-example-proofs) with the same prerequisites or [choose a deeper check](#current-evidence).
 
-See the [full acceptance criteria](results/benchmarks.md#acceptance-criteria) for correctness, recovery, storage and performance.
-
 ## Current evidence
 
 The trials used different prototypes. Each pair compares a run with commitments enabled against a run with them disabled.
@@ -59,15 +57,10 @@ The trials used different prototypes. Each pair compares a run with commitments 
 | [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
 | [Private networks](results/benchmarks.md#limits-of-the-review-evidence) | Nodes rejected invalid roots and recovered after forks and restarts. Some trials exceeded the 1% synchronization or 1 ms validation p99 limits. |
 
-[Performance and coverage figures](results/benchmarks.md#performance-and-coverage-figures)
+The [acceptance criteria](results/benchmarks.md#acceptance-criteria) call for one implementation to meet all four limits on a multi-node testnet with mainnet-scale UTxOs, transaction loads and script execution. Offline replay cannot measure live synchronization or forging.
 
 ## Open questions
 
-Identical controls differed by 2.41% in peak memory in the epoch 667 trial. The [interrupted and failed runs](results/benchmarks.md#limits-of-the-review-evidence) limit what we can conclude.
-
-- Should Cardano adopt a shared parent or allow the transaction and stake commitments to activate independently?
-- Can an eligible ledger have zero active stake? If so, which encoding should that state use?
-- Which era would introduce the new header and how should legacy clients handle the transition?
-- Can a single implementation meet all four performance limits with realistic scripts, UTxO state and network conditions?
-
-[Research history and measurements](results/benchmarks.md#research-history) · [Reproduction instructions](results/benchmarks.md#experiment-index) · [CIP process](https://cips.cardano.org/cip/CIP-0001)
+- [CIP-0178](https://cips.cardano.org/cip/CIP-0178) proposes a dedicated transaction root. Should the two commitments share a header field or activate independently? Which [transaction encoding](specification/v1.md#relationship-to-cip-0178) should both proposals use?
+- Can an eligible ledger have zero active stake? If so, how should the commitment encode it?
+- Which era would introduce the new field and how should older clients handle the transition?
