@@ -121,7 +121,7 @@ e1545ac6c371f2392033a14d721109fe240443730388a083f3af5e970413f152  ../scripts/tes
 f9ab745cc2a58b14ff0d8154d5c54eee86d49663013c0ecc91422e2b51cc72ef  ../scripts/test_review.py
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py
 c98aebba4804b11ca741e2cfd5a71f4faf96aa58d67e4d83d0c9b379f6ee5e1b  ../scripts/test_updates.py
-a5bc188661ba7e906a42bbb9fdfe79dce74634a04d661890b87b0c1f70d2e8d2  ../scripts/test_v1.py
+576eb9782fbf8f8eab4b5155d4ec539d6848747b8c2ec52326e64eb8732100bf  ../scripts/test_v1.py
 8dc5fbfdaaee78dc0a803dfaee6ab48acc3260ebee0bf777ded379496ae7aa07  ../scripts/test_verify.py
 e0ef7ebfb7e500d571b882bae7dc46dbcb7b6f31381904cffed64272ca50bd04  ../scripts/transactions.py
 caf94b173b209262732bf002b2e5d1293cdd83f071d628d654f8fbeec6d085f2  ../scripts/updates.py

@@ -121,11 +121,14 @@ class V1(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify(**item)
 
+
+class HaskellConformance(unittest.TestCase):
     @unittest.skipUnless(
         os.environ.get("V1_HASKELL"), "set V1_HASKELL to the compiled Conformance adapter"
     )
     def test_haskell(self):
         commands, expected = zip(*haskell_cases())
+        self.assertEqual(len(commands), 76)
         payload = "".join(" ".join(map(str, row)) + "\n" for row in commands)
         result = subprocess.run(
             [os.environ["V1_HASKELL"]],
