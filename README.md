@@ -83,6 +83,10 @@ Production performance on one implementation with realistic script execution and
 
 The panels use different workloads and scales. Pair labels start at 1 in execution order. Negative values mean a lower measurement with commitments enabled. The [analysis plan](results/benchmarks.md#analysis-and-reporting) explains why the exploratory samples cannot support production confidence intervals.
 
+![Build profiles and measured outcomes by workload, including missing production evidence](results/figures/coverage.svg)
+
+[Regenerate both figures](scripts/review_figures.py) with `python3 scripts/review_figures.py`. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](results/benchmarks.md#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](results/benchmarks.md#linux-encoder-results) uses recorded blocks and omits live synchronization.
+
 ## Implementation
 
 The [private node build](devnet/build.sh) combines a [stock node revision](https://github.com/IntersectMBO/cardano-node/commit/206291115de9cc2c6661827e60748468062f421b), a ledger checkout for the header codec, a separate ledger checkout for the commitment library and a consensus fork. The [offline analyser](scripts/build.sh) uses a different consensus release. Each range starts at the upstream baseline. Use the focused change to review the relevant code in isolation.

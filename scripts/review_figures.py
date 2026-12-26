@@ -162,8 +162,147 @@ def performance():
     return svg.finish()
 
 
+def coverage():
+    limits = MANIFEST["acceptance"]
+
+    def measured(metric, maximum):
+        return "Miss" if maximum >= limits[metric] else "Sample"
+
+    def sync(v):
+        return measured("extraSyncPercentBelow", v)
+
+    def forge(v):
+        return measured("extraForgeP99MsBelow", v)
+
+    def validation(v):
+        return measured("extraValidationP99MsBelow", v)
+
+    def memory(v):
+        return measured("extraPeakRssPercentBelow", v)
+
+    scheduled = [r["compact"] for r in record("scheduled")["paired"]]
+    sites = [site for pair in record("live")["pairs"] for site in pair["sites"].values()]
+    arrivals = record("arrivals")["candidate"]
+    receivers = record("receivers")["links"].values()
+    replay = [r["delta"] for r in record("replay")["runs"]]
+    gc = record("collector")
+    if gc["complete"]:
+        raise ValueError("update the partial trial label for new data")
+    changes = [r for link in receivers for r in link["timing"]["rounds"]]
+
+    def relative(r, key):
+        return 100 * (r["on"][key] / r["off"][key] - 1)
+
+    table = [
+        ("recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
+        (
+            "scheduled",
+            "Scheduled blocks",
+            [
+                None,
+                None,
+                forge(max(r["forgeNs"] for r in scheduled) / 1e6),
+                validation(max(r["validationNs"] for r in scheduled) / 1e6),
+                memory(max(r["peakRss"] for r in scheduled)),
+            ],
+        ),
+        (
+            "live",
+            "Live network · 1 pair",
+            [
+                None,
+                None,
+                forge(max(s["forgeP99DeltaUs"] for s in sites) / 1000),
+                validation(
+                    max(v for s in sites for v in s["validationP99DeltaUs"].values()) / 1000
+                ),
+                memory(max(v for s in sites for v in s["peakRssPercent"].values())),
+            ],
+        ),
+        (
+            "arrivals",
+            "Fixed fork arrivals",
+            [
+                None,
+                None,
+                None,
+                validation(arrivals["firstP99Ns"]["delta"]["max"] / 1e6),
+                memory(arrivals["peakRssBytes"]["percent"]["max"]),
+            ],
+        ),
+        (
+            "receivers",
+            "UK and Japan · 8/12",
+            [
+                None,
+                sync(max(relative(r, "elapsedUs") for r in changes)),
+                None,
+                validation(
+                    max(r["on"]["ledgerP99Us"] - r["off"]["ledgerP99Us"] for r in changes) / 1000
+                ),
+                memory(max(relative(r, "peakRssBytes") for r in changes)),
+            ],
+        ),
+        (
+            "replay",
+            "30 epochs · 7/8 pairs",
+            [
+                None,
+                None,
+                None,
+                validation(max(r["validationP99DeltaMs"] for r in replay)),
+                memory(max(r["peakRssPercent"] for r in replay)),
+            ],
+        ),
+        ("collector", "Epoch 667 · 1/6 rounds", [None, None, None, "Partial", "Partial"]),
+        (None, "Required production trial", ["Open"] * 5),
+    ]
+    svg = Figure(
+        657,
+        "Which implementation did each trial exercise?",
+        "A result belongs to one build and workload. Blank cells fall outside the selected comparison.",
+    )
+    svg.rect(24, 102, 1152, 456, "white", 12)
+    svg.label(44, 138, "Build profile", 18, MUTED, True)
+    svg.label(257, 138, "Workload", 18, MUTED, True)
+    for j, heading in enumerate(["Recovery", "Sync", "Forge p99", "Validate p99", "Peak RSS"]):
+        svg.label(565 + 134 * j, 138, heading, 18, MUTED, True, "middle")
+    palette = {
+        "Checked": ("#d8f2ec", "#145a4c"),
+        "Miss": ("#ffe5d9", RUST),
+        "Sample": ("#deeff9", BLUE),
+        "Partial": ("#fff0ce", "#83540e"),
+        "Open": ("#e5ebf1", INK),
+    }
+    for i, (key, title, values) in enumerate(table):
+        y = 155 + i * 49
+        profile = MANIFEST["evidence"][key]["profiles"][0] if key else "One candidate"
+        svg.rect(40, y - 2, 1120, 1, "#d7e1e9")
+        svg.label(44, y + 29, profile, 18, INK, True)
+        svg.label(257, y + 29, title, 17)
+        for j, status in enumerate(values):
+            if status:
+                bg, fg = palette[status]
+                cx = 565 + j * 134
+                svg.rect(cx - 61, y + 5, 122, 35, bg, 6)
+                svg.label(cx, y + 29, status, 17, fg, True, "middle")
+    svg.label(
+        36,
+        593,
+        "Checked = observed recovery. Sample = all displayed comparisons below the limit. Miss = at least one over or at it.",
+        18,
+    )
+    svg.label(
+        36,
+        626,
+        "Partial = diagnostic only. Open = still required at production scale. No sample establishes a deployment bound.",
+        18,
+    )
+    return svg.finish()
+
+
 def figures():
-    return {"performance.svg": performance()}
+    return {"performance.svg": performance(), "coverage.svg": coverage()}
 
 
 if __name__ == "__main__":
