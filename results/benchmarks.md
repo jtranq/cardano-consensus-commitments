@@ -714,10 +714,21 @@ The [input hashes](../readiness/inputs.sha256) identify the [Amaru checkpoint](h
 
 ### Reproduce the replay
 
+To recheck the published results only, use Python 3.11 in a virtual environment from the repository root. The [pinned dependencies](../requirements.txt) support both the corpus and the archived reports. No compiler, node or mainnet download is needed for this check.
+
+```sh
+python3 -m venv .work/review-venv
+. .work/review-venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 scripts/check_review.py --archives
+```
+
+#### Fresh ledger replay
+
 Use the Haskell prerequisites in [the build instructions](#mainnet-fixtures-and-replay-commands), GHC 9.6.7 and Python 3.11. Use a fresh data directory with room for the compressed archives, expanded database and temporary files. Allow ample RAM for the in-memory ledger. The two full runs take hours on a laptop.
 
 ```sh
-python3 -m pip install cbor2==5.6.5 zstandard==0.25.0 bech32==1.2.0 cryptography==44.0.2
+python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s scripts
 python3 -m unittest discover -s devnet
 python3 -m unittest discover -s readiness
