@@ -1,0 +1,263 @@
+{
+  "snapshot": "review-v0.1.0",
+  "format": "cardano-commitments/v1",
+  "specification": "specification/v1.md",
+  "schema": "specification/commitment.cddl",
+  "vectors": "specification/vectors",
+  "status": "experimental",
+  "sources": {
+    "node": {
+      "repo": "IntersectMBO/cardano-node",
+      "baseline": "206291115de9cc2c6661827e60748468062f421b"
+    },
+    "codec": {
+      "repo": "jtranq/cardano-ledger",
+      "baseline": "526942ec923cff341ade0560740e5f2834e582ee"
+    },
+    "library": {
+      "repo": "jtranq/cardano-ledger",
+      "baseline": "6392233cd10d35175775fa4839b7b1756c82d84d"
+    },
+    "privateConsensus": {
+      "repo": "jtranq/ouroboros-consensus",
+      "baseline": "88ae3dbc203891130b77247d9efd0f5606da1533"
+    },
+    "replayConsensus": {
+      "repo": "jtranq/ouroboros-consensus",
+      "baseline": "c85b71d7e98c32fa95b4011a892ab910ffb4bb93"
+    }
+  },
+  "profiles": {
+    "conformance": {
+      "purpose": "Isolated library and cross-language vector adapter",
+      "revisions": {
+        "library": "9c414333f2e89983ae17d399ba921d9fc4216f9a",
+        "replayConsensus": "720ed9293cd3ebbc492c1de3488817c3ae55f910"
+      },
+      "build": "bash scripts/build.sh \"$PWD/.work/review-build/conformance\" conformance"
+    },
+    "original": {
+      "purpose": "Two signed private header examples",
+      "revisions": {
+        "library": "ea75106906023027ca5a15cee87ac2d133967891",
+        "privateConsensus": "b534566f5cb636fba9852e0e12ad8f34114e3585",
+        "codec": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+        "node": "206291115de9cc2c6661827e60748468062f421b"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/original\" original"
+    },
+    "precompute": {
+      "purpose": "Source of the deliberately incompatible producer",
+      "revisions": {
+        "library": "241b6e53af5721e3bc0934fc19e558c5ea8ba688",
+        "privateConsensus": "190331c15fd401472fcbb68a40034fde99bc68dd",
+        "codec": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+        "node": "206291115de9cc2c6661827e60748468062f421b"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/precompute\" precompute"
+    },
+    "compact": {
+      "purpose": "Branch recovery and rejection on the private network",
+      "revisions": {
+        "library": "ae4749768069cc88c9f10798fd8e04d6c91cdc58",
+        "privateConsensus": "7a0b2e4e9ed71fe8735bd93f93911220ebabf558",
+        "codec": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+        "node": "206291115de9cc2c6661827e60748468062f421b"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/compact\" compact"
+    },
+    "validate-original": {
+      "purpose": "Timing control for the compact library change",
+      "revisions": {
+        "library": "241b6e53af5721e3bc0934fc19e558c5ea8ba688",
+        "privateConsensus": "13d4c632864fe207f94de1d3dc4bac398cf03837",
+        "codec": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+        "node": "206291115de9cc2c6661827e60748468062f421b"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/validate-original\" validate-original"
+    },
+    "validate-compact": {
+      "purpose": "Scheduled validation and three-host live trials",
+      "revisions": {
+        "library": "ae4749768069cc88c9f10798fd8e04d6c91cdc58",
+        "privateConsensus": "13d4c632864fe207f94de1d3dc4bac398cf03837",
+        "codec": "4d36cc26f1bd9542db73623119b2f80476ee0d35",
+        "node": "206291115de9cc2c6661827e60748468062f421b"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/validate-compact\" validate-compact"
+    },
+    "encoding-base": {
+      "purpose": "Previous encoder for fixed arrivals",
+      "revisions": {
+        "library": "ae4749768069cc88c9f10798fd8e04d6c91cdc58",
+        "privateConsensus": "ffb274155a356fc5444ecaaccbe5dd15733a2637",
+        "codec": "1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d",
+        "node": "206291115de9cc2c6661827e60748468062f421b"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/encoding-base\" encoding-base"
+    },
+    "encoding-new": {
+      "purpose": "Fixed-width encoder for fixed arrivals and receiver trials",
+      "revisions": {
+        "library": "83081d14e3631a340ffd3ec38cf5abdfe635134e",
+        "privateConsensus": "ffb274155a356fc5444ecaaccbe5dd15733a2637",
+        "codec": "1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d",
+        "node": "206291115de9cc2c6661827e60748468062f421b"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/encoding-new\" encoding-new"
+    },
+    "cloud-encoder": {
+      "purpose": "Full validation of historical blocks without a new header field",
+      "revisions": {
+        "library": "9c414333f2e89983ae17d399ba921d9fc4216f9a",
+        "replayConsensus": "720ed9293cd3ebbc492c1de3488817c3ae55f910"
+      },
+      "build": "bash scripts/build.sh \"$PWD/.work/review-build/cloud-encoder\" cloud-encoder"
+    },
+    "gc-trace": {
+      "purpose": "Matched historical replays with collector markers",
+      "revisions": {
+        "library": "9c414333f2e89983ae17d399ba921d9fc4216f9a",
+        "replayConsensus": "bd36227894aef623a5c8ff76690a540fc0081772"
+      },
+      "build": "bash scripts/build.sh \"$PWD/.work/review-build/gc-trace\" gc-trace"
+    }
+  },
+  "toolchain": {
+    "ghc": "9.6.7",
+    "cabal": "3.12.1.0",
+    "python": "3.11+"
+  },
+  "acceptance": {
+    "extraSyncPercentBelow": 1,
+    "extraForgeP99MsBelow": 1,
+    "extraValidationP99MsBelow": 1,
+    "extraPeakRssPercentBelow": 2,
+    "oneSidedConfidence": 0.95,
+    "additionalPersistentDatabase": false,
+    "consecutiveMainnetEpochsAtLeast": 30
+  },
+  "unresolved": [
+    "Representative multi-node testnet with script execution and mainnet-scale UTxOs",
+    "Rejection and recovery under that load and on the same candidate",
+    "Synchronization bound",
+    "Forging latency bound",
+    "Validation latency bound",
+    "Peak RSS bound"
+  ],
+  "evidence": {
+    "vectors": {
+      "profiles": [
+        "conformance"
+      ],
+      "claim": "Reference roots and compact proof bytes",
+      "status": "demonstrated",
+      "artifact": "specification/vectors/contexts.json",
+      "limitation": "Agreement on fixed inputs only",
+      "verify": "bash scripts/build.sh \"$PWD/.work/review-build/conformance\" conformance"
+    },
+    "boundary": {
+      "profiles": [
+        "original"
+      ],
+      "claim": "Two adjacent signed headers and roots",
+      "status": "demonstrated",
+      "artifact": "results/devnet/boundary.json",
+      "limitation": "Fixed test anchor, no KES verification or settlement",
+      "verify": "python3 devnet/boundary.py results/devnet/boundary.json --anchor e2287ba5bdcdb28f8c849ac046dba9b026dc89ed4d99565439f9cbadfc2a3ae9"
+    },
+    "rejection": {
+      "profiles": [
+        "compact",
+        "precompute"
+      ],
+      "claim": "Missing and incorrect commitment rejection",
+      "status": "demonstrated",
+      "artifact": "results/readiness/validation/scenarios.json",
+      "limitation": "Private fixture. The second profile supplies the negative producer.",
+      "verify": "python3 scripts/check_review.py --recovery"
+    },
+    "recovery": {
+      "profiles": [
+        "compact"
+      ],
+      "claim": "Rollback, competing forks and restart",
+      "status": "demonstrated",
+      "artifact": "results/readiness/validation/divergence.json",
+      "limitation": "Private stake-changing forks only",
+      "verify": "python3 scripts/check_review.py --recovery"
+    },
+    "scheduled": {
+      "profiles": [
+        "validate-compact",
+        "validate-original"
+      ],
+      "claim": "Scheduled forging and validation p99",
+      "status": "threshold missed",
+      "artifact": "results/readiness/validation/summary.json",
+      "limitation": "Two compact validation misses. Synthetic payments.",
+      "verify": "python3 readiness/scheduled_validation.py results/readiness/schedule results/readiness/validation"
+    },
+    "live": {
+      "profiles": [
+        "validate-compact"
+      ],
+      "claim": "Live three-host forging and validation",
+      "status": "threshold missed",
+      "artifact": "results/readiness/wan-long/summary.json",
+      "limitation": "One complete live pair. Second control ended on competing tips.",
+      "verify": "python3 readiness/wan_long_report.py results/readiness/wan-long-sync --live results/readiness/wan-long"
+    },
+    "arrivals": {
+      "profiles": [
+        "encoding-new",
+        "encoding-base"
+      ],
+      "claim": "Fixed arrivals on Linux",
+      "status": "threshold missed",
+      "artifact": "results/readiness/encoding-linux/summary.json",
+      "limitation": "Recorded arrivals do not exercise live networking.",
+      "verify": "python3 readiness/encoding.py results/readiness results/readiness/encoding-linux"
+    },
+    "receivers": {
+      "profiles": [
+        "encoding-new"
+      ],
+      "claim": "Cold sync on two routes",
+      "status": "threshold missed",
+      "artifact": "results/readiness/fetch-timing/summary.json",
+      "limitation": "Six UK pairs and only two Japan pairs. No live forging.",
+      "verify": "python3 readiness/fetch_report.py results/readiness/fetch-timing"
+    },
+    "replay": {
+      "profiles": [
+        "cloud-encoder"
+      ],
+      "claim": "Matched roots over epochs 640 to 669",
+      "status": "demonstrated",
+      "artifact": "results/readiness/encoder-replay/summary.json",
+      "limitation": "Seven pairs. Eighth interrupted. Shared ledger weights and host paging.",
+      "verify": "python3 readiness/pilot_timings.py results/readiness/encoder-replay --interrupted"
+    },
+    "memory": {
+      "profiles": [
+        "cloud-encoder"
+      ],
+      "claim": "Peak RSS increase below 2%",
+      "status": "threshold missed",
+      "artifact": "results/readiness/encoder-replay/bounds.json",
+      "limitation": "Three misses in seven pairs.",
+      "verify": "python3 readiness/pilot_timings.py results/readiness/encoder-replay --interrupted"
+    },
+    "collector": {
+      "profiles": [
+        "gc-trace"
+      ],
+      "claim": "Collector overlap in epoch 667",
+      "status": "incomplete",
+      "artifact": "results/readiness/gc-trial/summary.json",
+      "limitation": "One of six rounds. No causal conclusion.",
+      "verify": "python3 readiness/gc_report.py results/readiness/gc-trial --interrupted"
+    }
+  }
+}
