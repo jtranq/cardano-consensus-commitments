@@ -2,9 +2,9 @@
 
 ## Abstract
 
-A light client wants to verify how much active stake a pool had in a given epoch. A proof server can build a valid Merkle proof for any distribution it chooses unless the client already knows which root to trust. This research proposes that Cardano block producers put one commitment to ordered transaction IDs and active pool stake in the signed header. Full nodes would independently recompute it. Clients with an authenticated, sufficiently settled header could then verify either claim with a compact proof. **Experimental. Mainnet readiness remains unproven.**
+A light client wants to verify how much active stake a pool had in a given epoch. A proof server can build a valid Merkle proof for any distribution it chooses unless the client already knows which root to trust. This research proposes that Cardano block producers put one commitment to ordered transaction IDs and active pool stake in the signed header. Full nodes would independently recompute it. Clients with an authenticated, sufficiently settled header could then verify either claim with a compact proof. The latest offline replay matched 638,103 reference commitments across 30 mainnet epochs. Median replay time rose 0.19%. Peak memory missed the 2% target in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Experimental. Mainnet readiness remains unproven.**
 
-<!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
+The proposed limits are less than **1%** extra synchronization time, **1 ms** extra p99 latency for each of forging and validation, and **2%** extra peak resident memory. Validation should require **no additional persistent database**.
 
 ## Mainnet readiness checklist
 
