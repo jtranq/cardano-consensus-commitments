@@ -40,14 +40,15 @@ For each workload and hardware class, the [one-sided 95% upper confidence bound]
 
 ## Proposed commitment
 
-Current mainnet headers do not authenticate this root. The proposed design lets full nodes verify several commitments under one BLAKE2b-256 root.
+The private prototype appends one 32-byte BLAKE2b-256 digest to the signed header body. Its CBOR encoding adds 34 bytes. The existing block body hash stays in place. Current mainnet headers do not contain this field.
 
 ```text
-                     commitment_root
-                            │
-        ┌───────────────────┼───────────────────┐
-  transactions         ledger_state      consensus_state
-  ordered IDs              UTxOs         active pool weights
+        network magic + slot + epoch
+                     │
+              commitment_root
+             ┌───────┴────────┐
+       transactions      active_stake
+       ordered Tx IDs    pool IDs and weights
 ```
 
 **The UTxO commitment should be considered separately.** It accounted for 98% of commitment work over 13,535 mainnet blocks. The private network prototype commits to transactions and active stake. It adds 34 bytes per signed header. Historical proof servers still need the underlying data.
