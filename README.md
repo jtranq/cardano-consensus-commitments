@@ -40,7 +40,7 @@ python3 scripts/check_review.py
 
 This checks the source revisions, artifact checksums, local links, recorded recovery outcomes and generated figures. You can also [verify two proofs](review/reproduction.md#verify-the-example-proofs) locally without renting infrastructure.
 
-We estimate **US$15–25** to rerun the benchmark suite at comparable Vast.ai rates, including compute, storage and bandwidth.
+We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md#rerun-the-experiments) at comparable Vast.ai rates, including compute, storage and bandwidth.
 
 [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Reproduction guide](review/reproduction.md) · [Full benchmark report](results/benchmarks.md)
 

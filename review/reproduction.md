@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Run commands from the repository root. Use the [current checkout](../README.md#start-reviewing) to check the published files and the [v1 specification](../specification/v1.md) to interpret each proof.
+Run these commands from the repository root. To try a proof without installing dependencies, go directly to the [two examples](#verify-the-example-proofs).
 
 ## Choose a check
 
@@ -19,7 +19,7 @@ To reproduce the [original review snapshot](https://github.com/jtranq/cardano-co
 
 ## Verify the example proofs
 
-With Python 3.11 or later, check a transaction and a pool weight across a private epoch boundary. The verifier uses only the standard library. These [signed headers](../results/devnet/boundary.json) supply test anchors. A live client must authenticate the headers independently.
+With Python 3.11 or later, check a transaction and a pool weight across a private epoch boundary using the [v1 format](../specification/v1.md). The verifier uses only the standard library. These [signed headers](../results/devnet/boundary.json) supply test anchors. A live client must authenticate the headers independently.
 
 ```sh
 python3 scripts/verify_v1.py specification/vectors/transaction.json \
@@ -37,3 +37,9 @@ python3 scripts/verify_v1.py specification/vectors/pool.json \
 Changing a slot or amount invalidates the proof. The [v1 vectors](../specification/v1.md#conformance-vectors) include multi-pool paths. The older `scripts/verify.py` checks the three-child format.
 
 [Check two private headers across an epoch boundary](../results/benchmarks.md#check-two-headers-without-running-a-node) with Python. The example reconstructs both roots from complete inputs. Its fixed header hash is a test anchor. It cannot establish chain selection or settlement.
+
+## Rerun the experiments
+
+Start with the [experiment index](../results/benchmarks.md#experiment-index). The [30-epoch comparison](../results/benchmarks.md#reproduce-the-eight-pairs) needs a ledger checkpoint and historical blocks. The [three-host trial](../results/benchmarks.md#reproduce-the-longer-three-host-trial) needs separate machines. Neither requires GPU acceleration.
+
+The [README estimate](../README.md#start-reviewing) covers temporary rentals. For scale, the [initial Linux replay](../results/benchmarks.md#limits-and-evidence) cost about US$0.43 and the [first three-host pilot](../results/benchmarks.md#evidence-and-cost) cost US$2.18. Prices, machine availability and retries affect the total. Rechecking the retained records does not require a rental.
