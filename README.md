@@ -1,5 +1,8 @@
 # Cardano Consensus Commitments
 
+[![Python review](https://github.com/jtranq/cardano-consensus-commitments/actions/workflows/review.yml/badge.svg?branch=main)](https://github.com/jtranq/cardano-consensus-commitments/actions/workflows/review.yml)
+[![Haskell conformance](https://github.com/jtranq/cardano-consensus-commitments/actions/workflows/conformance.yml/badge.svg?branch=main)](https://github.com/jtranq/cardano-consensus-commitments/actions/workflows/conformance.yml)
+
 ## Abstract
 
 A light client checking a pool's active stake needs to know which Merkle root to trust. We propose that Cardano producers sign one root covering ordered transaction IDs and active pool stake in each block header. Full nodes would recompute the root. A client with an independently authenticated, settled header could verify either claim with a compact proof. Across 30 mainnet epochs the prototype matched 638,103 reference roots. Median offline replay time rose 0.19%. Peak memory missed the 2% limit in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Mainnet readiness remains unproven.**
