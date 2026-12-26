@@ -1,0 +1,43 @@
+First protocol ccb051f6b1d29346a74bb06102cb76a62263bc5a
+Second protocol 93b55933c689b6b94bf945df1960c35acbbcfdee
+cardano-ledger 9c414333f2e89983ae17d399ba921d9fc4216f9a
+ouroboros-consensus 720ed9293cd3ebbc492c1de3488817c3ae55f910
+db-analyser SHA256 348164802d636737e5cb0016eb6ffa63938f5565a562c32062b184cc66905a5d
+
+The Glorious Glasgow Haskell Compilation System, version 9.6.7
+cabal-install version 3.12.1.0
+compiled using version 3.12.1.0 of the Cabal library
+Python 3.12.3
+bech32==1.2.0
+cbor2==5.6.5
+cffi==2.1.1
+cryptography==44.0.2
+pycparser==3.12
+zstandard==0.25.0
+libsodium 1.0.18
+libsecp256k1 0.6.0
+libblst 0.3.14
+Linux 7.0.0-48-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+CPU CORE    MAXMHZ
+  0    0 5500.0000
+  1    1 5500.0000
+  2    2 5400.0000
+  3    3 5400.0000
+  4    4 5400.0000
+  5    5 5400.0000
+  6    6 5400.0000
+  7    7 5400.0000
+  8    8 4600.0000
+  9    9 4600.0000
+ 10   10 4600.0000
+ 11   11 4600.0000
+ 12   12 4600.0000
+ 13   13 4600.0000
+ 14   14 4600.0000
+ 15   15 4600.0000
+ 16   16 4600.0000
+ 17   17 4600.0000
+ 18   18 4600.0000
+ 19   19 4600.0000
+CPU governor powersave

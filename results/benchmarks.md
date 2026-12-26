@@ -31,6 +31,7 @@ The first format includes UTxOs. The [transaction and stake format](#research-en
 | [Synchronization variability](#synchronization-variability) | [Recompute the control comparisons](#check-the-transport-model) |
 | [Linux encoder and network timing pilot](#linux-encoder-and-network-timing-pilot) | [Check the Linux records](#linux-encoder-results) |
 | [Block arrival and validation](#results-by-receiver) | [Check the three-host traces](#reproduce-the-fetch-measurements) |
+| [Fixed-width encoder, 30 mainnet epochs](#encoder-replay-results) | [Reproduce](#reproduce-the-eight-pairs) |
 
 ## Original three-subtree format
 
@@ -2280,3 +2281,40 @@ python3 readiness/pilot_timings.py "$run/results"
 The [first attempt](readiness/encoder-replay/stopped.json) stopped after the control. Its swap limit changed from `0` to `max`. Current cgroup swap usage was zero at both endpoints. The host read 74 pages from swap. The control took 2,482.2 seconds of replay time and 2,513.4 seconds including startup. There is no paired estimate. Keep this run separate.
 
 The provider controls the read-only cgroup settings. For a fresh eight pairs on the same rental add `--track-paging` to the command above. Require zero swap in use at each endpoint and no increase in the kernel's cumulative cgroup `pswpin` or `pswpout` counters during any process. The counters must be available. Stop on a paging event, throttling or memory pressure. Keep reporting the swap limit, host activity and the sensitivity analysis. This second protocol can establish observed paging activity but cannot satisfy the first protocol's fixed swap setting. Repeat both warm-ups and the full preselected order with the same executable. The acceptance thresholds are unchanged.
+
+### Encoder replay results
+
+**All seven enabled passes reproduced the expected commitments. Three pairs exceeded the 2% peak memory limit.** In each enabled pass the analyser validated 638,103 blocks containing 5,570,192 transactions. Python checked every root and all 30 epoch digests against the [published sequences](readiness/0-on.csv). Stake inputs matched across all completed processes. The first active distribution matched the checkpoint and every positive pool balance matched the stake archive. This checks the commitment computation using ledger-supplied weights. It does not independently implement Cardano ledger rules.
+
+The host stopped during the final enabled pass in epoch 663. It had written 505,869 commitment records. The [manifest](readiness/encoder-replay/pilot.json) retains `verified: false` because the eight-pair procedure never finished. We exported the files from the stopped disk and verified the complete pairs locally. The [paired report](readiness/encoder-replay/summary.json) excludes both the last control and the partial pass. The unpaired control completed in 2,525.2 seconds of replay time and reached 15.59 GB peak RSS. We also checked its block sequence and pool inputs.
+
+| Pair | First process | Replay time | Validation p99 | Peak RSS |
+| --- | --- | ---: | ---: | ---: |
+| 0 | Control | +0.271% | +0.360 ms | −5.687% |
+| 1 | Control | +0.126% | +0.249 ms | +4.938% |
+| 2 | Enabled | +0.082% | +0.108 ms | +3.718% |
+| 3 | Control | +0.189% | +0.315 ms | −4.920% |
+| 4 | Enabled | +0.223% | +0.282 ms | +4.518% |
+| 5 | Enabled | +0.512% | +0.266 ms | −2.397% |
+| 6 | Enabled | −1.643% | −0.536 ms | −2.264% |
+| Median | | +0.189% | +0.266 ms | −2.264% |
+
+With seven pairs the [exploratory upper bounds](readiness/encoder-replay/bounds.json) are the largest observed changes, +0.512%, +0.360 ms and +4.938% respectively. The one-sided coverage for a fixed sample of seven would be 127/128 under the stated assumptions. The interruption left the order unbalanced. These observations from a single rental cannot establish the proposed production bounds. All 14 paired processes recorded zero cgroup paging, throttling and memory pressure events. Every pair recorded host swap reads. There is no subset without host paging.
+
+Control peak RSS ranged from 15.16 to 16.94 GB. The largest control was 11.7% above the smallest. Total heap allocation rose 0.143% in each pair. Cumulative allocation counts all bytes allocated over a run, including freed objects. It cannot predict peak resident memory or establish that the encoder caused the observed peaks.
+
+The first cold computation took 2.68 to 2.86 ms. All 203 later epoch transitions used a prepared root. The first commitment at each of those transitions took 0.040 to 0.263 ms including the transaction root. In epoch 660 the median validation p99 increase was 0.315 ms. The longest individual commitment timer anywhere in the replay was 45.08 ms.
+
+Across the 210 individual epoch comparisons, three validation p99 increases reached 1 ms. All three occurred in epoch 667. In pairs 0, 1 and 4 the differences were 1.156, 1.118 and 1.772 ms. Recomputing both p99s with only the ledger timer for each block gave 1.092, 1.043 and 1.677 ms. The direct cost of computing the root cannot explain the whole difference. The ledger timer can still include indirect allocation effects and variation between processes. This breakdown was exploratory. The primary p99 covers the full 30 epochs.
+
+### Check the interrupted replay
+
+The [toolchain](readiness/encoder-replay/toolchain.txt) records both protocol revisions and the executable digest. The dependency versions, source hashes and flags matched the [earlier Linux build](readiness/linux/packages.csv). The [raw file digests](readiness/encoder-replay/raw.sha256) cover the second attempt including incomplete output. To verify the public timing archive, run the following from the repository root with the [replay dependencies](#reproduce-the-replay).
+
+```sh
+out=results/readiness/encoder-replay
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/pilot_timings.py "$out" --interrupted
+```
+
+The checker requires all completed pairs in the original order. It verifies the epoch timing tables, the reference digests, the process comparisons and the bounds. It recomputes the diagnostic for each epoch that reached the validation limit. It cannot reconstruct the ledger from timings alone. With the raw analyser files and the original inputs, regenerate this comparison using `python3 readiness/readiness_report.py "$data" "$run" "$run/results" --rounds 7` followed by `python3 readiness/pilot_timings.py "$run/results" --export-from "$run" --interrupted`. For a fresh uninterrupted run use the full eight-pair procedure.

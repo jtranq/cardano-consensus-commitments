@@ -33,10 +33,28 @@ def header(order):
 HEADER = header(ORDER)
 
 
-def run_order(state):
+def run_order(state, *, interrupted=False):
     order = ENCODER_ORDER if state.get("encoder") else ORDER
-    if state["verified"] is not True or tuple(state["order"]) != order:
-        raise ValueError("incomplete pilot or unexpected order")
+    if tuple(state["order"]) != order:
+        raise ValueError("unexpected order")
+    if interrupted:
+        if state["verified"] is not False or not state.get("encoder"):
+            raise ValueError("expected an interrupted encoder series")
+        # Include every completed pair from the start. A gap or a full
+        # series that failed verification is not an interrupted replay.
+        measured = [name for name in order if name in state["samples"]]
+        complete = [name for name in measured if state["samples"][name]["complete"]]
+        n = len(complete)
+        if (
+            n < 2
+            or n == len(order)
+            or complete != list(order[:n])
+            or measured not in (list(order[:n]), list(order[: n + 1]))
+        ):
+            raise ValueError("no uninterrupted prefix of complete pairs")
+        order = order[: n - n % 2]
+    elif state["verified"] is not True:
+        raise ValueError("incomplete pilot")
     if state["referenceSha256"] != digest(REFERENCE) or state["inputsSha256"] != digest(
         ROOT / "readiness/inputs.sha256"
     ):
@@ -85,6 +103,24 @@ def encoder_summary(state, summary):
     )
 
 
+def epoch_misses(epoch, measurements):
+    """Recompute the two p99s separately before comparing a missed epoch."""
+    misses = []
+    for pair in range(len(measurements) // 2):
+        on, off = (measurements[f"{pair}-{mode}"] for mode in ("on", "off"))
+        delta = on[0] - off[0]
+        if delta >= 1_000_000:
+            misses.append(
+                dict(
+                    epoch=epoch,
+                    pair=pair,
+                    validationP99DeltaNs=delta,
+                    ledgerOnlyP99DeltaNs=on[1] - off[1],
+                )
+            )
+    return misses
+
+
 def timings(prefix):
     with (
         prefix.with_suffix(".csv").open() as ledger,
@@ -127,10 +163,10 @@ def export(directory, path, order=ORDER):
         writer.writerows(joined(streams))
 
 
-def check(results, path):
+def check(results, path, *, interrupted=False):
     state = json.loads((results / "pilot.json").read_text())
     summary = json.loads((results / "summary.json").read_text())
-    order = run_order(state)
+    order = run_order(state, interrupted=interrupted)
     columns = header(order)
     compare_reference(results, rounds=len(order) // 2)
     tables = []
@@ -140,6 +176,7 @@ def check(results, path):
     times = [array("Q") for _ in order]
     hooks = [array("Q") for _ in order]
     transactions = 0
+    misses = []
     with gzip_open(path, "rt", encoding="ascii") as f:
         reader = csv.reader(f)
         if next(reader) != columns:
@@ -168,6 +205,7 @@ def check(results, path):
             if txs != int(first["transactions"]) or previous != int(first["lastSlot"]):
                 raise ValueError("unexpected epoch totals")
             transactions += txs
+            measurements = {}
             for j, record in enumerate(rows):
                 for field in (
                     "epoch",
@@ -188,6 +226,14 @@ def check(results, path):
                 )
                 if any(int(record[k]) != v for k, v in expected.items()):
                     raise ValueError(f"epoch timing mismatch for {order[j]} at {epoch}")
+                if state.get("encoder"):
+                    # Strip the direct timer from each block before ranking.
+                    ledger = [x - y for x, y in zip(t, h, strict=True)]
+                    measurements[order[j]] = (
+                        expected["validationP99Ns"],
+                        percentile(ledger, 0.99),
+                    )
+            misses.extend(epoch_misses(epoch, measurements))
         if next(reader, None) is not None:
             raise ValueError("trailing timings")
     if len(times[0]) != summary["blocks"] or transactions != summary["transactions"]:
@@ -221,13 +267,25 @@ def check(results, path):
         if run[mode] != expected or compare(run["on"], run["off"]) != run["delta"]:
             raise ValueError(f"summary mismatch for {name}")
     if state.get("encoder"):
-        return encoder_summary(state, summary)
+        analysis = encoder_summary(state, summary)
+        analysis.update(
+            plannedPairs=len(state["order"]) // 2,
+            includedPairs=len(order) // 2,
+            interrupted=interrupted,
+            epochValidationMisses=misses,
+        )
+        return analysis
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("results", type=Path)
     cli.add_argument("--export-from", type=Path, help="directory of original analyser outputs")
+    cli.add_argument(
+        "--interrupted",
+        action="store_true",
+        help="check all completed pairs before an interrupted encoder pass",
+    )
     args = cli.parse_args()
     target = args.results / "timings.csv.gz"
     if args.export_from:
@@ -236,13 +294,16 @@ if __name__ == "__main__":
         with TemporaryDirectory(dir=args.results) as working:
             temp = Path(working) / target.name
             state = json.loads((args.results / "pilot.json").read_text())
-            export(args.export_from, temp, run_order(state))
-            analysis = check(args.results, temp)
+            export(args.export_from, temp, run_order(state, interrupted=args.interrupted))
+            analysis = check(args.results, temp, interrupted=args.interrupted)
             if analysis:
                 (args.results / "bounds.json").write_text(json.dumps(analysis, indent=2) + "\n")
             temp.replace(target)
     else:
-        analysis = check(args.results, target)
+        analysis = check(args.results, target, interrupted=args.interrupted)
         if analysis and json.loads((args.results / "bounds.json").read_text()) != analysis:
             raise ValueError("incorrect paired analysis")
-    print("All per-block timings agree with the epoch reports and paired comparisons.")
+    if args.interrupted:
+        print("Interrupted series. Checked the completed pairs only.")
+    else:
+        print("All per-block timings agree with the epoch reports and paired comparisons.")

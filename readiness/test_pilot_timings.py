@@ -9,6 +9,7 @@ import unittest
 from pilot import ENCODER_ORDER, REFERENCE, ROOT, digest
 from pilot_timings import (
     encoder_summary,
+    epoch_misses,
     export,
     HEADER,
     joined,
@@ -53,6 +54,25 @@ class TimingExport(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run_order(state | dict(order=bad))
 
+    def test_interrupted_series_requires_complete_prefix(self):
+        state = dict(
+            encoder=True,
+            order=ENCODER_ORDER,
+            verified=False,
+            referenceSha256=digest(REFERENCE),
+            inputsSha256=digest(ROOT / "readiness/inputs.sha256"),
+            samples={name: dict(complete=(i < 15)) for i, name in enumerate(ENCODER_ORDER)},
+        )
+        with self.assertRaises(ValueError):
+            run_order(state)
+        self.assertEqual(run_order(state, interrupted=True), ENCODER_ORDER[:14])
+        state["samples"]["7-on"]["complete"] = True
+        with self.assertRaises(ValueError):
+            run_order(state, interrupted=True)
+        state["samples"]["1-off"]["complete"] = False
+        with self.assertRaises(ValueError):
+            run_order(state, interrupted=True)
+
     def test_paired_bound_and_paging(self):
         values = [0, 2, 3, 1, -2, -3, -4, -1]
         self.assertEqual(upper_median(values), dict(upper=2, coverage=247 / 256, rank=7))
@@ -74,6 +94,25 @@ class TimingExport(unittest.TestCase):
         self.assertEqual(report["allPairs"]["peakRssPercent"]["misses"], 2)
         self.assertEqual(report["pairsWithoutHostPaging"], [0, 2, 3, 4, 5, 6, 7])
         self.assertEqual(report["withoutHostPaging"]["validationP99DeltaMs"]["upper"], 3)
+
+    def test_epoch_misses_use_matched_arms_and_inclusive_limit(self):
+        measurements = {
+            "0-off": (2_000_000, 2_000_000),
+            "0-on": (2_999_999, 2_900_000),
+            "1-on": (4_000_000, 3_900_000),
+            "1-off": (3_000_000, 2_999_000),
+        }
+        self.assertEqual(
+            epoch_misses(642, measurements),
+            [
+                dict(
+                    epoch=642,
+                    pair=1,
+                    validationP99DeltaNs=1_000_000,
+                    ledgerOnlyP99DeltaNs=901_000,
+                )
+            ],
+        )
 
     def test_preserve_order_and_units(self):
         archive = self.path / "timings.csv.gz"

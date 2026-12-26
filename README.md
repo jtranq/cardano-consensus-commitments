@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This research evaluates a tentative Cardano Improvement Proposal (CIP) for authenticating transaction inclusion and [active pool stake](https://github.com/cardano-foundation/CIPs/pull/1377) under one header commitment. Haskell and Python agreed on 638,103 roots over 30 consecutive mainnet epochs. Preliminary benchmarks indicate that native transaction and stake distribution commitments can be introduced with minimal additional computational, memory, storage and bandwidth requirements. Further testing is required to establish consistent performance under production conditions. Our targets are less than 1% extra synchronization time, less than 2% extra peak resident memory and less than 1 ms additional p99 latency for both forging and validation. Validation must work without an additional persistent database. **Mainnet readiness remains unproven.** A new encoder reduced extra allocation on the validation thread by 45%. The latest UK trial exceeded the synchronization limit in three of six pairs and also recorded validation and memory overruns. The Japan route stalled during a disabled control after two rounds.
+This research evaluates a tentative Cardano Improvement Proposal (CIP) for authenticating transaction inclusion and [active pool stake](https://github.com/cardano-foundation/CIPs/pull/1377) under one header commitment. Preliminary benchmarks indicate that native transaction and stake distribution commitments can be introduced with minimal additional computational, memory, storage and bandwidth requirements. Further testing is required to establish consistent performance under production conditions. The targets are less than 1% extra synchronization time, less than 2% extra peak resident memory, less than 1 ms additional p99 latency for both forging and validation, and no additional persistent database. The latest encoder matched all 638,103 reference roots over 30 mainnet epochs. Median offline replay time rose 0.19%. **Mainnet readiness remains unproven.** Peak memory exceeded the limit in three of seven replay pairs. Live trials also recorded synchronization and validation overruns.
 
 <!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
 
@@ -12,20 +12,20 @@ Checked items record what the tested prototypes demonstrated. The remaining chec
 
 ### Correctness, recovery and storage
 
-- [x] Match transaction, stake and combined roots in [independent Haskell and Python implementations](results/benchmarks.md#optimized-linux-replay) across 638,103 mainnet blocks. Both used ledger-supplied pool weights.
+- [x] Match transaction, stake and combined roots in [independent Haskell and Python implementations](results/benchmarks.md#encoder-replay-results) across 638,103 mainnet blocks. Both used ledger-supplied pool weights.
 - [x] [Reject missing commitments and signed but incorrect commitments](results/readiness/validation/scenarios.json) before adopting a block.
 - [x] [Recover the winning tip and active stake root](results/readiness/validation/divergence.json) after competing forks, rollbacks across epoch boundaries and node restarts in private trials.
 - [x] Validate commitments [without an additional persistent database](results/benchmarks.md#synchronization-and-storage). Each signed header grows by 34 bytes.
 
 ### Production testing
 
-- [ ] Replay at least 30 consecutive mainnet epochs with full ledger validation using the latest encoder. The [earlier replay](results/readiness/linux/summary.json) covered epochs 640 through 669.
+- [x] Replay [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) with full ledger validation using the latest encoder. Seven complete pairs covered epochs 640 through 669. The eighth pair was interrupted.
 - [ ] Sustain a multi-node testnet under realistic network conditions with mainnet-scale UTxOs, transaction loads and script execution.
 - [ ] Repeat invalid commitment and recovery tests under that load across epoch transitions, competing forks, rollbacks and restarts.
 
 ### Performance
 
-For each workload and hardware class, the [one-sided 95% upper confidence bound](results/benchmarks.md#analysis-and-reporting) must fall below the proposed limit. The [latest pilot](results/benchmarks.md#results-by-receiver) did not establish those bounds.
+For each workload and hardware class, the [one-sided 95% upper confidence bound](results/benchmarks.md#analysis-and-reporting) must fall below the proposed limit. The [live pilot](results/benchmarks.md#results-by-receiver) did not establish those bounds. Offline replay excludes network synchronization and forging.
 
 - [ ] Keep additional synchronization time below **1%**.
 - [ ] Keep additional p99 block forging latency below **1 ms**.
@@ -57,6 +57,7 @@ Current mainnet headers do not authenticate this root. The proposed design lets 
 | [30 epochs on a Mac](results/readiness/summary.json) | Haskell and Python matched all 638,103 roots. Replay took 77.86% longer under heavy swapping. |
 | [Computing only the root](results/readiness/root-cost.csv) | On decoded inputs, skipping proof construction cut runtime from 6.52 to 4.66 s and allocation from 20.11 to 10.77 GB. |
 | [Epochs 640 to 669 on Linux](results/readiness/linux/summary.json) | Optimized replay took 0.20% and 0.45% longer. Validation p99 rose about 0.16 ms in both runs. |
+| [Fixed-width encoder, 30 epochs](results/benchmarks.md#encoder-replay-results) | Median replay time rose 0.19% and validation p99 rose 0.266 ms. Peak memory rose by up to 4.94%. Epoch 667 exceeded the validation limit in three pairs. |
 
 ## Signed headers and recovery
 

@@ -1,0 +1,78 @@
+{
+  "allPairs": {
+    "replayPercent": {
+      "median": 0.18901408992134908,
+      "limit": 1,
+      "misses": 0,
+      "upper": 0.5123573643714459,
+      "coverage": 0.9921875,
+      "rank": 7
+    },
+    "peakRssPercent": {
+      "median": -2.263600409994585,
+      "limit": 2,
+      "misses": 3,
+      "upper": 4.938203659359414,
+      "coverage": 0.9921875,
+      "rank": 7
+    },
+    "validationP99DeltaMs": {
+      "median": 0.265658,
+      "limit": 1,
+      "misses": 0,
+      "upper": 0.36008,
+      "coverage": 0.9921875,
+      "rank": 7
+    }
+  },
+  "pairsWithoutHostPaging": [],
+  "withoutHostPaging": {
+    "replayPercent": {
+      "median": null,
+      "limit": 1,
+      "misses": 0,
+      "upper": null,
+      "coverage": null,
+      "rank": null
+    },
+    "peakRssPercent": {
+      "median": null,
+      "limit": 2,
+      "misses": 0,
+      "upper": null,
+      "coverage": null,
+      "rank": null
+    },
+    "validationP99DeltaMs": {
+      "median": null,
+      "limit": 1,
+      "misses": 0,
+      "upper": null,
+      "coverage": null,
+      "rank": null
+    }
+  },
+  "plannedPairs": 8,
+  "includedPairs": 7,
+  "interrupted": true,
+  "epochValidationMisses": [
+    {
+      "epoch": 667,
+      "pair": 0,
+      "validationP99DeltaNs": 1156178,
+      "ledgerOnlyP99DeltaNs": 1092000
+    },
+    {
+      "epoch": 667,
+      "pair": 1,
+      "validationP99DeltaNs": 1118106,
+      "ledgerOnlyP99DeltaNs": 1043000
+    },
+    {
+      "epoch": 667,
+      "pair": 4,
+      "validationP99DeltaNs": 1771949,
+      "ledgerOnlyP99DeltaNs": 1677000
+    }
+  ]
+}
