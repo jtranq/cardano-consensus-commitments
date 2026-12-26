@@ -4,6 +4,54 @@ See the [project README](../README.md) for the findings. This record preserves t
 
 The first format includes UTxOs. The [transaction and stake format](#research-encoding-v1) underlies the private network trials. The [two-header example](#check-two-headers-without-running-a-node) verifies an epoch change without downloading a ledger snapshot.
 
+## Research history
+
+These tables summarize individual experiments in their original contexts. A result applies to the build and workload described in the linked record.
+
+### Mainnet replay and proof costs
+
+| Experiment | Finding |
+| --- | --- |
+| [Three commitments, 1,024 blocks](summary.json) | UTxO updates took 4.78 of the 4.87 seconds spent on commitments. |
+| [Four UTxO indexes](updates/summary.json) | All roots matched. Packed updates were 27% faster in isolation. Disk storage cut initial heap use from 756 to 52 MB. |
+| [Incremental compaction](storage/summary.json) | The slowest update fell from 7.19 s to 292 ms, but p99 rose from 12.52 to 22.64 ms. |
+| [Transactions and stake, 51,770 blocks](pair/summary.json) | Both roots took 2.55 s alongside 326.47 s of ledger work. Median proofs were 456 bytes per transaction and 441 per pool. |
+| [30 epochs on a Mac](readiness/summary.json) | Haskell and Python matched all 638,103 roots. Replay took 77.86% longer under heavy swapping. |
+| [Computing only the root](readiness/root-cost.csv) | On decoded inputs, skipping proof construction cut runtime from 6.52 to 4.66 s and allocation from 20.11 to 10.77 GB. |
+| [Epochs 640 to 669 on Linux](readiness/linux/summary.json) | Optimized replay took 0.20% and 0.45% longer. Validation p99 rose about 0.16 ms in both runs. |
+| [Fixed-width encoder, 30 epochs](#encoder-replay-results) | Median replay time rose 0.19% and validation p99 rose 0.266 ms. Peak memory rose by up to 4.94%. Epoch 667 exceeded the validation limit in three pairs. |
+| [Garbage collection in epoch 667](#garbage-collection-in-epoch-667) | All three p99 overruns persisted after excluding blocks that recorded a major collection. Excluding the next 250 blocks too reduced those differences to 0.11–0.41 ms. The original misses still count. |
+| [Two controls in epoch 667](#partial-results-for-epoch-667) | One of six planned rounds completed. Validation p99 rose 0.16 ms against the control average and 0.22 ms after excluding concurrent collection. Peak memory varied by 2.41% between identical controls. |
+
+### Signed headers and recovery
+
+| Experiment | Finding |
+| --- | --- |
+| [Invalid headers](devnet/scenarios.json) | Validators rejected both a missing root and a signed but incorrect root. |
+| [Forks with different stake](readiness/network/divergence.json) | Nodes recovered the winning tip and stake root after rollbacks of 63, 54 and 66 blocks and subsequent restarts. |
+| [One producer and two relays](readiness/network/network.json) | All 2,052 commitments matched. One relay’s validation p99 rose 1.08 ms. |
+| [Seven nodes in three countries](readiness/wan/summary.json) | All 1,533 commitments matched. Cold sync took 3.48% and 3.91% longer. |
+| [Preparing stake in advance](readiness/isolation/summary.json) | The root was ready at all six epoch transitions. Forging p99 rose at most 0.151 ms. |
+| [Linux without swap or extra tracing](readiness/linux-plain/summary.json) | Validation p99 still rose by up to 4.72 ms and peak memory by up to 6.66%. |
+| [Compact stake cache](readiness/compact/comparison.json) | Median peak memory overhead fell from 2.52% to 1.35%. All 72 fresh peers recovered the expected tip and stake root. |
+| [Fixed block schedule](readiness/validation/summary.json) | With the compact cache, validation p99 rose 0.74 ms at the median. Two of ten pairs exceeded 1 ms. |
+
+### Longer synchronization and fork trials
+
+| Experiment | Finding |
+| --- | --- |
+| [8,194 blocks on simulated links](readiness/long-sync/summary.json) | Median sync time rose 1.63% and 0.62%. Averaging repeated controls reversed which link met the target. |
+| [Separate Linux cores](readiness/linux-sync/summary.json) | Median increases were 0.05% and 0.76%. Four of twelve pairs exceeded 1%. |
+| [Same chains across three hosts](readiness/wan-long-sync/summary.json) | Traffic rose 0.70%. Median sync time changed by −0.03% in the UK and +5.76% in Japan. One peer needed a retry. |
+| [Live three-host network](readiness/wan-long/summary.json) | Forging met the limit in the only complete pair. UK relay validation p99 rose 21.30 ms and observer memory rose up to 7.96%. The second control ended on competing tips. |
+| [Six-node fork analysis](readiness/fork-latency/summary.json) | Switches occurred in 8.8% of slow validations and 9.1% overall. The UK delay remains unexplained. |
+| [36 Linux replays with fixed arrivals](readiness/fork-replay/summary.json) | All 4,680 switches were correct. With fewer timing markers, validation thread allocation rose 3.27%. Two of six pairs exceeded the 1 ms p99 limit. |
+| [Fixed-width encoding](readiness/encoding/summary.json) | Allocation per stake root fell 64%. Extra allocation on the validation thread fell from 3.27% to 1.81%. All 50 replays recorded host swap activity. |
+| [Linux encoder without swap](readiness/encoding-linux/summary.json) | Peak memory rose at most 1.22%. Extra p99 validation time was 0.153 ms at the median and 1.266 ms at worst. Total fork replay time rose 2.23%. |
+| [Header reuse](#reusing-the-signed-header) | All 2,312 blocks reconstructed byte for byte. Reusing headers could reduce traffic overhead from 0.70% to 0.38% in the model. Live timing is untested. |
+| [Repeated controls](#synchronization-variability) | Identical controls differed by at least 1% in 19 of 36 comparisons. Choosing the other control changed the verdict in ten. |
+| [Block arrival and validation](#results-by-receiver) | UK median sync changed by −0.38%. Validation p99 rose by up to 3.17 ms and peak RSS by 2.99%. Japan completed two of six rounds. Waiting for requested blocks accounted for 10.06 s of a 10.37 s slowdown in one round. |
+
 ## Experiment index
 
 | Experiment | Instructions |
