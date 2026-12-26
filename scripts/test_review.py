@@ -10,6 +10,19 @@ import check_review as review
 
 
 class Review(unittest.TestCase):
+    def test_published_checks_match_manifest_profiles(self):
+        evidence = json.loads(review.INDEX.read_bytes())["evidence"]
+        report = (review.ROOT / "results/benchmarks.md").read_text()
+        table = report.split("## Evidence by build\n", 1)[1].split("\n## ", 1)[0]
+        rows = [line for line in table.splitlines() if line.startswith("| ")][2:]
+        published = {}
+        for row in rows:
+            _, profiles, _, name = (field.strip() for field in row.strip("|").split("|"))
+            name = name.strip("`")
+            self.assertNotIn(name, published)
+            published[name] = [item.strip(" `") for item in profiles.split(",")]
+        self.assertEqual(published, {k: v["profiles"] for k, v in evidence.items()})
+
     def test_interrupted_replay_overview(self):
         folder = review.ROOT / "results/readiness/encoder-replay"
         pilot = json.loads((folder / "pilot.json").read_bytes())

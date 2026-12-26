@@ -120,7 +120,7 @@ f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pai
 ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/storage.py
 5492228285510b824abf2b88762a2d32d2a1e98431561ea374cfbfca31fa3dc0  ../scripts/test_examples.py
 65df178459e34519fb4c40ea140c7b589a26ff889397f1be2fd2e4e8e1cf662b  ../scripts/test_pair.py
-4639258eee2091b0439c5134b0539fa7576da583f79b808b00591f94a9ed19e0  ../scripts/test_review.py
+9293ee18cb1d6c2e9fe713a12de0ace36726a217d122171d3c4051e4d0769985  ../scripts/test_review.py
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py
 c98aebba4804b11ca741e2cfd5a71f4faf96aa58d67e4d83d0c9b379f6ee5e1b  ../scripts/test_updates.py
 576eb9782fbf8f8eab4b5155d4ec539d6848747b8c2ec52326e64eb8732100bf  ../scripts/test_v1.py

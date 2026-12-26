@@ -13,7 +13,7 @@ The [private node build](../devnet/build.sh) combines a [stock node revision](ht
 | Consensus 5.5 private rule | [`88ae3db..b534566`](https://github.com/jtranq/ouroboros-consensus/compare/88ae3dbc203891130b77247d9efd0f5606da1533...b534566f5cb636fba9852e0e12ad8f34114e3585) | [`b534566`](https://github.com/jtranq/ouroboros-consensus/commit/b534566f5cb636fba9852e0e12ad8f34114e3585) | [Signed blocks](../results/benchmarks.md#what-changes-in-the-node) |
 | Consensus 4.1 replay | [`c85b71d..720ed92`](https://github.com/jtranq/ouroboros-consensus/compare/c85b71d7e98c32fa95b4011a892ab910ffb4bb93...720ed9293cd3ebbc492c1de3488817c3ae55f910) | [`720ed92`](https://github.com/jtranq/ouroboros-consensus/commit/720ed9293cd3ebbc492c1de3488817c3ae55f910) | [Thirty epochs](../results/benchmarks.md#encoder-replay-results) |
 
-The [review manifest](manifest.json) pins each build, its inputs and its evidence checks. Profile names match the build scripts. For example, `compact` tested recovery while `validate-compact` added timing markers. The shared results directory contains records from both.
+The [review manifest](manifest.json) pins each build, its inputs and its evidence checks. Profile names match the build scripts. For example, `compact` tested recovery while `validate-compact` added timing markers. The [evidence table](../results/benchmarks.md#evidence-by-build) maps each verification command to the builds it checks.
 
 ## Protocol changes
 

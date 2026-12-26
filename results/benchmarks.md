@@ -1,8 +1,10 @@
 # Benchmark appendix
 
-See the [project README](../README.md) for the findings. This record preserves the inputs, measurements, failed runs and methods for each version. Each trial describes the code and limitations at the time it ran. Run commands from the repository root unless a command changes directories. Use separate working directories for different builds.
+See the [project README](../README.md) for the proposal and the [reproduction guide](../review/reproduction.md) for prerequisites. This record preserves the inputs, measurements, failed runs and methods for each version. Each trial describes the code and limitations at the time it ran. Run commands from the repository root unless a command changes directories. Use separate working directories for different builds.
 
 The first format includes UTxOs. The [transaction and stake format](#research-encoding-v1) underlies the private network trials. The [two-header example](#check-two-headers-without-running-a-node) verifies an epoch change without downloading a ledger snapshot.
+
+[Acceptance criteria](#acceptance-criteria) · [Incomplete trials](#limits-of-the-review-evidence) · [Evidence by build](#evidence-by-build) · [Figures](#performance-and-coverage-figures) · [Research history](#research-history) · [Experiment index](#experiment-index)
 
 ## Acceptance criteria
 
@@ -49,7 +51,7 @@ The pilot results come from different code revisions and operating conditions. E
 
 ## Evidence by build
 
-The [implementation guide](../review/implementation.md) explains which revisions each experiment used. Check the [prerequisites](../review/reproduction.md#choose-a-check) before running `python3 scripts/check_review.py --evidence NAME` with a name from the last column. Only `vectors` builds Haskell.
+The [manifest](../review/manifest.json) pins the source revisions for each build. The [implementation guide](../review/implementation.md) explains the changes. Check the [prerequisites](../review/reproduction.md#choose-a-check) before running `python3 scripts/check_review.py --evidence NAME` with a name from the last column. Only `vectors` builds Haskell.
 
 | Claim and workload | Build profile | Finding and limitation | Check |
 | --- | --- | --- | --- |
