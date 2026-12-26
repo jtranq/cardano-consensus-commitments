@@ -4,7 +4,7 @@
 
 A light client checking a pool's active stake needs to know which Merkle root to trust. We propose that Cardano producers sign one root covering ordered transaction IDs and active pool stake in each block header. Full nodes would recompute the root. A client with an independently authenticated, settled header could verify either claim with a compact proof. Across 30 mainnet epochs the prototype matched 638,103 reference roots. Median offline replay time rose 0.19%. Peak memory missed the 2% limit in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Mainnet readiness remains unproven.**
 
-**[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Verify the snapshot](#review-snapshot) · [Path to Active](#path-to-active)
+**[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Start reviewing](#start-reviewing) · [Path to Active](#path-to-active)
 
 [Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](#implementation) · [Evidence](#current-evidence) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
@@ -35,6 +35,18 @@ The private prototype appends one 32-byte BLAKE2b-256 digest to the signed heade
 | Proof serving | Servers need the transaction IDs or epoch distribution and the other subtree root. Historical queries require retained inputs, paths or replay. |
 
 **Evaluate UTxO commitments separately.** Updating that index accounted for [98% of timed commitment work](results/storage/summary.json) in a 13,535-block experiment (32.42 of 33.07 seconds before the final flush). The current proposal excludes ledger state.
+
+## Start reviewing
+
+From the repository root, run this with Bash and Python 3.11 or later. No package installation or node build is needed.
+
+```sh
+python3 scripts/check_review.py
+```
+
+A successful run confirms the build pins, local links, artifact checksums, recorded recovery outcomes and generated figures. [Verify two compact proofs](#verify-an-example) with the same prerequisites or [choose a deeper check](#current-evidence).
+
+To reproduce the original snapshot, first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
 
 ## Mainnet readiness checklist
 
@@ -132,17 +144,6 @@ python3 scripts/verify_v1.py specification/vectors/pool.json \
 Changing a slot or amount invalidates the proof. The [v1 vectors](specification/v1.md#conformance-vectors) include multi-pool paths. The older `scripts/verify.py` checks the three-child format.
 
 [Check two private headers across an epoch boundary](results/benchmarks.md#check-two-headers-without-running-a-node) with Python. The example reconstructs both roots from complete inputs. Its fixed header hash is a test anchor. It cannot establish chain selection or settlement.
-
-## Review snapshot
-
-The tag fixes the research package. The [v1 specification](specification/v1.md) defines the bytes. From a clean clone with Bash and Python 3.11 or later, check the build pins, links, checksums, recovery records and figures.
-
-```sh
-git switch --detach review-v0.1.0
-python3 scripts/check_review.py
-```
-
-With the [Python dependencies](results/benchmarks.md#reproduce-the-replay), run `python3 scripts/check_review.py --archives` to reprocess the selected records. This neither launches nodes nor repeats the mainnet replay. Run the [Haskell comparison](specification/v1.md#cross-language-check) separately. The [experiment index](results/benchmarks.md#experiment-index) covers fresh builds and benchmarks.
 
 ## Open questions
 
