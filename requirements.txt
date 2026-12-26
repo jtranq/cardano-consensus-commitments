@@ -1,0 +1,5 @@
+# Direct dependencies for the v1 corpus and published benchmark reports.
+cbor2==5.6.5
+bech32==1.2.0
+cryptography==44.0.2
+zstandard==0.25.0

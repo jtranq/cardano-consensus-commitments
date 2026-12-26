@@ -75,6 +75,7 @@ f4ac5a39da6fdfbbe20e103071e523ebb8db50a3aef081d122d92fe792417864  ../readiness/w
 2e6cfa094f14b7d887fae6c00241e5a716ff567bbf42e6bb5b279ba18ba63d1d  ../readiness/wan_report.py
 10a50d71fc624933837b0258e465785c2d042064c2535d8bcc6c034b88f6d526  ../readiness/wan_sync.py
 040f33188f7dd38491d0775f39ea997bc5499fd2b5bba34910dc29c05e930807  ../readiness/workload.py
+4cd9b33355ed6a938c5097375ecc8efbaeeb59f2e52c6b75c551eac4ef6b19d2  ../requirements.txt
 3e9d3dd1a021386eccff9d07720b24d34addc2256b89d71938a48716da82f7fe  ../results/devnet/boundary.json
 ee92707d495f252395d28de555ca6043750ce4a23378090749c88caa483e3190  ../results/figures/coverage.svg
 6ad801a94ff80eca345d7ff9c9268dd2a06c359cdd4c698b37ea1db53ce1db0d  ../results/figures/performance.svg
