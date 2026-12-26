@@ -5,7 +5,7 @@
 
 ## Abstract
 
-A light client checking a pool's active stake needs to know which Merkle root to trust. We propose that Cardano producers sign one root covering ordered transaction IDs and active pool stake in each block header. Full nodes would recompute the root. A client with an independently authenticated, settled header could verify either claim with a compact proof. Across 30 mainnet epochs the prototype matched 638,103 reference roots. Median offline replay time rose 0.19%. Peak memory missed the 2% limit in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Mainnet readiness remains unproven.**
+A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** The prototype reproduced the expected roots during replay but missed several [performance targets](results/benchmarks.md#acceptance-criteria).
 
 **Reproducibility and cost.** You can [check the published results](#current-evidence) and [verify the example proofs](review/reproduction.md#verify-the-example-proofs) on a personal computer without renting infrastructure. At rates similar to those we paid on Vast.ai, we estimate **US$15–25** for compute, storage and bandwidth to rerun the [benchmark suite](results/benchmarks.md#experiment-index). No GPU acceleration or specialized hardware is required.
 
@@ -15,9 +15,7 @@ A light client checking a pool's active stake needs to know which Merkle root to
 
 ## Problem statement
 
-[Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes why verifying a pool weight is a separate problem from proving a transaction was included or an output remains unspent. A transaction ID alone cannot tell a partner chain how to weight its validators.
-
-[CIP-0178](https://cips.cardano.org/cip/CIP-0178) proposes a dedicated transaction trie root in the header. This prototype puts a transaction trie and the active stake tree under a shared parent. Its node encodings are experimental. Agreement on the transaction bytes and header layout is still open. [CIP-0165](https://cips.cardano.org/cip/CIP-0165) concerns ledger state serialization and commitments.
+A partner chain that weights validators by Cardano stake needs to know which pool weights were active at an epoch boundary. A transaction showing that someone delegated to a pool cannot establish its share of active stake. [Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes this gap.
 
 ## Proposed commitment
 
