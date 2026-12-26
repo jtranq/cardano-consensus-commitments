@@ -32,6 +32,12 @@ For each workload and hardware class, the [one-sided 95% upper confidence bound]
 - [ ] Keep additional p99 block validation latency below **1 ms**.
 - [ ] Keep additional peak resident memory below **2%**.
 
+## Problem statement
+
+[Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes why verifying a pool weight is a separate problem from proving a transaction was included or an output remains unspent. A bridge verifying a payment and a protocol selecting validators by Cardano stake need different facts.
+
+[CIP-0178](https://cips.cardano.org/cip/CIP-0178) proposes a dedicated transaction trie root in the header. This prototype puts a transaction trie and the active stake tree under a shared parent. Its node encodings are experimental. Agreement on the transaction bytes and header layout is still open. [CIP-0165](https://cips.cardano.org/cip/CIP-0165) concerns ledger state serialization and commitments.
+
 ## Proposed commitment
 
 Current mainnet headers do not authenticate this root. The proposed design lets full nodes verify several commitments under one BLAKE2b-256 root.
