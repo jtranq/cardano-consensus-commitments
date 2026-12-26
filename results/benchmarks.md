@@ -4,6 +4,32 @@ See the [project README](../README.md) for the findings. This record preserves t
 
 The first format includes UTxOs. The [transaction and stake format](#research-encoding-v1) underlies the private network trials. The [two-header example](#check-two-headers-without-running-a-node) verifies an epoch change without downloading a ledger snapshot.
 
+## Acceptance criteria
+
+A check mark records a result on the linked workload. The results span several prototypes. Before activation, one integrated candidate must meet all of these proposed criteria. The performance targets below apply separately to each workload and hardware class.
+
+### Correctness, recovery and storage
+
+- [x] Match transaction, stake and combined roots in [independent Haskell and Python implementations](#encoder-replay-results) across 638,103 mainnet blocks. Both used ledger-supplied pool weights.
+- [x] [Reject missing commitments and signed but incorrect commitments](readiness/validation/scenarios.json) before adopting a block.
+- [x] [Recover the winning tip and active stake root](readiness/validation/divergence.json) after competing forks, rollbacks across epoch boundaries and node restarts in private trials.
+- [x] Validate commitments [without an additional persistent database](#synchronization-and-storage). Each signed header grows by 34 bytes.
+
+### Production testing
+
+- [x] Replay [30 consecutive mainnet epochs](#encoder-replay-results) with full ledger validation using the fixed-width encoder. Seven complete pairs covered epochs 640 through 669. The eighth enabled pass stopped after its control completed.
+- [ ] Sustain a multi-node testnet under realistic network conditions with mainnet-scale UTxOs, transaction loads and script execution.
+- [ ] Repeat invalid commitment and recovery tests under that load across epoch transitions, competing forks, rollbacks and restarts.
+
+### Performance
+
+Each [one-sided 95% upper confidence bound](#analysis-and-reporting) must fall strictly below its limit. Offline replay excludes network synchronization and forging.
+
+- [ ] Keep additional synchronization time below **1%**.
+- [ ] Keep additional p99 block forging latency below **1 ms**.
+- [ ] Keep additional p99 block validation latency below **1 ms**.
+- [ ] Keep additional peak resident memory below **2%**.
+
 ## Limits of the review evidence
 
 | Record | What was retained | Consequence for review |

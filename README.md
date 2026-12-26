@@ -11,7 +11,7 @@ A light client checking a pool's active stake needs to know which Merkle root to
 
 **[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Start reviewing](#start-reviewing) · [Path to Active](#path-to-active)
 
-[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Evidence](#current-evidence) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
+[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Evidence](#current-evidence) · [Readiness](results/benchmarks.md#acceptance-criteria) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
 ## Problem statement
 
@@ -53,31 +53,7 @@ A successful run confirms the build pins, local links, artifact checksums, recor
 
 To reproduce the original snapshot, first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
 
-## Mainnet readiness checklist
-
-**5 of 11 demonstrated across prototypes.** The remaining checks must use one candidate implementation. The performance targets below apply separately to each workload and hardware class.
-
-### Correctness, recovery and storage
-
-- [x] Match transaction, stake and combined roots in [independent Haskell and Python implementations](results/benchmarks.md#encoder-replay-results) across 638,103 mainnet blocks. Both used ledger-supplied pool weights.
-- [x] [Reject missing commitments and signed but incorrect commitments](results/readiness/validation/scenarios.json) before adopting a block.
-- [x] [Recover the winning tip and active stake root](results/readiness/validation/divergence.json) after competing forks, rollbacks across epoch boundaries and node restarts in private trials.
-- [x] Validate commitments [without an additional persistent database](results/benchmarks.md#synchronization-and-storage). Each signed header grows by 34 bytes.
-
-### Production testing
-
-- [x] Replay [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) with full ledger validation using the latest encoder. Seven complete pairs covered epochs 640 through 669. The eighth pair was interrupted.
-- [ ] Sustain a multi-node testnet under realistic network conditions with mainnet-scale UTxOs, transaction loads and script execution.
-- [ ] Repeat invalid commitment and recovery tests under that load across epoch transitions, competing forks, rollbacks and restarts.
-
-### Performance
-
-Each [one-sided 95% upper confidence bound](results/benchmarks.md#analysis-and-reporting) must fall strictly below its limit. Offline replay excludes network synchronization and forging.
-
-- [ ] Keep additional synchronization time below **1%**.
-- [ ] Keep additional p99 block forging latency below **1 ms**.
-- [ ] Keep additional p99 block validation latency below **1 ms**.
-- [ ] Keep additional peak resident memory below **2%**.
+See the [full acceptance criteria](results/benchmarks.md#acceptance-criteria) for correctness, recovery, storage and performance.
 
 ## Current evidence
 
