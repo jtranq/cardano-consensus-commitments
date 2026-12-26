@@ -13,7 +13,7 @@ Run `python3 scripts/check_review.py` to check the current checkout. It verifies
 | `--evidence vectors` | [Native prerequisites](../specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. This is the only check that builds Haskell. On a fresh machine, follow the linked instructions to fetch both package indexes first. |
 | [Fresh experiments](../results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
 
-Use a check name from the [evidence table](../README.md#current-evidence) in `python3 scripts/check_review.py --evidence NAME`. For example, `python3 scripts/check_review.py --evidence replay` rechecks the retained replay results. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](manifest.json) lists the exact revisions and commands.
+Use a check name from the [evidence table](../results/benchmarks.md#evidence-by-build) in `python3 scripts/check_review.py --evidence NAME`. For example, `python3 scripts/check_review.py --evidence replay` rechecks the retained replay results. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](manifest.json) lists the exact revisions and commands.
 
 To reproduce the original snapshot, first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
 

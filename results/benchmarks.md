@@ -47,6 +47,26 @@ Then compare a single integrated build with an unmodified node and an instrument
 
 The pilot results come from different code revisions and operating conditions. Earlier controls include substantial memory pressure and timing variation. Retain the original samples and thresholds when assessing new runs. Require a single candidate, representative hardware and independently repeated trials before making production claims. No timing comparison here proves the authenticity of a header supplied to a light client.
 
+## Evidence by build
+
+The [implementation guide](../review/implementation.md) explains which revisions each experiment used. Check the [prerequisites](../review/reproduction.md#choose-a-check) before running `python3 scripts/check_review.py --evidence NAME` with a name from the last column. Only `vectors` builds Haskell.
+
+| Claim and workload | Build profile | Finding and limitation | Check |
+| --- | --- | --- | --- |
+| Compact proofs | `conformance` | Demonstrated on [v1 vectors](../specification/v1.md#cross-language-check). Both languages agreed on 76 requests. | `vectors` |
+| Private epoch boundary | `original` | [Both headers](#check-two-headers-without-running-a-node) matched the test anchors. This check does not verify KES signatures or settlement. | `boundary` |
+| Roots across 30 mainnet epochs | `cloud-encoder` | [Seven complete pairs](#encoder-replay-results) matched. Median validation p99 rose 0.266 ms. Replay excludes sync and forging. | `replay` |
+| Peak memory in that replay | `cloud-encoder` | Threshold missed in three pairs. [Maximum increase](readiness/encoder-replay/bounds.json) was 4.94%. Pair eight was interrupted. | `memory` |
+| Epoch 667 collector overlap | `gc-trace` | [Incomplete](#partial-results-for-epoch-667). One round showed +0.16 ms against controls that differed by 0.23 ms. | `collector` |
+| Invalid commitments | `compact`, `precompute` | [Rejected both invalid blocks](readiness/validation/scenarios.json). The second build supplied the negative producer. | `rejection` |
+| Fork recovery | `compact` | [Recovered the winning stake root](#cold-synchronization-and-recovery) on small private fixtures. | `recovery` |
+| Scheduled production | `validate-compact`, `validate-original` | [Forging p99](#validation-and-forging) rose at most 0.131 ms. Validation missed the limit twice in ten pairs. | `scheduled` |
+| Live three-host production | `validate-compact` | [One complete pair](#live-results). UK relay validation p99 rose 21.30 ms. The next control diverged. | `live` |
+| Fixed block arrivals | `encoding-new`, `encoding-base` | [One of ten pairs](#linux-encoder-results) exceeded the validation limit. Arrival times came from a recording. | `arrivals` |
+| Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
+
+Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
+
 ## Performance and coverage figures
 
 ![Changes in synchronization time, forging and validation p99, and peak memory across individual pairs](figures/performance.svg)

@@ -55,20 +55,14 @@ See the [full acceptance criteria](results/benchmarks.md#acceptance-criteria) fo
 
 ## Current evidence
 
-The [reproduction guide](review/reproduction.md#choose-a-check) lists the prerequisites for each check in the last column.
+The trials used different prototypes. Each pair compares a run with commitments enabled against a run with them disabled.
 
-| Claim and workload | Build profile | Finding and limitation | Check |
-| --- | --- | --- | --- |
-| Compact proofs | `conformance` | Demonstrated on [v1 vectors](specification/v1.md#cross-language-check). Both languages agreed on 76 requests. | `vectors` |
-| Roots across 30 mainnet epochs | `cloud-encoder` | [Seven complete pairs](results/benchmarks.md#encoder-replay-results) matched. Median validation p99 rose 0.266 ms. Replay excludes sync and forging. | `replay` |
-| Peak memory in that replay | `cloud-encoder` | Threshold missed in three pairs. [Maximum increase](results/readiness/encoder-replay/bounds.json) was 4.94%. Pair eight was interrupted. | `memory` |
-| Epoch 667 collector overlap | `gc-trace` | [Incomplete](results/benchmarks.md#partial-results-for-epoch-667). One round showed +0.16 ms against controls that differed by 0.23 ms. | `collector` |
-| Rejection and fork recovery | `compact` | [Demonstrated](results/benchmarks.md#cold-synchronization-and-recovery) on small private fixtures. The invalid producer used `precompute`. | `recovery` |
-| Scheduled production | `validate-compact` | [Forging p99](results/benchmarks.md#validation-and-forging) rose at most 0.131 ms. Validation missed the limit twice in ten pairs. | `scheduled` |
-| Live three-host production | `validate-compact` | [One complete pair](results/benchmarks.md#live-results). UK relay validation p99 rose 21.30 ms. The next control diverged. | `live` |
-| Cold sync over two routes | `encoding-new` | [Threshold missed](results/benchmarks.md#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
-
-Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
+| Workload | Result |
+| --- | --- |
+| [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
+| [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, replay time rose 0.19% at the median. The median increase in 99th percentile (p99) validation time was 0.266 ms. The eighth pair was interrupted. |
+| [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
+| [Private networks](results/benchmarks.md#limits-of-the-review-evidence) | Nodes rejected invalid roots and recovered after forks and restarts. Some trials exceeded the 1% synchronization or 1 ms validation p99 limits. |
 
 [Performance and coverage figures](results/benchmarks.md#performance-and-coverage-figures)
 
