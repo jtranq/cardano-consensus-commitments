@@ -6,7 +6,7 @@ A light client wants to verify how much active stake a pool had in a given epoch
 
 The proposed limits are less than **1%** extra synchronization time, **1 ms** extra p99 latency for each of forging and validation, and **2%** extra peak resident memory. Validation should require **no additional persistent database**.
 
-[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](#implementation) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
+[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](#implementation) · [Evidence](#current-evidence) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
 ## Problem statement
 
@@ -61,6 +61,23 @@ For each workload and hardware class, the [one-sided 95% upper confidence bound]
 - [ ] Keep additional p99 block forging latency below **1 ms**.
 - [ ] Keep additional p99 block validation latency below **1 ms**.
 - [ ] Keep additional peak resident memory below **2%**.
+
+## Current evidence
+
+Run `python3 scripts/check_review.py --evidence NAME` from the repository root with a check name below. The [manifest](review/manifest.json) lists the full revisions, commands and artifacts. The two root implementations share ledger-supplied pool inputs. Agreement checks the commitment computation.
+
+| Claim and workload | Build profile | Finding and limitation | Check |
+| --- | --- | --- | --- |
+| Compact proofs | `conformance` | Demonstrated on [v1 vectors](specification/v1.md#cross-language-check). Both languages agreed on 76 requests. | `vectors` |
+| Roots across 30 mainnet epochs | `cloud-encoder` | [Seven complete pairs](results/benchmarks.md#encoder-replay-results) matched. Median validation p99 rose 0.266 ms. Replay excludes sync and forging. | `replay` |
+| Peak memory in that replay | `cloud-encoder` | Threshold missed in three pairs. [Maximum increase](results/readiness/encoder-replay/bounds.json) was 4.94%. Pair eight was interrupted. | `memory` |
+| Epoch 667 collector overlap | `gc-trace` | [Incomplete](results/benchmarks.md#partial-results-for-epoch-667). One round showed +0.16 ms against controls that differed by 0.23 ms. | `collector` |
+| Rejection and fork recovery | `compact` | [Demonstrated](results/benchmarks.md#cold-synchronization-and-recovery) on small private fixtures. The invalid producer used `precompute`. | `recovery` |
+| Scheduled production | `validate-compact` | [Forging p99](results/benchmarks.md#validation-and-forging) rose at most 0.131 ms. Validation missed the limit twice in ten pairs. | `scheduled` |
+| Live three-host production | `validate-compact` | [One complete pair](results/benchmarks.md#live-results). UK relay validation p99 rose 21.30 ms. The next control diverged. | `live` |
+| Cold sync over two routes | `encoding-new` | [Threshold missed](results/benchmarks.md#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
+
+Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
 
 ## Implementation
 
