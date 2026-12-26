@@ -1,0 +1,28 @@
+# Implementation
+
+A producer must sign the root that a validator will derive from the same block and ledger state. The [v1 specification](../specification/v1.md) defines the bytes. The [private network tests](../results/benchmarks.md#signed-headers-on-a-private-network) exercise the new header and validation rule. Historical mainnet replay measures the cost of computing roots on blocks that lack this field.
+
+## Source revisions
+
+The [private node build](../devnet/build.sh) combines a [stock node revision](https://github.com/IntersectMBO/cardano-node/commit/206291115de9cc2c6661827e60748468062f421b), a ledger checkout for the header codec, a separate ledger checkout for the commitment library and a consensus fork. The [offline analyser](../scripts/build.sh) uses a different consensus release. Each range starts at the upstream baseline. Use the focused change to review the relevant code in isolation.
+
+| Component | Baseline to research revision | Focused change | Check |
+| --- | --- | --- | --- |
+| Ledger header codec | [`526942e..4d36cc2`](https://github.com/jtranq/cardano-ledger/compare/526942ec923cff341ade0560740e5f2834e582ee...4d36cc26f1bd9542db73623119b2f80476ee0d35) | [`4d36cc2`](https://github.com/jtranq/cardano-ledger/commit/4d36cc26f1bd9542db73623119b2f80476ee0d35) | Header encoding and decoding |
+| Commitment library | [`6392233..9c41433`](https://github.com/jtranq/cardano-ledger/compare/6392233cd10d35175775fa4839b7b1756c82d84d...9c414333f2e89983ae17d399ba921d9fc4216f9a) | [`ea75106`](https://github.com/jtranq/cardano-ledger/commit/ea75106906023027ca5a15cee87ac2d133967891) | [Root and proof vectors](../specification/v1.md#cross-language-check) |
+| Consensus 5.5 private rule | [`88ae3db..b534566`](https://github.com/jtranq/ouroboros-consensus/compare/88ae3dbc203891130b77247d9efd0f5606da1533...b534566f5cb636fba9852e0e12ad8f34114e3585) | [`b534566`](https://github.com/jtranq/ouroboros-consensus/commit/b534566f5cb636fba9852e0e12ad8f34114e3585) | [Signed blocks](../results/benchmarks.md#what-changes-in-the-node) |
+| Consensus 4.1 replay | [`c85b71d..720ed92`](https://github.com/jtranq/ouroboros-consensus/compare/c85b71d7e98c32fa95b4011a892ab910ffb4bb93...720ed9293cd3ebbc492c1de3488817c3ae55f910) | [`720ed92`](https://github.com/jtranq/ouroboros-consensus/commit/720ed9293cd3ebbc492c1de3488817c3ae55f910) | [Thirty epochs](../results/benchmarks.md#encoder-replay-results) |
+
+The [review manifest](manifest.json) pins each build, its inputs and its evidence checks. Profile names match the build scripts. For example, `compact` tested recovery while `validate-compact` added timing markers. The shared results directory contains records from both.
+
+## Protocol changes
+
+The [codec](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs) reads both layouts and signs the extended header body. The [derivation](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs) selects the ordered IDs and ticked distribution. [Forging](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs) inserts the digest. [Block application and reapplication](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs) enforce equality and restore branch-local state. An implementation must maintain those behaviors across era transitions, snapshot recovery and rollbacks. A hard fork would replace the private network gate.
+
+## Optional optimizations
+
+The [transaction encoder](https://github.com/jtranq/cardano-ledger/commit/a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee) avoids retaining proof paths. The [stake cache](https://github.com/jtranq/ouroboros-consensus/commit/190331c15fd401472fcbb68a40034fde99bc68dd) prepares the next root incrementally on each branch. [Compact storage](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58) and [fixed-width encoding](https://github.com/jtranq/cardano-ledger/commit/83081d14e3631a340ffd3ec38cf5abdfe635134e) reduce allocations. These are implementation choices. A proof server may instead retain trees or regenerate paths from historical inputs.
+
+## Research tooling
+
+The [historical replay adapter](https://github.com/jtranq/ouroboros-consensus/commit/c062c2ee68624a6302ebd224c1a244177267d5c0), [validation timers](https://github.com/jtranq/ouroboros-consensus/commit/13d4c632864fe207f94de1d3dc4bac398cf03837), [reward tracing](https://github.com/jtranq/cardano-ledger/commit/1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d) and [collector markers](https://github.com/jtranq/ouroboros-consensus/commit/bd36227894aef623a5c8ff76690a540fc0081772) measure experiments. They are outside the proposed node changes. The [negative producer](../devnet/build.sh) deliberately signs a root calculated with the wrong network magic. Use the named `honest` binary for normal private trials. The `incompatible` binary is only for rejection tests.
