@@ -2318,3 +2318,19 @@ python3 readiness/pilot_timings.py "$out" --interrupted
 ```
 
 The checker requires all completed pairs in the original order. It verifies the epoch timing tables, the reference digests, the process comparisons and the bounds. It recomputes the diagnostic for each epoch that reached the validation limit. It cannot reconstruct the ledger from timings alone. With the raw analyser files and the original inputs, regenerate this comparison using `python3 readiness/readiness_report.py "$data" "$run" "$run/results" --rounds 7` followed by `python3 readiness/pilot_timings.py "$run/results" --export-from "$run" --interrupted`. For a fresh uninterrupted run use the full eight-pair procedure.
+
+### Garbage collection in epoch 667
+
+The three validation overruns in epoch 667 persisted when we removed the direct cost of computing the root. We used the [major collection counts](readiness/encoder-replay/major-gc.csv) from the same runs to check whether the delays clustered around garbage collection. The [analyser](https://github.com/jtranq/ouroboros-consensus/blob/720ed9293cd3ebbc492c1de3488817c3ae55f910/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser/Analysis.hs#L649-L696) reads the counter before and after ledger validation. These markers cannot identify every collection in the process or the duration of concurrent work.
+
+For each epoch and pair we marked a block when either process recorded a major collection. We removed the same slots in both runs and recalculated their p99s separately. Each window includes the marked block and up to the specified number of adjacent blocks within the epoch. Overlapping windows count once.
+
+| Pair | Original | Marked blocks excluded | Also exclude 250 before | Also exclude 250 after |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | +1.156 ms | +1.136 ms | +0.771 ms | +0.229 ms |
+| 1 | +1.118 ms | +1.038 ms | +1.029 ms | +0.107 ms |
+| 4 | +1.772 ms | +1.766 ms | +1.740 ms | +0.408 ms |
+
+Across [all 210 comparisons](readiness/encoder-replay/gc-windows.csv), excluding the next 100 or 250 blocks left no increases of 1 ms or more. Excluding the next 500 introduced a miss of 1.088 ms in epoch 664. Removing blocks changes which observations determine p99. The windows were chosen after inspecting the data. **These results do not establish causation or change any acceptance result.** A follow-up could compare two identical controls and one enabled replay with recorded collection start and end times. That would show whether similar spikes occur when the commitment code is disabled in both runs.
+
+Run `python3 readiness/replay_gc.py results/readiness/encoder-replay` to recompute the table from the published timings and collection markers. With the original analyser output, append `--extract-from "$run"` to verify the raw file hashes and regenerate both CSV files.

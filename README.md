@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This research evaluates a tentative Cardano Improvement Proposal (CIP) for authenticating transaction inclusion and [active pool stake](https://github.com/cardano-foundation/CIPs/pull/1377) under one header commitment. Preliminary benchmarks indicate that native transaction and stake distribution commitments can be introduced with minimal additional computational, memory, storage and bandwidth requirements. Further testing is required to establish consistent performance under production conditions. The targets are less than 1% extra synchronization time, less than 2% extra peak resident memory, less than 1 ms additional p99 latency for both forging and validation, and no additional persistent database. The latest encoder matched all 638,103 reference roots over 30 mainnet epochs. Median offline replay time rose 0.19%. **Mainnet readiness remains unproven.** Peak memory exceeded the limit in three of seven replay pairs. Live trials also recorded synchronization and validation overruns.
+This research evaluates a tentative Cardano Improvement Proposal (CIP) for authenticating transaction inclusion and [active pool stake](https://github.com/cardano-foundation/CIPs/pull/1377) under one header commitment. Preliminary benchmarks indicate that native transaction and stake distribution commitments can be introduced with minimal additional computational, memory, storage and bandwidth requirements. Further testing is required to establish consistent performance under production conditions. The targets are less than 1% extra synchronization time, less than 2% extra peak resident memory, less than 1 ms additional p99 latency for both forging and validation, and no additional persistent database. The latest encoder matched all 638,103 reference roots over 30 mainnet epochs. Median offline replay time rose 0.19%. **Mainnet readiness remains unproven.** Peak memory exceeded the limit in three of seven replay pairs. An exploratory check linked the epoch 667 validation overruns to blocks following major garbage collections. Live trials also recorded synchronization and validation overruns.
 
 <!-- Update the abstract alongside the experiment tables when new results change the assessment. -->
 
@@ -58,6 +58,7 @@ Current mainnet headers do not authenticate this root. The proposed design lets 
 | [Computing only the root](results/readiness/root-cost.csv) | On decoded inputs, skipping proof construction cut runtime from 6.52 to 4.66 s and allocation from 20.11 to 10.77 GB. |
 | [Epochs 640 to 669 on Linux](results/readiness/linux/summary.json) | Optimized replay took 0.20% and 0.45% longer. Validation p99 rose about 0.16 ms in both runs. |
 | [Fixed-width encoder, 30 epochs](results/benchmarks.md#encoder-replay-results) | Median replay time rose 0.19% and validation p99 rose 0.266 ms. Peak memory rose by up to 4.94%. Epoch 667 exceeded the validation limit in three pairs. |
+| [Garbage collection in epoch 667](results/benchmarks.md#garbage-collection-in-epoch-667) | All three p99 overruns persisted after excluding blocks that recorded a major collection. Excluding the next 250 blocks too reduced those differences to 0.11–0.41 ms. The original misses still count. |
 
 ## Signed headers and recovery
 
