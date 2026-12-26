@@ -1,0 +1,40 @@
+name: Haskell conformance
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haskell-conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conformance:
+    name: Haskell and Python v1 agreement
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install the Python reference dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Install Cardano libsodium with VRF, secp256k1 and blst
+        uses: input-output-hk/actions/base@fc5641d3c3a9d5941bbad5a623236d799b521d9f
+        with:
+          use-sodium-vrf: 'true'
+          url-prefix: https://github.com/input-output-hk/iohk-nix/releases/download/v3.2
+      - uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2.13.1
+        with:
+          ghc-version: '9.6.7'
+          cabal-version: '3.12.1.0'
+          cabal-update: false
+      - name: Build the isolated library and compare roots, paths and decisions
+        run: bash scripts/build.sh "$RUNNER_TEMP/v1" conformance --update-index
