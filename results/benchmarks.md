@@ -4,6 +4,17 @@ See the [project README](../README.md) for the findings. This record preserves t
 
 The first format includes UTxOs. The [transaction and stake format](#research-encoding-v1) underlies the private network trials. The [two-header example](#check-two-headers-without-running-a-node) verifies an epoch change without downloading a ledger snapshot.
 
+## Limits of the review evidence
+
+| Record | What was retained | Consequence for review |
+| --- | --- | --- |
+| [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
+| [Cold receivers](#recovery-after-the-japan-route-stalled) | All six UK rounds and the first two Japan rounds. The Japan route stalled during a disabled run. | The incomplete route cannot represent stable synchronization or isolate protocol cost. |
+| [Full replay](#interrupted-control-and-second-protocol) | Seven pairs after an earlier interrupted attempt. The eighth control stopped. Every pair recorded host swap reads. | Order is unbalanced. Three pairs missed the memory limit. No swap-free subset exists. |
+| [Collector overlap](#partial-results-for-epoch-667) | A reader failure is recorded separately. One full round and one unpaired enabled pass completed after the fix. | Only one comparison. It cannot explain the earlier overruns or establish a memory saving. |
+
+The pilot results come from different code revisions and operating conditions. Earlier controls include substantial memory pressure and timing variation. Retain the original samples and thresholds when assessing new runs. Require a single candidate, representative hardware and independently repeated trials before making production claims. No timing comparison here proves the authenticity of a header supplied to a light client.
+
 ## Research history
 
 These tables summarize individual experiments in their original contexts. A result applies to the build and workload described in the linked record.

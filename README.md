@@ -135,7 +135,10 @@ Change either slot or amount and the corresponding check will fail. The [v1 vect
 
 ## Open questions
 
+**Why the checklist remains open.** Timing varied between identical controls, including a 2.41% difference in peak memory in the epoch 667 trial. The [interrupted and failed runs](results/benchmarks.md#limits-of-the-review-evidence) prevent a production conclusion. Small private networks also omit full script execution and mainnet-scale UTxOs.
+
 - Should Cardano adopt a shared parent or allow the transaction and stake commitments to activate independently?
+- Can an eligible ledger have zero active stake? If so, which encoding should that state use?
 - Which era would introduce the new header and how should legacy clients handle the transition?
 - Can a single implementation meet all four performance limits with realistic scripts, UTxO state and network conditions?
 
