@@ -10,6 +10,27 @@ import check_review as review
 
 
 class Review(unittest.TestCase):
+    def test_interrupted_replay_overview(self):
+        folder = review.ROOT / "results/readiness/encoder-replay"
+        pilot = json.loads((folder / "pilot.json").read_bytes())
+        pairs = json.loads((folder / "summary.json").read_bytes())["runs"]
+        self.assertEqual(len(pairs), 7)
+        samples = pilot["samples"]
+        control, enabled = pilot["order"][-2:]
+        self.assertEqual((control, enabled), ("7-off", "7-on"))
+        self.assertTrue(samples[control]["complete"])
+        self.assertFalse(samples[enabled]["complete"])
+        self.assertAlmostEqual(samples[control]["process"]["replayNs"] / 1e9, 2525.2, places=1)
+        for name in pilot["order"][:-2]:
+            self.assertTrue(samples[name]["complete"])
+            self.assertGreater(samples[name]["host"]["swapInPages"], 0)
+
+        overview = (
+            (review.ROOT / "results/benchmarks.md").read_text().split("## Research history")[0]
+        )
+        (row,) = [line for line in overview.splitlines() if line.startswith("| [Full replay]")]
+        self.assertIn("eighth enabled pass was interrupted after its control completed", row)
+
     def test_changed_artifact(self):
         with (
             TemporaryDirectory() as directory,
