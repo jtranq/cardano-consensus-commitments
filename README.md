@@ -6,7 +6,7 @@ A light client wants to verify how much active stake a pool had in a given epoch
 
 The proposed limits are less than **1%** extra synchronization time, **1 ms** extra p99 latency for each of forging and validation, and **2%** extra peak resident memory. Validation should require **no additional persistent database**.
 
-[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
+[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](#implementation) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
 ## Problem statement
 
@@ -61,6 +61,17 @@ For each workload and hardware class, the [one-sided 95% upper confidence bound]
 - [ ] Keep additional p99 block forging latency below **1 ms**.
 - [ ] Keep additional p99 block validation latency below **1 ms**.
 - [ ] Keep additional peak resident memory below **2%**.
+
+## Implementation
+
+The [private node build](devnet/build.sh) combines a [stock node revision](https://github.com/IntersectMBO/cardano-node/commit/206291115de9cc2c6661827e60748468062f421b), a ledger checkout for the header codec, a separate ledger checkout for the commitment library and a consensus fork. The [offline analyser](scripts/build.sh) uses a different consensus release. Each range starts at the upstream baseline. Use the focused change to review the relevant code in isolation.
+
+| Component | Baseline to research revision | Focused change | Check |
+| --- | --- | --- | --- |
+| Ledger header codec | [`526942e..4d36cc2`](https://github.com/jtranq/cardano-ledger/compare/526942ec923cff341ade0560740e5f2834e582ee...4d36cc26f1bd9542db73623119b2f80476ee0d35) | [`4d36cc2`](https://github.com/jtranq/cardano-ledger/commit/4d36cc26f1bd9542db73623119b2f80476ee0d35) | Header encoding and decoding |
+| Commitment library | [`6392233..9c41433`](https://github.com/jtranq/cardano-ledger/compare/6392233cd10d35175775fa4839b7b1756c82d84d...9c414333f2e89983ae17d399ba921d9fc4216f9a) | [`ea75106`](https://github.com/jtranq/cardano-ledger/commit/ea75106906023027ca5a15cee87ac2d133967891) | [Root and proof vectors](specification/v1.md#cross-language-check) |
+| Consensus 5.5 private rule | [`88ae3db..b534566`](https://github.com/jtranq/ouroboros-consensus/compare/88ae3dbc203891130b77247d9efd0f5606da1533...b534566f5cb636fba9852e0e12ad8f34114e3585) | [`b534566`](https://github.com/jtranq/ouroboros-consensus/commit/b534566f5cb636fba9852e0e12ad8f34114e3585) | [Signed blocks](results/benchmarks.md#what-changes-in-the-node) |
+| Consensus 4.1 replay | [`c85b71d..720ed92`](https://github.com/jtranq/ouroboros-consensus/compare/c85b71d7e98c32fa95b4011a892ab910ffb4bb93...720ed9293cd3ebbc492c1de3488817c3ae55f910) | [`720ed92`](https://github.com/jtranq/ouroboros-consensus/commit/720ed9293cd3ebbc492c1de3488817c3ae55f910) | [Thirty epochs](results/benchmarks.md#encoder-replay-results) |
 
 ## Verify an example
 
