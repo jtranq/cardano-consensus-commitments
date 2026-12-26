@@ -7,12 +7,6 @@
 
 A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** The prototype reproduced the expected roots during replay but missed several [performance targets](results/benchmarks.md#acceptance-criteria).
 
-**Reproducibility and cost.** You can [check the published results](#current-evidence) and [verify the example proofs](review/reproduction.md#verify-the-example-proofs) on a personal computer without renting infrastructure. At rates similar to those we paid on Vast.ai, we estimate **US$15–25** for compute, storage and bandwidth to rerun the [benchmark suite](results/benchmarks.md#experiment-index). No GPU acceleration or specialized hardware is required.
-
-**[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Start reviewing](#start-reviewing) · [Path to Active](results/benchmarks.md#path-to-active)
-
-[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Evidence](#current-evidence) · [Readiness](results/benchmarks.md#acceptance-criteria) · [Example](review/reproduction.md#verify-the-example-proofs) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
-
 ## Problem statement
 
 A partner chain that weights validators by Cardano stake needs to know which pool weights were active at an epoch boundary. A transaction showing that someone delegated to a pool cannot establish its share of active stake. [Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes this gap.
@@ -38,13 +32,17 @@ The proposal excludes general ledger state. In an early experiment, maintaining 
 
 ## Start reviewing
 
-From the repository root, run this with Bash and Python 3.11 or later. No package installation or node build is needed.
+Run this from the repository root with Bash and Python 3.11 or later. It uses only the standard library.
 
 ```sh
 python3 scripts/check_review.py
 ```
 
-A successful run confirms the build pins, local links, artifact checksums, recorded recovery outcomes and generated figures. [Verify two compact proofs](review/reproduction.md#verify-the-example-proofs) with the same prerequisites or [choose a deeper check](#current-evidence).
+This checks the source revisions, artifact checksums, local links, recorded recovery outcomes and generated figures. You can also [verify two proofs](review/reproduction.md#verify-the-example-proofs) locally without renting infrastructure.
+
+We estimate **US$15–25** to rerun the benchmark suite at comparable Vast.ai rates, including compute, storage and bandwidth.
+
+[Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Reproduction guide](review/reproduction.md) · [Full benchmark report](results/benchmarks.md)
 
 ## Current evidence
 

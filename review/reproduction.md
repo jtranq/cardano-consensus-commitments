@@ -15,7 +15,7 @@ Run `python3 scripts/check_review.py` to check the current checkout. It verifies
 
 Use a check name from the [evidence table](../results/benchmarks.md#evidence-by-build) in `python3 scripts/check_review.py --evidence NAME`. For example, `python3 scripts/check_review.py --evidence replay` rechecks the retained replay results. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](manifest.json) lists the exact revisions and commands.
 
-To reproduce the original snapshot, first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
+To reproduce the [original review snapshot](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0), first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
 
 ## Verify the example proofs
 
