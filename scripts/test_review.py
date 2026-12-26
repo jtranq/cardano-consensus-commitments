@@ -57,6 +57,20 @@ class Review(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "broken section"):
                 review.links(page)
 
+    def test_guide_links_resolve_from_their_own_directory(self):
+        with (
+            TemporaryDirectory() as directory,
+            patch.object(review, "ROOT", Path(directory).resolve()),
+        ):
+            guide = review.ROOT / "review/guide.md"
+            guide.parent.mkdir()
+            (review.ROOT / "README.md").write_text("# Project\n")
+            guide.write_text("[Project](../README.md#project)\n")
+            review.links(guide)
+            guide.write_text("[Project](README.md#project)\n")
+            with self.assertRaisesRegex(ValueError, "missing target"):
+                review.links(guide)
+
     def test_wrong_consensus_pin_even_when_both_builds_exist(self):
         m = json.loads(review.INDEX.read_bytes())
         actual = m["profiles"]["compact"]["revisions"]

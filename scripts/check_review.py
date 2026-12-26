@@ -247,6 +247,8 @@ def main():
     check_manifest(m, covered)
     for doc in ("README.md", "specification/v1.md", "results/benchmarks.md"):
         links(local(doc))
+    for guide in sorted((ROOT / "review").glob("*.md")):
+        links(guide)
     recovery()
     run(sys.executable, "scripts/review_figures.py", "--check")
     print(f"Checked {len(covered)} files, local links, recovery records and figures.", flush=True)

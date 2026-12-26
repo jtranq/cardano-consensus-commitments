@@ -105,7 +105,7 @@ c9c2be74544b3a4ec090dc92eb1058f1c22764db40ea12919ece2ecf6f188657  ../review/mani
 a9c061d5890eb7e6c0c63b6cc9ac4a3ccdb95dc0dc3757ec379b1029b523e165  ../scripts/Conformance.hs
 83b2474069c585f9d375956ddafe82772238ee6c2c7ab7c68fdad22dc9554f2a  ../scripts/buckets.py
 3698cf9a852fc346c7328c6266872c894d08ff831f31418d9dad6efc90423951  ../scripts/build.sh
-1f8973d1472ac277cf25f0d495c7950a280c79222a8aa097d9e7018d390667e2  ../scripts/check_review.py
+b962ad5af9a9fb22396e0e9ddcb5684d849cfd6616ecde6c3e79ec5a308878bc  ../scripts/check_review.py
 dbb6a6b7f1b27a2fc7c3fb966e9725c746c944be0c9e93b729d9618b674253f8  ../scripts/check_roots.py
 9914dda6620c274794c0e75fb9b55744675884dbfa627a6ecfbf9e67408b53e7  ../scripts/fixtures.sh
 70d81fd7dbbd09157802293d5262748571be7e38d6b5fb6fb054ebe82ed9f0b7  ../scripts/pair_bench.py
@@ -120,7 +120,7 @@ f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pai
 ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/storage.py
 e1545ac6c371f2392033a14d721109fe240443730388a083f3af5e970413f152  ../scripts/test_examples.py
 65df178459e34519fb4c40ea140c7b589a26ff889397f1be2fd2e4e8e1cf662b  ../scripts/test_pair.py
-f9ab745cc2a58b14ff0d8154d5c54eee86d49663013c0ecc91422e2b51cc72ef  ../scripts/test_review.py
+4639258eee2091b0439c5134b0539fa7576da583f79b808b00591f94a9ed19e0  ../scripts/test_review.py
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py
 c98aebba4804b11ca741e2cfd5a71f4faf96aa58d67e4d83d0c9b379f6ee5e1b  ../scripts/test_updates.py
 576eb9782fbf8f8eab4b5155d4ec539d6848747b8c2ec52326e64eb8732100bf  ../scripts/test_v1.py
