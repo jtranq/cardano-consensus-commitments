@@ -1,0 +1,47 @@
+Protocol b7d5c99da9d7b4041ae1c299f9595ec80b18fd05
+Reader f96fa1b9affcb30d89035f6dfa41776384a84cfe
+cardano-ledger 9c414333f2e89983ae17d399ba921d9fc4216f9a
+ouroboros-consensus bd36227894aef623a5c8ff76690a540fc0081772
+db-analyser SHA256 3c70d5e289d13ddd260a6b2dd6e79f4fd41ae9decf3a4197febe146729374304
+The Glorious Glasgow Haskell Compilation System, version 9.6.7
+cabal-install version 3.12.1.0
+compiled using version 3.12.1.0 of the Cabal library
+Python 3.12.3
+bech32==1.2.0
+cbor2==5.6.5
+cffi==2.1.1
+cryptography==44.0.2
+pycparser==3.12
+zstandard==0.25.0
+libsodium 1.0.18
+libsecp256k1 0.6.0
+libblst 0.3.14
+Linux 6.8.0-138-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+CPU CORE    MAXMHZ
+  0    0 6800.0000
+  1    1 6900.0000
+  2    2 6800.0000
+  3    3 6900.0000
+  4    4 6800.0000
+  5    5 6800.0000
+  6    6 6800.0000
+  7    7 6800.0000
+  8    8 6500.0000
+  9    9 6500.0000
+ 10   10 6500.0000
+ 11   11 6500.0000
+ 12   12 6500.0000
+ 13   13 6500.0000
+ 14   14 6500.0000
+ 15   15 6500.0000
+ 16   16 6500.0000
+ 17   17 6500.0000
+ 18   18 6500.0000
+ 19   19 6500.0000
+CPU governor powersave
+cpu.max 1920000 100000
+cpuset.cpus.effective 0-19
+memory.max 64186482688
+memory.high max
+memory.swap.max 0

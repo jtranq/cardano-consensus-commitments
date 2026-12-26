@@ -2366,3 +2366,24 @@ python3 readiness/gc_report.py "$work/run/results" --create
 ### Reading the collector events
 
 The first attempt exposed an event reader error during the disabled control. GHC 9.6.7 emits nested synchronization markers in [the collector](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/NonMovingMark.c#L349-L356) and [the statistics code](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/Stats.c#L326-L350). A [mark pass that exhausts its budget](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/NonMovingMark.c#L1787-L1798) can return without a corresponding end marker [during synchronization](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/NonMoving.c#L954-L969). The reader keeps the outer synchronization interval and ignores the marks it contains. This preserves their union without estimating any end times. Unmatched intervals outside synchronization remain errors. The trial restarts from the two warm-ups with the same executable, order and analysis plan. The interrupted attempt is excluded from all six comparisons.
+
+### Partial results for epoch 667
+
+**One of six planned rounds completed.** The trial ended early at the researcher's request during control `1-B`. Both enabled passes matched all 64,243 reference commitments. The [second enabled pass](readiness/gc-trial/trial.json) had no completed control in its round and contributes to no comparison. The [earlier interrupted attempt](readiness/gc-trial/interrupted.json) was checked separately after correcting the event reader.
+
+| Measure | Disabled A | Disabled B | Enabled X | X versus control average |
+| --- | ---: | ---: | ---: | ---: |
+| Epoch 667 validation p99 | 25.236 ms | 25.008 ms | 25.283 ms | +0.160 ms |
+| Same slots outside concurrent collection | 24.300 ms | 24.260 ms | 24.500 ms | +0.220 ms |
+| Replay time across three epochs | 298.031 s | 296.924 s | 298.234 s | +0.254% |
+| Peak resident memory | 13.014 GB | 13.328 GB | 12.638 GB | −4.047% |
+
+Concurrent collection overlapped 337, 851 and 734 ledger intervals respectively. Removing their union left 19,595 of 21,517 slots. The unfiltered p99 increase was smaller than the 0.228 ms difference between identical controls. Peak resident memory differed by 2.41% between controls, exceeding the proposed 2% margin even with commitments disabled in both processes. The enabled process allocated 0.116% more heap cumulatively. One round cannot establish a memory saving, explain the earlier overruns or bound production performance.
+
+The [summary](readiness/gc-trial/summary.json) includes all three epochs. The [build record](readiness/gc-trial/toolchain.txt) identifies the executable. All 419 package entries matched the [previous Linux build](readiness/linux/packages.csv). Each completed pass was rechecked locally against the original archive and the [raw file hashes](readiness/gc-trial/raw.sha256). To recompute the comparisons from the published timings, run the following commands. The checker requires explicit interrupted mode for this partial dataset.
+
+```sh
+out=results/readiness/gc-trial
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 readiness/gc_report.py "$out" --interrupted
+```

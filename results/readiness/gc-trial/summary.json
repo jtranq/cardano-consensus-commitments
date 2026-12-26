@@ -1,0 +1,133 @@
+{
+  "complete": false,
+  "rounds": [
+    {
+      "order": "ABX",
+      "epochs": {
+        "665": {
+          "blocks": 21565,
+          "overlappingBlocks": [
+            745,
+            699,
+            709
+          ],
+          "retainedBlocks": 20816,
+          "p99Ns": [
+            17933284,
+            17761275,
+            17714558
+          ],
+          "outsideNs": [
+            17968333,
+            17780208,
+            17714558
+          ],
+          "deltaMs": {
+            "BminusA": -0.172009,
+            "XminusA": -0.218726,
+            "XminusB": -0.046717,
+            "XminusMean": -0.1327215
+          },
+          "outsideDeltaMs": {
+            "BminusA": -0.188125,
+            "XminusA": -0.253775,
+            "XminusB": -0.06565,
+            "XminusMean": -0.1597125
+          }
+        },
+        "666": {
+          "blocks": 21161,
+          "overlappingBlocks": [
+            0,
+            0,
+            0
+          ],
+          "retainedBlocks": 21161,
+          "p99Ns": [
+            18980158,
+            18959271,
+            19265670
+          ],
+          "outsideNs": [
+            18980158,
+            18959271,
+            19265670
+          ],
+          "deltaMs": {
+            "BminusA": -0.020887,
+            "XminusA": 0.285512,
+            "XminusB": 0.306399,
+            "XminusMean": 0.2959555
+          },
+          "outsideDeltaMs": {
+            "BminusA": -0.020887,
+            "XminusA": 0.285512,
+            "XminusB": 0.306399,
+            "XminusMean": 0.2959555
+          }
+        },
+        "667": {
+          "blocks": 21517,
+          "overlappingBlocks": [
+            337,
+            851,
+            734
+          ],
+          "retainedBlocks": 19595,
+          "p99Ns": [
+            25236283,
+            25008380,
+            25282706
+          ],
+          "outsideNs": [
+            24300298,
+            24260265,
+            24499981
+          ],
+          "deltaMs": {
+            "BminusA": -0.227903,
+            "XminusA": 0.046423,
+            "XminusB": 0.274326,
+            "XminusMean": 0.1603745
+          },
+          "outsideDeltaMs": {
+            "BminusA": -0.040033,
+            "XminusA": 0.199683,
+            "XminusB": 0.239716,
+            "XminusMean": 0.2196995
+          }
+        }
+      },
+      "percent": {
+        "peakRss": {
+          "BminusA": 2.4119536059387823,
+          "XminusA": -2.8896043298270153,
+          "XminusB": -5.176698372696959,
+          "XminusMean": -4.046777929696581
+        },
+        "allocatedBytes": {
+          "BminusA": -1.9164290463240027e-05,
+          "XminusA": 0.11615861830534752,
+          "XminusB": 0.11617780486046272,
+          "XminusMean": 0.11616821158198588
+        },
+        "replayNs": {
+          "BminusA": -0.3713584312432148,
+          "XminusA": 0.06813459892901186,
+          "XminusB": 0.44113120810637474,
+          "XminusMean": 0.25428597074653725
+        },
+        "maximumResidency": {
+          "BminusA": 0.46570898900364693,
+          "XminusA": 0.2838771243128947,
+          "XminusB": -0.1809889827290767,
+          "XminusMean": 0.05090409733254679
+        }
+      }
+    }
+  ],
+  "unpaired": [
+    "1-X"
+  ],
+  "stoppedDuring": "1-B"
+}

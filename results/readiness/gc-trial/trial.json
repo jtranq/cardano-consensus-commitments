@@ -1,0 +1,799 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "kernel": "6.8.0-138-generic",
+  "binarySha256": "3c70d5e289d13ddd260a6b2dd6e79f4fd41ae9decf3a4197febe146729374304",
+  "snapshotSha256": "d5b3c4b1ac30ae2c7f9889e0e693f30673e356ba059170487595620439e08ed9",
+  "inputsSha256": "5969561b30aba682809cce1753ade80ea80cab7c35a573860574309526fe8dad",
+  "referenceSha256": "0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044",
+  "order": [
+    "0-A",
+    "0-B",
+    "0-X",
+    "1-X",
+    "1-B",
+    "1-A",
+    "2-B",
+    "2-X",
+    "2-A",
+    "3-A",
+    "3-X",
+    "3-B",
+    "4-X",
+    "4-A",
+    "4-B",
+    "5-B",
+    "5-A",
+    "5-X"
+  ],
+  "runs": {
+    "warmup-original": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T16:47:40.335299+00:00",
+        "cpuTicks": 7267994865,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62934523904,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T16:48:17.620269+00:00",
+        "cpuTicks": 7268069382,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62816387072,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 74517,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      },
+      "rawSha256": {
+        ".log": "bb096dbf39cacfcb90ce55e7f45e2c448246ce97b0e24aa9c96f0a5fc29c63ed",
+        ".eventlog": "09ddac82a07b7d9cb452e0ebb2d0bddc4d9fb0dff9916a33092672f127e50c2c",
+        ".csv": "f113956fc6924798f6be1d88370476d3aa934b4781c2a6986ba750574e060d09",
+        ".pools": "178e284bca720d3dafdd6356413e77f23e58fca2d40719b043e0abe599800ca6",
+        ".samples": "f08907df8201527f117b7165131830724eb8cbd0d59f76ca270b5b1473c1d84e"
+      }
+    },
+    "warmup-root": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T16:48:17.669486+00:00",
+        "cpuTicks": 7268069480,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62819450880,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T16:48:55.073203+00:00",
+        "cpuTicks": 7268144151,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62819192832,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 74671,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      },
+      "rawSha256": {
+        ".log": "0bdc09b86d0b49cc30f36906e7a9b705b57e2eb5ef753fc3ed82c459e33d1cb9",
+        ".eventlog": "94e265f9cf4c4564a542708073914e7310f051a2d434bd1153dd14515a65fec0",
+        ".csv": "eb539831386eb9a36dd4c288b18f184f469f1f3315469fac918ad0ceb6bacb32",
+        ".pools": "178e284bca720d3dafdd6356413e77f23e58fca2d40719b043e0abe599800ca6",
+        ".samples": "d5207e0ad63d282cb277c24c0fece35f4312344234efd744ca22fb62a05c96dd"
+      }
+    },
+    "0-A": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T16:48:55.123083+00:00",
+        "cpuTicks": 7268144251,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62829928448,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T16:54:27.335478+00:00",
+        "cpuTicks": 7268807718,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62933409792,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 663467,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      },
+      "process": {
+        "replayNs": 298031170935,
+        "processSeconds": 332.211781,
+        "allocatedBytes": 878300192344,
+        "maximumResidency": 12369013560,
+        "peakRss": 13013880832,
+        "p99ValidationNs": 21102375,
+        "p99HookNs": 352,
+        "maxHookNs": 3134,
+        "hookNs": 6556028,
+        "medianHookNs": 84
+      },
+      "epochs": [
+        {
+          "epoch": 665,
+          "firstSlot": 201916803,
+          "lastSlot": 202348794,
+          "blocks": 21565,
+          "transactions": 142991,
+          "blockBytes": 155995559,
+          "activeStake": 21540456674380057,
+          "tip": "7c1a6b8d4f43ff46cf71332cdd2967f3e7943bbb85686269be20f91cbe633438",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "f37420b71751dd2a988af19616b4764dd63dcf09db82fde3eb5bc851babdfff8",
+          "validationP99Ns": 17933284,
+          "firstHookNs": 358,
+          "hookP99Ns": 322,
+          "hookNs": 2072223,
+          "validationNs": 83157411223
+        },
+        {
+          "epoch": 666,
+          "firstSlot": 202348807,
+          "lastSlot": 202780792,
+          "blocks": 21161,
+          "transactions": 253993,
+          "blockBytes": 201192375,
+          "activeStake": 21327334991838362,
+          "tip": "cb4bb446e8ae3e21d81a1951330c5c98eff308d79b87e874c0f244729bf08f0d",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "e800a84e1ed5282f95faf31ebd29364ae2c1926a087631566d4102c354604727",
+          "validationP99Ns": 18980158,
+          "firstHookNs": 337,
+          "hookP99Ns": 347,
+          "hookNs": 2119142,
+          "validationNs": 87297858142
+        },
+        {
+          "epoch": 667,
+          "firstSlot": 202780827,
+          "lastSlot": 203212779,
+          "blocks": 21517,
+          "transactions": 144274,
+          "blockBytes": 176507327,
+          "activeStake": 21513866539443887,
+          "tip": "878ba6b1738ceccfd322405cf44e6468c7925b4471922ff5a9ef734e28c157fc",
+          "pools": 2817,
+          "zeroStakePools": 149,
+          "stakeRoot": "7a9e3284ba4dd4773e7730f49aaccaecc899aa9ab631df9d14faf2e2beddd85c",
+          "validationP99Ns": 25236283,
+          "firstHookNs": 303,
+          "hookP99Ns": 370,
+          "hookNs": 2364663,
+          "validationNs": 100962852663
+        }
+      ],
+      "poolSha256": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+      "rawSha256": {
+        ".log": "56aed3b5da4aef39c431dd0fd0756458193f1df065559611fa7128126524c8de",
+        ".eventlog": "e60e1456aaac8f4999d097f75ee8651ea4648e8a4eea5a44773e24f0d3b9c9ad",
+        ".csv": "6a36376c84014649fd835c1229b2853cd9ea3e78bec05630e8f56b2e6a4f8e4a",
+        ".pools": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+        ".samples": "5900e9d43b3dd9ad238e9a4700744be1df0d6ae50499a7017574f6031ec46a9c"
+      }
+    },
+    "0-B": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T16:54:28.585042+00:00",
+        "cpuTicks": 7268810214,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62939238400,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T17:00:00.134188+00:00",
+        "cpuTicks": 7269472350,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779061,
+        "MemTotal": 66861920256,
+        "MemAvailable": 63096999936,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 662136,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 3
+      },
+      "process": {
+        "replayNs": 296924407054,
+        "processSeconds": 331.548428,
+        "allocatedBytes": 878300024024,
+        "maximumResidency": 12426617168,
+        "peakRss": 13327769600,
+        "p99ValidationNs": 20994345,
+        "p99HookNs": 381,
+        "maxHookNs": 3584,
+        "hookNs": 7175817,
+        "medianHookNs": 85
+      },
+      "epochs": [
+        {
+          "epoch": 665,
+          "firstSlot": 201916803,
+          "lastSlot": 202348794,
+          "blocks": 21565,
+          "transactions": 142991,
+          "blockBytes": 155995559,
+          "activeStake": 21540456674380057,
+          "tip": "7c1a6b8d4f43ff46cf71332cdd2967f3e7943bbb85686269be20f91cbe633438",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "f37420b71751dd2a988af19616b4764dd63dcf09db82fde3eb5bc851babdfff8",
+          "validationP99Ns": 17761275,
+          "firstHookNs": 328,
+          "hookP99Ns": 363,
+          "hookNs": 2255139,
+          "validationNs": 82862957139
+        },
+        {
+          "epoch": 666,
+          "firstSlot": 202348807,
+          "lastSlot": 202780792,
+          "blocks": 21161,
+          "transactions": 253993,
+          "blockBytes": 201192375,
+          "activeStake": 21327334991838362,
+          "tip": "cb4bb446e8ae3e21d81a1951330c5c98eff308d79b87e874c0f244729bf08f0d",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "e800a84e1ed5282f95faf31ebd29364ae2c1926a087631566d4102c354604727",
+          "validationP99Ns": 18959271,
+          "firstHookNs": 338,
+          "hookP99Ns": 373,
+          "hookNs": 2321609,
+          "validationNs": 87055444609
+        },
+        {
+          "epoch": 667,
+          "firstSlot": 202780827,
+          "lastSlot": 203212779,
+          "blocks": 21517,
+          "transactions": 144274,
+          "blockBytes": 176507327,
+          "activeStake": 21513866539443887,
+          "tip": "878ba6b1738ceccfd322405cf44e6468c7925b4471922ff5a9ef734e28c157fc",
+          "pools": 2817,
+          "zeroStakePools": 149,
+          "stakeRoot": "7a9e3284ba4dd4773e7730f49aaccaecc899aa9ab631df9d14faf2e2beddd85c",
+          "validationP99Ns": 25008380,
+          "firstHookNs": 331,
+          "hookP99Ns": 401,
+          "hookNs": 2599069,
+          "validationNs": 100509807069
+        }
+      ],
+      "poolSha256": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+      "rawSha256": {
+        ".log": "f2e853c54fa25d95a35a5e7ddcfa2945c97e75d2f66aa80096de16f00f337330",
+        ".eventlog": "56147df4de1afa9f1c03371316001e79652a489fb13504c602917fb510f2d44f",
+        ".csv": "086f90a2426c3862d6b47bfd2dc9c62f8fdbb8968993ccd9f1a8ae7f654410d9",
+        ".pools": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+        ".samples": "ba1f8abb8aedaf012a9e19ff3a43253bd065323f6b9df782bae78de10677ba30"
+      }
+    },
+    "0-X": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T17:00:01.416537+00:00",
+        "cpuTicks": 7269474910,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779061,
+        "MemTotal": 66861920256,
+        "MemAvailable": 63001698304,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T17:05:33.992012+00:00",
+        "cpuTicks": 7270139059,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779061,
+        "MemTotal": 66861920256,
+        "MemAvailable": 63157014528,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 664149,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      },
+      "process": {
+        "replayNs": 298234233278,
+        "processSeconds": 332.574676,
+        "allocatedBytes": 879320413712,
+        "maximumResidency": 12404126360,
+        "peakRss": 12637831168,
+        "p99ValidationNs": 21108588,
+        "p99HookNs": 103699,
+        "maxHookNs": 1878343,
+        "hookNs": 1895691649,
+        "medianHookNs": 23331
+      },
+      "epochs": [
+        {
+          "epoch": 665,
+          "firstSlot": 201916803,
+          "lastSlot": 202348794,
+          "blocks": 21565,
+          "transactions": 142991,
+          "blockBytes": 155995559,
+          "activeStake": 21540456674380057,
+          "tip": "7c1a6b8d4f43ff46cf71332cdd2967f3e7943bbb85686269be20f91cbe633438",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "f37420b71751dd2a988af19616b4764dd63dcf09db82fde3eb5bc851babdfff8",
+          "validationP99Ns": 17714558,
+          "firstHookNs": 1553515,
+          "hookP99Ns": 80271,
+          "hookNs": 569355523,
+          "validationNs": 83647578523,
+          "sequenceSha256": "945c597d1c94e9c4deb81dc42e31c5fb05395c2e49c5bbebd89ba0a72a1f4ed4"
+        },
+        {
+          "epoch": 666,
+          "firstSlot": 202348807,
+          "lastSlot": 202780792,
+          "blocks": 21161,
+          "transactions": 253993,
+          "blockBytes": 201192375,
+          "activeStake": 21327334991838362,
+          "tip": "cb4bb446e8ae3e21d81a1951330c5c98eff308d79b87e874c0f244729bf08f0d",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "e800a84e1ed5282f95faf31ebd29364ae2c1926a087631566d4102c354604727",
+          "validationP99Ns": 19265670,
+          "firstHookNs": 114338,
+          "hookP99Ns": 125474,
+          "hookNs": 736377203,
+          "validationNs": 88051083203,
+          "sequenceSha256": "ce23c67a9efbcdec5998f1fa3f2e9c46b42380739f407572e2334022a0dafe3c"
+        },
+        {
+          "epoch": 667,
+          "firstSlot": 202780827,
+          "lastSlot": 203212779,
+          "blocks": 21517,
+          "transactions": 144274,
+          "blockBytes": 176507327,
+          "activeStake": 21513866539443887,
+          "tip": "878ba6b1738ceccfd322405cf44e6468c7925b4471922ff5a9ef734e28c157fc",
+          "pools": 2817,
+          "zeroStakePools": 149,
+          "stakeRoot": "7a9e3284ba4dd4773e7730f49aaccaecc899aa9ab631df9d14faf2e2beddd85c",
+          "validationP99Ns": 25282706,
+          "firstHookNs": 48884,
+          "hookP99Ns": 87275,
+          "hookNs": 589958923,
+          "validationNs": 101313829923,
+          "sequenceSha256": "826977861f94756b118a15faa1a25d85bafba764068f4fd7f6b68312c68fe11f"
+        }
+      ],
+      "poolSha256": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+      "rawSha256": {
+        ".log": "2453e1776539f4f5f0227565c1422898dc779bc0b5bc183cf9be7d4cd699b034",
+        ".eventlog": "c9f053477387bcb8297161ea2636fe6664df7081b3ba9d98df4a671f9ae60508",
+        ".csv": "57db16133678f7188f5387a1cb0a11418aaac74df2c3284cef8cbcfdc4e8f337",
+        ".pools": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+        ".samples": "842e0e29b3aa3cba08030c71da2cd34f227708097b62063348a55f8af9b1fb91"
+      }
+    },
+    "1-X": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T17:05:35.276925+00:00",
+        "cpuTicks": 7270141625,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779061,
+        "MemTotal": 66861920256,
+        "MemAvailable": 63145582592,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T17:11:08.349249+00:00",
+        "cpuTicks": 7270806772,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779070,
+        "MemTotal": 66861920256,
+        "MemAvailable": 63146168320,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 665147,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 9
+      },
+      "process": {
+        "replayNs": 298657686960,
+        "processSeconds": 333.071518,
+        "allocatedBytes": 879320491384,
+        "maximumResidency": 12404648176,
+        "peakRss": 12638666752,
+        "p99ValidationNs": 21157070,
+        "p99HookNs": 103565,
+        "maxHookNs": 2044685,
+        "hookNs": 1906713481,
+        "medianHookNs": 23408
+      },
+      "epochs": [
+        {
+          "epoch": 665,
+          "firstSlot": 201916803,
+          "lastSlot": 202348794,
+          "blocks": 21565,
+          "transactions": 142991,
+          "blockBytes": 155995559,
+          "activeStake": 21540456674380057,
+          "tip": "7c1a6b8d4f43ff46cf71332cdd2967f3e7943bbb85686269be20f91cbe633438",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "f37420b71751dd2a988af19616b4764dd63dcf09db82fde3eb5bc851babdfff8",
+          "validationP99Ns": 17738430,
+          "firstHookNs": 1646184,
+          "hookP99Ns": 79691,
+          "hookNs": 567874127,
+          "validationNs": 83793363127,
+          "sequenceSha256": "945c597d1c94e9c4deb81dc42e31c5fb05395c2e49c5bbebd89ba0a72a1f4ed4"
+        },
+        {
+          "epoch": 666,
+          "firstSlot": 202348807,
+          "lastSlot": 202780792,
+          "blocks": 21161,
+          "transactions": 253993,
+          "blockBytes": 201192375,
+          "activeStake": 21327334991838362,
+          "tip": "cb4bb446e8ae3e21d81a1951330c5c98eff308d79b87e874c0f244729bf08f0d",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "e800a84e1ed5282f95faf31ebd29364ae2c1926a087631566d4102c354604727",
+          "validationP99Ns": 19242667,
+          "firstHookNs": 115291,
+          "hookP99Ns": 126532,
+          "hookNs": 743709260,
+          "validationNs": 88242664260,
+          "sequenceSha256": "ce23c67a9efbcdec5998f1fa3f2e9c46b42380739f407572e2334022a0dafe3c"
+        },
+        {
+          "epoch": 667,
+          "firstSlot": 202780827,
+          "lastSlot": 203212779,
+          "blocks": 21517,
+          "transactions": 144274,
+          "blockBytes": 176507327,
+          "activeStake": 21513866539443887,
+          "tip": "878ba6b1738ceccfd322405cf44e6468c7925b4471922ff5a9ef734e28c157fc",
+          "pools": 2817,
+          "zeroStakePools": 149,
+          "stakeRoot": "7a9e3284ba4dd4773e7730f49aaccaecc899aa9ab631df9d14faf2e2beddd85c",
+          "validationP99Ns": 25172703,
+          "firstHookNs": 50030,
+          "hookP99Ns": 87908,
+          "hookNs": 595130094,
+          "validationNs": 101373888094,
+          "sequenceSha256": "826977861f94756b118a15faa1a25d85bafba764068f4fd7f6b68312c68fe11f"
+        }
+      ],
+      "poolSha256": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+      "rawSha256": {
+        ".log": "0c93ce55516a975196f2ed190a632c6492bc273a511f4efc0a295e5c3ee808cd",
+        ".eventlog": "41c04c133dce4d8cf88445c6d5be57fb45d968e64c95dcd8c51f8bd98872abcd",
+        ".csv": "d29b939abea8ba01f015221f6313dc65543bcbd40222e0d4c9b63b3674673406",
+        ".pools": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+        ".samples": "89e654d7d8a8c42042ca655eb5236b19f2eac9c067be2510997b7386948280ca"
+      }
+    },
+    "1-B": {
+      "complete": false,
+      "before": {
+        "timeUtc": "2026-12-26T17:11:09.636371+00:00",
+        "cpuTicks": 7270809344,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779070,
+        "MemTotal": 66861920256,
+        "MemAvailable": 63137275904,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T17:12:02.002015+00:00",
+        "cpuTicks": 7270913989,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779070,
+        "MemTotal": 66861920256,
+        "MemAvailable": 53460807680,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 104645,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      }
+    }
+  },
+  "complete": false
+}

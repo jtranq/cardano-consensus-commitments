@@ -122,9 +122,9 @@ def matched(group):
     )
 
 
-def analyze(directory):
+def analyze(directory, *, interrupted=False):
     info = json.loads((directory / "trial.json").read_text())
-    if not info["complete"] or tuple(info["order"]) != LABELS:
+    if info["complete"] != (not interrupted) or tuple(info["order"]) != LABELS:
         raise ValueError("trial incomplete or wrong order")
     if (info["referenceSha256"], info["snapshotSha256"], info["inputsSha256"]) != (
         digest(REFERENCE),
@@ -133,13 +133,22 @@ def analyze(directory):
     ):
         raise ValueError("wrong inputs")
     runs = info["runs"]
-    if tuple(runs) != ("warmup-original", "warmup-root", *LABELS):
+    # Only the published stopping point is accepted in interrupted mode.
+    labels = LABELS[:4] if interrupted else LABELS
+    expected = ("warmup-original", "warmup-root", *labels)
+    if interrupted:
+        expected += ("1-B",)
+        if runs.get("1-B", {}).get("complete") is not False:
+            raise ValueError("missing interrupted control")
+    if tuple(runs) != expected or not all(runs[n]["complete"] for n in expected[:2]):
         raise ValueError("missing or reordered samples")
-    if len({runs[name]["poolSha256"] for name in LABELS}) != 1:
+    if len({runs[name]["poolSha256"] for name in labels}) != 1:
         raise ValueError("inconsistent pool inputs")
     refs = reference()
     rounds = []
-    for i, order in enumerate(ORDERS):
+    if interrupted:
+        check_process(directory, "1-X", runs["1-X"], refs)
+    for i, order in enumerate(ORDERS[: len(labels) // 3]):
         names = [f"{i}-{mode}" for mode in "ABX"]
         group = [check_process(directory, n, runs[n], refs) for n in names]
         epochs = {str(e): matched([s[e] for s in group]) for e in refs}
@@ -148,6 +157,8 @@ def analyze(directory):
             for k in ("peakRss", "allocatedBytes", "replayNs", "maximumResidency")
         }
         rounds.append(dict(order=order, epochs=epochs, percent=metrics))
+    if interrupted:
+        return dict(complete=False, rounds=rounds, unpaired=["1-X"], stoppedDuring="1-B")
     return dict(rounds=rounds)
 
 
@@ -155,11 +166,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--create", action="store_true")
+    parser.add_argument(
+        "--interrupted", action="store_true", help="check the published partial trial"
+    )
     args = parser.parse_args()
-    result = analyze(args.directory)
+    result = analyze(args.directory, interrupted=args.interrupted)
     path = args.directory / "summary.json"
     if args.create:
         write(path, result)
     if json.loads(path.read_text()) != result:
         raise ValueError("summary mismatch")
-    print("Verified six matched rounds across three epochs.")
+    print("Verified matched rounds:", len(result["rounds"]))

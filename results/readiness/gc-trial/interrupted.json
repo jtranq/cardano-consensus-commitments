@@ -1,0 +1,320 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "kernel": "6.8.0-138-generic",
+  "binarySha256": "3c70d5e289d13ddd260a6b2dd6e79f4fd41ae9decf3a4197febe146729374304",
+  "snapshotSha256": "d5b3c4b1ac30ae2c7f9889e0e693f30673e356ba059170487595620439e08ed9",
+  "inputsSha256": "5969561b30aba682809cce1753ade80ea80cab7c35a573860574309526fe8dad",
+  "referenceSha256": "0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044",
+  "order": [
+    "0-A",
+    "0-B",
+    "0-X",
+    "1-X",
+    "1-B",
+    "1-A",
+    "2-B",
+    "2-X",
+    "2-A",
+    "3-A",
+    "3-X",
+    "3-B",
+    "4-X",
+    "4-A",
+    "4-B",
+    "5-B",
+    "5-A",
+    "5-X"
+  ],
+  "runs": {
+    "warmup-original": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T16:40:48.472929+00:00",
+        "cpuTicks": 7267172388,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779047,
+        "MemTotal": 66861920256,
+        "MemAvailable": 63049551872,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T16:41:25.695055+00:00",
+        "cpuTicks": 7267246715,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779055,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62836350976,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 74327,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 8
+      },
+      "rawSha256": {
+        ".log": "468504361d45e884639d9fd7080108f76888cda78a149d44c48d7425bdd8f600",
+        ".eventlog": "461285cd32a0af6a743441680b77bb57e0e96d94793bcf17d363e5892d028971",
+        ".csv": "5d3b2125f1c9751336b09854840a20366068274b3b6392d72bec7c68fd704234",
+        ".pools": "178e284bca720d3dafdd6356413e77f23e58fca2d40719b043e0abe599800ca6",
+        ".samples": "52f60d1784b82f3545723660c1823c6c87983bedad3e93e6a3a5700265bb46ee"
+      }
+    },
+    "warmup-root": {
+      "complete": true,
+      "before": {
+        "timeUtc": "2026-12-26T16:41:25.744269+00:00",
+        "cpuTicks": 7267246814,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779055,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62840528896,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T16:42:02.944082+00:00",
+        "cpuTicks": 7267321103,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779055,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62871289856,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 74289,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      },
+      "rawSha256": {
+        ".log": "f82cd225f2c5eb8d95689cd161b01192616c8c5d7b9be90b402e77325c9340ec",
+        ".eventlog": "49fcae64f97ca6e5226517ddb27c6f4724f7aad0b9452c15e9d03e9f7bc3172d",
+        ".csv": "af3d59586d2929e8b70edad35178097338b4d6220e7bc5d73bc58429269685ea",
+        ".pools": "178e284bca720d3dafdd6356413e77f23e58fca2d40719b043e0abe599800ca6",
+        ".samples": "fb52b74d24acaef2f1afbeb5965915c176e50cd55aa5532fd25decdf98b78323"
+      }
+    },
+    "0-A": {
+      "complete": false,
+      "before": {
+        "timeUtc": "2026-12-26T16:42:02.993729+00:00",
+        "cpuTicks": 7267321202,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779055,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62869737472,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T16:47:35.278031+00:00",
+        "cpuTicks": 7267984764,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 168779058,
+        "MemTotal": 66861920256,
+        "MemAvailable": 62899937280,
+        "SwapTotal": 0,
+        "SwapFree": 0
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 663562,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 3
+      },
+      "process": {
+        "replayNs": 298134039878,
+        "processSeconds": 332.283702,
+        "allocatedBytes": 878300270872,
+        "maximumResidency": 12369917256,
+        "peakRss": 13022650368,
+        "p99ValidationNs": 21079309,
+        "p99HookNs": 379,
+        "maxHookNs": 5542,
+        "hookNs": 7113700,
+        "medianHookNs": 88
+      },
+      "epochs": [
+        {
+          "epoch": 665,
+          "firstSlot": 201916803,
+          "lastSlot": 202348794,
+          "blocks": 21565,
+          "transactions": 142991,
+          "blockBytes": 155995559,
+          "activeStake": 21540456674380057,
+          "tip": "7c1a6b8d4f43ff46cf71332cdd2967f3e7943bbb85686269be20f91cbe633438",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "f37420b71751dd2a988af19616b4764dd63dcf09db82fde3eb5bc851babdfff8",
+          "validationP99Ns": 17885127,
+          "firstHookNs": 349,
+          "hookP99Ns": 369,
+          "hookNs": 2272530,
+          "validationNs": 83255950530
+        },
+        {
+          "epoch": 666,
+          "firstSlot": 202348807,
+          "lastSlot": 202780792,
+          "blocks": 21161,
+          "transactions": 253993,
+          "blockBytes": 201192375,
+          "activeStake": 21327334991838362,
+          "tip": "cb4bb446e8ae3e21d81a1951330c5c98eff308d79b87e874c0f244729bf08f0d",
+          "pools": 2818,
+          "zeroStakePools": 149,
+          "stakeRoot": "e800a84e1ed5282f95faf31ebd29364ae2c1926a087631566d4102c354604727",
+          "validationP99Ns": 19091163,
+          "firstHookNs": 336,
+          "hookP99Ns": 368,
+          "hookNs": 2315239,
+          "validationNs": 87384092239
+        },
+        {
+          "epoch": 667,
+          "firstSlot": 202780827,
+          "lastSlot": 203212779,
+          "blocks": 21517,
+          "transactions": 144274,
+          "blockBytes": 176507327,
+          "activeStake": 21513866539443887,
+          "tip": "878ba6b1738ceccfd322405cf44e6468c7925b4471922ff5a9ef734e28c157fc",
+          "pools": 2817,
+          "zeroStakePools": 149,
+          "stakeRoot": "7a9e3284ba4dd4773e7730f49aaccaecc899aa9ab631df9d14faf2e2beddd85c",
+          "validationP99Ns": 25253322,
+          "firstHookNs": 321,
+          "hookP99Ns": 396,
+          "hookNs": 2525931,
+          "validationNs": 100928065931
+        }
+      ],
+      "rawSha256": {
+        ".csv": "c42df82e26a6d4936d93b467ef4814705aa33565996521f4af8d0de9728e2de2",
+        ".eventlog": "f8eb4bf33efdee6c5480e6243a3f065fa5576009af8fcd39cef31dec7288ca58",
+        ".log": "58e18fa0f4076d398de12b4a6dea8651f91c831d15834bb4827673bef335050a",
+        ".pools": "3220eb4f965a9f0ae1f6bcda7a477cbb60793798af8ace4c0a5733ff00a57430",
+        ".samples": "77079cffce35d051de5ed473e6f45a1c33e14f5259361ecd1557f5408f5925ef"
+      },
+      "ledgerIntervals": 64243,
+      "collectorIntervals": 12972
+    }
+  },
+  "complete": false,
+  "error": "ValueError: unmatched or overlapping event ('sync', None)",
+  "recovery": "Checked the interrupted control offline with the corrected reader. Excluded from all comparisons."
+}
