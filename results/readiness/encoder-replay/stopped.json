@@ -1,0 +1,242 @@
+{
+  "binarySha256": "348164802d636737e5cb0016eb6ffa63938f5565a562c32062b184cc66905a5d",
+  "referenceSha256": "0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044",
+  "inputsSha256": "5969561b30aba682809cce1753ade80ea80cab7c35a573860574309526fe8dad",
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "availableCpus": 8,
+  "pageBytes": 4096,
+  "kernel": "7.0.0-48-generic",
+  "architecture": "x86_64",
+  "deadlineUtc": "2026-12-26T16:01:02+00:00",
+  "order": [
+    "0-off",
+    "0-on",
+    "1-off",
+    "1-on",
+    "2-on",
+    "2-off",
+    "3-off",
+    "3-on",
+    "4-on",
+    "4-off",
+    "5-on",
+    "5-off",
+    "6-on",
+    "6-off",
+    "7-off",
+    "7-on"
+  ],
+  "encoder": true,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "samples": {
+    "warmup-original": {
+      "before": {
+        "timeUtc": "2026-12-26T01:31:39.787419+00:00",
+        "cpuTicks": 1954677069,
+        "stealTicks": 0,
+        "swapInPages": 27667474,
+        "swapOutPages": 46572903,
+        "majorFaults": 48890378,
+        "MemTotal": 98052050944,
+        "MemAvailable": 94098362368,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8044507136
+      },
+      "complete": true,
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T01:32:13.896348+00:00",
+        "cpuTicks": 1954745250,
+        "stealTicks": 0,
+        "swapInPages": 27667474,
+        "swapOutPages": 46572903,
+        "majorFaults": 48890378,
+        "MemTotal": 98052050944,
+        "MemAvailable": 93984407552,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8044507136
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 68181,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      }
+    },
+    "warmup-root": {
+      "before": {
+        "timeUtc": "2026-12-26T01:32:13.946521+00:00",
+        "cpuTicks": 1954745351,
+        "stealTicks": 0,
+        "swapInPages": 27667474,
+        "swapOutPages": 46572903,
+        "majorFaults": 48890378,
+        "MemTotal": 98052050944,
+        "MemAvailable": 94012596224,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8044507136
+      },
+      "complete": true,
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "cgroupAfter": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T01:32:47.488523+00:00",
+        "cpuTicks": 1954812379,
+        "stealTicks": 0,
+        "swapInPages": 27667474,
+        "swapOutPages": 46572903,
+        "majorFaults": 48890378,
+        "MemTotal": 98052050944,
+        "MemAvailable": 94497439744,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8044507136
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": false,
+        "cpuTicks": 67028,
+        "stealTicks": 0,
+        "swapInPages": 0,
+        "swapOutPages": 0,
+        "majorFaults": 0
+      }
+    },
+    "0-off": {
+      "before": {
+        "timeUtc": "2026-12-26T01:32:47.539747+00:00",
+        "cpuTicks": 1954812481,
+        "stealTicks": 0,
+        "swapInPages": 27667474,
+        "swapOutPages": 46572903,
+        "majorFaults": 48890378,
+        "MemTotal": 98052050944,
+        "MemAvailable": 94519717888,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8044507136
+      },
+      "complete": true,
+      "cgroupBefore": {
+        "swapMax": "0",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "cgroupAfter": {
+        "swapMax": "max",
+        "swapBytes": 0,
+        "throttledUs": 0,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "after": {
+        "timeUtc": "2026-12-26T02:14:40.945004+00:00",
+        "cpuTicks": 1959833347,
+        "stealTicks": 0,
+        "swapInPages": 27667548,
+        "swapOutPages": 46572903,
+        "majorFaults": 48890443,
+        "MemTotal": 98052050944,
+        "MemAvailable": 94560215040,
+        "SwapTotal": 8589930496,
+        "SwapFree": 8044707840
+      },
+      "host": {
+        "stealPercent": 0.0,
+        "pagingObserved": true,
+        "cpuTicks": 5020866,
+        "stealTicks": 0,
+        "swapInPages": 74,
+        "swapOutPages": 0,
+        "majorFaults": 65
+      },
+      "process": {
+        "replayNs": 2482170067332,
+        "processSeconds": 2513.404484,
+        "allocatedBytes": 7415255423144,
+        "maximumResidency": 15682713080,
+        "peakRss": 15952089088
+      }
+    }
+  },
+  "verified": false
+}

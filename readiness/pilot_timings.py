@@ -203,7 +203,11 @@ def check(results, path):
         if not sample["complete"]:
             raise ValueError("incomplete timing interval")
         if state.get("encoder"):
-            check_cgroup(sample["cgroupBefore"], sample["cgroupAfter"])
+            check_cgroup(
+                sample["cgroupBefore"],
+                sample["cgroupAfter"],
+                track_paging=state.get("trackPaging", False),
+            )
         elif sample["host"]["pagingObserved"]:
             raise ValueError("ineligible timing interval")
         expected = dict(

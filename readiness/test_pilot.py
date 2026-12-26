@@ -118,6 +118,20 @@ process_seconds=35.403
             with self.assertRaises(ValueError):
                 pilot.check_cgroup(clean, clean | delta)
 
+    def test_monitored_paging(self):
+        clean = dict(
+            swapMax="0", swapBytes=0, throttledUs=0, events={"oom": 0}, pswpin=0, pswpout=0
+        )
+        other = clean | dict(swapMax="max")
+        with self.assertRaises(ValueError):
+            pilot.check_cgroup(clean, other)
+        pilot.check_cgroup(clean, other, track_paging=True)
+        for field in ("pswpin", "pswpout", "swapBytes", "throttledUs"):
+            with self.assertRaises(ValueError):
+                pilot.check_cgroup(clean, other | {field: 1}, track_paging=True)
+        with self.assertRaises(KeyError):
+            pilot.check_cgroup(clean, {}, track_paging=True)
+
     def test_all_encoder_sequences_are_checked(self):
         for i in range(8):
             shutil.copyfile(pilot.REFERENCE, self.path / f"{i}-on.csv")

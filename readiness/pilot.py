@@ -27,11 +27,13 @@ ENCODER_ORDER = tuple(
 PROCS = Path("/proc")
 
 
-def cgroup(root=Path("/sys/fs/cgroup")):
+def cgroup(root=Path("/sys/fs/cgroup"), *, track_paging=False):
     def values(name):
         return dict(line.split() for line in (root / name).read_text().splitlines())
 
+    stats = values("memory.stat") if track_paging else {}
     return {
+        **({k: int(stats[k]) for k in ("pswpin", "pswpout")} if track_paging else {}),
         "swapMax": (root / "memory.swap.max").read_text().strip(),
         "swapBytes": int((root / "memory.swap.current").read_text()),
         "throttledUs": int(values("cpu.stat")["throttled_usec"]),
@@ -39,10 +41,21 @@ def cgroup(root=Path("/sys/fs/cgroup")):
     }
 
 
-def check_cgroup(before, after):
-    for sample in (before, after):
-        if sample["swapMax"] != "0" or sample["swapBytes"] != 0:
-            raise ValueError("the replay cgroup must have swap disabled")
+def check_cgroup(before, after, *, track_paging=False):
+    if track_paging:
+        # These kernel counters accumulate across the full interval. A zero
+        # reading of memory.swap.current alone could miss a transient swap.
+        for key in ("pswpin", "pswpout"):
+            if before[key] != after[key]:
+                raise ValueError("swap activity in the replay cgroup")
+        if before["swapBytes"] or after["swapBytes"]:
+            raise ValueError("nonzero cgroup swap usage")
+        before = {k: v for k, v in before.items() if k != "swapMax"}
+        after = {k: v for k, v in after.items() if k != "swapMax"}
+    else:
+        for sample in (before, after):
+            if sample["swapMax"] != "0" or sample["swapBytes"] != 0:
+                raise ValueError("the replay cgroup must have swap disabled")
     if before != after:
         raise ValueError("CPU throttling or memory pressure in the replay cgroup")
 
@@ -132,7 +145,9 @@ def compare_reference(output, reference=REFERENCE, rounds=2):
         raise ValueError("optimized replay disagrees with the published epoch commitments")
 
 
-def run(binary, work, directory, deadline, *, encoder=False):
+def run(binary, work, directory, deadline, *, encoder=False, track_paging=False):
+    if track_paging and not encoder:
+        raise ValueError("cgroup paging counters require the encoder experiment")
     order = ENCODER_ORDER if encoder else ORDER
     rounds = len(order) // 2
     if platform.system() != "Linux" or not shutil.which("timeout"):
@@ -168,6 +183,7 @@ def run(binary, work, directory, deadline, *, encoder=False):
         deadlineUtc=datetime.fromtimestamp(deadline, timezone.utc).isoformat(),
         order=order,
         encoder=encoder,
+        trackPaging=track_paging,
         affinity=sorted(os.sched_getaffinity(0)),
         samples={},
         verified=False,
@@ -183,8 +199,8 @@ def run(binary, work, directory, deadline, *, encoder=False):
         warmup = label.startswith("warmup")
         sample = dict(before=counters(), complete=False)
         if encoder:
-            group = cgroup()
-            check_cgroup(group, group)
+            group = cgroup(track_paging=track_paging)
+            check_cgroup(group, group, track_paging=track_paging)
             sample["cgroupBefore"] = group
         metadata["samples"][label] = sample
         write(manifest, metadata)
@@ -202,7 +218,7 @@ def run(binary, work, directory, deadline, *, encoder=False):
             sample["complete"] = True
         finally:
             if encoder:
-                sample["cgroupAfter"] = cgroup()
+                sample["cgroupAfter"] = cgroup(track_paging=track_paging)
             sample["after"] = counters()
             sample["host"] = window(sample["before"], sample["after"])
             write(manifest, metadata)
@@ -212,7 +228,7 @@ def run(binary, work, directory, deadline, *, encoder=False):
         if label == "warmup-root":
             verify_smoke(directory, 128)
         if encoder:
-            check_cgroup(sample["cgroupBefore"], sample["cgroupAfter"])
+            check_cgroup(sample["cgroupBefore"], sample["cgroupAfter"], track_paging=track_paging)
         elif not warmup and sample["host"]["pagingObserved"]:
             raise RuntimeError("swap activity during measured replay, retain diagnostics")
     report(work, directory, results, rounds)
@@ -231,6 +247,11 @@ if __name__ == "__main__":
     cli.add_argument(
         "--encoder", action="store_true", help="run the eight-pair fixed-width encoder trial"
     )
+    cli.add_argument(
+        "--track-paging",
+        action="store_true",
+        help="check cumulative paging on hosts with a variable swap limit",
+    )
     args = cli.parse_args()
     run(
         args.binary.resolve(),
@@ -238,4 +259,5 @@ if __name__ == "__main__":
         args.output.resolve(),
         args.deadline,
         encoder=args.encoder,
+        track_paging=args.track_paging,
     )

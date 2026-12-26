@@ -2274,3 +2274,9 @@ taskset -c 0-7 python3 readiness/pilot.py "$build/db-analyser" "$data" "$run" --
 python3 readiness/pilot_timings.py "$run/results" --export-from "$run"
 python3 readiness/pilot_timings.py "$run/results"
 ```
+
+### Interrupted control and second protocol
+
+The [first attempt](readiness/encoder-replay/stopped.json) stopped after the control. Its swap limit changed from `0` to `max`. Current cgroup swap usage was zero at both endpoints. The host read 74 pages from swap. The control took 2,482.2 seconds of replay time and 2,513.4 seconds including startup. There is no paired estimate. Keep this run separate.
+
+The provider controls the read-only cgroup settings. For a fresh eight pairs on the same rental add `--track-paging` to the command above. Require zero swap in use at each endpoint and no increase in the kernel's cumulative cgroup `pswpin` or `pswpout` counters during any process. The counters must be available. Stop on a paging event, throttling or memory pressure. Keep reporting the swap limit, host activity and the sensitivity analysis. This second protocol can establish observed paging activity but cannot satisfy the first protocol's fixed swap setting. Repeat both warm-ups and the full preselected order with the same executable. The acceptance thresholds are unchanged.
