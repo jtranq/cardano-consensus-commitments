@@ -213,15 +213,31 @@ def recheck(m, names):
 
 def main():
     m = json.loads(INDEX.read_bytes())
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=(
+            "The snapshot check needs Bash and Python 3.11+ only. "
+            "Use requirements.txt for archived reports. "
+            "Only --evidence vectors builds Haskell. "
+            "See specification/v1.md for native dependencies."
+        ),
+    )
     modes = cli.add_mutually_exclusive_group()
-    modes.add_argument("--evidence", choices=m["evidence"])
+    modes.add_argument(
+        "--evidence",
+        choices=m["evidence"],
+        help="check one record (vectors compiles the native library with GHC and Cabal)",
+    )
     modes.add_argument(
         "--archives",
         action="store_true",
         help="recompute the stored evidence without compiling Haskell",
     )
-    modes.add_argument("--recovery", action="store_true")
+    modes.add_argument(
+        "--recovery",
+        action="store_true",
+        help="check the retained recovery records with the snapshot",
+    )
     args = cli.parse_args()
     covered = checksums(SUMS)
     require(INDEX in covered, "untracked manifest")
