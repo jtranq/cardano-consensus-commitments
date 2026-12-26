@@ -64,6 +64,23 @@ For each workload and hardware class, the [one-sided 95% upper confidence bound]
 
 ## Verify an example
 
+Run these commands from the repository root with Python 3.11 or later. The standalone verifier uses only the standard library. The first proof checks a transaction at slot 199. The second checks the only pool in the private distribution at slot 201. The roots below are test anchors extracted from the [signed headers](results/devnet/boundary.json). A live client must obtain its trusted context independently.
+
+```sh
+python3 scripts/verify_v1.py specification/vectors/transaction.json \
+  --network 20261224 --slot 199 --epoch 1 --index 0 \
+  --root b56de035714a62bcb653cfe82a870843fed8a41b86c2cc682896a588c22dd48b \
+  --tx-id f3ca815cea518b5108849fdf5fce98feca4f213ddd37ee2a797d2a17258d05ad
+
+python3 scripts/verify_v1.py specification/vectors/pool.json \
+  --network 20261224 --slot 201 --epoch 2 --index 0 \
+  --root 530556355b2dfb89fbf159433c3847a8c9245f672c96bb6bd8f5fbab5ae0693c \
+  --pool-id 87b1d2eaf2faf7bf433478fddcad5dfa493f207cb938978c9d19ef68 \
+  --amount 720004400000000 --total 720004400000000
+```
+
+Change either slot or amount and the corresponding check will fail. The [v1 vectors](specification/v1.md#conformance-vectors) include multi-pool paths. The earlier three-child example in `scripts/verify.py` uses a different format.
+
 [Check two private headers across an epoch boundary](results/benchmarks.md#check-two-headers-without-running-a-node) with Python. The example reconstructs both roots from complete inputs. Its fixed header hash is a test anchor. It cannot establish chain selection or settlement.
 
 ## Open questions
