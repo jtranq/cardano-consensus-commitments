@@ -70,13 +70,7 @@ The [reproduction guide](review/reproduction.md#choose-a-check) lists the prereq
 
 Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
 
-![Changes in synchronization time, forging and validation p99, and peak memory across individual pairs](results/figures/performance.svg)
-
-The panels use different workloads and scales. Pair labels start at 1 in execution order. Negative values mean a lower measurement with commitments enabled. The [analysis plan](results/benchmarks.md#analysis-and-reporting) explains why the exploratory samples cannot support production confidence intervals.
-
-![Build profiles and measured outcomes by workload, including missing production evidence](results/figures/coverage.svg)
-
-[Regenerate both figures](scripts/review_figures.py) with `python3 scripts/review_figures.py`. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](results/benchmarks.md#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](results/benchmarks.md#linux-encoder-results) uses recorded blocks and omits live synchronization.
+[Performance and coverage figures](results/benchmarks.md#performance-and-coverage-figures)
 
 ## Open questions
 

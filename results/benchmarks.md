@@ -32,7 +32,7 @@ Each [one-sided 95% upper confidence bound](#analysis-and-reporting) must fall s
 
 ### Path to Active
 
-Before proposing a [CIP](https://cips.cardano.org/cip/CIP-0001), agree on the [relationship to CIP-0178](../specification/v1.md#relationship-to-cip-0178), the complete input domain, the era boundary and legacy decoding. Publish the agreed CDDL and vectors. Have independent teams reproduce the bytes and verify distribution selection from ledger state.
+For a future [CIP](https://cips.cardano.org/cip/CIP-0001), agree on the [relationship to CIP-0178](../specification/v1.md#relationship-to-cip-0178), the complete input domain, the era boundary and legacy decoding. Publish the agreed CDDL and vectors. Have independent teams reproduce the bytes and verify distribution selection from ledger state.
 
 Then compare a single integrated build with an unmodified node and an instrumented control. Repeat the 30-epoch replay and exercise the [full checklist](#acceptance-criteria) on a representative multi-node testnet. Publish failed runs and [confidence bounds](#analysis-and-reporting). Review the codec, block size, API and operator implications with maintainers before proposing any activation.
 
@@ -46,6 +46,16 @@ Then compare a single integrated build with an unmodified node and an instrument
 | [Collector overlap](#partial-results-for-epoch-667) | A reader failure is recorded separately. One full round and one unpaired enabled pass completed after the fix. | Only one comparison. It cannot explain the earlier overruns or establish a memory saving. |
 
 The pilot results come from different code revisions and operating conditions. Earlier controls include substantial memory pressure and timing variation. Retain the original samples and thresholds when assessing new runs. Require a single candidate, representative hardware and independently repeated trials before making production claims. No timing comparison here proves the authenticity of a header supplied to a light client.
+
+## Performance and coverage figures
+
+![Changes in synchronization time, forging and validation p99, and peak memory across individual pairs](figures/performance.svg)
+
+The panels use different workloads and scales. Pair labels start at 1 in execution order. Negative values mean a lower measurement with commitments enabled. The [analysis plan](#analysis-and-reporting) explains why the exploratory samples cannot support production confidence intervals.
+
+![Build profiles and measured outcomes by workload, including missing production evidence](figures/coverage.svg)
+
+[Regenerate both figures](../scripts/review_figures.py) with `python3 scripts/review_figures.py`. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](#linux-encoder-results) uses recorded blocks and omits live synchronization.
 
 ## Research history
 
