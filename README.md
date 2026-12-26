@@ -6,7 +6,7 @@ A light client wants to verify how much active stake a pool had in a given epoch
 
 The proposed limits are less than **1%** extra synchronization time, **1 ms** extra p99 latency for each of forging and validation, and **2%** extra peak resident memory. Validation should require **no additional persistent database**.
 
-[Problem](#problem-statement) · [Design](#proposed-commitment) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
+[Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
 ## Problem statement
 
@@ -34,7 +34,7 @@ The private prototype appends one 32-byte BLAKE2b-256 digest to the signed heade
 | Header trust | The client supplies its network, protocol context and an independently authenticated, settled header. Pool weights alone cannot authenticate subsequent Praos headers. |
 | Proof serving | Servers need the transaction IDs or epoch distribution and the other subtree root. Historical queries require retained inputs, paths or replay. |
 
-**Evaluate UTxO commitments separately.** Updating that index accounted for [98% of commitment work in a 13,535-block experiment](results/benchmarks.md#utxo-index-updates). The current proposal excludes ledger state.
+**Evaluate UTxO commitments separately.** Updating that index accounted for [98% of timed commitment work](results/storage/summary.json) in a 13,535-block experiment (32.42 of 33.07 seconds before the final flush). The current proposal excludes ledger state.
 
 ## Mainnet readiness checklist
 
