@@ -79,6 +79,10 @@ Run `python3 scripts/check_review.py --evidence NAME` from the repository root w
 
 Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
 
+![Changes in synchronization time, forging and validation p99, and peak memory across individual pairs](results/figures/performance.svg)
+
+The panels use different workloads and scales. Pair labels start at 1 in execution order. Negative values mean a lower measurement with commitments enabled. The [analysis plan](results/benchmarks.md#analysis-and-reporting) explains why the exploratory samples cannot support production confidence intervals.
+
 ## Implementation
 
 The [private node build](devnet/build.sh) combines a [stock node revision](https://github.com/IntersectMBO/cardano-node/commit/206291115de9cc2c6661827e60748468062f421b), a ledger checkout for the header codec, a separate ledger checkout for the commitment library and a consensus fork. The [offline analyser](scripts/build.sh) uses a different consensus release. Each range starts at the upstream baseline. Use the focused change to review the relevant code in isolation.

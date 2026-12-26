@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 942" width="1200" height="942" role="img" aria-labelledby="title desc">
+<title id="title">Performance against the proposed limits</title><desc id="desc">Each row compares an enabled run with its designated control. Squares mark missed limits.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1200" height="942" rx="0" fill="#eef3f6"/>
+<text x="36" y="48" font-size="31" font-weight="bold" text-anchor="start" fill="#122d40">Performance against the proposed limits</text>
+<text x="36" y="80" font-size="19" font-weight="normal" text-anchor="start" fill="#445d70">Each row compares an enabled run with its designated control. Squares mark missed limits.</text>
+<rect x="24" y="104" width="566" height="383" rx="11" fill="white"/>
+<text x="44" y="138" font-size="23" font-weight="bold" text-anchor="start" fill="#122d40">Synchronization time (%)</text>
+<text x="44" y="165" font-size="17" font-weight="normal" text-anchor="start" fill="#445d70">encoding-new   /   8,194 blocks per receiver</text>
+<rect x="242.2" y="205" width="236.8" height="192" rx="0" fill="#fff1eb"/>
+<text x="227.4" y="195" font-size="16" font-weight="bold" text-anchor="middle" fill="#445d70">0</text>
+<rect x="226.6" y="205" width="1.6" height="192" rx="0" fill="#445d70"/>
+<text x="242.2" y="195" font-size="16" font-weight="bold" text-anchor="start" fill="#a83a16">Limit +1%</text>
+<rect x="241.4" y="205" width="1.6" height="192" rx="0" fill="#a83a16"/>
+<text x="44" y="223" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">UK 1</text>
+<rect x="182.058" y="215.5" width="45.3416" height="3" rx="0" fill="#116787"/>
+<circle cx="182.058" cy="217" r="5" fill="#116787"/>
+<text x="570" y="223" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-3.064</text>
+<text x="44" y="247" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">UK 2</text>
+<rect x="227.4" y="239.5" width="15.4256" height="3" rx="0" fill="#a83a16"/>
+<rect x="237.826" y="236" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="570" y="247" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+1.042</text>
+<text x="44" y="271" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">UK 3</text>
+<rect x="200.614" y="263.5" width="26.786" height="3" rx="0" fill="#116787"/>
+<circle cx="200.614" cy="265" r="5" fill="#116787"/>
+<text x="570" y="271" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-1.810</text>
+<text x="44" y="295" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">UK 4</text>
+<rect x="135.725" y="287.5" width="91.6752" height="3" rx="0" fill="#116787"/>
+<circle cx="135.725" cy="289" r="5" fill="#116787"/>
+<text x="570" y="295" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-6.194</text>
+<text x="44" y="319" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">UK 5</text>
+<rect x="227.4" y="311.5" width="31.4613" height="3" rx="0" fill="#a83a16"/>
+<rect x="253.861" y="308" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="570" y="319" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+2.126</text>
+<text x="44" y="343" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">UK 6</text>
+<rect x="227.4" y="335.5" width="68.767" height="3" rx="0" fill="#a83a16"/>
+<rect x="291.167" y="332" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="570" y="343" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+4.646</text>
+<text x="44" y="367" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">JP 1</text>
+<rect x="227.4" y="359.5" width="228.042" height="3" rx="0" fill="#a83a16"/>
+<rect x="450.442" y="356" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="570" y="367" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+15.408</text>
+<text x="44" y="391" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">JP 2</text>
+<rect x="187.195" y="383.5" width="40.2048" height="3" rx="0" fill="#116787"/>
+<circle cx="187.195" cy="385" r="5" fill="#116787"/>
+<text x="570" y="391" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-2.717</text>
+<text x="44" y="471" font-size="16" font-weight="bold" text-anchor="start" fill="#a83a16">4 of 8 observations at or above the limit</text>
+<rect x="610" y="104" width="566" height="383" rx="11" fill="white"/>
+<text x="630" y="138" font-size="23" font-weight="bold" text-anchor="start" fill="#122d40">Forging p99 (ms)</text>
+<text x="630" y="165" font-size="17" font-weight="normal" text-anchor="start" fill="#445d70">validate-compact   /   scheduled private payments</text>
+<rect x="1007.19" y="205" width="57.8125" height="240" rx="0" fill="#fff1eb"/>
+<text x="718.125" y="195" font-size="16" font-weight="bold" text-anchor="middle" fill="#445d70">0</text>
+<rect x="717.325" y="205" width="1.6" height="240" rx="0" fill="#445d70"/>
+<text x="1007.19" y="195" font-size="16" font-weight="bold" text-anchor="middle" fill="#a83a16">Limit +1 ms</text>
+<rect x="1006.39" y="205" width="1.6" height="240" rx="0" fill="#a83a16"/>
+<text x="630" y="223" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 1</text>
+<rect x="718.125" y="215.5" width="28.3906" height="3" rx="0" fill="#116787"/>
+<circle cx="746.516" cy="217" r="5" fill="#116787"/>
+<text x="1156" y="223" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.098</text>
+<text x="630" y="247" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 2</text>
+<rect x="718.125" y="239.5" width="21.4455" height="3" rx="0" fill="#116787"/>
+<circle cx="739.571" cy="241" r="5" fill="#116787"/>
+<text x="1156" y="247" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.074</text>
+<text x="630" y="271" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 3</text>
+<rect x="718.125" y="263.5" width="29.572" height="3" rx="0" fill="#116787"/>
+<circle cx="747.697" cy="265" r="5" fill="#116787"/>
+<text x="1156" y="271" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.102</text>
+<text x="630" y="295" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 4</text>
+<rect x="718.125" y="287.5" width="10.6372" height="3" rx="0" fill="#116787"/>
+<circle cx="728.762" cy="289" r="5" fill="#116787"/>
+<text x="1156" y="295" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.037</text>
+<text x="630" y="319" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 5</text>
+<rect x="718.125" y="311.5" width="17.9381" height="3" rx="0" fill="#116787"/>
+<circle cx="736.063" cy="313" r="5" fill="#116787"/>
+<text x="1156" y="319" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.062</text>
+<text x="630" y="343" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 6</text>
+<rect x="718.125" y="335.5" width="37.9097" height="3" rx="0" fill="#116787"/>
+<circle cx="756.035" cy="337" r="5" fill="#116787"/>
+<text x="1156" y="343" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.131</text>
+<text x="630" y="367" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 7</text>
+<rect x="718.125" y="359.5" width="5.03345" height="3" rx="0" fill="#116787"/>
+<circle cx="723.158" cy="361" r="5" fill="#116787"/>
+<text x="1156" y="367" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.017</text>
+<text x="630" y="391" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 8</text>
+<rect x="718.125" y="383.5" width="27.4633" height="3" rx="0" fill="#116787"/>
+<circle cx="745.588" cy="385" r="5" fill="#116787"/>
+<text x="1156" y="391" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.095</text>
+<text x="630" y="415" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 9</text>
+<rect x="718.125" y="407.5" width="19.3313" height="3" rx="0" fill="#116787"/>
+<circle cx="737.456" cy="409" r="5" fill="#116787"/>
+<text x="1156" y="415" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.067</text>
+<text x="630" y="439" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 10</text>
+<rect x="718.125" y="431.5" width="26.9337" height="3" rx="0" fill="#116787"/>
+<circle cx="745.059" cy="433" r="5" fill="#116787"/>
+<text x="1156" y="439" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.093</text>
+<text x="630" y="471" font-size="16" font-weight="bold" text-anchor="start" fill="#445d70">0 of 10 observations at or above the limit</text>
+<rect x="24" y="501" width="566" height="383" rx="11" fill="white"/>
+<text x="44" y="535" font-size="23" font-weight="bold" text-anchor="start" fill="#122d40">Validation p99 (ms)</text>
+<text x="44" y="562" font-size="17" font-weight="normal" text-anchor="start" fill="#445d70">validate-compact   /   scheduled private payments</text>
+<rect x="401.917" y="602" width="77.0833" height="240" rx="0" fill="#fff1eb"/>
+<text x="209.208" y="592" font-size="16" font-weight="bold" text-anchor="middle" fill="#445d70">0</text>
+<rect x="208.408" y="602" width="1.6" height="240" rx="0" fill="#445d70"/>
+<text x="401.917" y="592" font-size="16" font-weight="bold" text-anchor="middle" fill="#a83a16">Limit +1 ms</text>
+<rect x="401.117" y="602" width="1.6" height="240" rx="0" fill="#a83a16"/>
+<text x="44" y="620" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 1</text>
+<rect x="209.208" y="612.5" width="146.932" height="3" rx="0" fill="#116787"/>
+<circle cx="356.14" cy="614" r="5" fill="#116787"/>
+<text x="570" y="620" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.762</text>
+<text x="44" y="644" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 2</text>
+<rect x="209.208" y="636.5" width="234.309" height="3" rx="0" fill="#a83a16"/>
+<rect x="438.517" y="633" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="570" y="644" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+1.216</text>
+<text x="44" y="668" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 3</text>
+<rect x="209.208" y="660.5" width="138.303" height="3" rx="0" fill="#116787"/>
+<circle cx="347.512" cy="662" r="5" fill="#116787"/>
+<text x="570" y="668" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.718</text>
+<text x="44" y="692" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 4</text>
+<rect x="134.082" y="684.5" width="75.1264" height="3" rx="0" fill="#116787"/>
+<circle cx="134.082" cy="686" r="5" fill="#116787"/>
+<text x="570" y="692" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-0.390</text>
+<text x="44" y="716" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 5</text>
+<rect x="209.208" y="708.5" width="153.759" height="3" rx="0" fill="#116787"/>
+<circle cx="362.967" cy="710" r="5" fill="#116787"/>
+<text x="570" y="716" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.798</text>
+<text x="44" y="740" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 6</text>
+<rect x="209.208" y="732.5" width="25.7557" height="3" rx="0" fill="#116787"/>
+<circle cx="234.964" cy="734" r="5" fill="#116787"/>
+<text x="570" y="740" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.134</text>
+<text x="44" y="764" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 7</text>
+<rect x="155.03" y="756.5" width="54.178" height="3" rx="0" fill="#116787"/>
+<circle cx="155.03" cy="758" r="5" fill="#116787"/>
+<text x="570" y="764" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-0.281</text>
+<text x="44" y="788" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 8</text>
+<rect x="209.208" y="780.5" width="186.361" height="3" rx="0" fill="#116787"/>
+<circle cx="395.57" cy="782" r="5" fill="#116787"/>
+<text x="570" y="788" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.967</text>
+<text x="44" y="812" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 9</text>
+<rect x="209.208" y="804.5" width="207.352" height="3" rx="0" fill="#a83a16"/>
+<rect x="411.561" y="801" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="570" y="812" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+1.076</text>
+<text x="44" y="836" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 10</text>
+<rect x="209.208" y="828.5" width="86.7995" height="3" rx="0" fill="#116787"/>
+<circle cx="296.008" cy="830" r="5" fill="#116787"/>
+<text x="570" y="836" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">+0.450</text>
+<text x="44" y="868" font-size="16" font-weight="bold" text-anchor="start" fill="#a83a16">2 of 10 observations at or above the limit</text>
+<rect x="610" y="501" width="566" height="383" rx="11" fill="white"/>
+<text x="630" y="535" font-size="23" font-weight="bold" text-anchor="start" fill="#122d40">Peak resident memory (%)</text>
+<text x="630" y="562" font-size="17" font-weight="normal" text-anchor="start" fill="#445d70">cloud-encoder   /   mainnet epochs 640–669</text>
+<rect x="952.119" y="602" width="112.881" height="168" rx="0" fill="#fff1eb"/>
+<text x="889.407" y="592" font-size="16" font-weight="bold" text-anchor="middle" fill="#445d70">0</text>
+<rect x="888.607" y="602" width="1.6" height="168" rx="0" fill="#445d70"/>
+<text x="952.119" y="592" font-size="16" font-weight="bold" text-anchor="middle" fill="#a83a16">Limit +2%</text>
+<rect x="951.319" y="602" width="1.6" height="168" rx="0" fill="#a83a16"/>
+<text x="630" y="620" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 1</text>
+<rect x="711.101" y="612.5" width="178.306" height="3" rx="0" fill="#116787"/>
+<circle cx="711.101" cy="614" r="5" fill="#116787"/>
+<text x="1156" y="620" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-5.687</text>
+<text x="630" y="644" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 2</text>
+<rect x="889.407" y="636.5" width="154.842" height="3" rx="0" fill="#a83a16"/>
+<rect x="1039.25" y="633" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="1156" y="644" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+4.938</text>
+<text x="630" y="668" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 3</text>
+<rect x="889.407" y="660.5" width="116.585" height="3" rx="0" fill="#a83a16"/>
+<rect x="1000.99" y="657" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="1156" y="668" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+3.718</text>
+<text x="630" y="692" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 4</text>
+<rect x="735.121" y="684.5" width="154.286" height="3" rx="0" fill="#116787"/>
+<circle cx="735.121" cy="686" r="5" fill="#116787"/>
+<text x="1156" y="692" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-4.920</text>
+<text x="630" y="716" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 5</text>
+<rect x="889.407" y="708.5" width="141.657" height="3" rx="0" fill="#a83a16"/>
+<rect x="1026.06" y="705" width="10" height="10" rx="0" fill="#a83a16"/>
+<text x="1156" y="716" font-size="17" font-weight="bold" text-anchor="end" fill="#a83a16">+4.518</text>
+<text x="630" y="740" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 6</text>
+<rect x="814.253" y="732.5" width="75.1539" height="3" rx="0" fill="#116787"/>
+<circle cx="814.253" cy="734" r="5" fill="#116787"/>
+<text x="1156" y="740" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-2.397</text>
+<text x="630" y="764" font-size="16" font-weight="normal" text-anchor="start" fill="#445d70">Pair 7</text>
+<rect x="818.429" y="756.5" width="70.9773" height="3" rx="0" fill="#116787"/>
+<circle cx="818.429" cy="758" r="5" fill="#116787"/>
+<text x="1156" y="764" font-size="17" font-weight="bold" text-anchor="end" fill="#116787">-2.264</text>
+<text x="630" y="868" font-size="16" font-weight="bold" text-anchor="start" fill="#a83a16">3 of 7 observations at or above the limit</text>
+<text x="36" y="920" font-size="18" font-weight="normal" text-anchor="start" fill="#445d70">Completed pairs only. Four Japan rounds and the eighth mainnet pair are missing. No production bounds inferred.</text>
+</g>
+</svg>
