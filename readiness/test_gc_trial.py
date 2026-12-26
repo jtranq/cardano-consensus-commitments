@@ -51,6 +51,31 @@ class Trial(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unterminated"):
                 timeline(path, 1)
 
+    def test_budget_limited_mark_with_duplicate_sync_markers(self):
+        records = [
+            (19, 1, b"trial.begin"),
+            (200, 2, None),
+            (201, 3, None),
+            (202, 4, None),
+            (202, 5, None),
+            (200, 6, None),
+            (203, 7, None),
+            (203, 8, None),
+            (19, 9, b"trial.end"),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "test.eventlog"
+            path.write_bytes(eventlog(records))
+            blocks, spans = timeline(path, 1)
+            self.assertEqual(blocks, [(1, 9)])
+            self.assertEqual(spans, [("mark", 2, 3), ("sync", 4, 8)])
+            path.write_bytes(eventlog(records[:-2]))
+            with self.assertRaisesRegex(ValueError, "incomplete collector"):
+                timeline(path, 1)
+            path.write_bytes(eventlog([*records, (200, 10, None)]))
+            with self.assertRaisesRegex(ValueError, "unterminated"):
+                timeline(path, 1)
+
     def test_partial_overlaps_and_boundaries(self):
         blocks = [(0, 10), (10, 20), (20, 30), (30, 40), (40, 50)]
         spans = [(23, 30), (10, 22), (19, 25), (41, 42)]

@@ -39,9 +39,29 @@ def reference():
         return {int(r["epoch"]): r for r in csv.DictReader(f) if FIRST <= int(r["epoch"]) < END}
 
 
+def collector_events(data):
+    # GHC 9.6.7 emits sync markers from both NonMovingMark.c and Stats.c.
+    # A budget-limited mark can return without a stop marker inside sync.
+    # The outer sync covers all that work. Never infer a missing timestamp.
+    depth = 0
+    for record in sorted(events(data, replay=True), key=lambda x: x[0]):
+        _, phase, _, action = record
+        if phase == "sync":
+            depth += 1 if action == "begin" else -1
+            if not 0 <= depth <= 2:
+                raise ValueError("invalid nested collector synchronization")
+            if depth != (1 if action == "begin" else 0):
+                continue
+        elif phase == "mark" and depth:
+            continue
+        yield record
+    if depth:
+        raise ValueError("incomplete collector synchronization")
+
+
 def timeline(path, count):
     blocks, gc = [], []
-    for phase, _, start, end in intervals(events(path.read_bytes(), replay=True)):
+    for phase, _, start, end in intervals(collector_events(path.read_bytes())):
         if end < start:
             raise ValueError("negative event duration")
         if phase == "ledger":

@@ -2362,3 +2362,7 @@ taskset -c 0-7 python3 readiness/gc_trial.py "$work/data" \
   --deadline "$(( $(date +%s) + 18000 ))"
 python3 readiness/gc_report.py "$work/run/results" --create
 ```
+
+### Reading the collector events
+
+The first attempt exposed an event reader error during the disabled control. GHC 9.6.7 emits nested synchronization markers in [the collector](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/NonMovingMark.c#L349-L356) and [the statistics code](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/Stats.c#L326-L350). A [mark pass that exhausts its budget](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/NonMovingMark.c#L1787-L1798) can return without a corresponding end marker [during synchronization](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/NonMoving.c#L954-L969). The reader keeps the outer synchronization interval and ignores the marks it contains. This preserves their union without estimating any end times. Unmatched intervals outside synchronization remain errors. The trial restarts from the two warm-ups with the same executable, order and analysis plan. The interrupted attempt is excluded from all six comparisons.
