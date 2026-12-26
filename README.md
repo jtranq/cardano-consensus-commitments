@@ -76,7 +76,16 @@ Each [one-sided 95% upper confidence bound](results/benchmarks.md#analysis-and-r
 
 ## Current evidence
 
-Run `python3 scripts/check_review.py --evidence NAME` from the repository root with a check name below. The [manifest](review/manifest.json) lists the full revisions, commands and artifacts.
+Choose the scope before running a check. **Only `--evidence vectors` compiles Haskell.**
+
+| Operation | Prerequisites and scope |
+| --- | --- |
+| [Snapshot](#start-reviewing), `recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
+| `--archives` or individual report checks | [Install the pinned Python packages](results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. Reprocesses retained evidence. |
+| `--evidence vectors` | [Native prerequisites](specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. Fetches and builds the pinned library. |
+| [Fresh experiments](results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
+
+For one record run `python3 scripts/check_review.py --evidence NAME` using the last column. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](review/manifest.json) lists the exact revisions and commands.
 
 | Claim and workload | Build profile | Finding and limitation | Check |
 | --- | --- | --- | --- |
