@@ -1,0 +1,19 @@
+header = [header-body, kes-signature]
+header-body = [legacy-fields, commitment-root: hash32]
+legacy-header = [[legacy-fields], kes-signature]
+legacy-fields = (
+  block-number: uint .size 8,
+  slot: uint .size 8,
+  previous: hash32 / nil,
+  issuer-vkey: bytes .size 32,
+  vrf-vkey: bytes .size 32,
+  vrf-result: [bytes, bytes .size 80],
+  body-size: uint .size 4,
+  body-hash: hash32,
+  operational-cert: [bytes .size 32, uint .size 8, uint .size 8, bytes .size 64],
+  protocol-version: [0..12, uint .size 4]
+)
+hash32 = bytes .size 32
+kes-signature = bytes .size 448
+
+trie-node = [] / [0, [16*16 (hash32 / nil)]] / [1, bytes, hash32] / [2, bytes, hash32]
