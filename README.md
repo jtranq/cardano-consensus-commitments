@@ -81,6 +81,10 @@ The [codec](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db7362
 
 The [transaction encoder](https://github.com/jtranq/cardano-ledger/commit/a8b7fab0d7562ef4df1800e7222a1d5aa86bd1ee) avoids retaining proof paths. The [stake cache](https://github.com/jtranq/ouroboros-consensus/commit/190331c15fd401472fcbb68a40034fde99bc68dd) prepares the next root incrementally on each branch. [Compact storage](https://github.com/jtranq/cardano-ledger/commit/ae4749768069cc88c9f10798fd8e04d6c91cdc58) and [fixed-width encoding](https://github.com/jtranq/cardano-ledger/commit/83081d14e3631a340ffd3ec38cf5abdfe635134e) reduce allocations. These are implementation choices. A proof server may instead retain trees or regenerate paths from historical inputs.
 
+### Research tooling
+
+The [historical replay adapter](https://github.com/jtranq/ouroboros-consensus/commit/c062c2ee68624a6302ebd224c1a244177267d5c0), [validation timers](https://github.com/jtranq/ouroboros-consensus/commit/13d4c632864fe207f94de1d3dc4bac398cf03837), [reward tracing](https://github.com/jtranq/cardano-ledger/commit/1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d) and [collector markers](https://github.com/jtranq/ouroboros-consensus/commit/bd36227894aef623a5c8ff76690a540fc0081772) measure experiments. They are outside the proposed node changes. The [negative producer](devnet/build.sh) deliberately signs a root calculated with the wrong network magic. Use the named `honest` binary for normal private trials. The `incompatible` binary is only for rejection tests.
+
 ## Verify an example
 
 Run these commands from the repository root with Python 3.11 or later. The standalone verifier uses only the standard library. The first proof checks a transaction at slot 199. The second checks the only pool in the private distribution at slot 201. The roots below are test anchors extracted from the [signed headers](results/devnet/boundary.json). A live client must obtain its trusted context independently.
