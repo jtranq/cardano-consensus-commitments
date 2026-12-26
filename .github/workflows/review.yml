@@ -1,0 +1,37 @@
+name: Python review
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Snapshot, proof examples and Python corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Check the snapshot and regenerate figures in memory
+        run: python3 -S scripts/check_review.py
+      - name: Test the review checker
+        run: python3 -S -m unittest discover -s scripts -p test_review.py -v
+      - name: Verify both README examples and reject altered claims
+        run: python3 -S -m unittest discover -s scripts -p test_examples.py -v
+      - name: Install the review dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Regenerate the Python vectors and verify the corpus
+        working-directory: scripts
+        run: python3 -m unittest -v test_v1.V1
