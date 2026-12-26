@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Use isolated checkouts so existing developers' cabal.project.local files are never touched.
 set -euo pipefail
-inspect=${3:-}
+option=${3:-}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 work=${1:-"$root/.work"}
@@ -55,7 +55,7 @@ esac
 
 checkout() {
   local project=${3:-$1} revision=$2
-  if [[ $inspect == --print-revisions ]]; then
+  if [[ $option == --print-revisions ]]; then
     printf '%s %s %s\n' "$project" "jtranq/$1" "$revision"
     return
   fi
@@ -75,7 +75,7 @@ checkout ouroboros-consensus "$consensus"
 if [[ $profile == updates ]]; then
   checkout cardano-ledger 857c0d77adedaa9fb4f44b39489dcc0b877b42f7 reference
 fi
-if [[ $inspect == --print-revisions ]]; then
+if [[ $option == --print-revisions ]]; then
   exit 0
 fi
 cd ouroboros-consensus
@@ -105,6 +105,10 @@ if [[ $profile == root-only || $profile == encoding-* || $profile == conformance
     echo "constraints: cardano-crypto-class == 2.6.0.0"
   } > cabal.project.roots
   opts[0]=--project-file=cabal.project.roots
+  # A fresh runner needs both Hackage and the Cardano package index.
+  if [[ $profile != conformance || $option == --update-index ]]; then
+    cabal update --project-file=cabal.project.roots
+  fi
   if [[ $profile == conformance ]]; then
     cabal build -j"${JOBS:-4}" "${opts[@]}" lib:cardano-commitment-poc
     compiler=(ghc -Wall -O0 -outputdir "$work/adapter" -package cardano-commitment-poc)
@@ -113,10 +117,9 @@ if [[ $profile == root-only || $profile == encoding-* || $profile == conformance
     fi
     cabal exec --project-file=cabal.project.roots -- "${compiler[@]}" \
       -o "$work/conformance" "$root/scripts/Conformance.hs"
-    V1_HASKELL="$work/conformance" python3 "$root/scripts/test_v1.py"
+    V1_HASKELL="$work/conformance" python3 "$root/scripts/test_v1.py" -v
     exit 0
   fi
-  cabal update --project-file=cabal.project.roots
   cabal build -j"${JOBS:-4}" "${opts[@]}" exe:commitment-pair
   cabal test -j"${JOBS:-4}" "${opts[@]}" cardano-commitment-poc:commitment-tests
   ln -sf "$(cabal list-bin "${opts[@]}" exe:commitment-pair)" "$work/commitment-pair"
