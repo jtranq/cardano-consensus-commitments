@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Use isolated checkouts so existing developers' cabal.project.local files are never touched.
 set -euo pipefail
+inspect=${3:-}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 work=${1:-"$root/.work"}
@@ -54,6 +55,10 @@ esac
 
 checkout() {
   local project=${3:-$1} revision=$2
+  if [[ $inspect == --print-revisions ]]; then
+    printf '%s %s %s\n' "$project" "jtranq/$1" "$revision"
+    return
+  fi
   if [[ ! -d "$project" ]]; then
     git init -q "$project"
     git -C "$project" fetch --depth 1 "https://github.com/jtranq/$1.git" "$revision"
@@ -69,6 +74,9 @@ checkout cardano-ledger "$ledger"
 checkout ouroboros-consensus "$consensus"
 if [[ $profile == updates ]]; then
   checkout cardano-ledger 857c0d77adedaa9fb4f44b39489dcc0b877b42f7 reference
+fi
+if [[ $inspect == --print-revisions ]]; then
+  exit 0
 fi
 cd ouroboros-consensus
 cat > cabal.project.commitments <<'PROJECT'

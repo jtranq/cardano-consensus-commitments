@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build in a dedicated directory. The second binary is a negative test fixture.
 set -euo pipefail
+inspect=${3:-}
 here=$(cd "$(dirname "$0")" && pwd)
 work=${1:-"$here/../.work/header-test"}
 mkdir -p "$work"
@@ -8,6 +9,10 @@ cd "$work"
 
 checkout() {
   local path=$1 repo=$2 rev=$3
+  if [[ $inspect == --print-revisions ]]; then
+    printf '%s %s %s\n' "$path" "$repo" "$rev"
+    return
+  fi
   if [[ ! -e "$path" ]]; then
     git init -q "$path"
     git -C "$path" fetch --depth 1 "https://github.com/$repo.git" "$rev"
@@ -58,6 +63,9 @@ case $mode in
   *) echo "Unknown private build mode" >&2; exit 1 ;;
 esac
 
+if [[ $inspect == --print-revisions ]]; then
+  exit 0
+fi
 # The standalone v1 library predates the protocol package pinned by this node.
 if [[ ! -e commitments ]]; then
   ln -s pair/experimental/commitments commitments
