@@ -2,15 +2,15 @@
 
 ## Abstract
 
-A light client wants to verify how much active stake a pool had in a given epoch. A proof server can build a valid Merkle proof for any distribution it chooses unless the client already knows which root to trust. This research proposes that Cardano block producers put one commitment to ordered transaction IDs and active pool stake in the signed header. Full nodes would independently recompute it. Clients with an authenticated, sufficiently settled header could then verify either claim with a compact proof. The latest offline replay matched 638,103 reference commitments across 30 mainnet epochs. Median replay time rose 0.19%. Peak memory missed the 2% target in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Experimental. Mainnet readiness remains unproven.**
+A light client checking a pool's active stake needs to know which Merkle root to trust. We propose that Cardano producers sign one root covering ordered transaction IDs and active pool stake in each block header. Full nodes would recompute the root. A client with an independently authenticated, settled header could verify either claim with a compact proof. Across 30 mainnet epochs the prototype matched 638,103 reference roots. Median offline replay time rose 0.19%. Peak memory missed the 2% limit in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Mainnet readiness remains unproven.**
 
-The proposed limits are less than **1%** extra synchronization time, **1 ms** extra p99 latency for each of forging and validation, and **2%** extra peak resident memory. Validation should require **no additional persistent database**.
+**[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Verify the snapshot](#review-snapshot) · [Path to Active](#path-to-active)
 
 [Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](#implementation) · [Evidence](#current-evidence) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
 ## Problem statement
 
-[Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes why verifying a pool weight is a separate problem from proving a transaction was included or an output remains unspent. A bridge verifying a payment and a protocol selecting validators by Cardano stake need different facts.
+[Authenticated Access to Consensus State, draft CPS #1377](https://github.com/cardano-foundation/CIPs/pull/1377) describes why verifying a pool weight is a separate problem from proving a transaction was included or an output remains unspent. A transaction ID alone cannot tell a partner chain how to weight its validators.
 
 [CIP-0178](https://cips.cardano.org/cip/CIP-0178) proposes a dedicated transaction trie root in the header. This prototype puts a transaction trie and the active stake tree under a shared parent. Its node encodings are experimental. Agreement on the transaction bytes and header layout is still open. [CIP-0165](https://cips.cardano.org/cip/CIP-0165) concerns ledger state serialization and commitments.
 
@@ -38,7 +38,7 @@ The private prototype appends one 32-byte BLAKE2b-256 digest to the signed heade
 
 ## Mainnet readiness checklist
 
-Checked items record what the tested prototypes demonstrated. The remaining checks must use the same candidate implementation for transaction and stake commitments.
+**5 of 11 demonstrated across prototypes.** The remaining checks must use one candidate implementation. The performance targets below apply separately to each workload and hardware class.
 
 ### Correctness, recovery and storage
 
@@ -55,7 +55,7 @@ Checked items record what the tested prototypes demonstrated. The remaining chec
 
 ### Performance
 
-For each workload and hardware class, the [one-sided 95% upper confidence bound](results/benchmarks.md#analysis-and-reporting) must fall below the proposed limit. The [live pilot](results/benchmarks.md#results-by-receiver) did not establish those bounds. Offline replay excludes network synchronization and forging.
+Each [one-sided 95% upper confidence bound](results/benchmarks.md#analysis-and-reporting) must fall strictly below its limit. Offline replay excludes network synchronization and forging.
 
 - [ ] Keep additional synchronization time below **1%**.
 - [ ] Keep additional p99 block forging latency below **1 ms**.
@@ -64,7 +64,7 @@ For each workload and hardware class, the [one-sided 95% upper confidence bound]
 
 ## Current evidence
 
-Run `python3 scripts/check_review.py --evidence NAME` from the repository root with a check name below. The [manifest](review/manifest.json) lists the full revisions, commands and artifacts. The two root implementations share ledger-supplied pool inputs. Agreement checks the commitment computation.
+Run `python3 scripts/check_review.py --evidence NAME` from the repository root with a check name below. The [manifest](review/manifest.json) lists the full revisions, commands and artifacts.
 
 | Claim and workload | Build profile | Finding and limitation | Check |
 | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ The [review manifest](review/manifest.json) pins each build, its inputs and its 
 
 ### Protocol changes
 
-The [codec](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs) reads both layouts and signs the extended header body. The [derivation](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs) selects the ordered IDs and ticked distribution. [Forging](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs) inserts the digest. [Block application and reapplication](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs) enforce equality and restore branch-local state. An implementation must maintain those behaviors across era transitions, snapshot recovery and rollbacks. The private network gate would need replacement by an agreed activation rule.
+The [codec](https://github.com/jtranq/cardano-ledger/blob/4d36cc26f1bd9542db73623119b2f80476ee0d35/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs) reads both layouts and signs the extended header body. The [derivation](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs) selects the ordered IDs and ticked distribution. [Forging](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs) inserts the digest. [Block application and reapplication](https://github.com/jtranq/ouroboros-consensus/blob/b534566f5cb636fba9852e0e12ad8f34114e3585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs) enforce equality and restore branch-local state. An implementation must maintain those behaviors across era transitions, snapshot recovery and rollbacks. A hard fork would replace the private network gate.
 
 ### Optional optimizations
 
@@ -114,7 +114,7 @@ The [historical replay adapter](https://github.com/jtranq/ouroboros-consensus/co
 
 ## Verify an example
 
-Run these commands from the repository root with Python 3.11 or later. The standalone verifier uses only the standard library. The first proof checks a transaction at slot 199. The second checks the only pool in the private distribution at slot 201. The roots below are test anchors extracted from the [signed headers](results/devnet/boundary.json). A live client must obtain its trusted context independently.
+With Python 3.11 or later, check a transaction and a pool weight across a private epoch boundary. The verifier uses only the standard library. These [signed headers](results/devnet/boundary.json) supply test anchors. A live client must authenticate the headers independently.
 
 ```sh
 python3 scripts/verify_v1.py specification/vectors/transaction.json \
@@ -129,17 +129,34 @@ python3 scripts/verify_v1.py specification/vectors/pool.json \
   --amount 720004400000000 --total 720004400000000
 ```
 
-Change either slot or amount and the corresponding check will fail. The [v1 vectors](specification/v1.md#conformance-vectors) include multi-pool paths. The earlier three-child example in `scripts/verify.py` uses a different format.
+Changing a slot or amount invalidates the proof. The [v1 vectors](specification/v1.md#conformance-vectors) include multi-pool paths. The older `scripts/verify.py` checks the three-child format.
 
 [Check two private headers across an epoch boundary](results/benchmarks.md#check-two-headers-without-running-a-node) with Python. The example reconstructs both roots from complete inputs. Its fixed header hash is a test anchor. It cannot establish chain selection or settlement.
 
+## Review snapshot
+
+The tag fixes the research package. The [v1 specification](specification/v1.md) defines the bytes. From a clean clone with Bash and Python 3.11 or later, check the build pins, links, checksums, recovery records and figures.
+
+```sh
+git switch --detach review-v0.1.0
+python3 scripts/check_review.py
+```
+
+With the [Python dependencies](results/benchmarks.md#reproduce-the-replay), run `python3 scripts/check_review.py --archives` to reprocess the selected records. This neither launches nodes nor repeats the mainnet replay. Run the [Haskell comparison](specification/v1.md#cross-language-check) separately. The [experiment index](results/benchmarks.md#experiment-index) covers fresh builds and benchmarks.
+
 ## Open questions
 
-**Why the checklist remains open.** Timing varied between identical controls, including a 2.41% difference in peak memory in the epoch 667 trial. The [interrupted and failed runs](results/benchmarks.md#limits-of-the-review-evidence) prevent a production conclusion. Small private networks also omit full script execution and mainnet-scale UTxOs.
+Identical controls differed by 2.41% in peak memory in the epoch 667 trial. The [interrupted and failed runs](results/benchmarks.md#limits-of-the-review-evidence) limit what we can conclude.
 
 - Should Cardano adopt a shared parent or allow the transaction and stake commitments to activate independently?
 - Can an eligible ledger have zero active stake? If so, which encoding should that state use?
 - Which era would introduce the new header and how should legacy clients handle the transition?
 - Can a single implementation meet all four performance limits with realistic scripts, UTxO state and network conditions?
 
-[Research history and measurements](results/benchmarks.md#research-history) · [Reproduction instructions](results/benchmarks.md#experiment-index)
+## Path to Active
+
+These are proposed criteria for a future CIP. First agree on the relationship to CIP-0178, the complete input domain, the era boundary and legacy decoding. Publish the agreed CDDL and vectors. Have independent teams reproduce the bytes and verify distribution selection from ledger state.
+
+Then compare a single integrated build with an unmodified node and an instrumented control. Repeat the 30-epoch replay and exercise the full checklist on a representative multi-node testnet. Publish failed runs and confidence bounds. Review the codec, block size, API and operator implications with maintainers before proposing any activation.
+
+[Research history and measurements](results/benchmarks.md#research-history) · [Reproduction instructions](results/benchmarks.md#experiment-index) · [CIP process](https://cips.cardano.org/cip/CIP-0001)
