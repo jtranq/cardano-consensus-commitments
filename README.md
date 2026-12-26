@@ -7,6 +7,8 @@
 
 A light client checking a pool's active stake needs to know which Merkle root to trust. We propose that Cardano producers sign one root covering ordered transaction IDs and active pool stake in each block header. Full nodes would recompute the root. A client with an independently authenticated, settled header could verify either claim with a compact proof. Across 30 mainnet epochs the prototype matched 638,103 reference roots. Median offline replay time rose 0.19%. Peak memory missed the 2% limit in three of seven pairs. Private networks also recorded synchronization and validation overruns. **Mainnet readiness remains unproven.**
 
+**Reproducibility and cost.** You can [check the published results](#current-evidence) and [verify the example proofs](#verify-an-example) on a personal computer without renting infrastructure. At rates similar to those we paid on Vast.ai, we estimate **US$15–25** for compute, storage and bandwidth to rerun the [benchmark suite](results/benchmarks.md#experiment-index). No GPU acceleration or specialized hardware is required.
+
 **[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Start reviewing](#start-reviewing) · [Path to Active](#path-to-active)
 
 [Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](#implementation) · [Evidence](#current-evidence) · [Readiness](#mainnet-readiness-checklist) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
