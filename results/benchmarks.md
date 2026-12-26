@@ -30,6 +30,12 @@ Each [one-sided 95% upper confidence bound](#analysis-and-reporting) must fall s
 - [ ] Keep additional p99 block validation latency below **1 ms**.
 - [ ] Keep additional peak resident memory below **2%**.
 
+### Path to Active
+
+Before proposing a [CIP](https://cips.cardano.org/cip/CIP-0001), agree on the [relationship to CIP-0178](../specification/v1.md#relationship-to-cip-0178), the complete input domain, the era boundary and legacy decoding. Publish the agreed CDDL and vectors. Have independent teams reproduce the bytes and verify distribution selection from ledger state.
+
+Then compare a single integrated build with an unmodified node and an instrumented control. Repeat the 30-epoch replay and exercise the [full checklist](#acceptance-criteria) on a representative multi-node testnet. Publish failed runs and [confidence bounds](#analysis-and-reporting). Review the codec, block size, API and operator implications with maintainers before proposing any activation.
+
 ## Limits of the review evidence
 
 | Record | What was retained | Consequence for review |

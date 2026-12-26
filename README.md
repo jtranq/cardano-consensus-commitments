@@ -9,7 +9,7 @@ A light client checking a pool's active stake needs to know which Merkle root to
 
 **Reproducibility and cost.** You can [check the published results](#current-evidence) and [verify the example proofs](#verify-an-example) on a personal computer without renting infrastructure. At rates similar to those we paid on Vast.ai, we estimate **US$15–25** for compute, storage and bandwidth to rerun the [benchmark suite](results/benchmarks.md#experiment-index). No GPU acceleration or specialized hardware is required.
 
-**[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Start reviewing](#start-reviewing) · [Path to Active](#path-to-active)
+**[Experimental review v0.1.0](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0)** · [Start reviewing](#start-reviewing) · [Path to Active](results/benchmarks.md#path-to-active)
 
 [Problem](#problem-statement) · [Design](#proposed-commitment) · [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Evidence](#current-evidence) · [Readiness](results/benchmarks.md#acceptance-criteria) · [Example](#verify-an-example) · [Open questions](#open-questions) · [Research history](results/benchmarks.md#research-history)
 
@@ -118,11 +118,5 @@ Identical controls differed by 2.41% in peak memory in the epoch 667 trial. The 
 - Can an eligible ledger have zero active stake? If so, which encoding should that state use?
 - Which era would introduce the new header and how should legacy clients handle the transition?
 - Can a single implementation meet all four performance limits with realistic scripts, UTxO state and network conditions?
-
-## Path to Active
-
-These are proposed criteria for a future CIP. First agree on the relationship to CIP-0178, the complete input domain, the era boundary and legacy decoding. Publish the agreed CDDL and vectors. Have independent teams reproduce the bytes and verify distribution selection from ledger state.
-
-Then compare a single integrated build with an unmodified node and an instrumented control. Repeat the 30-epoch replay and exercise the full checklist on a representative multi-node testnet. Publish failed runs and confidence bounds. Review the codec, block size, API and operator implications with maintainers before proposing any activation.
 
 [Research history and measurements](results/benchmarks.md#research-history) · [Reproduction instructions](results/benchmarks.md#experiment-index) · [CIP process](https://cips.cardano.org/cip/CIP-0001)
