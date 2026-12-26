@@ -51,22 +51,11 @@ python3 scripts/check_review.py
 
 A successful run confirms the build pins, local links, artifact checksums, recorded recovery outcomes and generated figures. [Verify two compact proofs](review/reproduction.md#verify-the-example-proofs) with the same prerequisites or [choose a deeper check](#current-evidence).
 
-To reproduce the original snapshot, first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
-
 See the [full acceptance criteria](results/benchmarks.md#acceptance-criteria) for correctness, recovery, storage and performance.
 
 ## Current evidence
 
-Choose the scope before running a check. **Only `--evidence vectors` compiles Haskell.**
-
-| Operation | Prerequisites and scope |
-| --- | --- |
-| [Snapshot](#start-reviewing), `recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
-| `--archives` or individual report checks | [Install the pinned Python packages](results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. Reprocesses retained evidence. |
-| `--evidence vectors` | [Native prerequisites](specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. Fetches and builds the pinned library. |
-| [Fresh experiments](results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
-
-For one record run `python3 scripts/check_review.py --evidence NAME` using the last column. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](review/manifest.json) lists the exact revisions and commands.
+The [reproduction guide](review/reproduction.md#choose-a-check) lists the prerequisites for each check in the last column.
 
 | Claim and workload | Build profile | Finding and limitation | Check |
 | --- | --- | --- | --- |

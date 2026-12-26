@@ -2,6 +2,21 @@
 
 Run commands from the repository root. Use the [current checkout](../README.md#start-reviewing) to check the published files and the [v1 specification](../specification/v1.md) to interpret each proof.
 
+## Choose a check
+
+Run `python3 scripts/check_review.py` to check the current checkout. It verifies the build revisions, artifact checksums, local links, recovery records and generated figures. It does not compile the node or repeat the experiments.
+
+| Operation | Prerequisites and scope |
+| --- | --- |
+| [Snapshot](../README.md#start-reviewing), `recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
+| `--archives` or individual report checks | [Install the pinned Python packages](../results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. Reprocesses retained evidence. |
+| `--evidence vectors` | [Native prerequisites](../specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. This is the only check that builds Haskell. On a fresh machine, follow the linked instructions to fetch both package indexes first. |
+| [Fresh experiments](../results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
+
+Use a check name from the [evidence table](../README.md#current-evidence) in `python3 scripts/check_review.py --evidence NAME`. For example, `python3 scripts/check_review.py --evidence replay` rechecks the retained replay results. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](manifest.json) lists the exact revisions and commands.
+
+To reproduce the original snapshot, first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
+
 ## Verify the example proofs
 
 With Python 3.11 or later, check a transaction and a pool weight across a private epoch boundary. The verifier uses only the standard library. These [signed headers](../results/devnet/boundary.json) supply test anchors. A live client must authenticate the headers independently.
