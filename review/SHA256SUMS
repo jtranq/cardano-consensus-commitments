@@ -48,7 +48,7 @@ ecf47c9ee25f59c3c9c11bdb9f327c3ad4d539f944e80e14be37fa622218c2f0  ../readiness/p
 e929e1d9faed9ceaa9b63023739f1dff99714fba49c4a54cfd72d8bfccb2dbf3  ../readiness/primed_restore.py
 1385654bbbf7e7ff5cb26b4104124915c63b4e4a4203223702040b6612b58879  ../readiness/readiness_report.py
 1076a971e09b179f25e087bb1a318615ae709319d44c80a30a0bb3654f2c7985  ../readiness/relay_replay.py
-3cb04456b824efb18ae62a9ea59484fcd93dcef3ab3717cc530e8d0eb85e59e1  ../readiness/relay_report.py
+c6937b00c8c5ac8c72a8d30a228a644be71bf7d49be4e43682324648ef726d46  ../readiness/relay_report.py
 8065b70c5844c76153db70afaae9f03eea9593cc6dc2225e01e37a6e634a9c88  ../readiness/replay_gc.py
 925b1dd67b2c7ddee06727bd5764c89386350fcdbe7f864d8274b1398b43d414  ../readiness/replay_mainnet.py
 40f4116b59ebedd247cb9d66cefcfa23600a2f15b90592e961e083aad2b3e52b  ../readiness/root_cost.py
@@ -74,7 +74,7 @@ f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/t
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
-214a35ae400209dc84e6f3f119f87dcd078a332f60e10373465a988dfd20c827  ../readiness/test_relay.py
+55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
 de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/test_replay_gc.py
 3ea132726df08ef787ec4e101dfc9c59beb85b2008d7b25f6fdf8567a488b670  ../readiness/test_scheduled.py
 4b6985f067e2a7ccb43913e5f703f7b46f1bafb6a3212a18952ac43f899f9c77  ../readiness/test_sync_affinity.py
@@ -91,8 +91,9 @@ f4ac5a39da6fdfbbe20e103071e523ebb8db50a3aef081d122d92fe792417864  ../readiness/w
 040f33188f7dd38491d0775f39ea997bc5499fd2b5bba34910dc29c05e930807  ../readiness/workload.py
 4cd9b33355ed6a938c5097375ecc8efbaeeb59f2e52c6b75c551eac4ef6b19d2  ../requirements.txt
 3e9d3dd1a021386eccff9d07720b24d34addc2256b89d71938a48716da82f7fe  ../results/devnet/boundary.json
-9def8b2c9e74e57b9b48e9c4598573a85e3743305838e1b5aa301232e7de0b2e  ../results/figures/coverage.svg
+fbfe9fb46be4ce2364b45e5f3e8d562fdf664c89c8945dd3043773eaea996183  ../results/figures/coverage.svg
 6ad801a94ff80eca345d7ff9c9268dd2a06c359cdd4c698b37ea1db53ce1db0d  ../results/figures/performance.svg
+3408764025c920f981b34a686b41f4df0b48a8329310f8434d907a3678926053  ../results/figures/relay.svg
 0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044  ../results/readiness/0-on.csv
 ca25e86cfa54951234eb76a5a5647a6bb695c23e50c2e6c59ce786f153cb6675  ../results/readiness/compact/SHA256SUMS
 983beac54b72ad4375dbfd194051e344d2ac3517479d3dd35aeac78353adc227  ../results/readiness/encoder-replay/SHA256SUMS
@@ -111,13 +112,13 @@ d7ba6f12be8406bb3f2b28f3e24f3680fb79bc4c08ef1968ea612c1323d750b1  ../results/rea
 99536161854f81ca5989259f2cd71a8e1e7e038a3d6da55f510304be152cd19f  ../results/readiness/linux/SHA256SUMS
 6768924cba376fa3f8f889f8bbadd7ce2af311c8e80515389e2a4d8c1f01b766  ../results/readiness/long-sync/SHA256SUMS
 ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/readiness/primed/SHA256SUMS
-207b3bb27c6f005949821f3c5878cfffb99c4036ad9d36c4e6a78dafd0b20fbb  ../results/readiness/relay/SHA256SUMS
+30a026d685b234f0a2836a891101e475ca27840384d142cc8869878cffd051c8  ../results/readiness/relay/SHA256SUMS
 9e8adb2d24629713de95affe90da689b476646428f69d142fdc464f4b9863852  ../results/readiness/schedule/SHA256SUMS
 1e292d0b8d9c90e94e5ec0f33fa8e56048e7d68b79431909fd7170dc61d98613  ../results/readiness/validation/SHA256SUMS
 4161cdcfa73a56cd176e93ed62ac6e83a00a4d6dd88b0f3d5c3ef27b2d04f9fb  ../results/readiness/wan-long-sync/SHA256SUMS
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
-18258e7da970b50eb46f0aa6cb3578d654d0b55781f7ee6070ac659b4d99f022  ../review/manifest.json
+7cc507c7ec6e87b5f9976e82c67d6fdbee43dc6fd6a74d4f680438151c2b2e2c  ../review/manifest.json
 a9c061d5890eb7e6c0c63b6cc9ac4a3ccdb95dc0dc3757ec379b1029b523e165  ../scripts/Conformance.hs
 83b2474069c585f9d375956ddafe82772238ee6c2c7ab7c68fdad22dc9554f2a  ../scripts/buckets.py
 3698cf9a852fc346c7328c6266872c894d08ff831f31418d9dad6efc90423951  ../scripts/build.sh
@@ -130,7 +131,7 @@ f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pai
 4f6608478f72e09672e7ed7c994638b6f8fd202c9236e7e96f3483b35eb1d52c  ../scripts/proof_cost.py
 726ac67cef4a31a24e6f17e911776d15e5b2d96e0bc3f1497bd39fb62846fee2  ../scripts/replay.py
 3c4bca242023d2d973967661bd29e0caca52a33a5342a88d37ad0827e2f3101d  ../scripts/report.py
-62db1c20b72f4c400e942cdcb2d6eddadf86d59d52723075e879df6010a00333  ../scripts/review_figures.py
+31deff4fb4cf64b9daff0304697f1caaf3e6ad2fd80ee06a4e0f6d9bdd762942  ../scripts/review_figures.py
 073e0abe9569fd69cdc7f1131c76882e843a9e72def1eea931715361f90f4c47  ../scripts/review_vectors.py
 07bfe24ae60c83b3f73402fbd4065a0b7fd101bac62b537320dd8dc508d14e02  ../scripts/stake.py
 ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/storage.py

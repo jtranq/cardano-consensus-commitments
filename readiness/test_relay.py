@@ -139,13 +139,22 @@ class Relay(unittest.TestCase):
         self.assertEqual(stats(samples)["p99Ns"], 129)
         pairs = [
             {
-                k: dict(p99Height=1, p99Ns=4 * MS + (diff if k == "enabled" else 0))
+                k: dict(
+                    p99Height=1,
+                    threadBytes=100 + int(k == "enabled"),
+                    p99GcNs=MS if k == "enabled" else 0,
+                    p99Ns=4 * MS + (diff if k == "enabled" else 0),
+                )
                 for k in PRIMARY
             }
             for diff in (-MS, MS, MS, 4 * MS)
         ]
         contrasts = compare([pairs])
         self.assertEqual(contrasts["enabledVsUpstream"]["passes"]["atLeast1ms"], 3)
+        self.assertEqual(contrasts["enabledVsUpstream"]["missesWith1msMoreGc"], 3)
+        self.assertEqual(
+            contrasts["enabledVsUpstream"]["validationThreadBytes"]["median"], 1
+        )
         self.assertEqual(contrasts["enabledVsUpstream"]["byLayout"]["median"], MS)
         self.assertEqual(contrasts["repeatVsUpstream"]["passes"]["maximum"], 0)
 

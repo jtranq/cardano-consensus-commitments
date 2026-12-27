@@ -426,6 +426,18 @@
       "artifact": "results/readiness/primed/divergence.json",
       "limitation": "Small private chains. The upstream producer supplied the missing field case.",
       "verify": "python3 scripts/check_review.py --recovery"
+    },
+    "relay": {
+      "profiles": [
+        "primed-relay",
+        "upstream-relay",
+        "trace-relay"
+      ],
+      "claim": "Validation p99 on 24 matched private layouts with four balanced repeats",
+      "status": "threshold missed",
+      "artifact": "results/readiness/relay/summary.json",
+      "limitation": "At least 1 ms slower in 30 of 96 pairs and 26 of 96 identical upstream repeats. One VM, sequential ChainDB replay, synthetic payments and no network traffic.",
+      "verify": "python3 readiness/relay_report.py results/readiness/relay"
     }
   }
 }

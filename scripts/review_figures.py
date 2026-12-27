@@ -3,6 +3,8 @@
 import argparse
 from html import escape
 import json
+from math import ceil, floor
+from statistics import median
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -333,6 +335,11 @@ def coverage():
         ("primed", "Live VM · 6 rounds", production("primed")),
         ("primed-restore", "Snapshot · 4 pairs", ["Checked", None, None, None, None]),
         ("primed-recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
+        (
+            "relay",
+            "Matched relay · 24 layouts",
+            [None, None, None, validation(record("relay")["comparisons"]["enabledVsUpstream"]["passes"]["maximum"] / 1e6), None],
+        ),
         (None, "Required production trial", ["Open"] * 5),
     ]
     bottom = 166 + len(table) * 40
@@ -397,8 +404,59 @@ def coverage():
     return svg.finish()
 
 
+def relay():
+    data = record("relay")
+    left, right = [
+        data["comparisons"][key]["differencesNs"]
+        for key in ("enabledVsUpstream", "repeatVsUpstream")
+    ]
+    values = [v / 1e6 for series in (left, right) for row in series for v in row]
+    step = next(n for n in (0.5, 1, 2, 4, 5, 10, 20, 50, 100) if (max(values) - min(values)) / n <= 7)
+    lo = floor(min(*values, 0) / step)
+    hi = ceil(max(*values, 1) / step)
+    bottom = 190 + 26 * len(left)
+    svg = Figure(
+        bottom + 106,
+        "Change in relay validation p99 on matched blocks",
+        "Paired differences in milliseconds for the revised build and an identical repeated upstream build.",
+    )
+    svg.label(36, 80, "Each row uses the same payments and slots. A line spans four paired differences. Its marker shows their median.", 19, MUTED)
+    svg.label(36, 132, "Layout", 23, bold=True, serif=True)
+    for i, name in enumerate(data["order"]):
+        round_id, arm = name.split("-")
+        y = 200 + 26 * i
+        if i % 4 == 0:
+            svg.line(36, y - 14, 1164, y - 14, GUIDE, 1)
+        svg.label(36, y + 6, f"{int(round_id) + 1}   {arm}", 17)
+    for x, title, pairs in (
+        (208, "Enabled minus upstream (ms)", left),
+        (709, "Upstream repeat minus upstream (ms)", right),
+    ):
+        svg.label(x + 224, 132, title, 23, bold=True, align="middle", serif=True)
+
+        def axis(ms):
+            return x + 448 * (ms / step - lo + 0.25) / (hi - lo + 0.5)
+
+        for tick in range(lo, hi + 1):
+            val = tick * step
+            pos = axis(val)
+            svg.label(pos, 167, f"{val:g}".replace("-", "−"), 17, MUTED, align="middle")
+            svg.line(pos, 179, pos, 186, MUTED)
+        svg.line(axis(0), 186, axis(0), bottom, GUIDE, 1)
+        svg.line(axis(1), 186, axis(1), bottom, dashed=True)
+        for i, row in enumerate(pairs):
+            y = 200 + 26 * i
+            svg.line(axis(min(row) / 1e6), y, axis(max(row) / 1e6), y, MUTED, 2)
+            mid = median(row) / 1e6
+            svg.marker(axis(mid), y, mid >= 1)
+    svg.line(36, bottom, 1164, bottom, width=2)
+    svg.label(36, bottom + 36, "The dashed line marks +1 ms. Squares indicate medians at or above that limit. Negative values mean faster validation.", 18, MUTED)
+    svg.label(36, bottom + 68, "Layout labels identify the original live round and payment schedule. Each replay ran on the same Linux guest.", 18, MUTED)
+    return svg.finish()
+
+
 def figures():
-    return {"performance.svg": performance(), "coverage.svg": coverage()}
+    return {"performance.svg": performance(), "coverage.svg": coverage(), "relay.svg": relay()}
 
 
 if __name__ == "__main__":

@@ -65,10 +65,23 @@ def compare(layouts):
             [pair[a]["p99Ns"] - pair[b]["p99Ns"] for pair in runs] for runs in layouts
         ]
         values = [x for row in rows for x in row]
+        paired = [(p[a], p[b]) for runs in layouts for p in runs]
+        changes = [x["threadBytes"] - y["threadBytes"] for x, y in paired]
+        misses = [(x, y) for x, y in paired if x["p99Ns"] - y["p99Ns"] >= MS]
         out[a + "Vs" + b.title()] = dict(
-            differentHeights=sum(
-                p[a]["p99Height"] != p[b]["p99Height"] for runs in layouts for p in runs
+            validationThreadBytes=dict(
+                minimum=min(changes),
+                maximum=max(changes),
+                median=median(changes),
+                medianPercent=median(
+                    100 * (x["threadBytes"] / y["threadBytes"] - 1) for x, y in paired
+                ),
             ),
+            missesWith1msGc=sum(x["p99GcNs"] >= MS for x, y in misses),
+            missesWith1msMoreGc=sum(
+                x["p99GcNs"] - y["p99GcNs"] >= MS for x, y in misses
+            ),
+            differentHeights=sum(x["p99Height"] != y["p99Height"] for x, y in paired),
             differencesNs=rows,
             passes=summary(values),
             byLayout=summary([median(row) for row in rows]),

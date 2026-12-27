@@ -43,6 +43,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | Record | What was retained | Consequence for review |
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
+| [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
 | [Revised producer](#live-results-after-preparing-stake) | All 24 live runs completed. The first snapshot setup ended before the write finished. | Four restart pairs completed after waiting for the write. Relay validation still missed the target. |
 | [Matched forging](#fixed-body-results) | All 18 layouts in three conditions. Each cold pair saw system swap activity. | The startup comparison cannot establish a latency bound or characterize normal epoch transitions. |
 | [Integrated node](#integrated-cold-synchronization) | Six rounds per workload with a source-built upstream control. No guest paging. | Physical isolation is unknown. Simulated links had late writes. Live blocks varied and used synthetic payments. |
@@ -73,6 +74,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Integrated live production | `integrated`, `upstream` | [Six rounds](#integrated-live-production). Median forging p99 rose 1.063 ms. Validation and peak RSS also missed in some rounds. | `integrated-live` |
 | Forging on identical bodies | `integrated-forge`, `upstream-forge` | [Cold p99](#fixed-body-results) missed in two of 18 layouts. A preceding block moved the cost earlier. | `forging` |
 | Live production after priming | `primed`, `integrated`, `upstream` | [All six forging deltas](#live-results-after-preparing-stake) stayed below 1 ms. Relay validation missed in two and three rounds. | `primed` |
+| Matched relay validation | `primed-relay`, `upstream-relay`, `trace-relay` | [Median +0.071 ms](#matched-relay-results). Missed in 30/96 pairs. Identical controls reached +1 ms in 26/96. | `relay` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
@@ -87,7 +89,7 @@ The panels use different workloads and scales. Pair labels start at 1 in executi
 
 ![Build profiles and measured outcomes by workload, including missing production evidence](figures/coverage.svg)
 
-[Regenerate both figures](../scripts/review_figures.py) with `python3 scripts/review_figures.py`. The integrated and primed performance rows compare enabled with upstream. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](#linux-encoder-results) uses recorded blocks and omits live synchronization.
+[Regenerate the figures](../scripts/review_figures.py) with `python3 scripts/review_figures.py`. The integrated and primed performance rows compare enabled with upstream. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](#linux-encoder-results) uses recorded blocks and omits live synchronization.
 
 ## Research history
 
@@ -2786,9 +2788,54 @@ In each round the enabled and upstream producers received the same 1,579 payment
 
 Eleven of the 24 live chains crossed the reward deadline. The first block after it was the slowest in 17 of those 22 relay traces and second slowest in five. Neither side crossed the deadline in rounds five and six. Those rounds account for four of the five misses. The live logs identify slots and elapsed times. They cannot tell us which work the runtime performed during the interval.
 
+### Matched relay results
+
+**The median increase in validation p99 was 0.071 ms. The revised build missed the 1 ms target in 30 of 96 pairs.** Rerunning the identical upstream binary on the same signed blocks also produced increases of at least 1 ms in 26 pairs. This makes a single short comparison difficult to interpret. It leaves open the possibility of a real regression.
+
+The [record](readiness/relay/summary.json) contains 384 primary runs, 96 instrumented runs and 24 deadline tests. All 504 finished. Each contributed 130 validation intervals for a total of 65,520. Each entry below is the first measurement minus the second. The final columns summarize the 24 layout medians.
+
+| Validation p99 | Median of 96 (ms) | Range (ms) | ≥1 ms | Median of 24 (ms) | Maximum (ms) | ≥1 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Enabled minus upstream | +0.071 | −10.183 to +9.675 | 30/96 | −0.080 | +3.750 | 7/24 |
+| Upstream repeat minus upstream | +0.158 | −7.679 to +9.540 | 26/96 | +0.174 | +2.656 | 4/24 |
+| Disabled minus upstream | +0.097 | −6.477 to +8.332 | 32/96 | +0.195 | +2.172 | 6/24 |
+| Enabled minus disabled | −0.088 | −6.424 to +6.941 | 26/96 | −0.048 | +2.852 | 5/24 |
+
+![Four paired differences per layout, comparing enabled validation and a second upstream run with the same upstream baseline](figures/relay.svg)
+
+Even with the same bodies and slots, different heights determined p99 in 32 of 96 enabled comparisons and 21 of 96 upstream repeats. For the upstream layout from round four, the enabled build missed in all four comparisons. The plotted ranges show repetitions on one host. They are not confidence intervals.
+
+#### Allocation and garbage collection
+
+Enabling commitments in the same binary increased the bytes allocated on the validation thread in **all 96 pairs**. The median increase was 6,803,064 bytes per 130 blocks, about 52.3 kB per block or 2.33%. Against upstream the median increase was 6,888,964 bytes (2.36%). The identical upstream repeats had a median difference of zero bytes. Allocation measures the total bytes requested during these intervals. The 2% memory criterion applies to peak resident memory.
+
+In 20 of the 30 misses against upstream the enabled p99 block overlapped at least 1 ms of garbage collection. In ten of those 30 the overlap exceeded that of the upstream p99 block by at least 1 ms. A collection may reclaim objects allocated much earlier. The observations do not identify which allocation triggered a pause.
+
+#### Instrumented validation
+
+Each diagnostic mode covered 3,120 blocks. Marked time sums transaction hashing, active root lookup, combining the two children and preparing the next stake root where applicable. These pooled percentiles describe work inside a validation. The acceptance metric compares the p99 of the whole validation in separate processes.
+
+| Trees computed | Marked p99 (ms) | Marked maximum (ms) | Marked ≥1 ms | Median change in whole p99 vs disabled (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Transactions | 0.113 | 8.960 | 2 | +0.316 |
+| Stake | 0.038 | 0.323 | 0 | −0.395 |
+| Both | 0.133 | 3.231 | 1 | +0.268 |
+
+All three marked intervals of at least 1 ms overlapped collection. For the combined case the longest marked interval included 3.179 ms of collection. All 3,120 active root lookups hit the cache. Each block prepared a further 16 pools. These short chains never finished the successor root or crossed an epoch. Tracing can change when the runtime evaluates and collects objects. The timers do not capture every indirect cost.
+
+#### Reward completion
+
+Forced completion occurred at the first late block in all eleven layouts that crossed the deadline in each diagnostic mode. It ranked among the two slowest validations in every such run. In the separate test, moving just the last block from slot 5,656 to 5,657 triggered completion in all twelve comparisons. The median increase for that block was **37.504 ms disabled and 36.456 ms enabled**. This explains a large source of latency common to both builds. It cannot explain the four live misses on chains that never crossed the deadline.
+
+#### Limits and next test
+
+The [Linux guest](readiness/relay/host.json) reported an AMD Ryzen 9 5950X and about 24 GiB RAM. All builds shared the same toolchain. The primary plans matched across 678 components apart from the added library. Guest swap was off and recorded CPU steal was below 0.001% across timed runs. Physical CPU isolation was unverified. The Vast.ai rental lasted about 36 minutes and cost **US$0.103** including storage. Running the benchmark after building took about eight minutes.
+
+The clearest optimization target is the extra allocation. Measure allocations per transaction and per preparation step on the same inputs, then compare a lower-allocation build with the current one and identical controls. Preserve all collection pauses. Test the result over longer live chains with concurrent block arrivals, realistic UTxOs and scripts, epoch boundaries and independent hosts. This sequential replay cannot establish the production latency bound.
+
 ### Reproduce the relay comparison
 
-Use the [integrated Linux toolchain](#reproduce-the-integrated-pilot), two distinct guest cores and no guest swap. The archived path needs neither a running node nor a CLI. It reconstructs each signed block from the public headers, genesis configurations and [payments](readiness/primed/live/payments.cbor.gz). The driver verifies the schedule digest before replay. Start in the repository root with unused work and output paths.
+Use the [integrated Linux toolchain](#reproduce-the-integrated-pilot), two distinct guest cores and no guest swap. The archived inputs require no running node or Cardano CLI. It reconstructs each signed block from the public headers, genesis configurations and [payments](readiness/primed/live/payments.cbor.gz). The driver verifies the schedule digest before replay. Start in the repository root with unused work and output paths.
 
 ```bash
 base="$PWD/.work/relay-bench"

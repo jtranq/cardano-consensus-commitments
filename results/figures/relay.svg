@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920" role="img" aria-labelledby="title desc">
+<title id="title">Change in relay validation p99 on matched blocks</title><desc id="desc">Paired differences in milliseconds for the revised build and an identical repeated upstream build.</desc>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="46" font-size="34" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="start" fill="#171717">Change in relay validation p99 on matched blocks</text>
+<text x="36" y="80" font-size="19" text-anchor="start" fill="#474747">Each row uses the same payments and slots. A line spans four paired differences. Its marker shows their median.</text>
+<text x="36" y="132" font-size="23" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="start" fill="#171717">Layout</text>
+<line x1="36" y1="186" x2="1164" y2="186" stroke="#939393" stroke-width="1"/>
+<text x="36" y="206" font-size="17" text-anchor="start" fill="#171717">1   previous</text>
+<text x="36" y="232" font-size="17" text-anchor="start" fill="#171717">1   upstream</text>
+<text x="36" y="258" font-size="17" text-anchor="start" fill="#171717">1   disabled</text>
+<text x="36" y="284" font-size="17" text-anchor="start" fill="#171717">1   enabled</text>
+<line x1="36" y1="290" x2="1164" y2="290" stroke="#939393" stroke-width="1"/>
+<text x="36" y="310" font-size="17" text-anchor="start" fill="#171717">2   upstream</text>
+<text x="36" y="336" font-size="17" text-anchor="start" fill="#171717">2   previous</text>
+<text x="36" y="362" font-size="17" text-anchor="start" fill="#171717">2   enabled</text>
+<text x="36" y="388" font-size="17" text-anchor="start" fill="#171717">2   disabled</text>
+<line x1="36" y1="394" x2="1164" y2="394" stroke="#939393" stroke-width="1"/>
+<text x="36" y="414" font-size="17" text-anchor="start" fill="#171717">3   previous</text>
+<text x="36" y="440" font-size="17" text-anchor="start" fill="#171717">3   disabled</text>
+<text x="36" y="466" font-size="17" text-anchor="start" fill="#171717">3   upstream</text>
+<text x="36" y="492" font-size="17" text-anchor="start" fill="#171717">3   enabled</text>
+<line x1="36" y1="498" x2="1164" y2="498" stroke="#939393" stroke-width="1"/>
+<text x="36" y="518" font-size="17" text-anchor="start" fill="#171717">4   disabled</text>
+<text x="36" y="544" font-size="17" text-anchor="start" fill="#171717">4   enabled</text>
+<text x="36" y="570" font-size="17" text-anchor="start" fill="#171717">4   previous</text>
+<text x="36" y="596" font-size="17" text-anchor="start" fill="#171717">4   upstream</text>
+<line x1="36" y1="602" x2="1164" y2="602" stroke="#939393" stroke-width="1"/>
+<text x="36" y="622" font-size="17" text-anchor="start" fill="#171717">5   enabled</text>
+<text x="36" y="648" font-size="17" text-anchor="start" fill="#171717">5   upstream</text>
+<text x="36" y="674" font-size="17" text-anchor="start" fill="#171717">5   disabled</text>
+<text x="36" y="700" font-size="17" text-anchor="start" fill="#171717">5   previous</text>
+<line x1="36" y1="706" x2="1164" y2="706" stroke="#939393" stroke-width="1"/>
+<text x="36" y="726" font-size="17" text-anchor="start" fill="#171717">6   enabled</text>
+<text x="36" y="752" font-size="17" text-anchor="start" fill="#171717">6   disabled</text>
+<text x="36" y="778" font-size="17" text-anchor="start" fill="#171717">6   upstream</text>
+<text x="36" y="804" font-size="17" text-anchor="start" fill="#171717">6   previous</text>
+<text x="432" y="132" font-size="23" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="middle" fill="#171717">Enabled minus upstream (ms)</text>
+<text x="225.231" y="167" font-size="17" text-anchor="middle" fill="#474747">−12</text>
+<line x1="225.231" y1="179" x2="225.231" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="294.154" y="167" font-size="17" text-anchor="middle" fill="#474747">−8</text>
+<line x1="294.154" y1="179" x2="294.154" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="363.077" y="167" font-size="17" text-anchor="middle" fill="#474747">−4</text>
+<line x1="363.077" y1="179" x2="363.077" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="432" y="167" font-size="17" text-anchor="middle" fill="#474747">0</text>
+<line x1="432" y1="179" x2="432" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="500.923" y="167" font-size="17" text-anchor="middle" fill="#474747">4</text>
+<line x1="500.923" y1="179" x2="500.923" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="569.846" y="167" font-size="17" text-anchor="middle" fill="#474747">8</text>
+<line x1="569.846" y1="179" x2="569.846" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="638.769" y="167" font-size="17" text-anchor="middle" fill="#474747">12</text>
+<line x1="638.769" y1="179" x2="638.769" y2="186" stroke="#474747" stroke-width="1.5"/>
+<line x1="432" y1="186" x2="432" y2="814" stroke="#939393" stroke-width="1"/>
+<line x1="449.231" y1="186" x2="449.231" y2="814" stroke="#171717" stroke-width="1.5" stroke-dasharray="7 5"/>
+<line x1="357.006" y1="200" x2="433.462" y2="200" stroke="#474747" stroke-width="2"/>
+<circle cx="399.944" cy="200" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="408.921" y1="226" x2="490.787" y2="226" stroke="#474747" stroke-width="2"/>
+<circle cx="437.513" cy="226" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="409.638" y1="252" x2="589.072" y2="252" stroke="#474747" stroke-width="2"/>
+<circle cx="445.946" cy="252" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="388.009" y1="278" x2="479.38" y2="278" stroke="#474747" stroke-width="2"/>
+<rect x="447.913" y="272.5" width="11" height="11" fill="#171717"/>
+<line x1="411.809" y1="304" x2="487.899" y2="304" stroke="#474747" stroke-width="2"/>
+<circle cx="422.207" cy="304" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="380.14" y1="330" x2="445.738" y2="330" stroke="#474747" stroke-width="2"/>
+<circle cx="408.41" cy="330" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="429.652" y1="356" x2="598.701" y2="356" stroke="#474747" stroke-width="2"/>
+<rect x="491.124" y="350.5" width="11" height="11" fill="#171717"/>
+<line x1="420.973" y1="382" x2="500.065" y2="382" stroke="#474747" stroke-width="2"/>
+<circle cx="429.561" cy="382" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="399.444" y1="408" x2="482.381" y2="408" stroke="#474747" stroke-width="2"/>
+<rect x="454.704" y="402.5" width="11" height="11" fill="#171717"/>
+<line x1="402.588" y1="434" x2="445.311" y2="434" stroke="#474747" stroke-width="2"/>
+<circle cx="423.368" cy="434" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="362.889" y1="460" x2="452.905" y2="460" stroke="#474747" stroke-width="2"/>
+<circle cx="416.679" cy="460" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="408.497" y1="486" x2="503.887" y2="486" stroke="#474747" stroke-width="2"/>
+<circle cx="435.569" cy="486" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="361.932" y1="512" x2="482.095" y2="512" stroke="#474747" stroke-width="2"/>
+<circle cx="425.422" cy="512" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="369.183" y1="538" x2="430.966" y2="538" stroke="#474747" stroke-width="2"/>
+<circle cx="396.193" cy="538" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="256.532" y1="564" x2="380.843" y2="564" stroke="#474747" stroke-width="2"/>
+<circle cx="348.312" cy="564" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="449.343" y1="590" x2="490.186" y2="590" stroke="#474747" stroke-width="2"/>
+<rect x="464.484" y="584.5" width="11" height="11" fill="#171717"/>
+<line x1="419.606" y1="616" x2="443.246" y2="616" stroke="#474747" stroke-width="2"/>
+<circle cx="431.67" cy="616" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="416.082" y1="642" x2="450.221" y2="642" stroke="#474747" stroke-width="2"/>
+<circle cx="427.227" cy="642" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="421.458" y1="668" x2="496.17" y2="668" stroke="#474747" stroke-width="2"/>
+<circle cx="435.83" cy="668" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="442.608" y1="694" x2="514.842" y2="694" stroke="#474747" stroke-width="2"/>
+<rect x="482.039" y="688.5" width="11" height="11" fill="#171717"/>
+<line x1="377.603" y1="720" x2="426.149" y2="720" stroke="#474747" stroke-width="2"/>
+<circle cx="402.414" cy="720" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="381.901" y1="746" x2="466.236" y2="746" stroke="#474747" stroke-width="2"/>
+<circle cx="407.262" cy="746" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="392" y1="772" x2="512.475" y2="772" stroke="#474747" stroke-width="2"/>
+<rect x="451.413" y="766.5" width="11" height="11" fill="#171717"/>
+<line x1="435.726" y1="798" x2="472.861" y2="798" stroke="#474747" stroke-width="2"/>
+<rect x="444.894" y="792.5" width="11" height="11" fill="#171717"/>
+<text x="933" y="132" font-size="23" font-family="Times New Roman, Liberation Serif, Times, serif" font-weight="bold" text-anchor="middle" fill="#171717">Upstream repeat minus upstream (ms)</text>
+<text x="726.231" y="167" font-size="17" text-anchor="middle" fill="#474747">−12</text>
+<line x1="726.231" y1="179" x2="726.231" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="795.154" y="167" font-size="17" text-anchor="middle" fill="#474747">−8</text>
+<line x1="795.154" y1="179" x2="795.154" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="864.077" y="167" font-size="17" text-anchor="middle" fill="#474747">−4</text>
+<line x1="864.077" y1="179" x2="864.077" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="933" y="167" font-size="17" text-anchor="middle" fill="#474747">0</text>
+<line x1="933" y1="179" x2="933" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="1001.92" y="167" font-size="17" text-anchor="middle" fill="#474747">4</text>
+<line x1="1001.92" y1="179" x2="1001.92" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="1070.85" y="167" font-size="17" text-anchor="middle" fill="#474747">8</text>
+<line x1="1070.85" y1="179" x2="1070.85" y2="186" stroke="#474747" stroke-width="1.5"/>
+<text x="1139.77" y="167" font-size="17" text-anchor="middle" fill="#474747">12</text>
+<line x1="1139.77" y1="179" x2="1139.77" y2="186" stroke="#474747" stroke-width="1.5"/>
+<line x1="933" y1="186" x2="933" y2="814" stroke="#939393" stroke-width="1"/>
+<line x1="950.231" y1="186" x2="950.231" y2="814" stroke="#171717" stroke-width="1.5" stroke-dasharray="7 5"/>
+<line x1="819.702" y1="200" x2="1005.67" y2="200" stroke="#474747" stroke-width="2"/>
+<circle cx="889.697" cy="200" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="849.024" y1="226" x2="948.256" y2="226" stroke="#474747" stroke-width="2"/>
+<circle cx="908.957" cy="226" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="901.486" y1="252" x2="1097.39" y2="252" stroke="#474747" stroke-width="2"/>
+<circle cx="926.753" cy="252" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="880.282" y1="278" x2="1008.02" y2="278" stroke="#474747" stroke-width="2"/>
+<rect x="960.617" y="272.5" width="11" height="11" fill="#171717"/>
+<line x1="897.23" y1="304" x2="954.164" y2="304" stroke="#474747" stroke-width="2"/>
+<circle cx="920.817" cy="304" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="876.663" y1="330" x2="980.945" y2="330" stroke="#474747" stroke-width="2"/>
+<circle cx="897.347" cy="330" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="924.535" y1="356" x2="1062.49" y2="356" stroke="#474747" stroke-width="2"/>
+<rect x="949.448" y="350.5" width="11" height="11" fill="#171717"/>
+<line x1="915.997" y1="382" x2="988.19" y2="382" stroke="#474747" stroke-width="2"/>
+<circle cx="948.984" cy="382" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="931.553" y1="408" x2="973.395" y2="408" stroke="#474747" stroke-width="2"/>
+<circle cx="949.416" cy="408" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="885.511" y1="434" x2="953.25" y2="434" stroke="#474747" stroke-width="2"/>
+<circle cx="937.979" cy="434" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="900.522" y1="460" x2="987.085" y2="460" stroke="#474747" stroke-width="2"/>
+<circle cx="940.739" cy="460" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="875.922" y1="486" x2="1026.38" y2="486" stroke="#474747" stroke-width="2"/>
+<rect x="973.26" y="480.5" width="11" height="11" fill="#171717"/>
+<line x1="907.993" y1="512" x2="942.339" y2="512" stroke="#474747" stroke-width="2"/>
+<circle cx="919.506" cy="512" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="897.096" y1="538" x2="927.413" y2="538" stroke="#474747" stroke-width="2"/>
+<circle cx="913.606" cy="538" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="883.926" y1="564" x2="940.89" y2="564" stroke="#474747" stroke-width="2"/>
+<circle cx="939.34" cy="564" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="889.872" y1="590" x2="956.956" y2="590" stroke="#474747" stroke-width="2"/>
+<circle cx="938.559" cy="590" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="929.527" y1="616" x2="935.113" y2="616" stroke="#474747" stroke-width="2"/>
+<circle cx="931.082" cy="616" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="931.903" y1="642" x2="962.527" y2="642" stroke="#474747" stroke-width="2"/>
+<circle cx="934.029" cy="642" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="904.072" y1="668" x2="968.474" y2="668" stroke="#474747" stroke-width="2"/>
+<circle cx="945.636" cy="668" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="924.923" y1="694" x2="981.913" y2="694" stroke="#474747" stroke-width="2"/>
+<rect x="957.279" y="688.5" width="11" height="11" fill="#171717"/>
+<line x1="901.35" y1="720" x2="941.377" y2="720" stroke="#474747" stroke-width="2"/>
+<circle cx="921.137" cy="720" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="904.933" y1="746" x2="989.085" y2="746" stroke="#474747" stroke-width="2"/>
+<circle cx="938.616" cy="746" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="800.69" y1="772" x2="983.722" y2="772" stroke="#474747" stroke-width="2"/>
+<circle cx="930.92" cy="772" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="886.253" y1="798" x2="984.727" y2="798" stroke="#474747" stroke-width="2"/>
+<circle cx="917.746" cy="798" r="5.5" fill="white" stroke="#171717" stroke-width="2.2"/>
+<line x1="36" y1="814" x2="1164" y2="814" stroke="#171717" stroke-width="2"/>
+<text x="36" y="850" font-size="18" text-anchor="start" fill="#474747">The dashed line marks +1 ms. Squares indicate medians at or above that limit. Negative values mean faster validation.</text>
+<text x="36" y="882" font-size="18" text-anchor="start" fill="#474747">Layout labels identify the original live round and payment schedule. Each replay ran on the same Linux guest.</text>
+</g>
+</svg>

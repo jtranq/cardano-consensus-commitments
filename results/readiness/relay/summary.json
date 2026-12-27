@@ -273,6 +273,14 @@
   ],
   "comparisons": {
     "enabledVsUpstream": {
+      "validationThreadBytes": {
+        "minimum": 6719504,
+        "maximum": 6900776,
+        "median": 6888964.0,
+        "medianPercent": 2.3573468470081127
+      },
+      "missesWith1msGc": 20,
+      "missesWith1msMoreGc": 10,
       "differentHeights": 32,
       "differencesNs": [
         [
@@ -436,6 +444,14 @@
       }
     },
     "repeatVsUpstream": {
+      "validationThreadBytes": {
+        "minimum": -3232,
+        "maximum": 3144,
+        "median": 0.0,
+        "medianPercent": 0.0
+      },
+      "missesWith1msGc": 7,
+      "missesWith1msMoreGc": 5,
       "differentHeights": 21,
       "differencesNs": [
         [
@@ -599,6 +615,14 @@
       }
     },
     "disabledVsUpstream": {
+      "validationThreadBytes": {
+        "minimum": 82720,
+        "maximum": 88792,
+        "median": 86048.0,
+        "medianPercent": 0.029499751928208084
+      },
+      "missesWith1msGc": 12,
+      "missesWith1msMoreGc": 7,
       "differentHeights": 24,
       "differencesNs": [
         [
@@ -762,6 +786,14 @@
       }
     },
     "enabledVsDisabled": {
+      "validationThreadBytes": {
+        "minimum": 6633648,
+        "maximum": 6814040,
+        "median": 6803064.0,
+        "medianPercent": 2.3263534448183076
+      },
+      "missesWith1msGc": 16,
+      "missesWith1msMoreGc": 11,
       "differentHeights": 36,
       "differencesNs": [
         [
