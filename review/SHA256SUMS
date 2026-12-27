@@ -99,6 +99,7 @@ fbfe9fb46be4ce2364b45e5f3e8d562fdf664c89c8945dd3043773eaea996183  ../results/fig
 6ad801a94ff80eca345d7ff9c9268dd2a06c359cdd4c698b37ea1db53ce1db0d  ../results/figures/performance.svg
 3408764025c920f981b34a686b41f4df0b48a8329310f8434d907a3678926053  ../results/figures/relay.svg
 0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044  ../results/readiness/0-on.csv
+191e987b2b5d25a3176eb850d8e7b99aa5f5f213e964e5b8a76b86dfb906427f  ../results/readiness/allocation/SHA256SUMS
 ca25e86cfa54951234eb76a5a5647a6bb695c23e50c2e6c59ce786f153cb6675  ../results/readiness/compact/SHA256SUMS
 983beac54b72ad4375dbfd194051e344d2ac3517479d3dd35aeac78353adc227  ../results/readiness/encoder-replay/SHA256SUMS
 9f5f598ea05678c9a7bec0d5173ddfc6ee1edea7f57ad57c338c90ab79076e23  ../results/readiness/encoding-linux/SHA256SUMS

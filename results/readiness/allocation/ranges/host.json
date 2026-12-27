@@ -1,0 +1,9 @@
+{
+  "os": "Darwin",
+  "arch": "arm64",
+  "kernel": "25.4.0",
+  "binaries": {
+    "primed": "58a1541aeeb51da1ba4b2a4e4496187ec1b921577b4f72102fbfcd27dbfc86bb",
+    "lean": "007cdcf00ecf3198839081764f66aa38bbc15dc169b84ae49236776f26d59545"
+  }
+}
