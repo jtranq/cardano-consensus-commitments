@@ -5,7 +5,7 @@
 
 ## Abstract
 
-A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. Preparing the stake root at startup kept added forging latency below 1 ms at the 99th percentile (p99) in six private trials. Relay validation still exceeded that limit. **Mainnet readiness remains unproven.**
+We propose one Merkle root in each signed Cardano block header. Given an independently authenticated, settled header, a light client could verify transaction inclusion or a pool’s active stake with a compact proof. Preparing the stake root at startup kept added forging latency below 1 ms at the 99th percentile (p99) in six private trials. Relay validation still missed that limit, with substantial variation even between identical controls. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -34,13 +34,13 @@ The proposal excludes general ledger state. In an early experiment, maintaining 
 
 ## Start reviewing
 
-Run this from the repository root with Bash and Python 3.11 or later. It uses only the standard library.
+Run this from the repository root with Bash and Python 3.11+ (standard library only).
 
 ```sh
 python3 scripts/check_review.py
 ```
 
-This checks the source revisions, artifact checksums, local links, recorded recovery outcomes and generated figures. You can also [verify two proofs](review/reproduction.md#verify-the-example-proofs) locally without renting infrastructure.
+This checks revisions, checksums, links, recovery records and figures. You can also [verify two proofs](review/reproduction.md#verify-the-example-proofs) locally.
 
 We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md#rerun-the-experiments) at comparable Vast.ai rates, including compute, storage and bandwidth.
 
@@ -48,16 +48,17 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-Each Linux pilot compared its builds with upstream on one VM with simulated links.
+Single-VM network trials used simulated links. Matched replay used one validator without network traffic.
 
 | Workload | Result |
 | --- | --- |
 | [Cold synchronization](results/benchmarks.md#integrated-cold-synchronization) | Across six rounds the median increase was 0.115% for sync time and 1.21% for peak memory. One round missed the 1% sync target. Three missed the 2% memory target. |
 | [Original producer](results/benchmarks.md#integrated-live-production) | Forging p99 rose by a median of 1.063 ms. Three of six rounds missed the 1 ms target. |
 | [Revised producer](results/benchmarks.md#live-results-after-preparing-stake) | Forging p99 rose by a median of 0.064 ms and at most 0.403 ms. The near relay missed the validation target twice. The far relay missed three times. |
+| [Matched relay replay](results/benchmarks.md#matched-relay-results) | Median added validation p99 was 0.071 ms. Increases reached at least 1 ms in 30 of 96 pairs and 26 of 96 identical upstream repeats. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
 | [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, the median increase was 0.19% for replay time and 0.266 ms for validation p99. The eighth pair was interrupted. |
-| [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
+| [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded 2%. The maximum was 4.94%. |
 | [Recovery](results/benchmarks.md#recovery-after-preparing-stake) | The revised node rejected both invalid headers, restored a previous snapshot and recovered the correct stake after three small forks. |
 
 Only one planned pair finished in the [earlier three-host trial](results/benchmarks.md#limits-of-the-review-evidence). The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one implementation to meet every target under realistic network conditions with mainnet-scale UTxOs and script workloads.
