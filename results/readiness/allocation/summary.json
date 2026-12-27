@@ -75,6 +75,36 @@
       },
       "runtime": {
         "primed": {
+          "threadIncreasePct": {
+            "median": 2.3245483903768682,
+            "minimum": 1.6853967641641487,
+            "maximum": 2.3846653438343024
+          },
+          "pairsWithoutSystemSwap": 58,
+          "missesWithoutSystemSwap": 18,
+          "missesWith1msGc": 18,
+          "missesWith1msMoreGc": 8,
+          "worstPairIndex": 94,
+          "worstPair": {
+            "on": {
+              "threadBytes": 404280360,
+              "processBytes": 1389804016,
+              "peakRssBytes": 162250752,
+              "p99Ns": 42150000,
+              "p99GcNs": 12909000,
+              "p99Slot": 5674,
+              "systemSwap": false
+            },
+            "off": {
+              "threadBytes": 397488280,
+              "processBytes": 1378877904,
+              "peakRssBytes": 162168832,
+              "p99Ns": 31689000,
+              "p99GcNs": 838000,
+              "p99Slot": 2459,
+              "systemSwap": false
+            }
+          },
           "p99DeltaNs": {
             "median": 186000.0,
             "minimum": -12030000,
@@ -89,6 +119,36 @@
           "miss2pct": 2
         },
         "lean": {
+          "threadIncreasePct": {
+            "median": 1.4941016617637248,
+            "minimum": 1.0742388862336583,
+            "maximum": 1.5133714699210543
+          },
+          "pairsWithoutSystemSwap": 54,
+          "missesWithoutSystemSwap": 9,
+          "missesWith1msGc": 12,
+          "missesWith1msMoreGc": 6,
+          "worstPairIndex": 93,
+          "worstPair": {
+            "on": {
+              "threadBytes": 401757720,
+              "processBytes": 1386065808,
+              "peakRssBytes": 161464320,
+              "p99Ns": 42320000,
+              "p99GcNs": 10616000,
+              "p99Slot": 5674,
+              "systemSwap": false
+            },
+            "off": {
+              "threadBytes": 397487752,
+              "processBytes": 1378855112,
+              "peakRssBytes": 161398784,
+              "p99Ns": 28001000,
+              "p99GcNs": 531000,
+              "p99Slot": 2459,
+              "systemSwap": false
+            }
+          },
           "p99DeltaNs": {
             "median": 177000.0,
             "minimum": -5535000,
@@ -531,6 +591,36 @@
       },
       "runtime": {
         "primed": {
+          "threadIncreasePct": {
+            "median": 1.6047720658887377,
+            "minimum": 1.6044603393768897,
+            "maximum": 1.6067314175777225
+          },
+          "pairsWithoutSystemSwap": 0,
+          "missesWithoutSystemSwap": 0,
+          "missesWith1msGc": 0,
+          "missesWith1msMoreGc": 0,
+          "worstPairIndex": 1,
+          "worstPair": {
+            "on": {
+              "threadBytes": 2243537160,
+              "processBytes": 4095062208,
+              "peakRssBytes": 266731520,
+              "p99Ns": 17225000,
+              "p99GcNs": 607000,
+              "p99Slot": 35574,
+              "systemSwap": true
+            },
+            "off": {
+              "threadBytes": 2208108928,
+              "processBytes": 4055769928,
+              "peakRssBytes": 248889344,
+              "p99Ns": 16355000,
+              "p99GcNs": 14341000,
+              "p99Slot": 14994,
+              "systemSwap": true
+            }
+          },
           "p99DeltaNs": {
             "median": 284000.0,
             "minimum": -126000,
@@ -545,6 +635,36 @@
           "miss2pct": 3
         },
         "lean": {
+          "threadIncreasePct": {
+            "median": 1.0753109517608883,
+            "minimum": 1.0721835606213537,
+            "maximum": 1.0762909738915694
+          },
+          "pairsWithoutSystemSwap": 0,
+          "missesWithoutSystemSwap": 0,
+          "missesWith1msGc": 0,
+          "missesWith1msMoreGc": 0,
+          "worstPairIndex": 0,
+          "worstPair": {
+            "on": {
+              "threadBytes": 2231853472,
+              "processBytes": 4082661328,
+              "peakRssBytes": 249167872,
+              "p99Ns": 17561000,
+              "p99GcNs": 5612000,
+              "p99Slot": 2814,
+              "systemSwap": true
+            },
+            "off": {
+              "threadBytes": 2208089144,
+              "processBytes": 4055380192,
+              "peakRssBytes": 250183680,
+              "p99Ns": 17478000,
+              "p99GcNs": 0,
+              "p99Slot": 35574,
+              "systemSwap": true
+            }
+          },
           "p99DeltaNs": {
             "median": -1735500.0,
             "minimum": -3451000,
@@ -875,6 +995,36 @@
       },
       "runtime": {
         "primed": {
+          "threadIncreasePct": {
+            "median": 2.324470020689118,
+            "minimum": 1.685529620294357,
+            "maximum": 2.3844400734059024
+          },
+          "pairsWithoutSystemSwap": 60,
+          "missesWithoutSystemSwap": 15,
+          "missesWith1msGc": 19,
+          "missesWith1msMoreGc": 8,
+          "worstPairIndex": 11,
+          "worstPair": {
+            "on": {
+              "threadBytes": 292534640,
+              "processBytes": 1277989648,
+              "peakRssBytes": 161153024,
+              "p99Ns": 27584000,
+              "p99GcNs": 9203000,
+              "p99Slot": 3854,
+              "systemSwap": false
+            },
+            "off": {
+              "threadBytes": 285722888,
+              "processBytes": 1267062920,
+              "peakRssBytes": 162201600,
+              "p99Ns": 18234000,
+              "p99GcNs": 531000,
+              "p99Slot": 3854,
+              "systemSwap": true
+            }
+          },
           "p99DeltaNs": {
             "median": 258000.0,
             "minimum": -15189000,
@@ -889,6 +1039,36 @@
           "miss2pct": 1
         },
         "lean": {
+          "threadIncreasePct": {
+            "median": 1.49040452950836,
+            "minimum": 1.0713966495221383,
+            "maximum": 1.4984804583629385
+          },
+          "pairsWithoutSystemSwap": 58,
+          "missesWithoutSystemSwap": 16,
+          "missesWith1msGc": 18,
+          "missesWith1msMoreGc": 8,
+          "worstPairIndex": 60,
+          "worstPair": {
+            "on": {
+              "threadBytes": 401672640,
+              "processBytes": 1385896688,
+              "peakRssBytes": 154976256,
+              "p99Ns": 119468000,
+              "p99GcNs": 0,
+              "p99Slot": 4177,
+              "systemSwap": true
+            },
+            "off": {
+              "threadBytes": 397400200,
+              "processBytes": 1378685056,
+              "peakRssBytes": 161497088,
+              "p99Ns": 29967000,
+              "p99GcNs": 660000,
+              "p99Slot": 2609,
+              "systemSwap": false
+            }
+          },
           "p99DeltaNs": {
             "median": 33000.0,
             "minimum": -14594000,
@@ -1331,6 +1511,36 @@
       },
       "runtime": {
         "primed": {
+          "threadIncreasePct": {
+            "median": 1.6053388908989663,
+            "minimum": 1.6025345790821932,
+            "maximum": 1.6068079307697936
+          },
+          "pairsWithoutSystemSwap": 0,
+          "missesWithoutSystemSwap": 0,
+          "missesWith1msGc": 1,
+          "missesWith1msMoreGc": 0,
+          "worstPairIndex": 1,
+          "worstPair": {
+            "on": {
+              "threadBytes": 2243629128,
+              "processBytes": 4096705120,
+              "peakRssBytes": 249905152,
+              "p99Ns": 19875000,
+              "p99GcNs": 6115000,
+              "p99Slot": 16800,
+              "systemSwap": true
+            },
+            "off": {
+              "threadBytes": 2208148424,
+              "processBytes": 4056371536,
+              "peakRssBytes": 259293184,
+              "p99Ns": 18067000,
+              "p99GcNs": 15987000,
+              "p99Slot": 14994,
+              "systemSwap": true
+            }
+          },
           "p99DeltaNs": {
             "median": -1433000.0,
             "minimum": -2401000,
@@ -1345,6 +1555,36 @@
           "miss2pct": 0
         },
         "lean": {
+          "threadIncreasePct": {
+            "median": 1.0735386855800222,
+            "minimum": 1.0673992601720306,
+            "maximum": 1.073821575309375
+          },
+          "pairsWithoutSystemSwap": 1,
+          "missesWithoutSystemSwap": 0,
+          "missesWith1msGc": 0,
+          "missesWith1msMoreGc": 0,
+          "worstPairIndex": 0,
+          "worstPair": {
+            "on": {
+              "threadBytes": 2231743944,
+              "processBytes": 4083781272,
+              "peakRssBytes": 254361600,
+              "p99Ns": 18369000,
+              "p99GcNs": 631000,
+              "p99Slot": 35574,
+              "systemSwap": false
+            },
+            "off": {
+              "threadBytes": 2208173912,
+              "processBytes": 4056365296,
+              "peakRssBytes": 270106624,
+              "p99Ns": 17337000,
+              "p99GcNs": 4318000,
+              "p99Slot": 16800,
+              "systemSwap": true
+            }
+          },
           "p99DeltaNs": {
             "median": -2680500.0,
             "minimum": -5197000,

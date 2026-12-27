@@ -55,11 +55,17 @@ def check(r, expected, keys, previous):
 
 
 def metric(r, points):
+    duration = percentile([p["wholeNs"] for p in points], 0.99)
+    # Use the first interval at the nearest rank when the clock records a tie.
+    tail = next(p for p in points if p["wholeNs"] == duration)
     return dict(
         threadBytes=sum(p["threadBytes"] for p in points),
         processBytes=r["allocatedBytes"],
         peakRssBytes=r["peakRssBytes"],
-        p99Ns=percentile([p["wholeNs"] for p in points], 0.99),
+        p99Ns=duration,
+        p99GcNs=tail["gcNs"],
+        p99Slot=tail["slot"],
+        systemSwap=r["before"] != r["after"],
     )
 
 
@@ -94,7 +100,30 @@ def totals(runs):
             100 * (r[build, "on"]["peakRssBytes"] / r[build, "off"]["peakRssBytes"] - 1)
             for r in runs
         ]
+        slow = [r for r, delta in zip(runs, times, strict=True) if delta >= 10**6]
+        clean = [
+            r for r in runs if not any(r[build, m]["systemSwap"] for m in ("on", "off"))
+        ]
+        worst = runs[times.index(max(times))]
+        enabled = (build, "on")
+        disabled = (build, "off")
         runtime[build] = dict(
+            threadIncreasePct=bounds(
+                [
+                    100 * (r[enabled]["threadBytes"] / r[disabled]["threadBytes"] - 1)
+                    for r in runs
+                ]
+            ),
+            pairsWithoutSystemSwap=len(clean),
+            missesWithoutSystemSwap=sum(
+                r[enabled]["p99Ns"] - r[disabled]["p99Ns"] >= 10**6 for r in clean
+            ),
+            missesWith1msGc=sum(r[enabled]["p99GcNs"] >= 10**6 for r in slow),
+            missesWith1msMoreGc=sum(
+                r[enabled]["p99GcNs"] - r[disabled]["p99GcNs"] >= 10**6 for r in slow
+            ),
+            worstPairIndex=times.index(max(times)),
+            worstPair=dict(on=worst[enabled], off=worst[disabled]),
             p99DeltaNs=bounds(times),
             miss1ms=sum(d >= 10**6 for d in times),
             peakRssPct=bounds(peak),

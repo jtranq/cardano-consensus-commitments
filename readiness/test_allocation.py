@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from allocation import ARMS, orders
 from allocation_mainnet import SAMPLE, check_traces, report
-from allocation_report import check, groups, summarize
+from allocation_report import check, groups, metric, summarize, totals
 
 
 class Allocation(unittest.TestCase):
@@ -64,6 +64,21 @@ class Allocation(unittest.TestCase):
         self.assertEqual(summarize([(10, 8), (20, 22)])["regressions"], 1)
         with self.assertRaises(ValueError):
             summarize([(0, 1)])
+
+    def test_overlap_and_swap_are_separate(self):
+        record = dict(before=[1, 1], after=[1, 1], allocatedBytes=50, peakRssBytes=100)
+        points = [dict(wholeNs=100, gcNs=0, slot=1, threadBytes=100)]
+        control = metric(record, points)
+        slow = metric(
+            {**record, "allocatedBytes": 70, "after": [1, 2]},
+            [dict(wholeNs=1000100, gcNs=1000000, slot=2, threadBytes=115)],
+        )
+        runs = [{(b, m): control if m == "off" else slow for b, m in ARMS}]
+        summary = totals(runs)["runtime"]["lean"]
+        self.assertEqual(summary["miss1ms"], 1)
+        self.assertEqual(summary["missesWith1msMoreGc"], 1)
+        self.assertEqual(summary["pairsWithoutSystemSwap"], 0)
+        self.assertEqual(summary["worstPair"]["on"]["p99Slot"], 2)
 
     def test_reordered_block_sizes(self):
         a = SAMPLE.pack(1, 1, 2, 3, 4)
