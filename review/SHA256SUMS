@@ -28,7 +28,7 @@ e1bafa24831161dcb430bf7f1b6551e3c5bd2787d75b4b5e51f462a2767a4842  ../readiness/f
 8ac570f49c348260c68b1d22d339154e611a6405f3b140f20b025fac902b0d22  ../readiness/gc_trial.py
 5969561b30aba682809cce1753ade80ea80cab7c35a573860574309526fe8dad  ../readiness/inputs.sha256
 cb134cff5efabd08442d3971c0329f32d9a01a6d7006351a692d575524998a5b  ../readiness/integrated.py
-8a8ab48897a777c8b5acdadab3556b601e759adc1ded18ecddc182aef3c4b639  ../readiness/integrated_report.py
+766379112f8d2ba2339005825b11033d2ff851c0023aa039a08dfbdee0aa0c00  ../readiness/integrated_report.py
 65702e45097736d17b97bee01f61a873ad8000a425b6d8042bef2d67d47f9a39  ../readiness/isolation_report.py
 5f5e8dc5aa1445f4d8db9bc7effd00ff7e0ea3cdddef988b7ce58b69c4f636ac  ../readiness/links.py
 f94dba4faabe937edc6f01d5a45732426f936c0cdee3b5a22f4c089121d5cf63  ../readiness/linux_report.py
@@ -59,7 +59,7 @@ ce8891e00d81dcc0409d3d8ac774c59e2a60e21d67d5d75875b903f8b38bd477  ../readiness/t
 bc4d9d14a771d902d74debc226c060cf7d014555e1541f6b120e22922ce38470  ../readiness/test_fork_replay.py
 01920c5ce42ff53ab1f0268c41ef9115ad76c50bc8485ca6913c7c421b7e6c96  ../readiness/test_fork_report.py
 fa7783a658cf305df6775e73ee3260c29a79ff7474bee532652ffd230fcef9b6  ../readiness/test_gc_trial.py
-fdfaa6ffd2b342fd417380b0196f94e3f0547ccce1e1d864ba1721ac5233109b  ../readiness/test_integrated.py
+28c1098db40f372fb80870935bab03b64c9b0da645c30b647efeb1274b8d8bf8  ../readiness/test_integrated.py
 382b05d0b05fbb3daf47c7a0a4ed5d0b7834bfaa535c2ef2e8c71e1e69d5b652  ../readiness/test_isolation.py
 4c53263eafbdc2765b351557de56a217e8fa865707c5a3868eb58cda38edf8e6  ../readiness/test_linux.py
 af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/test_long_sync.py
@@ -93,7 +93,7 @@ ca25e86cfa54951234eb76a5a5647a6bb695c23e50c2e6c59ce786f153cb6675  ../results/rea
 fe0ed6b0b98c523ffb96bfc1456d14e41f96a92bed6262c9004cb974c155ae52  ../results/readiness/fork-latency/SHA256SUMS
 2266240186efd0c96ce5e9184748c65e205601292650b3969a5e47788c4691db  ../results/readiness/fork-replay/SHA256SUMS
 8f18a3dc0a98384a16acecae6769d0cd4de92132dea3192eaca90259c3af7d45  ../results/readiness/gc-trial/SHA256SUMS
-2baedd686fc27085002db1a9222fe78df3678715319720acc1d4f65ef9f81101  ../results/readiness/integrated/SHA256SUMS
+d7ba6f12be8406bb3f2b28f3e24f3680fb79bc4c08ef1968ea612c1323d750b1  ../results/readiness/integrated/SHA256SUMS
 6b1efc2ad192a05a91c33e91ac2c7cde01af9ec2b32d245d96b853af2b8be80c  ../results/readiness/isolation/SHA256SUMS
 6fb9264b94b375323d2adf4815c01b6bcca7f04af4efb8dcbf4b79247c7c53c2  ../results/readiness/linux-plain/SHA256SUMS
 2d38391c697ccba2668f62f63cec78bf8da67d35083f7cc570af05f069e2b554  ../results/readiness/linux-sync/SHA256SUMS

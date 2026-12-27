@@ -1,5 +1,6 @@
 {
   "workload": "sync",
+  "liveInputs": null,
   "rounds": 6,
   "observations": 18,
   "blocksPerPeer": 8194,

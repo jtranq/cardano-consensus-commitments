@@ -21,6 +21,7 @@ from integrated_report import (
     compare,
     distribution,
     durations,
+    live_inputs,
     h,
     signed_blocks,
     u64,
@@ -124,6 +125,27 @@ class IntegratedTest(unittest.TestCase):
         self.assertEqual(
             effects["enabledVsDisabled"]["forgeP99Us"]["paired"], [1, -0.8]
         )
+
+    def test_common_live_inputs_and_store_inventory(self):
+        runs = [
+            dict(
+                arm=arm,
+                chain=dict(stakeRoots={"0": "abc"}, txSequenceSha256="def"),
+                resources=[dict(dbEntries="ledger immutable")],
+            )
+            for arm in ARMS
+        ]
+        self.assertEqual(live_inputs(runs)["addedEntries"], [])
+        runs[-1]["resources"][0]["dbEntries"] += " other"
+        self.assertEqual(live_inputs(runs)["addedEntries"], ["other"])
+        for override in (
+            dict(stakeRoots={"0": "changed"}),
+            dict(txSequenceSha256="changed"),
+        ):
+            with self.assertRaises(ValueError):
+                live_inputs(
+                    [*runs[:-1], runs[-1] | dict(chain=runs[-1]["chain"] | override)]
+                )
 
     def test_genesis(self):
         files = read_cbor(DATA / "integrated", "genesis")

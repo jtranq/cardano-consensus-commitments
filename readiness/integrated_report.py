@@ -270,6 +270,33 @@ def compare(records):
     return out
 
 
+def live_inputs(runs):
+    initial = {r["chain"]["stakeRoots"]["0"] for r in runs}
+    payments = {r["chain"]["txSequenceSha256"] for r in runs}
+    if len(initial) != 1 or len(payments) != 1:
+        raise ValueError("different initial stake or transaction sequence")
+    # A directory inventory can expose a new store. It cannot prove that
+    # the contents of existing stores have the same layout or size.
+    entries = {
+        arm: sorted(
+            {
+                name
+                for row in runs
+                if row["arm"] == arm
+                for r in row["resources"]
+                for name in r["dbEntries"].split()
+            }
+        )
+        for arm in ARMS
+    }
+    return dict(
+        initialStakeRoot=initial.pop(),
+        txSequenceSha256=payments.pop(),
+        databaseEntries=entries,
+        addedEntries=sorted(set(entries["enabled"]) - set(entries["upstream"])),
+    )
+
+
 def summarize(folder, workload):
     host = read(folder / "host.json")
     verify_host(host, workload)
@@ -286,6 +313,7 @@ def summarize(folder, workload):
         steal.append(100 * (b["steal"] - a["steal"]) / (b["ticks"] - a["ticks"]))
     return dict(
         workload=workload,
+        liveInputs=live_inputs(runs) if workload == "live" else None,
         rounds=len(ORDER),
         observations=len(runs),
         blocksPerPeer=BLOCKS if workload == "sync" else None,

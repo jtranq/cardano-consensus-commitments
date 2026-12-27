@@ -1,5 +1,39 @@
 {
   "workload": "live",
+  "liveInputs": {
+    "initialStakeRoot": "94622afcdc684988af73343772c85bb0f90c81eb13ecec8818fb6f7427fb4ff0",
+    "txSequenceSha256": "93ea8143feda60f4d82a6e1b2d4df72ebc1b0bf6413283a2d5dee068b49ab035",
+    "databaseEntries": {
+      "upstream": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ],
+      "disabled": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ],
+      "enabled": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "addedEntries": []
+  },
   "rounds": 6,
   "observations": 18,
   "blocksPerPeer": null,
