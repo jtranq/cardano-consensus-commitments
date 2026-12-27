@@ -25,11 +25,19 @@ checkout() {
 }
 
 mode=${2:-original}
-forge=false
+meter_name=
 if [[ $mode == upstream-forge || $mode == integrated-forge ]]; then
   mode=${mode%-forge}
-  forge=true
+  meter_name=forge-meter
   checkout meter jtranq/ouroboros-consensus 644b70988e41f6ec03fc03487af5f25f8f7bd50a
+elif [[ $mode == upstream-relay || $mode == primed-relay || $mode == trace-relay ]]; then
+  mode=${mode%-relay}
+  meter_name=relay-meter
+  checkout meter jtranq/ouroboros-consensus 2619fc23361330267c14e8897080c6cea93dd4a7
+  if [[ $mode == trace ]]; then
+    mode=relay-diagnostics
+    checkout reward jtranq/cardano-ledger 1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d
+  fi
 fi
 replay=false
 if [[ $mode == fork-replay || $mode == encoding-* ]]; then
@@ -38,7 +46,7 @@ fi
 checkout node IntersectMBO/cardano-node 206291115de9cc2c6661827e60748468062f421b
 if [[ $mode == upstream ]]; then
   checkout ledger IntersectMBO/cardano-ledger 526942ec923cff341ade0560740e5f2834e582ee
-elif [[ $mode == integrated || $mode == primed ]]; then
+elif [[ $mode == integrated || $mode == primed || $mode == relay-diagnostics ]]; then
   checkout ledger jtranq/cardano-ledger 434efbc57b86c71cf40f9a9a40245ee3a13b3a4f
 elif [[ $replay == true ]]; then
   checkout ledger jtranq/cardano-ledger 1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d
@@ -54,6 +62,9 @@ case $mode in
     ;;
   primed)
     checkout consensus jtranq/ouroboros-consensus 45d93882bddb530de3a2d762a5adb809b63cbe81
+    ;;
+  relay-diagnostics)
+    checkout consensus jtranq/ouroboros-consensus 73c6d4ef99c85735213330c810847d4c2eae3a14
     ;;
   original)
     checkout consensus jtranq/ouroboros-consensus b534566f5cb636fba9852e0e12ad8f34114e3585
@@ -114,21 +125,24 @@ build_incompatible() {
 
 # Both arms use the same node and package indexes. The integrated ledger
 # supplies the codec and the library from one checkout.
-if [[ $mode == upstream || $mode == integrated || $mode == primed ]]; then
+if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == relay-diagnostics ]]; then
   if [[ $mode == upstream ]]; then
     sed '/^  commitments$/d' "$here/cabal.project" >cabal.project
   else
     sed 's|^  commitments$|  ledger/experimental/commitments|' "$here/cabal.project" >cabal.project
   fi
+  if [[ $mode == relay-diagnostics ]]; then
+    printf '\npackages: reward/eras/shelley/impl\npackage cardano-ledger-shelley\n  flags: +reward-trace\n' >>cabal.project
+  fi
   cabal update
-  if [[ $forge == true ]]; then
+  if [[ -n $meter_name ]]; then
     # Only the synthesizer changes. Keep the node libraries at their pinned revisions.
     files=(ouroboros-consensus-cardano/app/DBSynthesizer/Parsers.hs
            ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBSynthesizer/{Forging,Run,Types}.hs)
     trap 'git -C consensus archive HEAD -- "${files[@]}" | tar -xf - -C consensus' EXIT
     git -C meter archive HEAD -- "${files[@]}" | tar -xf - -C consensus
     cabal build -j"${JOBS:-4}" exe:db-synthesizer "${opts[@]}"
-    cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" forge-meter
+    cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" "$meter_name"
     exit 0
   fi
   build_node honest

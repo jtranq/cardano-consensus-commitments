@@ -22,8 +22,12 @@ MARKS = {
 }
 
 
-def candidates(trace, enabled, arrivals, *, marked=True):
+def candidates(trace, enabled, arrivals, *, marked=True, component="both"):
+    if component not in ("both", "tx", "stake"):
+        raise ValueError("unknown diagnostic component")
     active = enabled and marked
+    tx = active and component != "stake"
+    stake = active and component != "tx"
     gc = trace["gc"]
     if (
         not gc
@@ -98,10 +102,10 @@ def candidates(trace, enabled, arrivals, *, marked=True):
             if (
                 labels["validate.ledger"] != marked
                 or labels["reward.force"] > 1
-                or labels["validate.tx"] != active
+                or labels["validate.tx"] != tx
                 or labels["validate.combine"] != active
-                or labels["validate.hit"] + labels["validate.miss"] != active
-                or labels["prepare.partial"] + labels["prepare.complete"] > int(active)
+                or labels["validate.hit"] + labels["validate.miss"] != stake
+                or labels["prepare.partial"] + labels["prepare.complete"] > int(stake)
             ):
                 raise ValueError("missing or duplicate phase")
         yield dict(
@@ -112,6 +116,10 @@ def candidates(trace, enabled, arrivals, *, marked=True):
             submitNs=done - submit,
             ledgerNs=totals["validate.ledger"],
             selectionNs=change[0] - changing[0],
+            txNs=totals["validate.tx"],
+            activeNs=totals["validate.hit"] + totals["validate.miss"],
+            combineNs=totals["validate.combine"],
+            prepareNs=totals["prepare.partial"] + totals["prepare.complete"],
             markedNs=sum(totals[k] for k in MARKS),
             markedGcNs=totals["markedGc"],
             forced=len(forced_slots),

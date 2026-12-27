@@ -68,7 +68,7 @@ def check_environment(record):
         raise ValueError("requires two separate physical cores")
 
 
-def extract(path):
+def extract(path, *, require_phases=True):
     marks, gc, spans = [], [], []
     decoded = intervals(events(path.read_bytes(), fork_events=marks))
     for name, slot, start, end in sorted(decoded, key=lambda r: r[2]):
@@ -79,7 +79,7 @@ def extract(path):
                 gc.append([start, end])
         else:
             spans.append([start, end, slot, name])
-    if not marks or not spans or not gc:
+    if not marks or (require_phases and not spans) or not gc:
         raise ValueError("incomplete runtime trace")
     return dict(marks=sorted(marks, key=lambda r: r[0]), gc=gc, phases=spans)
 
@@ -95,7 +95,7 @@ def schedule(root):
     return digest.hexdigest()
 
 
-def once(binary, root, work):
+def once(binary, root, work, *, require_phases=True):
     cmd = [
         binary,
         "--config",
@@ -133,7 +133,7 @@ def once(binary, root, work):
         peakRssBytes=usage.ru_maxrss * (1 if platform.system() == "Darwin" else 1024),
         allocatedBytes=number("allocated in the heap"),
         residencyBytes=number("maximum residency"),
-        **extract(work / "run.eventlog"),
+        **extract(work / "run.eventlog", require_phases=require_phases),
     )
 
 

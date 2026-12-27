@@ -127,7 +127,8 @@ def check_pins(m, name, script):
         "ledger": "codec",
         "pair": "library",
         "consensus": "privateConsensus",
-        "meter": "forgeMeter",
+        "meter": "relayMeter" if name.endswith("-relay") else "forgeMeter",
+        "reward": "rewardTrace",
         "cardano-ledger": "library",
         "ouroboros-consensus": "replayConsensus",
     }
@@ -141,7 +142,7 @@ def check_pins(m, name, script):
         role = roles[path]
         source = m["sources"][role]
         expected = source["repo"]
-        if name in ("upstream", "upstream-forge") and path != "meter":
+        if name in ("upstream", "upstream-forge", "upstream-relay") and path != "meter":
             expected = "IntersectMBO/" + expected.split("/")[1]
             require(revision == source["baseline"], f"modified control {path}")
         require(expected == repo and role not in found, f"wrong source {name}")
@@ -174,6 +175,24 @@ def check_manifest(m, covered):
                 all(revs.get(k) == previous[k] for k in ("node", "codec"))
                 and revs.get("privateConsensus") != previous["privateConsensus"],
                 "only the consensus revision may change in the priming comparison",
+            )
+        if name.endswith("-relay"):
+            required = {"node", "codec", "privateConsensus", "relayMeter"}
+            control = m["profiles"]["upstream-relay"]["revisions"]
+            base = m["profiles"]["upstream" if name == "upstream-relay" else "primed"]["revisions"]
+            common = ("node", "codec", "privateConsensus")
+            if name == "trace-relay":
+                required.add("rewardTrace")
+                common = ("node", "codec")
+                require(
+                    revs.get("rewardTrace") == m["profiles"]["encoding-new"]["revisions"]["codec"]
+                    and revs.get("privateConsensus") != base["privateConsensus"],
+                    "wrong diagnostic builds",
+                )
+            require(
+                all(revs.get(k) == base[k] for k in common)
+                and revs.get("relayMeter") == control["relayMeter"],
+                f"unmatched validation build {name}",
             )
         if name in ("upstream-forge", "integrated-forge"):
             required = {"node", "codec", "privateConsensus", "forgeMeter"}

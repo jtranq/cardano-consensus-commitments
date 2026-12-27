@@ -19,7 +19,7 @@ from long_sync_report import payment_block
 from scheduled import STEP, inspect, run_one
 from testnet import MAGIC, CONTROL, generate, populate, read, write, header_fields
 from measure import distribution
-from workload import EPOCH, digest as blake, network
+from workload import EPOCH, K, digest as blake, network
 
 LIVE = DATA / "integrated/live"
 CASES = ("cold", "prefix", "single")
@@ -63,7 +63,7 @@ def layouts():
     return orders
 
 
-def setup(cli, work, payment):
+def setup(cli, work, payment, *, k=K, components=None):
     """Use disposable block keys. The original payment chain spends its genesis address."""
     seed = work / "seed"
     other = work / "legacy"
@@ -89,6 +89,10 @@ def setup(cli, work, payment):
     signer = credentials.pop(address[-56:])
     credentials[recipient[-56:]] = signer
     start = int(time.time()) - 3600
+    seeds = {MAGIC: seed, CONTROL: other}
+    for magic, name in (components or {}).items():
+        seeds[magic] = work / ("seed-" + name)
+        generate(cli, seeds[magic], magic=magic)
     rosters = {}
     for size in ("full", "single"):
         if size == "single":
@@ -105,11 +109,12 @@ def setup(cli, work, payment):
             if len(a) == 114:
                 stake[bytes.fromhex(extra["stakeCredentials"]["data"][a[-56:]])] += v
         rosters[size] = stake
-        for magic, name in MODES.items():
+        modes = MODES | (components or {}) if size == "full" else MODES
+        for magic, name in modes.items():
             root = work / (size + "-" + name)
-            network(seed, seed if magic == MAGIC else other, root, magic, start=start)
+            network(seed, seeds[magic], root, magic, k=k, start=start)
             g = read(root / "shelley-genesis.json")
-            g["activeSlotsCoeff"] = 1
+            g.update(activeSlotsCoeff=1, epochLength=EPOCH)
             write(root / "shelley-genesis.json", g)
             config = read(root / "config.json")
             config["ShelleyGenesisHash"] = blake(

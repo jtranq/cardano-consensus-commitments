@@ -113,8 +113,8 @@ def environment(binaries, cli, workload):
     )
 
 
-def check_genesis(configs):
-    for magic, mode in MODES.items():
+def check_genesis(configs, *, modes=MODES):
+    for magic, mode in modes.items():
         files = configs[mode]
         config = json.loads(files["config.json"])
         if json.loads(files["shelley-genesis.json"])["networkMagic"] != magic:

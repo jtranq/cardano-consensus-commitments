@@ -29,6 +29,14 @@
     "forgeMeter": {
       "repo": "jtranq/ouroboros-consensus",
       "baseline": "88ae3dbc203891130b77247d9efd0f5606da1533"
+    },
+    "relayMeter": {
+      "repo": "jtranq/ouroboros-consensus",
+      "baseline": "88ae3dbc203891130b77247d9efd0f5606da1533"
+    },
+    "rewardTrace": {
+      "repo": "jtranq/cardano-ledger",
+      "baseline": "526942ec923cff341ade0560740e5f2834e582ee"
     }
   },
   "profiles": {
@@ -172,6 +180,37 @@
         "privateConsensus": "45d93882bddb530de3a2d762a5adb809b63cbe81"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/primed\" primed"
+    },
+    "upstream-relay": {
+      "purpose": "Time unmodified upstream validation on signed private blocks",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "526942ec923cff341ade0560740e5f2834e582ee",
+        "privateConsensus": "88ae3dbc203891130b77247d9efd0f5606da1533",
+        "relayMeter": "2619fc23361330267c14e8897080c6cea93dd4a7"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/upstream-relay\" upstream-relay"
+    },
+    "primed-relay": {
+      "purpose": "Time the revised node with and without commitments on fixed layouts",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "434efbc57b86c71cf40f9a9a40245ee3a13b3a4f",
+        "privateConsensus": "45d93882bddb530de3a2d762a5adb809b63cbe81",
+        "relayMeter": "2619fc23361330267c14e8897080c6cea93dd4a7"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/primed-relay\" primed-relay"
+    },
+    "trace-relay": {
+      "purpose": "Measure validation phases and reward completion on private diagnostic networks",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "434efbc57b86c71cf40f9a9a40245ee3a13b3a4f",
+        "privateConsensus": "73c6d4ef99c85735213330c810847d4c2eae3a14",
+        "relayMeter": "2619fc23361330267c14e8897080c6cea93dd4a7",
+        "rewardTrace": "1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/trace-relay\" trace-relay"
     }
   },
   "toolchain": {
