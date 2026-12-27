@@ -164,6 +164,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Two controls and the encoder in epoch 667](#matched-replays-of-epoch-667) | [Reproduce](#repeat-the-matched-replays) |
 | [Integrated node pilot](#integrated-node-pilot) | [Reproduce the three-way comparison](#reproduce-the-integrated-pilot) |
 | [Forging latency investigation](#forging-latency-investigation) | [Reproduce the matched schedules](#reproduce-the-forging-investigation) |
+| [Preparing the active stake root](#preparing-the-active-stake-root) | [Repeat live forging and snapshot recovery](#reproduce-the-live-comparison) |
 
 ## Original three-subtree format
 
@@ -2676,3 +2677,47 @@ python3 readiness/forge_report.py "$base/results" --export
 The [runner](../readiness/forge_replay.py) uses the first payment to restore its initial balance and address. The [archived inputs](readiness/integrated/live) provide the payment witnesses and the original signed body sizes and hashes. A fresh pool key replaces the original producer. Both builds use the same generated keys, genesis parameters and block schedule within each comparison. Network magic selects the private rule. Each process uses GHC options `-N2 -M512m -T -s`. ChainDB must adopt every forged block.
 
 The runner checks the actual blocks in each database before discarding it. It retains the header sequence digest, tip, body hash sequence digest, supplied commitments and per-block measurements. The timing columns in `runs.cbor.gz` are forging time in ns, thread allocations in bytes, collection count, major collection count and elapsed collection time in ns. The collection counters cover a slightly wider interval than the timer. The [checker](../readiness/forge_report.py) verifies the execution order, ledger weights, payments, body digests, commitments and agreement between both legacy header sequences. It cannot independently remeasure the clocks or verify the new signatures from the digests.
+
+## Preparing the active stake root
+
+### Design fixed before live measurement
+
+Can a producer avoid building the entire active stake tree while forging its first block? The [revised implementation](../review/implementation.md#preparing-active-stake-before-forging) computes the digest when the node receives its initial ledger state or reads a snapshot. A faster forging interval could simply move work into startup. Report both intervals.
+
+Repeat the [live workload](#comparison-fixed-before-measurement) on one Linux guest with swap disabled. Use the same source revisions for the node and ledger as in the integrated pilot. Measure four configurations in each of six rounds.
+
+| Archive label | Build | Rule |
+| --- | --- | --- |
+| `upstream` | `upstream` | Original header |
+| `disabled` | `primed` | Original header |
+| `previous` | `integrated` | Commitments enabled |
+| `enabled` | `primed` | Commitments enabled |
+
+Keep the relative order of the original three configurations and insert the previous enabled build at [fixed positions](../readiness/integrated.py). Each configuration precedes each other configuration three times. Use the same 2,875 pool weights and 128 batches of payments for all 24 runs. Keep all 130 blocks in each run including the empty first block. Transactions can land in different blocks as the leader schedule varies.
+
+The primary comparison remains enabled against upstream. Compute nearest-rank p99 from the producer's mempool snapshot to its forged-block event within each run. Subtract the same round's control p99. Also compare each relay's validation p99 and each process's peak RSS. Count differences at or above 1 ms and 2% respectively as misses. Report individual rounds and medians. Six rounds on one guest cannot establish production confidence bounds.
+
+Use enabled against previous to evaluate the code change on the same machine. Report first-block forging, time from the scheduled slot to the forged block, and time from starting the trial configuration to the producer opening its database. That last interval includes writing genesis files and starting the process. It excludes any wait for the scheduled genesis time. Recorded times come from the guest clock. These diagnostics cannot isolate hashing from startup work or scheduling delays.
+
+Separately reconstruct the signed 8,194-block chain from the [archived receiver workload](readiness/fetch-timing). Let the previous build write a snapshot. Restart both enabled builds from independent copies of the same database in four alternating pairs. Time database opening, require replay from the same ancestor and check the recovered tip and active stake. Repeat the invalid-header, epoch rollback and three stake-changing fork tests on the revised binary.
+
+### Reproduce the live comparison
+
+Use the [integrated pilot prerequisites](#reproduce-the-integrated-pilot). The `--negative` option builds a separate invalid producer. The timed runs use only the three `honest` binaries. Keep the working path short enough for Unix sockets.
+
+```bash
+base="$PWD/.work/prime"
+cli=$(command -v cardano-cli)
+out="$base/results"
+bash devnet/build.sh "$base/upstream" upstream
+bash devnet/build.sh "$base/integrated" integrated
+bash devnet/build.sh "$base/primed" primed --negative
+python3 readiness/integrated.py live "$base/upstream" "$base/primed" \
+  "$cli" "$base/work" "$out/live" --previous "$base/integrated"
+python3 readiness/primed_report.py "$out/live" --export
+python3 readiness/primed_restore.py "$out" --run \
+  "$base/integrated/honest" "$base/primed/honest" "$cli"
+python3 devnet/scenarios.py "$base/primed/honest" "$cli" \
+  "$base/upstream/honest" "$base/primed/incompatible" "$out"
+python3 readiness/divergence.py "$base/primed/honest" "$cli" "$out" --rounds 3
+```
