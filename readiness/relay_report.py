@@ -66,6 +66,9 @@ def compare(layouts):
         ]
         values = [x for row in rows for x in row]
         out[a + "Vs" + b.title()] = dict(
+            differentHeights=sum(
+                p[a]["p99Height"] != p[b]["p99Height"] for runs in layouts for p in runs
+            ),
             differencesNs=rows,
             passes=summary(values),
             byLayout=summary([median(row) for row in rows]),
@@ -132,14 +135,14 @@ def verify_builds(folder):
     host = read(folder / "host.json")
     check_environment(host["placement"])
     builds = host["binaries"]
+    source = [v for v in (host["cli"], host["archived"]) if v is not None]
     if (
         host["os"] != "Linux"
         or host["placement"]["swapKiB"]
+        or len(source) != 1
         or set(builds) != {"candidate", "stock", "trace"}
         or len(set(builds.values())) != 3
-        or not all(
-            re.fullmatch("[a-f0-9]{64}", n) for n in [host["cli"], *builds.values()]
-        )
+        or not all(re.fullmatch("[a-f0-9]{64}", n) for n in [*source, *builds.values()])
     ):
         raise ValueError("invalid Linux comparison")
     plan = read_cbor(folder, "components")
@@ -317,6 +320,14 @@ def audit(folder):
         entries = [d[mode] for d in diagnostics.values()]
         diagnostics_summary[mode] = dict(
             timingsNs=details(values),
+            withoutOverlappingGc=summary(
+                [r["markedNs"] for r in values if not r["markedGcNs"]]
+            ),
+            forcedDurationsNs=[r["rewardNs"] for r in values if r["forced"]],
+            pairedThreadBytes=[
+                d[mode]["threadBytes"] - d["off"]["threadBytes"]
+                for d in diagnostics.values()
+            ],
             forceCount=sum(bool(s["forced"]) for s in values),
             forceTopTwo=sum(
                 r["firstLateRank"] in (1, 2) and r["forcedHeight"] is not None

@@ -3,6 +3,8 @@
 from collections import Counter
 from itertools import pairwise, permutations
 import unittest
+from tempfile import TemporaryDirectory
+from pathlib import Path
 
 import cbor2
 
@@ -14,6 +16,10 @@ from relay_replay import (
     ORIGINAL_WINDOW,
     boundary,
     check_headers,
+    CONFIG,
+    restore,
+    schedule,
+    schedule_digest,
     classify,
     design,
     diagnostic_order,
@@ -69,6 +75,15 @@ class Relay(unittest.TestCase):
             )
 
         self.assertEqual(check(body)[0][0], 1)
+        files = {"off": {n: b"{}" for n in CONFIG}}
+        args = files, [(1, [])], "off", [cbor2.dumps([body, b"sig"])], bytes(32)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input"
+            restore(path, *args)
+            expected = schedule_digest(*args)
+            self.assertEqual(schedule(path), expected)
+            (path / "1.block").write_bytes(b"changed")
+            self.assertNotEqual(schedule(path), expected)
         for key, value in [
             (0, 1),
             (1, 2),
@@ -123,7 +138,10 @@ class Relay(unittest.TestCase):
         ]
         self.assertEqual(stats(samples)["p99Ns"], 129)
         pairs = [
-            {k: dict(p99Ns=4 * MS + (diff if k == "enabled" else 0)) for k in PRIMARY}
+            {
+                k: dict(p99Height=1, p99Ns=4 * MS + (diff if k == "enabled" else 0))
+                for k in PRIMARY
+            }
             for diff in (-MS, MS, MS, 4 * MS)
         ]
         contrasts = compare([pairs])

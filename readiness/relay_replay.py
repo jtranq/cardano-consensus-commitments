@@ -250,6 +250,14 @@ def cases():
 
 
 def frames(trace, plan, mode, diagnostic):
+    # These 130-block chains end before 16 pools per block can exhaust
+    # a 2,875-pool preparation. A missing interval would undercount work.
+    if diagnostic and mode in ("stake", "on"):
+        prepared = [
+            s for _, _, s, label in trace["phases"] if label == "prepare.partial"
+        ]
+        if prepared != [s for s, _ in plan]:
+            raise ValueError("incomplete stake preparation trace")
     if not diagnostic and trace["phases"]:
         raise ValueError("unexpected instrumentation in primary comparison")
     return list(
@@ -263,18 +271,38 @@ def frames(trace, plan, mode, diagnostic):
     )
 
 
-def capture(binaries, files, stake, work, plan, order):
+def restore(target, files, plan, mode, signed, stake):
+    """Recover the exact signed input from public records without a signing key."""
+    target.mkdir()
+    for name in CONFIG:
+        (target / name).write_bytes(files[mode][name])
+    (target / "arrivals").write_bytes(arrivals(plan))
+    for slot, block in check_headers(plan, mode, signed, stake):
+        (target / f"{slot}.block").write_bytes(block)
+
+
+def capture(binaries, files, stake, work, plan, order, archived=None):
     modes = sorted({MODE.get(label, label) for _, label in order})
     with TemporaryDirectory(dir=work) as tmp:
         headers, schedules, runs = {}, {}, []
         for mode in modes:
             target = Path(tmp) / mode
             build = "trace" if mode in COMPONENTS.values() else "candidate"
-            signed = forge(work, binaries[build], plan, mode, target)
+            if archived is None:
+                signed = forge(work, binaries[build], plan, mode, target)
+            else:
+                signed = archived["headers"][mode]
+                restore(target, files, plan, mode, signed, stake)
             headers[mode] = signed
             key = schedule_digest(files, plan, mode, signed, stake)
             if key != schedule(target):
                 raise ValueError("unexpected replay input")
+            if archived is not None:
+                recorded = {
+                    r["schedule"] for r in archived["runs"] if r["mode"] == mode
+                }
+                if recorded != {key}:
+                    raise ValueError("different archived block input")
             schedules[mode] = key
         for build, label in order:
             mode = MODE.get(label, label)
@@ -324,7 +352,8 @@ def environment(args):
         kernel=platform.release(),
         placement=context,
         binaries={k: digest(v) for k, v in binaries.items()},
-        cli=digest(args.cli),
+        cli=digest(args.cli) if args.cli else None,
+        archived=digest(args.archive / "SHA256SUMS") if args.archive else None,
     )
     return binaries, matched, host
 
@@ -340,27 +369,30 @@ def run(args):
         encode(pending, data)
         pending.replace(path)
 
+    if not args.resume:
+        work.mkdir(mode=0o700)
+        output.mkdir()
+        if args.cli:
+            setup(args.cli, work, payments(LIVE)[0], k=REPLAY_K, components=COMPONENTS)
+    files = read_cbor(args.archive, "configs") if args.archive else configs(work)
+    stake = verify_configs(files)
     if args.resume:
         if (
             read(output / "host.json") != host
             or read_cbor(output, "components") != plans
-            or read_cbor(output, "configs") != configs(work)
+            or read_cbor(output, "configs") != files
         ):
             raise ValueError("cannot resume with different builds, host or inputs")
     else:
-        work.mkdir(mode=0o700)
-        output.mkdir()
-        setup(args.cli, work, payments(LIVE)[0], k=REPLAY_K, components=COMPONENTS)
         write(output / "host.json", host)
         save("components", plans)
-        save("configs", configs(work))
-    files = configs(work)
-    stake = verify_configs(files)
+        save("configs", files)
     for name, plan, order in todo:
         if args.resume and (output / (name + ".cbor.gz")).exists():
             continue
         print(name, "begin", flush=True)
-        data = capture(binaries, files, stake, work, plan, order)
+        archived = read_cbor(args.archive, name) if args.archive else None
+        data = capture(binaries, files, stake, work, plan, order, archived)
         save(name, data)
         print(name, len(data["runs"]), "done", flush=True)
 
@@ -374,11 +406,17 @@ if __name__ == "__main__":
         "stock_plan",
         "candidate_plan",
         "trace_plan",
-        "cli",
         "work",
         "output",
     ):
         parser.add_argument(name, type=lambda s: Path(s).resolve())
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument(
+        "--archive", type=Path, help="reuse the published signed blocks"
+    )
+    inputs.add_argument(
+        "--cli", type=lambda s: Path(s).resolve(), help="generate fresh private chains"
+    )
     parser.add_argument("--cpus", nargs=2, type=int, default=[0, 1])
     parser.add_argument("--resume", action="store_true")
     run(parser.parse_args())
