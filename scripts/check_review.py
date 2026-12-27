@@ -70,14 +70,16 @@ def links(document):
             require(section in anchors(target), f"broken section in {document.name} {link}")
 
 
-def recovery():
-    directory = ROOT / "results/readiness/validation"
+def check_scenarios(directory):
     data = json.loads((directory / "scenarios.json").read_bytes())
     for mode, size in [("missing", 10), ("wrong", 11)]:
         item = data[mode]
         require(
             item["error"] == "InvalidCommitment"
             and item["adopted"] == 0
+            and item["rejectedHeight"] == 0
+            and re.fullmatch("[0-9a-f]{64}", item["expected"])
+            and (mode == "missing" or re.fullmatch("[0-9a-f]{64}", item["supplied"] or ""))
             and item["fields"] == size
             and item["expected"] != item["supplied"]
             and (item["supplied"] is None) == (mode == "missing"),
@@ -90,19 +92,31 @@ def recovery():
     require(
         fork["switched"]
         and fork["commonSlot"] < fork["boundary"] <= fork["beforeSlot"]
-        and fork["rolledBack"] == 19,
+        and fork["boundary"] <= fork["afterSlot"]
+        and 0 < fork["rolledBack"] <= 40,
         "boundary rollback missing",
     )
     branches = json.loads((directory / "divergence.json").read_bytes())
-    require([r["rollbackBlocks"] for r in branches] == [68, 71, 64], "missing fork trial")
+    require(len(branches) == 3, "missing fork trial")
     for branch in branches:
         require(
             branch["activeStakeDifference"] == 100_000_000
             and branch["matchedAfterRestart"]
+            and 0 < branch["rollbackBlocks"] <= 120
+            and branch["commonSlot"] < branch["epochLength"]
+            and min(branch["discarded"]["slot"], branch["recovered"]["slot"])
+            >= 2 * branch["epochLength"]
+            and branch["discarded"]["block"] < branch["recovered"]["block"]
             and branch["discardedStakeRoot"] != branch["recoveredStakeRoot"]
             and branch["discarded"]["hash"] != branch["recovered"]["hash"],
             "stake-changing fork failed",
         )
+    return fork["rolledBack"], [r["rollbackBlocks"] for r in branches]
+
+
+def recovery():
+    folder = ROOT / "results/readiness"
+    require(check_scenarios(folder / "validation") == (19, [68, 71, 64]), "changed fork depths")
 
 
 def check_pins(m, name, script):

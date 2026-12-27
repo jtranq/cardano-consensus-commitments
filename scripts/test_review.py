@@ -44,6 +44,19 @@ class Review(unittest.TestCase):
         (row,) = [line for line in overview.splitlines() if line.startswith("| [Full replay]")]
         self.assertIn("eighth enabled pass was interrupted after its control completed", row)
 
+    def test_recovery_requires_a_winning_branch_after_restart(self):
+        source = review.ROOT / "results/readiness/validation"
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "scenarios.json").write_bytes((source / "scenarios.json").read_bytes())
+            records = json.loads((source / "divergence.json").read_bytes())
+            for field in (dict(rollbackBlocks=0), dict(matchedAfterRestart=False),
+                          dict(recovered=records[0]["discarded"])):
+                changed = [records[0] | field, *records[1:]]
+                (folder / "divergence.json").write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "stake-changing fork"):
+                    review.check_scenarios(folder)
+
     def test_changed_artifact(self):
         with (
             TemporaryDirectory() as directory,
