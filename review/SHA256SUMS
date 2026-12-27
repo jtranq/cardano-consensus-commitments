@@ -1,5 +1,5 @@
 a59819a3dcd03543f9977200e4f53bf94a20d711f3c9e35dba1db70cd723e0e6  ../.github/workflows/conformance.yml
-da07a5dbad075d08606a62e5f74880b3289c4123f9a6a0bcd6a0b58e184f4f8d  ../.github/workflows/review.yml
+b6e6165841091e8d276f296130d501b8795868b23503a4aa274b8c41998b7230  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
 7122ecc21de4902e3cd66ee2908eb74c8d99c504106f44e65fd28bd07f9096be  ../devnet/build.sh
@@ -28,6 +28,7 @@ e1bafa24831161dcb430bf7f1b6551e3c5bd2787d75b4b5e51f462a2767a4842  ../readiness/f
 8ac570f49c348260c68b1d22d339154e611a6405f3b140f20b025fac902b0d22  ../readiness/gc_trial.py
 5969561b30aba682809cce1753ade80ea80cab7c35a573860574309526fe8dad  ../readiness/inputs.sha256
 cb134cff5efabd08442d3971c0329f32d9a01a6d7006351a692d575524998a5b  ../readiness/integrated.py
+8a8ab48897a777c8b5acdadab3556b601e759adc1ded18ecddc182aef3c4b639  ../readiness/integrated_report.py
 65702e45097736d17b97bee01f61a873ad8000a425b6d8042bef2d67d47f9a39  ../readiness/isolation_report.py
 5f5e8dc5aa1445f4d8db9bc7effd00ff7e0ea3cdddef988b7ce58b69c4f636ac  ../readiness/links.py
 f94dba4faabe937edc6f01d5a45732426f936c0cdee3b5a22f4c089121d5cf63  ../readiness/linux_report.py
@@ -58,6 +59,7 @@ ce8891e00d81dcc0409d3d8ac774c59e2a60e21d67d5d75875b903f8b38bd477  ../readiness/t
 bc4d9d14a771d902d74debc226c060cf7d014555e1541f6b120e22922ce38470  ../readiness/test_fork_replay.py
 01920c5ce42ff53ab1f0268c41ef9115ad76c50bc8485ca6913c7c421b7e6c96  ../readiness/test_fork_report.py
 fa7783a658cf305df6775e73ee3260c29a79ff7474bee532652ffd230fcef9b6  ../readiness/test_gc_trial.py
+fdfaa6ffd2b342fd417380b0196f94e3f0547ccce1e1d864ba1721ac5233109b  ../readiness/test_integrated.py
 382b05d0b05fbb3daf47c7a0a4ed5d0b7834bfaa535c2ef2e8c71e1e69d5b652  ../readiness/test_isolation.py
 4c53263eafbdc2765b351557de56a217e8fa865707c5a3868eb58cda38edf8e6  ../readiness/test_linux.py
 af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/test_long_sync.py
