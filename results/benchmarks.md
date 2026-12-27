@@ -43,6 +43,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | Record | What was retained | Consequence for review |
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
+| [Matched forging](#fixed-body-results) | All 18 layouts in three conditions. Each cold pair saw system swap activity. | The startup comparison cannot establish a latency bound or characterize normal epoch transitions. |
 | [Integrated node](#integrated-cold-synchronization) | Six rounds per workload with a source-built upstream control. No guest paging. | Physical isolation is unknown. Simulated links had late writes. Live blocks varied and used synthetic payments. |
 | [Cold receivers](#recovery-after-the-japan-route-stalled) | All six UK rounds and the first two Japan rounds. The Japan route stalled during a disabled run. | The incomplete route cannot represent stable synchronization or isolate protocol cost. |
 | [Full replay](#encoder-replay-results) | Seven complete pairs. The eighth enabled pass was interrupted after its control completed. Every pair recorded host swap reads. | Order is unbalanced. Three pairs missed the memory limit. No swap-free subset exists. |
@@ -69,6 +70,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Fixed block arrivals | `encoding-new`, `encoding-base` | [One of ten pairs](#linux-encoder-results) exceeded the validation limit. Arrival times came from a recording. | `arrivals` |
 | Integrated cold sync | `integrated`, `upstream` | [Six rounds](#integrated-cold-synchronization). Median sync rose 0.115%. One sync miss, one validation miss and three memory misses. | `integrated` |
 | Integrated live production | `integrated`, `upstream` | [Six rounds](#integrated-live-production). Median forging p99 rose 1.063 ms. Validation and peak RSS also missed in some rounds. | `integrated-live` |
+| Forging on identical bodies | `integrated-forge`, `upstream-forge` | [Cold p99](#fixed-body-results) missed in two of 18 layouts. A preceding block moved the cost earlier. | `forging` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
 
 Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
@@ -161,6 +163,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Fixed-width encoder, 30 mainnet epochs](#encoder-replay-results) | [Reproduce](#reproduce-the-eight-pairs) |
 | [Two controls and the encoder in epoch 667](#matched-replays-of-epoch-667) | [Reproduce](#repeat-the-matched-replays) |
 | [Integrated node pilot](#integrated-node-pilot) | [Reproduce the three-way comparison](#reproduce-the-integrated-pilot) |
+| [Forging latency investigation](#forging-latency-investigation) | [Reproduce the matched schedules](#reproduce-the-forging-investigation) |
 
 ## Original three-subtree format
 
@@ -2633,3 +2636,43 @@ To separate startup work from differences in transaction placement, reforge all 
 Use three conditions. Start from genesis with the original 2,875 weights. Repeat after one extra empty block to populate the active stake cache. Retain that extra block separately and compare the same 130 bodies. Finally start from genesis with the same total stake assigned to one pool. This changes the genesis distribution and ledger footprint. It is a diagnostic for work that scales with pool count.
 
 Record time from entry into forging through evaluation of the signed header hash. Bracket it with the forging thread's allocation counter and process-wide collection counts and elapsed GC time. Keep all measurements, including paging and collection overlap. Compare the first empty block, the full 130-block p99 and allocations on matched bodies. Report differences within each layout before summarizing across layouts. These are repeated arrangements of one payment stream on a shared Mac. The synthesizer omits the live mempool, network and tracing path. It cannot establish a deployment bound or replace the live results.
+
+### Fixed-body results
+
+**The first active stake root accounts for most of the extra work on the first empty block.** The [forger](https://github.com/jtranq/ouroboros-consensus/blob/24107227a664a68e50d61e3b8fb04f9f7fb6aa8a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs) needs this root before signing. When the current epoch has no cached root, [the implementation](https://github.com/jtranq/ouroboros-consensus/blob/24107227a664a68e50d61e3b8fb04f9f7fb6aa8a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs#L99-L117) traverses the active pool distribution. Subsequent blocks can reuse that root. There were no transactions on the first block in any layout.
+
+All 162 processes completed. The [measurements](readiness/forging) cover 21,114 blocks including 54 extra prefix blocks. Each row compares enabled with upstream on the same 18 layouts. Times and thread allocations are medians of paired differences. The p99 column uses all 130 original bodies per process.
+
+| Condition | Extra time on first original block | Extra bytes allocated on that block | Extra forging p99 | Pairs at or above 1 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Cold, 2,875 pools | +2.861 ms | +4,353,048 | +0.347 ms | 2/18 |
+| After one extra empty block, 2,875 pools | +0.0195 ms | +3,472 | +0.1875 ms | 0/18 |
+| Cold, one pool | +0.012 ms | +8,008 | +0.1395 ms | 0/18 |
+
+The extra empty block itself took 3.0705 ms to forge at the enabled median. It moved the startup cost earlier. The full distribution added 2.790 to 3.001 ms to the first cold forge in every layout. The same binary with commitments disabled differed from upstream by −0.0075 ms at the median. No collection overlapped a cold first forge. In both cold p99 misses the first block was the second slowest and therefore determined p99.
+
+The [live result](#integrated-live-production) has a different explanation at the percentile boundary. The first enabled block took 5.550 to 13.172 ms and was always the slowest. It occupied the highest rank, so the slowest remaining block determined p99. The cold block was never itself the live p99 observation. Both this rank effect and differences in the subsequent blocks matter.
+
+After the first block, median extra time on matched bodies rose from 4 µs for empty blocks to 9 µs for 1 to 9 transactions, 24 µs for 10 to 99 and 159.5 µs for 100 or more. These descriptive groups pool observations across layouts. The largest group by transaction count contains only 48 blocks. See the [summary](readiness/forging/summary.json) for individual comparisons, allocation differences and collection counts.
+
+**Limits.** This local Apple M5 trial used no rental. System swap counters changed in 81 processes. At least one process in every cold enabled versus upstream pair recorded system swap activity. The counters cannot attribute paging to the node or to a particular block. We kept all runs. Four candidate setup checks during compilation are outside the timed design. The test covers genesis in epoch zero. It does not measure a restart from a mainnet snapshot, normal epoch transitions or production latency.
+
+The next experiment should prepare the active root from the selected ledger state before the first signing opportunity. Bind it to that branch and epoch. Preserve the existing derivation on a cache miss and measure the work shifted to startup, including restart and rollback. Repeat the full live comparison with the first block included and keep the original 1 ms limit.
+
+### Reproduce the forging investigation
+
+For the retained comparisons install the [Python dependencies](../requirements.txt) and run `python3 scripts/check_review.py --evidence forging`. For fresh runs use the [integrated build prerequisites](#reproduce-the-integrated-pilot). No full node, external chain data or rental is needed. On macOS set `VRF_ARCHIVE` to the VRF-enabled libsodium static archive if required by the linker.
+
+```bash
+base="$PWD/.work/forge-check"
+export JOBS=3
+bash devnet/build.sh "$base/control" upstream-forge
+bash devnet/build.sh "$base/probe" integrated-forge
+python3 readiness/forge_replay.py "$base/control" "$base/probe" \
+  "$(command -v cardano-cli)" "$base/work" "$base/results"
+python3 readiness/forge_report.py "$base/results" --export
+```
+
+The [runner](../readiness/forge_replay.py) uses the first payment to restore its initial balance and address. The [archived inputs](readiness/integrated/live) provide the payment witnesses and the original signed body sizes and hashes. A fresh pool key replaces the original producer. Both builds use the same generated keys, genesis parameters and block schedule within each comparison. Network magic selects the private rule. Each process uses GHC options `-N2 -M512m -T -s`. ChainDB must adopt every forged block.
+
+The runner checks the actual blocks in each database before discarding it. It retains the header sequence digest, tip, body hash sequence digest, supplied commitments and per-block measurements. The timing columns in `runs.cbor.gz` are forging time in ns, thread allocations in bytes, collection count, major collection count and elapsed collection time in ns. The collection counters cover a slightly wider interval than the timer. The [checker](../readiness/forge_report.py) verifies the execution order, ledger weights, payments, body digests, commitments and agreement between both legacy header sequences. It cannot independently remeasure the clocks or verify the new signatures from the digests.

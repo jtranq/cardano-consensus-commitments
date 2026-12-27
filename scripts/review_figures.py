@@ -319,6 +319,17 @@ def coverage():
             ],
         ),
         ("integrated-recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
+        (
+            "forging",
+            "Cold forge · 18 layouts",
+            [
+                None,
+                None,
+                forge(record("forging")["cases"]["cold"]["comparisons"]["enabledVsUpstream"]["p99Ms"]["maximum"]),
+                None,
+                None,
+            ],
+        ),
         (None, "Required production trial", ["Open"] * 5),
     ]
     bottom = 166 + len(table) * 40

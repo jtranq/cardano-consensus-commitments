@@ -5,7 +5,7 @@
 
 ## Abstract
 
-A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** An integrated prototype reproduced the expected roots on a private network. Median synchronization overhead was small, but forging latency exceeded the target and memory varied across runs.
+A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** Median synchronization overhead was small. Forging latency exceeded the target in a live pilot. [Follow-up measurements](results/benchmarks.md#fixed-body-results) identified a startup cost when the producer first builds the active stake root.
 
 ## Problem statement
 
@@ -48,7 +48,7 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-The latest pilot compared one integrated candidate with an unmodified node on one Linux VM. Earlier studies used different prototypes.
+The pilot compared the integrated candidate with upstream on one Linux VM. Earlier studies used different prototypes.
 
 | Workload | Result |
 | --- | --- |
