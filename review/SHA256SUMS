@@ -1,5 +1,5 @@
 afbb3aeb031b20804eaf11e06fba05bb40dbe867f82697510a8c86f5be953248  ../.github/workflows/conformance.yml
-1ba32608123398079be12939f152b2d1ed9d68087459a08a0cdb5dcee575542d  ../.github/workflows/review.yml
+93b25910c7ad46441ec2bcebbade40ad0677c7041c167c0c3dd134740503712f  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
 3ca94e436b80e1942f25803b09771150f6ddf1b65463cfe76dbd0516de31b4e3  ../devnet/build.sh
@@ -49,6 +49,10 @@ ecf47c9ee25f59c3c9c11bdb9f327c3ad4d539f944e80e14be37fa622218c2f0  ../readiness/p
 0c11813223db05fa990d1221a8b7f9dd45e3e1bb50391466f2b5e0bab0db406c  ../readiness/pool_cost.py
 4c9790193dab19124374ff2499f0430bab3411f5ea50fd7c62362b7e83d90ad2  ../readiness/primed_report.py
 e929e1d9faed9ceaa9b63023739f1dff99714fba49c4a54cfd72d8bfccb2dbf3  ../readiness/primed_restore.py
+a2770455b396eff454c0b35ddbf4d1cdc26e7c2154324b2b45b74cbb9a5c555b  ../readiness/qualification.py
+c0b93ba6157b4a4d95c032cf4a535542b1f5a46887ff94ddba97b48118d03a9a  ../readiness/qualification_host.py
+83140e628f3657fca552a418e2941d6998018f99ba7f9530c5e1a5af3cc5ed32  ../readiness/qualification_replay.py
+1692976877b10ae94582202f38f9c6861f1d1feca6512b991c7ddc7d54c5a84f  ../readiness/qualify.sh
 4d2c60f509299e924b7d8f1bb4d6ffd7b55e6f7742392966fd5a57d0edd6a9ea  ../readiness/readiness_report.py
 1076a971e09b179f25e087bb1a318615ae709319d44c80a30a0bb3654f2c7985  ../readiness/relay_replay.py
 c6937b00c8c5ac8c72a8d30a228a644be71bf7d49be4e43682324648ef726d46  ../readiness/relay_report.py
@@ -77,6 +81,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
+efc558de54728147687154ffc84201a1ba19aa44c943fc6d1fe02706048f5268  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
 de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/test_replay_gc.py
@@ -117,6 +122,7 @@ d7ba6f12be8406bb3f2b28f3e24f3680fb79bc4c08ef1968ea612c1323d750b1  ../results/rea
 99536161854f81ca5989259f2cd71a8e1e7e038a3d6da55f510304be152cd19f  ../results/readiness/linux/SHA256SUMS
 6768924cba376fa3f8f889f8bbadd7ce2af311c8e80515389e2a4d8c1f01b766  ../results/readiness/long-sync/SHA256SUMS
 ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/readiness/primed/SHA256SUMS
+af81d204a18e031be7edecbc6fd284847fb0def04850e011bf66a4cf687e99b4  ../results/readiness/qualification/SHA256SUMS
 30a026d685b234f0a2836a891101e475ca27840384d142cc8869878cffd051c8  ../results/readiness/relay/SHA256SUMS
 9e8adb2d24629713de95affe90da689b476646428f69d142fdc464f4b9863852  ../results/readiness/schedule/SHA256SUMS
 1e292d0b8d9c90e94e5ec0f33fa8e56048e7d68b79431909fd7170dc61d98613  ../results/readiness/validation/SHA256SUMS

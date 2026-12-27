@@ -1,0 +1,166 @@
+"""Reject noisy hosts and invalid controls before interpreting measurements."""
+
+from copy import deepcopy
+from itertools import permutations
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from integrated import DATA
+from long_sync import read_cbor
+from qualification import check_plans, LAYOUTS, LIB
+from qualification_host import check_coverage, cpulist, GIB, verify
+from qualification_replay import CLOCK, ROUNDS, check_clocks, order, retained_log
+from readiness_report import process
+from replay_mainnet import FINAL
+
+
+class Host(unittest.TestCase):
+    def setUp(self):
+        self.probes = read_cbor(DATA / "qualification", "probes")
+        self.samples = self.probes[-1]["monitor"]
+        self.runs = [self.probes[-1]["bounds"]]
+
+    def test_local_probes(self):
+        first, *rest = self.probes
+        with self.assertRaisesRegex(ValueError, "headroom"):
+            check_coverage(first["monitor"], [first["bounds"]], False)
+        for p in rest:
+            check_coverage(p["monitor"], [p["bounds"]], False)
+        for p in rest[-2:]:
+            with self.assertRaisesRegex(ValueError, "40 GiB"):
+                verify(p["replayMonitor"], replay=True)
+
+    def test_transient_violation(self):
+        for name in (
+            "swapDevices",
+            "SwapTotal",
+            "swapUsed",
+            "swapIn",
+            "swapOut",
+            "throttled",
+            "throttledUs",
+            "memoryPressureUs",
+        ):
+            altered = deepcopy(self.samples)
+            altered[1][name] += 1
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                check_coverage(altered, self.runs, False)
+        self.samples[1]["memoryEvents"]["high"] += 1
+        with self.assertRaisesRegex(ValueError, "memoryEvents"):
+            check_coverage(self.samples, self.runs, False)
+
+    def test_missing_interval(self):
+        with self.assertRaisesRegex(ValueError, "cover"):
+            check_coverage(self.samples[1:], self.runs, False)
+        with self.assertRaisesRegex(ValueError, "overlapping"):
+            check_coverage(self.samples, self.runs * 2, False)
+        self.samples[-1]["ns"] += 6000000000
+        with self.assertRaisesRegex(ValueError, "out-of-order"):
+            check_coverage(self.samples, self.runs, False)
+
+    def test_steal_threshold(self):
+        a, b = self.samples[0], self.samples[-1]
+        b.update(cpuTicks=a["cpuTicks"] + 1000, stealTicks=a["stealTicks"] + 1)
+        with self.assertRaisesRegex(ValueError, "steal"):
+            verify([a, b], continuous=True)
+        b["cpuTicks"] += 1
+        verify([a, b], continuous=True)
+
+    def test_reserve_siblings(self):
+        self.assertEqual(cpulist("2-4,6,8-9"), [2, 3, 4, 6, 8, 9])
+        item = self.samples[0]
+        for change in [
+            dict(cpus=[2, 2]),
+            dict(siblings=[[2, 3], [2, 3]]),
+            dict(siblings=[[2, 4], [3]]),
+            dict(swapMax="max"),
+            dict(partition="root"),
+            dict(cpuMax="400000 100000"),
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify([{**item, "config": {**item["config"], **change}}])
+
+    def test_floor_is_inclusive(self):
+        first = self.samples[0]
+        verify([{**first, "MemAvailable": 4 * GIB}])
+        with self.assertRaisesRegex(ValueError, "headroom"):
+            verify([{**first, "MemAvailable": 4 * GIB - 1}])
+
+
+class Trial(unittest.TestCase):
+    def test_balanced_order(self):
+        self.assertEqual(sorted(LAYOUTS), list(range(24)))
+        self.assertCountEqual(ROUNDS, ["".join(p) for p in permutations("UDE")])
+        self.assertEqual(len(set(k for k, v in order())), 22)
+
+    def test_components_match(self):
+        example = read_cbor(DATA / "relay", "components")
+        base = dict(packages=example["shared"], toolchain=example["toolchain"])
+        plans = dict(
+            stock=base, candidate={**base, "packages": sorted(base["packages"] + [LIB])}
+        )
+        check_plans(plans, False)
+        plans["candidate"]["packages"] = plans["candidate"]["packages"][1:]
+        with self.assertRaisesRegex(ValueError, "package"):
+            check_plans(plans, False)
+
+    def test_analyser_plan(self):
+        tools = {"os": "linux", "compiler-id": "ghc-9.6.7"}
+        row = ["ouroboros-consensus", "4.1.0.0", "lib", ["asserts"], []]
+        stock = dict(toolchain=tools, packages=[row])
+        candidate = dict(
+            toolchain=tools,
+            packages=sorted(
+                [
+                    LIB,
+                    [*LIB[:2], "test:commitment-tests", [], []],
+                    [*row[:3], ["asserts", "commitment-bench"], []],
+                ]
+            ),
+        )
+        check_plans(dict(stock=stock, candidate=candidate), True)
+        with self.assertRaisesRegex(ValueError, "package"):
+            check_plans(dict(stock=stock, candidate=candidate), False)
+
+    def test_common_process_clock(self):
+        with TemporaryDirectory() as d:
+            path = Path(d) / "timing.log"
+            path.write_text(f"""[3.252s] Started BenchmarkLedgerOps (Just "private/path") LedgerApply
+replay_ns=100
+[4.403s] Done
+ImmutableDB tip: {FINAL}
+1,200 bytes allocated in the heap
+120 bytes maximum residency (1 sample)
+Maximum resident set size (kbytes): 200
+process_seconds=5
+""")
+            legacy = process(path)
+            path.write_text(retained_log(path))
+            self.assertNotIn("private", path.read_text())
+            self.assertEqual(legacy["replayNs"], 100)
+            self.assertEqual(process(path, common_clock=True)["replayNs"], 1151000000)
+            path.write_text(path.read_text().replace("replay_ns=100", ""))
+            self.assertEqual(process(path, common_clock=True)["peakRss"], 204800)
+            with self.assertRaises(ValueError):
+                process(path)
+
+    @patch("qualification_replay.BLOCKS", 2)
+    def test_check_complete_p99(self):
+        row = dict(
+            blocks=2,
+            validationP99Ns=7000,
+            firstHookNs=2000,
+            hookNs=2000,
+            hookP99Ns=2000,
+            validationNs=13000,
+        )
+        clocks = CLOCK.pack(5, 2000) + CLOCK.pack(6, 0)
+        self.assertEqual(check_clocks(clocks, "E", [row]), 7000)
+        with self.assertRaisesRegex(ValueError, "upstream hook"):
+            check_clocks(clocks, "U", [row])
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            check_clocks(clocks[:-1], "E", [row])
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            check_clocks(clocks, "D", [{**row, "firstHookNs": 0}])
