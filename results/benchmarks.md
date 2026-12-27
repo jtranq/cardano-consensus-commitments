@@ -2762,3 +2762,19 @@ python3 devnet/scenarios.py "$base/primed/honest" "$cli" \
   "$base/upstream/honest" "$base/primed/incompatible" "$out"
 python3 readiness/divergence.py "$base/primed/honest" "$cli" "$out" --rounds 3
 ```
+
+## Relay validation with matched blocks
+
+### Design before measurement
+
+The [live trial](#live-results-after-preparing-stake) missed the validation target in five of twelve route comparisons. The producer did not always include the same payments at the same heights. The first question is whether those misses persist when the relays receive the same work.
+
+Reconstruct all 24 live layouts from the archived payment bytes and slots. Give a disposable producer every slot by changing the private active slot coefficient from 0.99 to 1. Change the security parameter from 700 to 707 to preserve which blocks fall before, during and after the reward update window. Check both thresholds on every original slot. Preserve the 2,875 weights, epoch length, transaction order and block bodies. The producer keys, genesis, signatures and block hashes change. The enabled chain has the extra header field. All three controls use the same signed legacy blocks.
+
+Use one Linux VM with guest swap disabled. Pin each process to the same two virtual CPUs. Start a fresh ChainDB per process. Submit one decoded block at a time and wait for the expected tip. Time the first ledger push through the valid candidate event with the same GHC event clock in every build. This excludes network transport, block decoding, queueing before the push and startup. Retain every interval including collections. No relay competes with a producer or another relay in this test.
+
+For each layout run four balanced orders of upstream, an identical upstream repeat, the revised binary with commitments disabled and the same binary with commitments enabled. Balance position and immediate predecessor within each layout. Each of the 24 permutations occurs once per pass across layouts. Compute nearest-rank p99 within each process (second slowest of 130 blocks). Subtract upstream from enabled within each pass. Report the median, maximum and count at or above 1 ms for all 96 differences and for the 24 medians of four. Also compare repeat and disabled against upstream and enabled against disabled. Keep negative differences. Repetitions on one host are dependent. No production confidence bound or acceptance claim follows from them.
+
+Use a separate instrumented build for four more runs per layout. Test both roots, neither, transactions alone and stake alone. A missing child in a single-tree test is 32 zero bytes. Record commitment phases, ledger application, forced reward completion, garbage collection overlap and thread allocations. Report the marked time separately from the whole interval. A collection that overlaps a phase does not establish its cause.
+
+Finally use the six upstream payment layouts. Fix the first 129 blocks at 42-slot intervals starting at zero. Compare the last block at the reward deadline (slot 5,656) and one slot later with the same signed prefix. Alternate order across layouts and test both disabled and enabled. Report the change in that block's time separately from p99.
