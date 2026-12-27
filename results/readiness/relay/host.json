@@ -1,0 +1,32 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "kernel": "6.8.0-59-generic",
+  "placement": {
+    "swapLimit": null,
+    "swapBytes": null,
+    "memoryLimit": null,
+    "cpuLimit": null,
+    "cpuModel": "AMD Ryzen 9 5950X 16-Core Processor",
+    "cores": [
+      "0",
+      "1"
+    ],
+    "swapKiB": 0,
+    "swapIn": 0,
+    "swapOut": 0,
+    "throttled": 0,
+    "throttledUs": 0,
+    "cpus": [
+      0,
+      1
+    ]
+  },
+  "binaries": {
+    "stock": "a789a2172a2b346e7d203176d8d96231a590e758c6723a8e68a43767292cd063",
+    "candidate": "16a98c73f375826a7deb934823c9d17af149c29cd779f821b4b8d16f8191792c",
+    "trace": "10d08e7ce5750fd07ee8df63b6ee0f7fc4c346eff5efe18f1170c35b7bd331da"
+  },
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "archived": null
+}
