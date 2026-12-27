@@ -38,3 +38,5 @@ jobs:
           cabal-update: false
       - name: Build the isolated library and compare roots, paths and decisions
         run: bash scripts/build.sh "$RUNNER_TEMP/v1" conformance --update-index
+      - name: Run the optimized library tests and compare with the same v1 corpus
+        run: bash devnet/build.sh "$RUNNER_TEMP/lean" lean-relay --library

@@ -181,6 +181,15 @@ def check_manifest(m, covered):
             control = m["profiles"]["upstream-relay"]["revisions"]
             base = m["profiles"]["upstream" if name == "upstream-relay" else "primed"]["revisions"]
             common = ("node", "codec", "privateConsensus")
+            if name in ("ranges-relay", "lean-relay"):
+                common = ("node",)
+                initial = m["profiles"]["ranges-relay"]["revisions"]
+                final = m["profiles"]["lean-relay"]["revisions"]
+                require(
+                    initial["privateConsensus"] == final["privateConsensus"] != base["privateConsensus"]
+                    and len({initial["codec"], final["codec"], base["codec"]}) == 3,
+                    "mismatched allocation profiles",
+                )
             if name == "trace-relay":
                 required.add("rewardTrace")
                 common = ("node", "codec")

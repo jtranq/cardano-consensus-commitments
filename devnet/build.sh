@@ -9,6 +9,9 @@ cd "$work"
 
 checkout() {
   local path=$1 repo=$2 rev=$3
+  if [[ $inspect == --library && $path != ledger ]]; then
+    return
+  fi
   if [[ $inspect == --print-revisions ]]; then
     printf '%s %s %s\n' "$path" "$repo" "$rev"
     return
@@ -26,11 +29,15 @@ checkout() {
 
 mode=${2:-original}
 meter_name=
+if [[ $inspect == --library && $mode != primed-relay && $mode != ranges-relay && $mode != lean-relay ]]; then
+  echo "Expected a matched allocation profile" >&2
+  exit 1
+fi
 if [[ $mode == upstream-forge || $mode == integrated-forge ]]; then
   mode=${mode%-forge}
   meter_name=forge-meter
   checkout meter jtranq/ouroboros-consensus 644b70988e41f6ec03fc03487af5f25f8f7bd50a
-elif [[ $mode == upstream-relay || $mode == primed-relay || $mode == trace-relay ]]; then
+elif [[ $mode == upstream-relay || $mode == primed-relay || $mode == trace-relay || $mode == ranges-relay || $mode == lean-relay ]]; then
   mode=${mode%-relay}
   meter_name=relay-meter
   checkout meter jtranq/ouroboros-consensus 2619fc23361330267c14e8897080c6cea93dd4a7
@@ -48,6 +55,10 @@ if [[ $mode == upstream ]]; then
   checkout ledger IntersectMBO/cardano-ledger 526942ec923cff341ade0560740e5f2834e582ee
 elif [[ $mode == integrated || $mode == primed || $mode == relay-diagnostics ]]; then
   checkout ledger jtranq/cardano-ledger 434efbc57b86c71cf40f9a9a40245ee3a13b3a4f
+elif [[ $mode == ranges ]]; then
+  checkout ledger jtranq/cardano-ledger 74b76fb6313c48a79fd1a6f2940d4d8a0a49274e
+elif [[ $mode == lean ]]; then
+  checkout ledger jtranq/cardano-ledger 1ea0023867f39cb065daa8c77038aefff576539d
 elif [[ $replay == true ]]; then
   checkout ledger jtranq/cardano-ledger 1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d
 else
@@ -62,6 +73,9 @@ case $mode in
     ;;
   primed)
     checkout consensus jtranq/ouroboros-consensus 45d93882bddb530de3a2d762a5adb809b63cbe81
+    ;;
+  ranges|lean)
+    checkout consensus jtranq/ouroboros-consensus 66f6aaac24f1a6429d021df9703d3cccef602ae2
     ;;
   relay-diagnostics)
     checkout consensus jtranq/ouroboros-consensus 73c6d4ef99c85735213330c810847d4c2eae3a14
@@ -101,6 +115,27 @@ opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
 if [[ -n ${VRF_ARCHIVE:-} ]]; then
   opts+=("--ghc-option=-optl$VRF_ARCHIVE")
 fi
+if [[ $inspect == --library ]]; then
+  # Use the relay crypto package version but build only the root library.
+  sed '/^constraints:/,$d' "$here/cabal.project" >cabal.project.allocation
+  printf 'packages: ledger/experimental/commitments\nconstraints: cardano-crypto-class == 2.6.0.1\n' >>cabal.project.allocation
+  project=--project-file=cabal.project.allocation
+  if [[ ${4:-} == --update-index ]]; then
+    cabal update "$project"
+  fi
+  cabal test "$project" -j"${JOBS:-4}" "${opts[@]}" cardano-commitment-poc:commitment-tests
+  compiler=(ghc -Wall -O2 -package cardano-commitment-poc)
+  if [[ -n ${VRF_ARCHIVE:-} ]]; then
+    compiler+=("-optl$VRF_ARCHIVE")
+  fi
+  for source in Conformance Allocation; do
+    cabal exec "$project" -- "${compiler[@]}" -outputdir "obj-$source" \
+      -o "$source" "$here/../scripts/$source.hs"
+  done
+  V1_HASKELL="$PWD/Conformance" python3 "$here/../scripts/test_v1.py" -v
+  exit 0
+fi
+
 build_node() {
   cabal build -j"${JOBS:-4}" exe:cardano-node "${opts[@]}"
   cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" "$1"
@@ -125,7 +160,7 @@ build_incompatible() {
 
 # Both arms use the same node and package indexes. The integrated ledger
 # supplies the codec and the library from one checkout.
-if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == relay-diagnostics ]]; then
+if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == relay-diagnostics || $mode == ranges || $mode == lean ]]; then
   if [[ $mode == upstream ]]; then
     sed '/^  commitments$/d' "$here/cabal.project" >cabal.project
   else

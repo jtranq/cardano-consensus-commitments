@@ -211,6 +211,26 @@
         "rewardTrace": "1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/trace-relay\" trace-relay"
+    },
+    "ranges-relay": {
+      "purpose": "Fold pool weights and hash dense index ranges",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "74b76fb6313c48a79fd1a6f2940d4d8a0a49274e",
+        "privateConsensus": "66f6aaac24f1a6429d021df9703d3cccef602ae2",
+        "relayMeter": "2619fc23361330267c14e8897080c6cea93dd4a7"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/ranges-relay\" ranges-relay"
+    },
+    "lean-relay": {
+      "purpose": "Reuse the encoded leaf prefix for single-transaction blocks",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "1ea0023867f39cb065daa8c77038aefff576539d",
+        "privateConsensus": "66f6aaac24f1a6429d021df9703d3cccef602ae2",
+        "relayMeter": "2619fc23361330267c14e8897080c6cea93dd4a7"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/lean-relay\" lean-relay"
     }
   },
   "toolchain": {
