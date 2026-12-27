@@ -44,4 +44,6 @@ Start with the [experiment index](../results/benchmarks.md#experiment-index). Th
 
 The [four-way comparison](../results/benchmarks.md#reproduce-the-live-comparison) adds the revised producer. Check its retained measurements with `python3 scripts/check_review.py --evidence primed` and the snapshot comparison with `python3 scripts/check_review.py --evidence primed-restore`.
 
+The [relay comparison](../results/benchmarks.md#reproduce-the-relay-comparison) allows exact replay from the published signed inputs or fresh generation of private chains. Both paths run one validator at a time.
+
 The [README estimate](../README.md#start-reviewing) covers temporary rentals. The [integrated pilot](../results/benchmarks.md#integrated-environment-and-cost) cost about US$0.26. The [revised producer trial](../results/benchmarks.md#live-results-after-preparing-stake) cost about US$0.09. The [initial Linux replay](../results/benchmarks.md#limits-and-evidence) cost about US$0.43 and the [first three-host pilot](../results/benchmarks.md#evidence-and-cost) cost US$2.18. Prices, machine availability and retries affect the total. Rechecking the retained records does not require a rental.

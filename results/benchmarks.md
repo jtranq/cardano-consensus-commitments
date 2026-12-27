@@ -169,6 +169,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Integrated node pilot](#integrated-node-pilot) | [Reproduce the three-way comparison](#reproduce-the-integrated-pilot) |
 | [Forging latency investigation](#forging-latency-investigation) | [Reproduce the matched schedules](#reproduce-the-forging-investigation) |
 | [Preparing the active stake root](#preparing-the-active-stake-root) | [Repeat live forging and snapshot recovery](#reproduce-the-live-comparison) |
+| [Matched relay validation](#relay-validation-with-matched-blocks) | [Replay signed blocks or generate fresh inputs](#reproduce-the-relay-comparison) |
 
 ## Original three-subtree format
 
@@ -2778,3 +2779,28 @@ For each layout run four balanced orders of upstream, an identical upstream repe
 Use a separate instrumented build for four more runs per layout. Test both roots, neither, transactions alone and stake alone. A missing child in a single-tree test is 32 zero bytes. Record commitment phases, ledger application, forced reward completion, garbage collection overlap and thread allocations. Report the marked time separately from the whole interval. A collection that overlaps a phase does not establish its cause.
 
 Finally use the six upstream payment layouts. Fix the first 129 blocks at 42-slot intervals starting at zero. Compare the last block at the reward deadline (slot 5,656) and one slot later with the same signed prefix. Alternate order across layouts and test both disabled and enabled. Report the change in that block's time separately from p99.
+
+### What differed in the live trial
+
+In each round the enabled and upstream producers received the same 1,579 payments. Only 93 to 102 of 130 heights had the same body hash. The second slowest block had a different body in ten of twelve route comparisons. In round six both routes instead selected the same 201-payment body at height 89. Even there the slots and preceding histories differed. Validation p99 increased by 3.084 ms on the near route and 11.839 ms on the far route.
+
+Eleven of the 24 live chains crossed the reward deadline. The first block after it was the slowest in 17 of those 22 relay traces and second slowest in five. Neither side crossed the deadline in rounds five and six. Those rounds account for four of the five misses. The live logs identify slots and elapsed times. They cannot tell us which work the runtime performed during the interval.
+
+### Reproduce the relay comparison
+
+Use the [integrated Linux toolchain](#reproduce-the-integrated-pilot), two distinct guest cores and no guest swap. The archived path needs neither a running node nor a CLI. It reconstructs each signed block from the public headers, genesis configurations and [payments](readiness/primed/live/payments.cbor.gz). The driver verifies the schedule digest before replay. Start in the repository root with unused work and output paths.
+
+```bash
+base="$PWD/.work/relay-bench"
+for profile in upstream-relay primed-relay trace-relay
+do
+  bash devnet/build.sh "$base/$profile" "$profile"
+done
+python3 readiness/relay_replay.py \
+  "$base"/{upstream,primed,trace}-relay/relay-meter \
+  "$base"/{upstream,primed,trace}-relay/dist-newstyle/cache/plan.json \
+  "$base/work" "$base/results" --archive results/readiness/relay
+python3 readiness/relay_report.py "$base/results" --export
+```
+
+To generate new private chains as in the original run replace `--archive results/readiness/relay` with `--cli "$(command -v cardano-cli)"`. Keep the disposable keys in the work directory private. The results contain the public genesis files, signed headers, schedules identified by digest, event timestamps, allocation counters and merged GC intervals. Use `--cpus A B` to change the default CPU IDs 0 and 1. The binary uses `+RTS -N2 -M512m -T -s -l-agu`. The [report checker](../readiness/relay_report.py) reconstructs the inputs and p99 results. It checks the header fields and roots. The Haskell node libraries check signatures during replay.
