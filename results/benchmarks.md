@@ -156,6 +156,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Block arrival and validation](#results-by-receiver) | [Check the three-host traces](#reproduce-the-fetch-measurements) |
 | [Fixed-width encoder, 30 mainnet epochs](#encoder-replay-results) | [Reproduce](#reproduce-the-eight-pairs) |
 | [Two controls and the encoder in epoch 667](#matched-replays-of-epoch-667) | [Reproduce](#repeat-the-matched-replays) |
+| [Integrated node pilot](#integrated-node-pilot) | [Reproduce the three-way comparison](#reproduce-the-integrated-pilot) |
 
 ## Original three-subtree format
 
@@ -2533,3 +2534,35 @@ Use one Linux guest with swap disabled. Record guest swap totals, paging and CPU
 For cold synchronization, start each receiver with an empty database. Reconstruct both signed chains from the [retained receiver workload](readiness/fetch-timing). Check the 8,194 headers, 71,511 payments, 25 accelerated epochs and final active stake. Use a 100 Mbit/s loopback link with 90.84 ms round trip and 0.17 ms one-way jitter. Measure the interval from first proxy read to final validated candidate and the receiver process peak RSS. Record traffic, CPU time and the interval from ledger push to validation for blocks with both events. Report coverage because the node can validate several blocks together.
 
 For live production, use one producer and two relays with the same short link and a second 209.39 ms link with 2.53 ms jitter. Use the first 128 demand batches and the same 2,875 initial pool weights in every run. Check payment order, roots and adoption by both relays. Report forging and relay validation p99 and process peak RSS by role. Block slots and transaction placement can vary. These are synthetic payments on a small UTxO set. The trial does not measure mainnet script execution.
+
+### Reproduce the integrated pilot
+
+Use a fresh x86-64 Linux environment with guest swap disabled and CPU IDs 0 through 8 available. The pilot used 11 virtual CPUs and 48 GiB RAM. Each node uses two virtual CPUs. The proxies and driver use separate CPUs. Keep paths short for Unix sockets. Use Python 3.11 with [the pinned packages](../requirements.txt), GHC 9.6.7, Cabal 3.12.1.0 and the [native prerequisites](#build-and-acquire-the-fixture). We used Cardano libsodium at `dbb48cce5429cb6585c9034f002568964f1ce567`, secp256k1 0.6.0 and BLST 0.3.14. Install `protoc`, the Snappy and liburing development files and `taskset`. Use `cardano-cli` 11.7.0.0 from [node release 11.2.4](https://github.com/IntersectMBO/cardano-node/releases/tag/11.2.4).
+
+The [build script](../devnet/build.sh) checks out the pinned revisions. For the rental we transferred Git archives of the selected source directories and the same project files. A binary built without Git metadata can report a different revision string. Both arms use `-O1` with the same Cabal options. Before starting, the runner checks that both plans agree on toolchain, component names, versions and flags except for the candidate library. It records executable hashes. The public genesis files and signed chains suffice for cold sync. Live trials create fresh keys and signatures.
+
+```bash
+base="$PWD/.work/pilot"
+cli=$(command -v cardano-cli)
+export JOBS=10
+bash devnet/build.sh "$base/upstream" upstream
+bash devnet/build.sh "$base/integrated" integrated --negative
+out="$base/results"
+for task in sync live
+do
+  python3 readiness/integrated.py "$task" "$base/upstream" "$base/integrated" \
+    "$cli" "$base/work" "$out/$task"
+done
+cp results/readiness/integrated/genesis.cbor.gz "$out/"
+python3 readiness/integrated_report.py "$out" --export
+```
+
+The separate `incompatible` producer signs a root for the wrong network. Only the rejection test uses it. On the rental we built it after the timed runs. To repeat the small recovery checks use the same candidate and upstream binaries.
+
+```bash
+python3 devnet/scenarios.py "$base/integrated/honest" "$cli" \
+  "$base/upstream/honest" "$base/integrated/incompatible" "$out"
+python3 readiness/divergence.py "$base/integrated/honest" "$cli" "$out" --rounds 3
+```
+
+For each run the driver exports timestamps or intervals, resource readings, link counters and endpoints. Each summary includes per-round values for all three comparisons. Positive changes mean higher cost. The p99 uses nearest rank within one run. Subtract the matching control's p99 in milliseconds. For elapsed time and RSS use the percentage change from that round's control. Keep ties with the threshold as misses. Entries without both validation timestamps contribute no duration. The archive checker reconstructs block bodies, checks payment signatures and recomputes roots from the recorded weights. It checks header hashes and chain continuity. It relies on the nodes for KES validation and the ledger state.

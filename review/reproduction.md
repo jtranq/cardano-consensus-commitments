@@ -40,6 +40,6 @@ Changing a slot or amount invalidates the proof. The [v1 vectors](../specificati
 
 ## Rerun the experiments
 
-Start with the [experiment index](../results/benchmarks.md#experiment-index). The [30-epoch comparison](../results/benchmarks.md#reproduce-the-eight-pairs) needs a ledger checkpoint and historical blocks. The [three-host trial](../results/benchmarks.md#reproduce-the-longer-three-host-trial) needs separate machines. Neither requires GPU acceleration.
+Start with the [experiment index](../results/benchmarks.md#experiment-index). The [integrated pilot](../results/benchmarks.md#reproduce-the-integrated-pilot) runs both source builds on one Linux guest with swap disabled. The [30-epoch comparison](../results/benchmarks.md#reproduce-the-eight-pairs) needs a ledger checkpoint and historical blocks. The [three-host trial](../results/benchmarks.md#reproduce-the-longer-three-host-trial) needs separate machines. Neither requires GPU acceleration.
 
 The [README estimate](../README.md#start-reviewing) covers temporary rentals. For scale, the [initial Linux replay](../results/benchmarks.md#limits-and-evidence) cost about US$0.43 and the [first three-host pilot](../results/benchmarks.md#evidence-and-cost) cost US$2.18. Prices, machine availability and retries affect the total. Rechecking the retained records does not require a rental.
