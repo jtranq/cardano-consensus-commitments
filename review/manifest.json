@@ -163,6 +163,15 @@
         "forgeMeter": "644b70988e41f6ec03fc03487af5f25f8f7bd50a"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/integrated-forge\" integrated-forge"
+    },
+    "primed": {
+      "purpose": "Prepare active stake from the initial or restored Conway state before forging",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "434efbc57b86c71cf40f9a9a40245ee3a13b3a4f",
+        "privateConsensus": "45d93882bddb530de3a2d762a5adb809b63cbe81"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/primed\" primed"
     }
   },
   "toolchain": {

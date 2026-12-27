@@ -43,3 +43,9 @@ The `upstream` and `integrated` builds use the same unmodified [cardano-node 11.
 Only the private Conway network with magic `20261224` requires the new commitment. The same candidate runs the legacy format on `20261225`. Comparing those runs measures activation within one build. Comparing the legacy format across binaries measures the effect of introducing the code while leaving the rule disabled.
 
 The [forging diagnostic](../results/benchmarks.md#fixed-body-results) uses the same libraries. The `upstream-forge` and `integrated-forge` builds overlay the same four [DBSynthesizer files](https://github.com/jtranq/ouroboros-consensus/compare/88ae3dbc203891130b77247d9efd0f5606da1533...644b70988e41f6ec03fc03487af5f25f8f7bd50a) to control block contents and measure allocations. The production node has no dependency on the measurement code.
+
+## Preparing active stake before forging
+
+The `primed` build changes [consensus only](https://github.com/jtranq/ouroboros-consensus/compare/24107227a664a68e50d61e3b8fb04f9f7fb6aa8a...45d93882bddb530de3a2d762a5adb809b63cbe81). The integrated producer could first hash the active pool map while signing its first block. The revised node computes that digest after injecting genesis funds and stake, on entry to Conway and when decoding a ledger snapshot. The network magic comes from local configuration. Snapshot bytes and the consensus rule stay unchanged.
+
+The cache belongs to the ledger state on the selected branch. Rolling back restores the ancestor’s cache. A completed successor digest can cross one epoch boundary. If preparation is incomplete or a transition skips an epoch the node still computes the active digest from the ticked state on demand. Startup and recovery now pay for work that a producer might otherwise do during forging.

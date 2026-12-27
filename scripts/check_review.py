@@ -165,8 +165,15 @@ def check_manifest(m, covered):
             if private
             else {"library", "replayConsensus"}
         )
-        if name in ("upstream", "integrated"):
+        if name in ("upstream", "integrated", "primed"):
             required = {"node", "codec", "privateConsensus"}
+        if name == "primed":
+            previous = m["profiles"]["integrated"]["revisions"]
+            require(
+                all(revs.get(k) == previous[k] for k in ("node", "codec"))
+                and revs.get("privateConsensus") != previous["privateConsensus"],
+                "only the consensus revision may change in the priming comparison",
+            )
         if name in ("upstream-forge", "integrated-forge"):
             required = {"node", "codec", "privateConsensus", "forgeMeter"}
             base = m["profiles"][name.removesuffix("-forge")]["revisions"]

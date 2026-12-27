@@ -38,7 +38,7 @@ fi
 checkout node IntersectMBO/cardano-node 206291115de9cc2c6661827e60748468062f421b
 if [[ $mode == upstream ]]; then
   checkout ledger IntersectMBO/cardano-ledger 526942ec923cff341ade0560740e5f2834e582ee
-elif [[ $mode == integrated ]]; then
+elif [[ $mode == integrated || $mode == primed ]]; then
   checkout ledger jtranq/cardano-ledger 434efbc57b86c71cf40f9a9a40245ee3a13b3a4f
 elif [[ $replay == true ]]; then
   checkout ledger jtranq/cardano-ledger 1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d
@@ -51,6 +51,9 @@ case $mode in
     ;;
   integrated)
     checkout consensus jtranq/ouroboros-consensus 24107227a664a68e50d61e3b8fb04f9f7fb6aa8a
+    ;;
+  primed)
+    checkout consensus jtranq/ouroboros-consensus 45d93882bddb530de3a2d762a5adb809b63cbe81
     ;;
   original)
     checkout consensus jtranq/ouroboros-consensus b534566f5cb636fba9852e0e12ad8f34114e3585
@@ -111,7 +114,7 @@ build_incompatible() {
 
 # Both arms use the same node and package indexes. The integrated ledger
 # supplies the codec and the library from one checkout.
-if [[ $mode == upstream || $mode == integrated ]]; then
+if [[ $mode == upstream || $mode == integrated || $mode == primed ]]; then
   if [[ $mode == upstream ]]; then
     sed '/^  commitments$/d' "$here/cabal.project" >cabal.project
   else
@@ -129,7 +132,7 @@ if [[ $mode == upstream || $mode == integrated ]]; then
     exit 0
   fi
   build_node honest
-  if [[ $mode == integrated && $inspect == --negative ]]; then
+  if [[ $mode != upstream && $inspect == --negative ]]; then
     build_incompatible
   fi
   exit 0
