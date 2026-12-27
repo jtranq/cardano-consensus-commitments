@@ -2539,6 +2539,14 @@ For cold synchronization, start each receiver with an empty database. Reconstruc
 
 For live production, use one producer and two relays with the same short link and a second 209.39 ms link with 2.53 ms jitter. Use the first 128 demand batches and the same 2,875 initial pool weights in every run. Check payment order, roots and adoption by both relays. Report forging and relay validation p99 and process peak RSS by role. Block slots and transaction placement can vary. These are synthetic payments on a small UTxO set. The trial does not measure mainnet script execution.
 
+### Integrated environment and cost
+
+We used one Vast.ai Linux VM for about 82 minutes including source builds, measurements, recovery checks and export. The charge was **US$0.26** at the observed rate. The provider reported $0.234 for compute, $0.027 for storage and $0.000 for transfer at its displayed precision. We destroyed the VM after checking all 45 exported files against their checksums. This covers the pilot alone.
+
+The guest reported 11 virtual CPUs on a Xeon W-2133 and 48 GiB of RAM. Swap was disabled. Guest page-in and page-out counts for swap were zero throughout the 36 measurements. Reported CPU steal was below 0.013% in each interval. These guest counters cannot establish exclusive physical cores or rule out paging by the host. All nodes shared one machine. The proxy parameters came from earlier network trials.
+
+Both node builds resolved the same 678 Cabal components, versions and flags. The [candidate](../review/implementation.md#integrated-comparison) added only the commitment library to the build plan. The [live inventory](readiness/integrated/live/summary.json) lists the same top-level database entries in all three configurations. The inventory checks for new entries. It does not measure changes within a store. Each enabled header still adds 34 bytes and these runs exclude proof serving.
+
 ### Integrated cold synchronization
 
 All 18 receivers reproduced the correct tip and final active stake. Every block had both validation timestamps in all runs. The [timelines and resource readings](readiness/integrated/sync) cover 147,492 observations of the same 8,194 block positions. The [summary](readiness/integrated/sync/summary.json) includes each arm and all three contrasts. The table shows the change from upstream to enabled. Rounds follow execution order.
@@ -2557,7 +2565,7 @@ An untimed setup check with the release binary timed out after 30 seconds during
 
 ### Integrated live production
 
-All 18 runs delivered the same 1,579 signed payments in order. The producer and both relays agreed on the measured chain in each run. All 2,340 blocks had a forging interval and both relay validation intervals. The [raw observations](readiness/integrated/live) include the signed headers, payment bytes and initial stake weights. The [paired results](readiness/integrated/live/summary.json) compare enabled with upstream below. Positive changes are slower or use more memory.
+All 18 runs delivered the same 1,579 signed payments in order. The producer and both relays agreed on the measured chain in each run. All 2,340 blocks had a forging interval and both relay validation intervals. The [raw observations](readiness/integrated/live) include the signed headers, payment bytes and initial stake weights. The table shows [paired changes](readiness/integrated/live/summary.json) from upstream to enabled. Positive changes are slower or use more memory.
 
 | Metric | 1 | 2 | 3 | 4 | 5 | 6 | Median | Misses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2568,7 +2576,7 @@ All 18 runs delivered the same 1,579 signed payments in order. The producer and 
 | Near relay peak RSS (%) | +0.039 | +0.399 | −0.251 | +9.596 | +5.758 | −7.794 | +0.219 | 2/6 |
 | Far relay peak RSS (%) | −0.352 | −0.505 | −0.399 | +1.049 | +4.873 | −7.532 | −0.376 | 1/6 |
 
-The median forging increase exceeded the 1 ms target. The disabled candidate added 0.2705 ms against upstream at the median. Enabling the rule added 0.819 ms against disabled. In each 130-block run the second slowest block determines p99. The same payments landed in different blocks. All live samples were in epoch zero. Use the cold runs for epoch crossings.
+The median forging increase exceeded the 1 ms target. The disabled candidate added 0.2705 ms against upstream at the median. Enabling the rule added 0.819 ms against disabled. We timed forging from the mempool snapshot event to the forged block event. We timed validation from the start of the ledger push to the valid candidate event. In each 130-block run the second slowest block determines p99. The same payments landed in different blocks. All live samples were in epoch zero. Use the cold runs for epoch crossings.
 
 Validation varied sharply in both directions. The far proxy recorded a write 68 ms late in the third upstream run and 769 ms late in the fifth enabled run. The near proxy recorded a write 837 ms late in the sixth disabled run. We retained all three. These are maximum write delays over whole runs. They do not identify which validation intervals were affected.
 
@@ -2580,7 +2588,7 @@ On the same candidate the validator rejected a missing root and a signed root fo
 
 In [three further trials](readiness/integrated/divergence.json) only the losing branch included a payment that changed active stake by 100 ADA two epochs later. After discarding 60, 72 and 67 blocks respectively, the node recovered the winning tip and stake root. Both still matched after restart in every trial. The runs used three pools and one payment. They establish recovery on these fixtures. Recovery under mainnet-scale load remains open.
 
-The integrated commitment library passed its unit tests and all 76 cross-language requests on the local machine. On Linux the commitment tests and all 11 protocol examples passed. The [review checker](../scripts/check_review.py) checks the retained rejection, rollback and restart outcomes. Repeating the actual node interactions requires the commands below.
+The integrated commitment library passed its unit tests and all 76 cross-language requests on the local machine. On Linux the commitment tests and all 11 protocol examples passed. The [review checker](../scripts/check_review.py) verifies the retained rejection, rollback and restart outcomes. Repeating the actual node interactions requires the commands below.
 
 ### Reproduce the integrated pilot
 
