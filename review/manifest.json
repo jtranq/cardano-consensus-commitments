@@ -231,6 +231,21 @@
         "relayMeter": "2619fc23361330267c14e8897080c6cea93dd4a7"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/lean-relay\" lean-relay"
+    },
+    "upstream-replay": {
+      "purpose": "Original Consensus 4.1 ledger benchmark",
+      "revisions": {
+        "replayConsensus": "c85b71d7e98c32fa95b4011a892ab910ffb4bb93"
+      },
+      "build": "bash scripts/build.sh \"$PWD/.work/review-build/upstream-replay\" upstream-replay"
+    },
+    "lean-replay": {
+      "purpose": "Optimized root computation with the historical snapshot decoder",
+      "revisions": {
+        "library": "1ea0023867f39cb065daa8c77038aefff576539d",
+        "replayConsensus": "8fcd4f7715ef88dd921a7947e12b74096c64152d"
+      },
+      "build": "bash scripts/build.sh \"$PWD/.work/review-build/lean-replay\" lean-replay"
     }
   },
   "toolchain": {

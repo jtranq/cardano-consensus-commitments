@@ -36,7 +36,7 @@ def change(on, off):
     return 100 * (on - off) / off
 
 
-def process(path, final=FINAL):
+def process(path, final=FINAL, *, common_clock=False):
     log = path.read_text()
 
     def value(expression):
@@ -47,8 +47,20 @@ def process(path, final=FINAL):
 
     if " LedgerApply" not in log or "s] Done" not in log or final not in log:
         raise ValueError(f"incomplete full validation in {path}")
+    if common_clock:
+        # Both the original db-analyser and the adapter bracket the ledger
+        # benchmark with these same monotonic timestamps.
+        from decimal import Decimal
+        def timestamp(label):
+            (seconds,) = re.findall(r"^\[([0-9.]+)s\] " + label, log, re.M)
+            return int(Decimal(seconds) * 10**9)
+        duration = timestamp("Done") - timestamp("Started BenchmarkLedgerOps")
+        if duration <= 0:
+            raise ValueError("invalid analyser clock")
+    else:
+        duration = value(r"^replay_ns=(\d+)$")
     result = dict(
-        replayNs=value(r"^replay_ns=(\d+)$"),
+        replayNs=duration,
         processSeconds=float(re.search(r"^process_seconds=([.\d]+)$", log, re.M)[1]),
         allocatedBytes=value(r"([\d,]+) bytes allocated in the heap"),
         maximumResidency=value(r"([\d,]+) bytes maximum residency"),

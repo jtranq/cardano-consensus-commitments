@@ -27,6 +27,7 @@ def replay(
     timeout=None,
     start_slot=START,
     trace=False,
+    upstream=False,
 ):
     snapshot = work / "full/db/ledger" / str(start_slot)
     for filename in ("state", "tables", "meta"):
@@ -39,7 +40,12 @@ def replay(
         mode = "readiness-root" if root_only else "readiness-on"
         if encoder:
             mode = "readiness-encoder"
-    env.update(CARDANO_COMMITMENT_BENCH=mode, CARDANO_COMMITMENT_OUTPUT=str(prefix))
+    if upstream:
+        if enabled or trace:
+            raise ValueError("upstream has no commitment instrumentation")
+        mode = "upstream"
+    else:
+        env.update(CARDANO_COMMITMENT_BENCH=mode, CARDANO_COMMITMENT_OUTPUT=str(prefix))
     args = [
         "/usr/bin/time",
         "-l" if platform.system() == "Darwin" else "-v",
@@ -80,7 +86,7 @@ def replay(
         )
         elapsed = time.monotonic() - start
         print(f"process_seconds={elapsed:.6f}", file=log)
-    if result.returncode or prefix.with_suffix(".samples").stat().st_size != 120 * count:
+    if result.returncode or (not upstream and prefix.with_suffix(".samples").stat().st_size != 120 * count):
         raise RuntimeError(f"incomplete ledger replay, inspect {prefix.name}.log")
     print(f"Finished {prefix.name} in {elapsed:.2f} s", flush=True)
 

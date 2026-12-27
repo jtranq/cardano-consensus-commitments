@@ -142,7 +142,7 @@ def check_pins(m, name, script):
         role = roles[path]
         source = m["sources"][role]
         expected = source["repo"]
-        if name in ("upstream", "upstream-forge", "upstream-relay") and path != "meter":
+        if name in ("upstream", "upstream-forge", "upstream-relay", "upstream-replay") and path != "meter":
             expected = "IntersectMBO/" + expected.split("/")[1]
             require(revision == source["baseline"], f"modified control {path}")
         require(expected == repo and role not in found, f"wrong source {name}")
@@ -169,6 +169,11 @@ def check_manifest(m, covered):
         )
         if name in ("upstream", "integrated", "primed"):
             required = {"node", "codec", "privateConsensus"}
+        if name == "upstream-replay":
+            required = {"replayConsensus"}
+        if name == "lean-replay":
+            require(revs["library"] == m["profiles"]["lean-relay"]["revisions"]["codec"],
+                    "historical replay uses a different library")
         if name == "primed":
             previous = m["profiles"]["integrated"]["revisions"]
             require(
