@@ -2621,3 +2621,15 @@ python3 readiness/divergence.py "$base/integrated/honest" "$cli" "$out" --rounds
 ```
 
 For each run the driver exports timestamps or intervals, resource readings, link counters and endpoints. Each summary includes per-round values for all three comparisons. Positive changes mean higher cost. The p99 uses nearest rank within one run. Subtract the matching control's p99 in milliseconds. For elapsed time and RSS use the percentage change from that round's control. Keep ties with the threshold as misses. Entries without both validation timestamps contribute no duration. The archive checker reconstructs block bodies, checks payment signatures and recomputes roots from the recorded weights. It checks header hashes and chain continuity. It relies on the nodes for KES validation and the ledger state.
+
+## Forging latency investigation
+
+### Design before the fixed-body runs
+
+In the [live pilot](#integrated-live-production) the first enabled block was empty and was the slowest forge in each of six runs. The second slowest determines p99 over 130 blocks. Omitting the first observation changes the enabled versus upstream median p99 difference from +1.063 ms to +0.1665 ms. This is a retrospective sensitivity check. The original p99 and its three misses still count.
+
+To separate startup work from differences in transaction placement, reforge all 18 observed layouts. Each contains the same 1,579 previously signed payments distributed across 130 blocks. Run upstream, the candidate disabled and the candidate enabled as separate processes for every layout. Use all six orders three times per condition. Keep the original transaction order, body hashes and sizes. Generate new block keys and use deterministic slots 42 apart in epoch zero. Run the same [synthesizer instrumentation](https://github.com/jtranq/ouroboros-consensus/compare/88ae3dbc203891130b77247d9efd0f5606da1533...644b70988e41f6ec03fc03487af5f25f8f7bd50a) with both builds.
+
+Use three conditions. Start from genesis with the original 2,875 weights. Repeat after one extra empty block to populate the active stake cache. Retain that extra block separately and compare the same 130 bodies. Finally start from genesis with the same total stake assigned to one pool. This changes the genesis distribution and ledger footprint. It is a diagnostic for work that scales with pool count.
+
+Record time from entry into forging through evaluation of the signed header hash. Bracket it with the forging thread's allocation counter and process-wide collection counts and elapsed GC time. Keep all measurements, including paging and collection overlap. Compare the first empty block, the full 130-block p99 and allocations on matched bodies. Report differences within each layout before summarizing across layouts. These are repeated arrangements of one payment stream on a shared Mac. The synthesizer omits the live mempool, network and tracing path. It cannot establish a deployment bound or replace the live results.
