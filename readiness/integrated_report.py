@@ -22,14 +22,14 @@ from workload import EPOCH
 CONTRASTS = (("enabled", "upstream"), ("disabled", "upstream"), ("enabled", "disabled"))
 
 
-def verify_host(host, workload):
+def verify_host(host, workload, order=ORDER):
     roles = PLACEMENT[workload]
     cpus = list(itertools.chain.from_iterable(roles.values()))
     if (
         host["workload"] != workload
         or host["placement"] != roles
         or not set(cpus) <= set(host["allowed"])
-        or host["order"] != list(map(list, ORDER))
+        or host["order"] != list(map(list, order))
     ):
         raise ValueError("wrong workload, CPU assignment or order")
     binary = host["binaries"]
@@ -40,8 +40,8 @@ def verify_host(host, workload):
         raise ValueError("wrong control or candidate binaries")
 
 
-def check_runs(runs):
-    schedule = [(i, arm) for i, arms in enumerate(ORDER) for arm in arms]
+def check_runs(runs, order=ORDER):
+    schedule = [(i, arm) for i, arms in enumerate(order) for arm in arms]
     if [(row["index"], row["arm"]) for row in runs] != schedule:
         raise ValueError("incomplete or reordered trial")
     previous = None
@@ -194,7 +194,7 @@ def signed_blocks(record, active, headers, samples, txs, magic):
 
 def live_record(folder, row, txs):
     i, arm = row["index"], row["arm"]
-    magic = MAGIC if arm == "enabled" else CONTROL
+    magic = MAGIC if arm in ("enabled", "previous") else CONTROL
     data = read_cbor(folder, f"{i}-{arm}")
     samples = data["samples"]
     signed_blocks(row["chain"], data["active"], data["headers"], samples, txs, magic)
@@ -240,12 +240,12 @@ def live_record(folder, row, txs):
     return result, counts
 
 
-def compare(records):
+def compare(records, contrasts=CONTRASTS):
     by_round = {}
     for i, arm, metrics in records:
         by_round.setdefault(i, {})[arm] = metrics
     out = {}
-    for treatment, base in CONTRASTS:
+    for treatment, base in contrasts:
         effects = {}
         for key in records[0][2]:
             deltas = []
@@ -270,7 +270,7 @@ def compare(records):
     return out
 
 
-def live_inputs(runs):
+def live_inputs(runs, arms=ARMS):
     initial = {r["chain"]["stakeRoots"]["0"] for r in runs}
     payments = {r["chain"]["txSequenceSha256"] for r in runs}
     if len(initial) != 1 or len(payments) != 1:
@@ -287,7 +287,7 @@ def live_inputs(runs):
                 for name in r["dbEntries"].split()
             }
         )
-        for arm in ARMS
+        for arm in arms
     }
     return dict(
         initialStakeRoot=initial.pop(),

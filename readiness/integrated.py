@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import ExitStack
+from datetime import datetime, timezone
 import itertools
 import json
 import os
@@ -9,6 +10,7 @@ from pathlib import Path
 import platform
 import subprocess
 from tempfile import TemporaryDirectory
+import time
 
 
 from testnet import CONTROL, MAGIC, generate, populate, read, transfers, trial, write
@@ -16,8 +18,8 @@ from audit_network import chain
 from linux_trial import digest
 from long_sync import MODES, encode, measure, read_cbor, sources
 from long_sync_report import payment_parts, verify
-from measure import blocks, h
-from workload import EPOCH
+from measure import blocks, h, times
+from workload import EPOCH, SLOT
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "results/readiness"
@@ -25,6 +27,12 @@ SIGNED = DATA / "fetch-timing"
 ARMS = ("upstream", "disabled", "enabled")
 # All six permutations balance position and the arm immediately preceding a run.
 ORDER = tuple(itertools.permutations(ARMS))
+# Preserve the three original arms' relative order. Each binary runs before
+# each other binary in three rounds and after it in the other three.
+PRIMED_ORDER = tuple(
+    row[:i] + ("previous",) + row[i:]
+    for row, i in zip(ORDER, (0, 1, 0, 2, 3, 3), strict=True)
+)
 DEMAND = 128
 PLACEMENT = {
     "sync": dict(off=[0, 1], on=[2, 3], peer=[4, 5], proxy=[6], driver=[7]),
@@ -185,6 +193,40 @@ def cold(stack, binaries, cli, work, output):
     return collect
 
 
+def producer_clock(root, samples, headers, setup_us):
+    """Retain microsecond offsets from genesis, including work before forging."""
+    genesis = read(root / "byron-genesis.json")["startTime"]
+    zero = datetime.fromtimestamp(genesis, timezone.utc)
+    traces = times(
+        root / "producer/events.jsonl",
+        {
+            "StartedOpeningLgrDB": lambda e: 0,
+            "OpenedLgrDB": lambda e: 0,
+            "OpenedDB": lambda e: 0,
+            "TraceForgingMempoolSnapshot": lambda e: e["slot"],
+            "TraceForgedBlock": lambda e: e["block"],
+        },
+    )
+
+    def offset(kind, key=0):
+        return round((traces[kind][key] - zero).total_seconds() * 1_000_000)
+
+    return dict(
+        setup=setup_us - genesis * 1_000_000,
+        ledgerOpen=offset("StartedOpeningLgrDB"),
+        ledgerReady=offset("OpenedLgrDB"),
+        ready=offset("OpenedDB"),
+        slotUs=round(SLOT * 1_000_000),
+        stamps=[
+            [
+                offset("TraceForgingMempoolSnapshot", row["slot"]),
+                offset("TraceForgedBlock", h(raw).hex()),
+            ]
+            for row, raw in zip(samples, headers, strict=True)
+        ],
+    )
+
+
 def live(stack, binaries, cli, work, output):
     seeds = {MAGIC: work / "seed", CONTROL: work / "legacy"}
     for magic, folder in seeds.items():
@@ -196,8 +238,9 @@ def live(stack, binaries, cli, work, output):
     encode(output / "payments.cbor.gz", [[p.tx for p in b] for b in batches])
 
     def collect(index, arm):
-        magic = MAGIC if arm == "enabled" else CONTROL
+        magic = MAGIC if arm in ("enabled", "previous") else CONTROL
         root = work / f"{index}-{arm}"
+        setup_us = time.time_ns() // 1000
         rec = trial(
             binaries[arm],
             cli,
@@ -213,6 +256,10 @@ def live(stack, binaries, cli, work, output):
         samples = rec.pop("samples")
         rec["chain"] = chain(root, samples, magic, EPOCH)
         headers = sorted(blocks(root / "producer/db"), key=lambda block: block[1][0])
+        raw = [b[2] for b in headers[: len(samples)]]
+        timing = {}
+        if "previous" in binaries:
+            timing["clock"] = producer_clock(root, samples, raw, setup_us)
         # Export only public headers and weights. The signing keys stay in the temporary directory.
         active = {
             int(e): {bytes.fromhex(k): v["stakeSet"] for k, v in snap["pools"].items()}
@@ -222,7 +269,8 @@ def live(stack, binaries, cli, work, output):
             output / f"{index}-{arm}.cbor.gz",
             dict(
                 samples=samples,
-                headers=[b[2] for b in headers[: len(samples)]],
+                headers=raw,
+                **timing,
                 active=active,
             ),
         )
@@ -241,14 +289,29 @@ def run(args):
             for path in (args.upstream, args.candidate)
         )
     )
-    encode(output / "components.cbor.gz", plans)
     binaries = dict(
         upstream=(args.upstream / "honest").resolve(),
         disabled=(args.candidate / "honest").resolve(),
         enabled=(args.candidate / "honest").resolve(),
     )
+    order = ORDER
+    if args.previous:
+        if args.workload != "live":
+            raise ValueError("the four-arm comparison requires live forging")
+        previous = match_plans(
+            read(args.upstream / "dist-newstyle/cache/plan.json"),
+            read(args.previous / "dist-newstyle/cache/plan.json"),
+        )
+        if plans != previous:
+            raise ValueError("previous build used different dependencies")
+        binaries["previous"] = (args.previous / "honest").resolve()
+        order = PRIMED_ORDER
+    encode(output / "components.cbor.gz", plans)
     cli = args.cli.resolve()
     host = environment(binaries, cli, args.workload)
+    host["order"] = order
+    if args.previous and len(set(host["binaries"].values())) != 3:
+        raise ValueError("expected distinct upstream, previous and revised binaries")
     if host["binaries"]["upstream"] == host["binaries"]["enabled"]:
         raise ValueError("upstream and candidate must be separate executables")
     write(output / "host.json", host)
@@ -258,7 +321,7 @@ def run(args):
             stack, binaries, cli, Path(folder), output
         )
         runs = []
-        for index, order in enumerate(ORDER):
+        for index, order in enumerate(order):
             for arm in order:
                 print(args.workload, index, arm, flush=True)
                 before = counters()
@@ -281,4 +344,7 @@ if __name__ == "__main__":
         )
     for name in ("cli", "work", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--previous", type=Path, help="also measure the previous enabled live build"
+    )
     run(parser.parse_args())
