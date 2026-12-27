@@ -118,6 +118,7 @@ def recovery():
     folder = ROOT / "results/readiness"
     require(check_scenarios(folder / "validation") == (19, [68, 71, 64]), "changed fork depths")
     check_scenarios(folder / "integrated")
+    check_scenarios(folder / "primed")
 
 
 def check_pins(m, name, script):
@@ -243,7 +244,7 @@ def recheck(m, names):
                 str(ROOT / ".work/review-build/conformance"),
                 "conformance",
             )
-        elif name in ("recovery", "rejection", "integrated-recovery"):
+        elif name in ("recovery", "rejection", "integrated-recovery", "primed-recovery"):
             recovery()
         else:
             run(sys.executable, *shlex.split(command)[1:])

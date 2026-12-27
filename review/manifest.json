@@ -353,6 +353,40 @@
       "artifact": "results/readiness/forging/summary.json",
       "limitation": "Two cold p99 misses. Every cold pair recorded system paging. Epoch zero on one Mac.",
       "verify": "python3 readiness/forge_report.py results/readiness/forging"
+    },
+    "primed": {
+      "profiles": [
+        "primed",
+        "integrated",
+        "upstream"
+      ],
+      "claim": "Live production with the active stake root prepared before forging",
+      "status": "threshold missed",
+      "artifact": "results/readiness/primed/live/summary.json",
+      "limitation": "All six forging comparisons were below 1 ms. Relay validation missed on both simulated routes. One VM and short synthetic chains.",
+      "verify": "python3 readiness/primed_report.py results/readiness/primed/live"
+    },
+    "primed-restore": {
+      "profiles": [
+        "primed",
+        "integrated"
+      ],
+      "claim": "Reopen the same previous-build ledger snapshot and recover the signed tip and active root",
+      "status": "demonstrated",
+      "artifact": "results/readiness/primed/restore.json",
+      "limitation": "Four pairs from copies of a single database. The initial attempt was rejected because snapshot creation had not finished.",
+      "verify": "python3 readiness/primed_restore.py results/readiness/primed"
+    },
+    "primed-recovery": {
+      "profiles": [
+        "primed",
+        "upstream"
+      ],
+      "claim": "Reject both invalid headers and recover stake across divergent histories after priming",
+      "status": "demonstrated",
+      "artifact": "results/readiness/primed/divergence.json",
+      "limitation": "Small private chains. The upstream producer supplied the missing field case.",
+      "verify": "python3 scripts/check_review.py --recovery"
     }
   }
 }

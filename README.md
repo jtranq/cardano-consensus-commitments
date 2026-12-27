@@ -5,7 +5,7 @@
 
 ## Abstract
 
-A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** Median synchronization overhead was small. Forging latency exceeded the target in a live pilot. [Follow-up measurements](results/benchmarks.md#fixed-body-results) identified a startup cost when the producer first builds the active stake root.
+A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. Preparing the stake root at startup kept added forging latency below 1 ms at the 99th percentile (p99) in six private trials. Relay validation still exceeded that limit. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -48,16 +48,17 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-The pilot compared the integrated candidate with upstream on one Linux VM. Earlier studies used different prototypes.
+Each Linux pilot compared its builds with upstream on one VM with simulated links.
 
 | Workload | Result |
 | --- | --- |
 | [Cold synchronization](results/benchmarks.md#integrated-cold-synchronization) | Across six rounds the median increase was 0.115% for sync time and 1.21% for peak memory. One round missed the 1% sync target. Three missed the 2% memory target. |
-| [Live production](results/benchmarks.md#integrated-live-production) | The 99th percentile (p99) for forging rose by a median of 1.063 ms. Three of six rounds missed the 1 ms target. Both relays also recorded validation misses. The links were simulated. |
+| [Original producer](results/benchmarks.md#integrated-live-production) | Forging p99 rose by a median of 1.063 ms. Three of six rounds missed the 1 ms target. |
+| [Revised producer](results/benchmarks.md#live-results-after-preparing-stake) | Forging p99 rose by a median of 0.064 ms and at most 0.403 ms. The near relay missed the validation target twice. The far relay missed three times. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
 | [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, the median increase was 0.19% for replay time and 0.266 ms for validation p99. The eighth pair was interrupted. |
 | [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
-| [Private networks](results/benchmarks.md#integrated-recovery) | The integrated node rejected missing and incorrect commitments. It recovered the winning stake root after three stake-changing forks and restarts. |
+| [Recovery](results/benchmarks.md#recovery-after-preparing-stake) | The revised node rejected both invalid headers, restored a previous snapshot and recovered the correct stake after three small forks. |
 
 Only one planned pair finished in the [earlier three-host trial](results/benchmarks.md#limits-of-the-review-evidence). The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one implementation to meet every target under realistic network conditions with mainnet-scale UTxOs and script workloads.
 

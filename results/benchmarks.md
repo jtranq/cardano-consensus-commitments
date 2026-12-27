@@ -43,6 +43,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | Record | What was retained | Consequence for review |
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
+| [Revised producer](#live-results-after-preparing-stake) | All 24 live runs completed. The first snapshot setup ended before the write finished. | Four restart pairs completed after waiting for the write. Relay validation still missed the target. |
 | [Matched forging](#fixed-body-results) | All 18 layouts in three conditions. Each cold pair saw system swap activity. | The startup comparison cannot establish a latency bound or characterize normal epoch transitions. |
 | [Integrated node](#integrated-cold-synchronization) | Six rounds per workload with a source-built upstream control. No guest paging. | Physical isolation is unknown. Simulated links had late writes. Live blocks varied and used synthetic payments. |
 | [Cold receivers](#recovery-after-the-japan-route-stalled) | All six UK rounds and the first two Japan rounds. The Japan route stalled during a disabled run. | The incomplete route cannot represent stable synchronization or isolate protocol cost. |
@@ -71,6 +72,9 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Integrated cold sync | `integrated`, `upstream` | [Six rounds](#integrated-cold-synchronization). Median sync rose 0.115%. One sync miss, one validation miss and three memory misses. | `integrated` |
 | Integrated live production | `integrated`, `upstream` | [Six rounds](#integrated-live-production). Median forging p99 rose 1.063 ms. Validation and peak RSS also missed in some rounds. | `integrated-live` |
 | Forging on identical bodies | `integrated-forge`, `upstream-forge` | [Cold p99](#fixed-body-results) missed in two of 18 layouts. A preceding block moved the cost earlier. | `forging` |
+| Live production after priming | `primed`, `integrated`, `upstream` | [All six forging deltas](#live-results-after-preparing-stake) stayed below 1 ms. Relay validation missed in two and three rounds. | `primed` |
+| Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
+| Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
 
 Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
@@ -83,7 +87,7 @@ The panels use different workloads and scales. Pair labels start at 1 in executi
 
 ![Build profiles and measured outcomes by workload, including missing production evidence](figures/coverage.svg)
 
-[Regenerate both figures](../scripts/review_figures.py) with `python3 scripts/review_figures.py`. The integrated rows compare enabled with upstream. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](#linux-encoder-results) uses recorded blocks and omits live synchronization.
+[Regenerate both figures](../scripts/review_figures.py) with `python3 scripts/review_figures.py`. The integrated and primed performance rows compare enabled with upstream. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](#linux-encoder-results) uses recorded blocks and omits live synchronization.
 
 ## Research history
 
@@ -2700,6 +2704,43 @@ The primary comparison remains enabled against upstream. Compute nearest-rank p9
 Use enabled against previous to evaluate the code change on the same machine. Report first-block forging, time from the scheduled slot to the forged block, and time from starting the trial configuration to the producer opening its database. That last interval includes writing genesis files and starting the process. It excludes any wait for the scheduled genesis time. Recorded times come from the guest clock. These diagnostics cannot isolate hashing from startup work or scheduling delays.
 
 Separately reconstruct the signed 8,194-block chain from the [archived receiver workload](readiness/fetch-timing). Let the previous build write a snapshot. Restart both enabled builds from independent copies of the same database in four alternating pairs. Time database opening, require replay from the same ancestor and check the recovered tip and active stake. Repeat the invalid-header, epoch rollback and three stake-changing fork tests on the revised binary.
+
+### Live results after preparing stake
+
+**The revised producer added less than 1 ms to forging p99 in all six comparisons with upstream.** The median increase in forging p99 was 0.0635 ms. The largest increase was 0.403 ms. Every run included the first block. The previous build missed once on this host and three times in the [earlier pilot](#integrated-live-production). Compare the two enabled builds on this host to assess the effect of the change.
+
+Each column below compares the revised node with upstream in one round. A positive value means extra time or memory. The [measurements](readiness/primed/live/summary.json) include the other comparisons, absolute readings and sample counts.
+
+| Metric | 1 | 2 | 3 | 4 | 5 | 6 | Median | Misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Forging p99 (ms) | +0.217 | +0.016 | +0.403 | −0.202 | −0.283 | +0.111 | +0.0635 | 0 |
+| Near relay validation p99 (ms) | −2.016 | −2.360 | −12.315 | −22.957 | +3.962 | +3.084 | −2.188 | 2 |
+| Far relay validation p99 (ms) | −0.287 | −3.619 | +6.087 | −14.454 | +2.167 | +11.839 | +0.940 | 3 |
+| Producer peak RSS (%) | −1.24 | −0.44 | −11.59 | −10.43 | −1.17 | −3.81 | −2.52 | 0 |
+| Near relay peak RSS (%) | +0.42 | +0.02 | −8.62 | −10.05 | +0.19 | −0.68 | −0.33 | 0 |
+| Far relay peak RSS (%) | +0.64 | +1.65 | −8.23 | −10.86 | −3.82 | −0.51 | −2.16 | 0 |
+
+The 24 runs yielded 3,120 forging intervals and 3,120 validation intervals per relay. Each chain included the same 1,579 payments. The [checker](../readiness/primed_report.py) reconstructed the bodies and recomputed the commitments for all 1,560 enabled headers from the two versions. The node checked KES signatures. Each run had one producer, 2,875 pool weights and simulated links of 90.84 and 209.39 ms round trip. These short runs covered epoch zero. They used synthetic payments without mainnet UTxO or script loads.
+
+#### Where the time went
+
+The first block took 2.416 to 4.563 ms to forge on the previous build and 0.121 to 0.309 ms on the revised build. Across matched rounds the first forge fell by a median of 2.870 ms. Time from its scheduled slot to the forged block fell by a median of 2.477 ms. Both fell in every pair. Forging p99 improved in five of six pairs against the previous build, with a median reduction of 0.240 ms.
+
+Startup from configuration to database opening took a median of 33.270 ms longer than the previous build. Differences ranged from −58.904 to +119.986 ms. This broad interval includes process startup and genesis preparation. It cannot isolate the cost of hashing. Across all blocks, p99 from scheduled slot to forged block rose by a median of 0.0045 ms against upstream. That wider interval rose by 2.241 and 7.165 ms in two rounds. A producer can still be late even when the forging interval is short.
+
+Relay validation remains unresolved. With commitments disabled the near relay still missed the limit in three rounds against upstream. The far relay missed once. Peak RSS rose by more than 2% once per process in that comparison. The enabled runs used the same top-level database entries as upstream. These samples cannot establish a memory saving, a bound on total database growth or the cause of the relay delays.
+
+The [Linux guest](readiness/primed/live/host.json) reported 10 virtual CPUs on an AMD Ryzen 9 5950X and 32 GiB RAM. The three builds shared 678 components with the same flags. The two modified builds added the same commitment package. Guest swap was disabled. Recorded CPU steal ranged from zero to 0.535%. The VM provided no guarantee of physical isolation. This trial did not measure cold synchronization or repeat the 30-epoch replay.
+
+The Vast.ai rental lasted about 69 minutes at US$0.075 per hour including storage. It cost about **US$0.09** for the three builds, measurements, recovery checks and export. This is the cost of one pilot on a shared host. It excludes local development and the original cost of collecting the inputs.
+
+### Recovery after preparing stake
+
+The [revised validator](readiness/primed/scenarios.json) rejected the first block with a missing commitment and the first signed block with the wrong commitment. It resumed from a ledger snapshot and switched branches across an epoch boundary after rolling back 21 blocks. On [three competing histories](readiness/primed/divergence.json), it rolled back 49, 61 and 68 blocks. Each switch removed a payment that changed active stake by 100 ADA. The winning stake root matched again after restart.
+
+The first attempt to compare database opening failed the recovery check before completing a pair. The previous node had reached the expected tip when the driver stopped it. A diagnostic run showed that the snapshot finished writing about three seconds after the tip became queryable. The [driver](../readiness/primed_restore.py) now waits for the completed write. It rejects fallback to genesis. The live measurements were already complete and were kept unchanged.
+
+All [eight restarts](readiness/primed/restore.json) then used the same previous-build snapshot with 701 blocks remaining to the tip. Both versions restored the expected tip and active stake root. The revised node's database opening time changed by +118.553, +224.746, +24.125 and −209.598 ms. The median paired increase was 71.339 ms. These timings cover opening the database and recovering the chain. Four pairs from one snapshot cannot establish a production restart bound.
 
 ### Reproduce the live comparison
 

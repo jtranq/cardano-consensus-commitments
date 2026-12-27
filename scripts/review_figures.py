@@ -233,7 +233,17 @@ def coverage():
         return 100 * (r["on"][key] / r["off"][key] - 1)
 
     cold = record("integrated")["comparisons"]["enabledVsUpstream"]
-    live = record("integrated-live")["comparisons"]["enabledVsUpstream"]
+
+    def production(name):
+        data = record(name)["comparisons"]["enabledVsUpstream"]
+        return [
+            None,
+            None,
+            forge(data["forgeP99Us"]["maximum"]),
+            validation(max(data[role + "ValidationP99Us"]["maximum"] for role in ("relay", "edge"))),
+            memory(max(data[role + "PeakRss"]["maximum"] for role in ("producer", "relay", "edge"))),
+        ]
+
     table = [
         ("recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
         (
@@ -307,17 +317,7 @@ def coverage():
                 memory(cold["peakRss"]["maximum"]),
             ],
         ),
-        (
-            "integrated-live",
-            "Live VM · 6 rounds",
-            [
-                None,
-                None,
-                forge(live["forgeP99Us"]["maximum"]),
-                validation(max(live[role + "ValidationP99Us"]["maximum"] for role in ("relay", "edge"))),
-                memory(max(live[role + "PeakRss"]["maximum"] for role in ("producer", "relay", "edge"))),
-            ],
-        ),
+        ("integrated-live", "Live VM · 6 rounds", production("integrated-live")),
         ("integrated-recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
         (
             "forging",
@@ -330,6 +330,9 @@ def coverage():
                 None,
             ],
         ),
+        ("primed", "Live VM · 6 rounds", production("primed")),
+        ("primed-restore", "Snapshot · 4 pairs", ["Checked", None, None, None, None]),
+        ("primed-recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
         (None, "Required production trial", ["Open"] * 5),
     ]
     bottom = 166 + len(table) * 40

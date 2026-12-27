@@ -8,7 +8,7 @@ Run `python3 scripts/check_review.py` to check the current checkout. It verifies
 
 | Operation | Prerequisites and scope |
 | --- | --- |
-| [Snapshot](../README.md#start-reviewing), `recovery`, `integrated-recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
+| [Snapshot](../README.md#start-reviewing), `recovery`, `integrated-recovery`, `primed-recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
 | `--archives` or individual report checks | [Install the pinned Python packages](../results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. Reprocesses retained evidence. |
 | `--evidence vectors` | [Native prerequisites](../specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. This is the only check that builds Haskell. On a fresh machine, follow the linked instructions to fetch both package indexes first. |
 | [Fresh experiments](../results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
@@ -42,4 +42,6 @@ Changing a slot or amount invalidates the proof. The [v1 vectors](../specificati
 
 Start with the [experiment index](../results/benchmarks.md#experiment-index). The [integrated pilot](../results/benchmarks.md#reproduce-the-integrated-pilot) runs both source builds on one Linux guest with swap disabled. The [30-epoch comparison](../results/benchmarks.md#reproduce-the-eight-pairs) needs a ledger checkpoint and historical blocks. The [three-host trial](../results/benchmarks.md#reproduce-the-longer-three-host-trial) needs separate machines. Neither requires GPU acceleration.
 
-The [README estimate](../README.md#start-reviewing) covers temporary rentals. The [integrated pilot](../results/benchmarks.md#integrated-environment-and-cost) cost about US$0.26. The [initial Linux replay](../results/benchmarks.md#limits-and-evidence) cost about US$0.43 and the [first three-host pilot](../results/benchmarks.md#evidence-and-cost) cost US$2.18. Prices, machine availability and retries affect the total. Rechecking the retained records does not require a rental.
+The [four-way comparison](../results/benchmarks.md#reproduce-the-live-comparison) adds the revised producer. Check its retained measurements with `python3 scripts/check_review.py --evidence primed` and the snapshot comparison with `python3 scripts/check_review.py --evidence primed-restore`.
+
+The [README estimate](../README.md#start-reviewing) covers temporary rentals. The [integrated pilot](../results/benchmarks.md#integrated-environment-and-cost) cost about US$0.26. The [revised producer trial](../results/benchmarks.md#live-results-after-preparing-stake) cost about US$0.09. The [initial Linux replay](../results/benchmarks.md#limits-and-evidence) cost about US$0.43 and the [first three-host pilot](../results/benchmarks.md#evidence-and-cost) cost US$2.18. Prices, machine availability and retries affect the total. Rechecking the retained records does not require a rental.
