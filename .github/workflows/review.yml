@@ -35,7 +35,9 @@ jobs:
       - name: Regenerate the Python vectors and verify the corpus
         working-directory: scripts
         run: python3 -m unittest -v test_v1.V1
-      - name: Test the integrated pilot controls and measurements
-        run: python3 -m unittest discover -s readiness -p test_integrated.py -v
+      - name: Test the integrated pilot and matched forging measurements
+        run: |
+          python3 -m unittest discover -s readiness -p test_integrated.py -v
+          python3 -m unittest discover -s readiness -p test_forge.py -v
       - name: Recompute the published reports from the archived inputs
         run: python3 scripts/check_review.py --archives

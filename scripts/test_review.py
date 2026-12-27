@@ -103,6 +103,12 @@ class Review(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "modified control ledger"):
             review.check_pins(m, "upstream", "devnet/build.sh")
 
+    def test_forge_profiles_use_the_same_probe(self):
+        m = json.loads(review.INDEX.read_bytes())
+        m["profiles"]["integrated-forge"]["revisions"]["forgeMeter"] = "1" * 40
+        with self.assertRaisesRegex(ValueError, "source pin mismatch"):
+            review.check_pins(m, "integrated-forge", "devnet/build.sh")
+
     def test_wrong_consensus_pin_even_when_both_builds_exist(self):
         m = json.loads(review.INDEX.read_bytes())
         actual = m["profiles"]["compact"]["revisions"]

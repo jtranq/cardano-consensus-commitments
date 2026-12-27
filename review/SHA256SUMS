@@ -1,5 +1,5 @@
 a59819a3dcd03543f9977200e4f53bf94a20d711f3c9e35dba1db70cd723e0e6  ../.github/workflows/conformance.yml
-b6e6165841091e8d276f296130d501b8795868b23503a4aa274b8c41998b7230  ../.github/workflows/review.yml
+df39fc290057f708b0163794e50c6e1657bb3d78c4587559ac7d39226e9c9ee8  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
 724ed3a17e884d21c230674bc7b8c28786353196f003de8f81d8f84e9bc85a0a  ../devnet/build.sh
@@ -18,6 +18,8 @@ e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/f
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py
 0cbd8882b93d24de1f610a837c13000b2829aab0c6184b06e2b7770eea3d8a84  ../readiness/fetch_trace.py
 087c11396d1cbd32492b3e50006c5ec2e3c95163bc3ff426daab871bab29f899  ../readiness/fixtures.py
+eb5101d34b6b6867552981729a06385b0019cfe0d777989d72ae8dd320b6c1c5  ../readiness/forge_replay.py
+eb2370166aea6b2bff598e31b25a516410939cc7ae4984f3302f3c71fbeb5ffb  ../readiness/forge_report.py
 edb18c1c9f1822b7f3c08b6cda232ab1bb0e8f2c48e910714a75fc9b7a575101  ../readiness/fork_compare.py
 847955face678bdc106e0e142ba4c3068f64b3a40e37f05b3627611ce96fe465  ../readiness/fork_evidence.py
 e1bafa24831161dcb430bf7f1b6551e3c5bd2787d75b4b5e51f462a2767a4842  ../readiness/fork_report.py
@@ -56,6 +58,7 @@ cc89ce450c04761272c815a341cf767e6796aeb8311fdac792ae6582c40500e0  ../readiness/s
 8b778cf57346975c1137b783eb4d7e8a76af0e45487b8a7d7425455931fea131  ../readiness/test_efficiency.py
 a9af029d2351cedbb1a7024b8f5f1882e4a709ac25efe2104880f372cf7a93b1  ../readiness/test_evidence.py
 ce8891e00d81dcc0409d3d8ac774c59e2a60e21d67d5d75875b903f8b38bd477  ../readiness/test_fetch.py
+4ce9ee30287ae2b64f747aa443c1d0b6765a8dfeee2b1a8c4d5029c3fbf2f8eb  ../readiness/test_forge.py
 bc4d9d14a771d902d74debc226c060cf7d014555e1541f6b120e22922ce38470  ../readiness/test_fork_replay.py
 01920c5ce42ff53ab1f0268c41ef9115ad76c50bc8485ca6913c7c421b7e6c96  ../readiness/test_fork_report.py
 fa7783a658cf305df6775e73ee3260c29a79ff7474bee532652ffd230fcef9b6  ../readiness/test_gc_trial.py
@@ -124,7 +127,7 @@ f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pai
 ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/storage.py
 5492228285510b824abf2b88762a2d32d2a1e98431561ea374cfbfca31fa3dc0  ../scripts/test_examples.py
 65df178459e34519fb4c40ea140c7b589a26ff889397f1be2fd2e4e8e1cf662b  ../scripts/test_pair.py
-0db0e28800e5cf7bc5711d76ce8f6d349f427d2c12dd69f13755db6f8a597d72  ../scripts/test_review.py
+36129e13884dee44dbdbc7e74be85e209ab911b8db3f729f157ad1520b3a4362  ../scripts/test_review.py
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py
 c98aebba4804b11ca741e2cfd5a71f4faf96aa58d67e4d83d0c9b379f6ee5e1b  ../scripts/test_updates.py
 576eb9782fbf8f8eab4b5155d4ec539d6848747b8c2ec52326e64eb8732100bf  ../scripts/test_v1.py
