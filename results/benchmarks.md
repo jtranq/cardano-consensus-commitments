@@ -2960,3 +2960,21 @@ python3 readiness/allocation_report.py "$base/results" --export
 ```
 
 The [comparison driver](../readiness/allocation.py) requires matching package plans within a trial. The [report](../readiness/allocation_report.py) checks that both trials used the same control binary and mainnet input traces. In the retained files `lean` identifies the revised arm within each directory. It means `ranges-relay` in `ranges` and `lean-relay` in `final`.
+
+## Swap-free Linux qualification
+
+### Protocol before measurement
+
+The question is whether the [lower allocation](#relay-allocation-results) translates into consistently small costs. Keep the [acceptance criteria](#acceptance-criteria) unchanged. Treat a single host as a pilot. An isolated guest CPU can still share a physical core with other tenants.
+
+Use Linux with a dedicated cgroup v2 CPU partition. Reserve complete sibling groups and select two different cores. Keep the monitor outside that partition. Require no swap device, zero swap capacity, a zero cgroup swap limit and no paging. Record CPU topology, frequency policy when available, memory headroom, pressure, steal and throttling. Check before and after each run and sample throughout. Reject a trial for changed placement, paging, CPU throttling, a cgroup memory event, less than 4 GiB available, memory stalls or at least 0.1% stolen CPU time on the selected cores over the trial. Require at least 40 GiB available before the historical replay. Check that the monitor covers the entire measured interval without gaps over five seconds. Report scheduling pressure separately since the validator's own threads can contend. Preserve failures and do not replace individual slow runs.
+
+For relay validation use the 24 signed private layouts in the following randomly drawn order of zero-based layout indices. Use the [four balanced orders](../readiness/relay_replay.py) for each layout. Compare the optimized build against upstream with the same measurement driver, an identical upstream repeat and the optimized binary with commitments disabled. Use fresh ChainDB processes. Include every push-to-valid interval. Calculate p99 separately in each process, then subtract. Report all 96 differences and use the 24 layout medians for exploratory bounds. All layouts reuse the same payments.
+
+```text
+23 5 18 0 11 17 2 10 9 15 12 13 4 19 16 14 8 20 21 7 6 1 22 3
+```
+
+For the 30-epoch replay use the original Consensus 4.1 snapshot decoder and unmodified upstream analyser (U), a matched analyser with the commitment calculation off (D) and the optimized calculation on (E). Each process starts from the same checkpoint. After 128-block warm-ups use all six permutations in the drawn order `DEU UDE UED EUD EDU DUE`. Compare E against U and D. Report D against U to expose the cost of recording samples. Time the common benchmark start-to-done interval, peak resident memory and the nearest-rank p99 of each block's ledger time plus any timed commitment hook. Check the ordered block inputs in every arm, all roots against the independent reference in E and matching pool rows in D and E.
+
+Report the median, all threshold misses and exact one-sided 95% upper bounds for the median using the sign test. Six rounds give a conservative bound at the largest observation. Never count individual blocks as independent replicates. A partial trial cannot qualify. These workloads measure validation and offline replay. Live synchronization and forging still require separate comparisons.
