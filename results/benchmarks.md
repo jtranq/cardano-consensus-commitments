@@ -44,7 +44,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
 | [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
-| [Allocation study](#allocation-results) | Kept all 800 runs. System swap counters advanced during 215. | Neither local comparison measures live relay performance. |
+| [Allocation study](#relay-allocation-results) | Kept all 800 runs. System swap counters advanced during 215. | Neither local comparison measures live relay performance. |
 | [Revised producer](#live-results-after-preparing-stake) | All 24 live runs completed. The first snapshot setup ended before the write finished. | Four restart pairs completed after waiting for the write. Relay validation still missed the target. |
 | [Matched forging](#fixed-body-results) | All 18 layouts in three conditions. Each cold pair saw system swap activity. | The startup comparison cannot establish a latency bound or characterize normal epoch transitions. |
 | [Integrated node](#integrated-cold-synchronization) | Six rounds per workload with a source-built upstream control. No guest paging. | Physical isolation is unknown. Simulated links had late writes. Live blocks varied and used synthetic payments. |
@@ -76,7 +76,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Forging on identical bodies | `integrated-forge`, `upstream-forge` | [Cold p99](#fixed-body-results) missed in two of 18 layouts. A preceding block moved the cost earlier. | `forging` |
 | Live production after priming | `primed`, `integrated`, `upstream` | [All six forging deltas](#live-results-after-preparing-stake) stayed below 1 ms. Relay validation missed in two and three rounds. | `primed` |
 | Matched relay validation | `primed-relay`, `upstream-relay`, `trace-relay` | [Median +0.071 ms](#matched-relay-results). Missed in 30/96 pairs. Identical controls reached +1 ms in 26/96. | `relay` |
-| Validation allocation | `lean-relay`, `ranges-relay`, `primed-relay` | [37.3% less extra allocation](#allocation-results) at the median. Validation p99 still rose by at least 1 ms in 28/96 pairs. | `allocation` |
+| Validation allocation | `lean-relay`, `ranges-relay`, `primed-relay` | [37.3% less extra allocation](#relay-allocation-results) at the median. Validation p99 still rose by at least 1 ms in 28/96 pairs. | `allocation` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
@@ -2867,7 +2867,7 @@ Run all 24 layouts in four balanced orders per layout. Each of the four build an
 
 The design reuses inputs examined during development. Three straight layouts and the fork schedule were used to check an intermediate implementation. There is no independent holdout. Record system swap activity and retain every run. A reduction in bytes allocated during validation does not establish a reduction in peak memory or relay latency.
 
-### Allocation results
+### Relay allocation results
 
 **Extra validation allocation fell from 52.3 to 32.8 kB per block.** The final revision reduced it in all 96 straight-chain comparisons and all four fork comparisons. The [retained measurements](readiness/allocation/summary.json) use decimal kB and MB. Each entry compares the increase from enabling commitments in the [primed build](../review/implementation.md#preparing-active-stake-before-forging) with the increase in a [revised build](../review/implementation.md#reducing-allocation-during-validation). The percentage is the median of the paired reductions.
 

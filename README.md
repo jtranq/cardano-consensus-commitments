@@ -5,7 +5,7 @@
 
 ## Abstract
 
-We propose one Merkle root in each signed Cardano block header. Given an independently authenticated, settled header, a light client could verify transaction inclusion or a pool’s active stake with a compact proof. Added forging latency stayed below 1 ms at the 99th percentile (p99) in six private trials after preparing stake at startup. Cutting extra relay allocation by 37% still left validation above target in some trials. **Mainnet readiness remains unproven.**
+We propose one Merkle root in each signed Cardano block header. Given an independently authenticated, settled header, a light client could verify transaction inclusion or a pool’s active stake with a compact proof. Added forging latency stayed below 1 ms at the 99th percentile (p99) in six private trials after preparing stake at startup. Relay allocation overhead fell 37%, but validation still missed that target. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -28,7 +28,7 @@ A producer computes the root before signing. Full nodes recompute it from the bl
 
 A **transaction proof** shows where an ID appears in the block. Script success and unspent outputs require separate evidence.
 
-A **stake proof** shows a pool’s weight in the distribution Cardano uses for leader election that epoch. A new delegation may take effect later. Pool weights alone cannot authenticate subsequent headers.
+A **stake proof** shows a pool’s weight in the distribution Cardano uses for leader election that epoch. Delegations can take effect later. Pool weights alone cannot authenticate subsequent headers.
 
 The proposal excludes general ledger state. In an early experiment, maintaining the UTxO index accounted for [98% of the time spent computing commitments](results/storage/summary.json). We recommend evaluating [ledger state commitments](https://cips.cardano.org/cip/CIP-0165) separately.
 
@@ -56,7 +56,7 @@ Network trials used simulated links on one VM. Replay used one validator.
 | [Original producer](results/benchmarks.md#integrated-live-production) | Forging p99 rose by a median of 1.063 ms. Three of six rounds missed the 1 ms target. |
 | [Revised producer](results/benchmarks.md#live-results-after-preparing-stake) | Forging p99 rose by a median of 0.064 ms and at most 0.403 ms. The near relay missed the validation target twice. The far relay missed three times. |
 | [Matched relay replay](results/benchmarks.md#matched-relay-results) | Median added validation p99 was 0.071 ms. Increases reached at least 1 ms in 30 of 96 pairs and 26 of 96 identical upstream repeats. |
-| [Revised relay](results/benchmarks.md#allocation-results) | Extra allocation fell from 52.3 to 32.8 kB per block. Validation p99 still rose ≥1 ms in 28/96 local pairs. |
+| [Revised relay](results/benchmarks.md#relay-allocation-results) | Extra validation-thread allocation fell from 52.3 to 32.8 kB/block. Validation p99 rose ≥1 ms in 28/96 local pairs. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
 | [Offline replay](results/readiness/encoder-replay/summary.json) | Seven pairs had median increases of 0.19% in time and 0.266 ms in validation p99. [Peak memory](results/readiness/encoder-replay/bounds.json) missed in three. Pair eight was interrupted. |
 | [Recovery](results/benchmarks.md#recovery-after-preparing-stake) | The revised node rejected both invalid headers, restored a previous snapshot and recovered the correct stake after three small forks. |
