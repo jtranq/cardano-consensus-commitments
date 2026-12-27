@@ -30,3 +30,14 @@ A transaction proof needs a path from the ordered transaction IDs and the stake 
 ## Research tooling
 
 The [historical replay adapter](https://github.com/jtranq/ouroboros-consensus/commit/c062c2ee68624a6302ebd224c1a244177267d5c0), [validation timers](https://github.com/jtranq/ouroboros-consensus/commit/13d4c632864fe207f94de1d3dc4bac398cf03837), [reward tracing](https://github.com/jtranq/cardano-ledger/commit/1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d) and [collector markers](https://github.com/jtranq/ouroboros-consensus/commit/bd36227894aef623a5c8ff76690a540fc0081772) measure experiments. They are outside the proposed node changes. The [negative producer](../devnet/build.sh) deliberately signs a root calculated with the wrong network magic. Use the named `honest` binary for normal private trials. The `incompatible` binary is only for rejection tests.
+
+## Integrated comparison
+
+The `upstream` and `integrated` builds use the same unmodified [cardano-node 11.2.4](https://github.com/IntersectMBO/cardano-node/commit/206291115de9cc2c6661827e60748468062f421b), package indexes and compiler settings. These are source builds. Neither includes a historical replay adapter, a modified rewards calculation or extra timing markers.
+
+| Component | Unmodified sources | Candidate changes |
+| --- | --- | --- |
+| Ledger | [526942e](https://github.com/IntersectMBO/cardano-ledger/commit/526942ec923cff341ade0560740e5f2834e582ee) | [Codec and v1 library](https://github.com/jtranq/cardano-ledger/compare/526942ec923cff341ade0560740e5f2834e582ee...434efbc57b86c71cf40f9a9a40245ee3a13b3a4f) in one checkout. Includes the direct transaction root, compact stake accumulator and fixed-width encoding. |
+| Consensus | [88ae3db](https://github.com/IntersectMBO/ouroboros-consensus/commit/88ae3dbc203891130b77247d9efd0f5606da1533) | [Private Conway rule](https://github.com/jtranq/ouroboros-consensus/compare/88ae3dbc203891130b77247d9efd0f5606da1533...24107227a664a68e50d61e3b8fb04f9f7fb6aa8a) with incremental stake preparation and branch-local recovery. |
+
+Only the private Conway network with magic `20261224` requires the new commitment. The same candidate runs the legacy format on `20261225`. Comparing those runs measures activation within one build. Comparing the legacy format across binaries measures the effect of introducing the code while leaving the rule disabled.

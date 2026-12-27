@@ -2521,3 +2521,15 @@ out=results/readiness/gc-trial
 (cd "$out" && shasum -a 256 -c SHA256SUMS)
 python3 readiness/gc_report.py "$out" --interrupted
 ```
+
+## Integrated node pilot
+
+### Comparison fixed before measurement
+
+Compare the [integrated node](../review/implementation.md#integrated-comparison) with the unmodified upstream sources. Use three arms. The upstream binary and the disabled candidate process the same legacy network. The enabled candidate processes a private network with the extra signed commitment. The primary comparison is enabled versus upstream. Also report disabled versus upstream and enabled versus disabled. Retain all attempts and report partial rounds separately.
+
+Use one Linux guest with swap disabled. Record guest swap totals, paging and CPU steal counters around each run. Reject a round with guest paging or incorrect endpoints. The VM cannot establish exclusive physical cores or visibility into host paging. Use each permutation of the three arms once per workload. Keep each complete round together when computing percentage changes, p99 differences and threshold misses. Report medians and individual results. Six rounds on one VM cannot meet the [production evidence requirements](#analysis-and-reporting).
+
+For cold synchronization, start each receiver with an empty database. Reconstruct both signed chains from the [retained receiver workload](readiness/fetch-timing). Check the 8,194 headers, 71,511 payments, 25 accelerated epochs and final active stake. Use a 100 Mbit/s loopback link with 90.84 ms round trip and 0.17 ms one-way jitter. Measure the interval from first proxy read to final validated candidate and the receiver process peak RSS. Record traffic, CPU time and the interval from ledger push to validation for blocks with both events. Report coverage because the node can validate several blocks together.
+
+For live production, use one producer and two relays with the same short link and a second 209.39 ms link with 2.53 ms jitter. Use the first 128 demand batches and the same 2,875 initial pool weights in every run. Check payment order, roots and adoption by both relays. Report forging and relay validation p99 and process peak RSS by role. Block slots and transaction placement can vary. These are synthetic payments on a small UTxO set. The trial does not measure mainnet script execution.
