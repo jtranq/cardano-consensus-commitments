@@ -109,3 +109,20 @@ class PrimedTest(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 check([rows[0] | update, *rows[1:]], chain, headers)
+
+    def test_waits_for_snapshot_completion(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from primed_restore import snapshot_written
+
+        with TemporaryDirectory() as folder:
+            log = Path(folder) / "events.jsonl"
+            log.write_text(
+                '{"data":{"kind":"TookSnapshot","enclosedTime":{"edge":"Starting"}}}\n'
+            )
+            self.assertFalse(snapshot_written(log))
+            with log.open("a") as stream:
+                stream.write(
+                    '{"data":{"kind":"TookSnapshot","enclosedTime":{"edge":0.2}}}\n'
+                )
+            self.assertTrue(snapshot_written(log))

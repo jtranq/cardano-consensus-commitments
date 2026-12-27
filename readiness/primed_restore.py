@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from integrated import PLACEMENT, SIGNED, counters, digest, read, restore, write
 from integrated_report import check_runs
-from cluster import MAGIC, events, node, ports
+from cluster import MAGIC, events, node, ports, wait_for
 from long_sync import endpoint, h, read_cbor
 from long_sync_report import verify
 from measure import micros
@@ -23,6 +23,16 @@ STAGES = (
     "OpenedLgrDB",
     "OpenedDB",
 )
+
+
+def snapshot_written(log):
+    # The tip is queryable while the immutable store is still catching up.
+    # Only the closing event carries the elapsed time for a completed write.
+    return any(
+        row["data"].get("kind") == "TookSnapshot"
+        and type(row["data"].get("enclosedTime", {}).get("edge")) in (int, float)
+        for row in events(log)
+    )
 
 
 def trace(log):
@@ -102,6 +112,7 @@ def run(work, binaries, cli):
     # write a newer snapshot on shutdown.
     with open_node("previous", "edge") as log:
         endpoint(cli, log, MAGIC, tip)
+        wait_for(lambda: snapshot_written(log), 90, "completed ledger snapshot")
     rows = []
     for i, order in enumerate(ORDER):
         for arm in order:
