@@ -2535,6 +2535,22 @@ For cold synchronization, start each receiver with an empty database. Reconstruc
 
 For live production, use one producer and two relays with the same short link and a second 209.39 ms link with 2.53 ms jitter. Use the first 128 demand batches and the same 2,875 initial pool weights in every run. Check payment order, roots and adoption by both relays. Report forging and relay validation p99 and process peak RSS by role. Block slots and transaction placement can vary. These are synthetic payments on a small UTxO set. The trial does not measure mainnet script execution.
 
+### Integrated cold synchronization
+
+All 18 receivers reproduced the correct tip and final active stake. Every block had both validation timestamps in all runs. The [timelines and resource readings](readiness/integrated/sync) cover 147,492 observations of the same 8,194 block positions. The [summary](readiness/integrated/sync/summary.json) includes each arm and all three contrasts. The table shows the change from upstream to enabled. Rounds follow execution order.
+
+| Metric | 1 | 2 | 3 | 4 | 5 | 6 | Median | Misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sync time (%) | +2.270 | +0.099 | +0.130 | −0.539 | +0.410 | −0.307 | +0.115 | 1/6 |
+| Validation p99 (ms) | −0.285 | −1.371 | +0.275 | +0.955 | +2.349 | −1.657 | −0.005 | 1/6 |
+| Peak RSS (%) | +2.468 | +5.639 | +5.654 | −2.830 | −0.078 | −0.042 | +1.213 | 3/6 |
+
+The median receiver CPU increase was 0.28%. Traffic across both directions rose 0.70% at the median. Headers accounted for 278,596 extra bytes in each signed chain. The measured traffic includes both header announcements and fetched blocks. The second upstream run recorded a proxy write 193 ms late. All runs remain in the table.
+
+The disabled candidate differed from upstream by +0.044% in median sync time, −0.587 ms in validation p99 and +0.141% in peak RSS. It also exceeded the validation and memory limits once each. Enabling the rule in that same binary added 0.133%, 0.417 ms and 1.945% at the median respectively. The three separate comparisons cannot identify which allocations caused a peak. The median changes do not add because the comparisons are paired before taking medians.
+
+An untimed setup check with the release binary timed out after 30 seconds during initial chain selection. The source had to open all 8,194 blocks in one volatile file. We allowed 180 seconds and a 4 GiB heap for the two sources. All measured receivers started empty with a 512 MiB heap limit. Source startup falls outside the measured interval.
+
 ### Reproduce the integrated pilot
 
 Use a fresh x86-64 Linux environment with guest swap disabled and CPU IDs 0 through 8 available. The pilot used 11 virtual CPUs and 48 GiB RAM. Each node uses two virtual CPUs. The proxies and driver use separate CPUs. Keep paths short for Unix sockets. Use Python 3.11 with [the pinned packages](../requirements.txt), GHC 9.6.7, Cabal 3.12.1.0 and the [native prerequisites](#build-and-acquire-the-fixture). We used Cardano libsodium at `dbb48cce5429cb6585c9034f002568964f1ce567`, secp256k1 0.6.0 and BLST 0.3.14. Install `protoc`, the Snappy and liburing development files and `taskset`. Use `cardano-cli` 11.7.0.0 from [node release 11.2.4](https://github.com/IntersectMBO/cardano-node/releases/tag/11.2.4).
