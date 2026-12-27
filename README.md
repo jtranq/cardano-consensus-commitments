@@ -57,7 +57,7 @@ The latest pilot compared one integrated candidate with an unmodified node on on
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
 | [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, the median increase was 0.19% for replay time and 0.266 ms for validation p99. The eighth pair was interrupted. |
 | [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
-| [Private networks](results/benchmarks.md#cold-synchronization-and-recovery) | Nodes rejected invalid roots and recovered the winning stake root after forks, rollbacks and restarts. |
+| [Private networks](results/benchmarks.md#integrated-recovery) | The integrated node rejected missing and incorrect commitments. It recovered the winning stake root after three stake-changing forks and restarts. |
 
 Only one planned pair finished in the [earlier three-host trial](results/benchmarks.md#limits-of-the-review-evidence). The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one implementation to meet every target under realistic network conditions with mainnet-scale UTxOs and script workloads.
 

@@ -318,6 +318,7 @@ def coverage():
                 memory(max(live[role + "PeakRss"]["maximum"] for role in ("producer", "relay", "edge"))),
             ],
         ),
+        ("integrated-recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
         (None, "Required production trial", ["Open"] * 5),
     ]
     bottom = 166 + len(table) * 40

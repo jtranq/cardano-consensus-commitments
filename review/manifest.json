@@ -298,6 +298,17 @@
       "artifact": "results/readiness/integrated/live/summary.json",
       "limitation": "One VM with simulated links and synthetic payments. No physical host isolation or production bound.",
       "verify": "python3 readiness/integrated_report.py results/readiness/integrated"
+    },
+    "integrated-recovery": {
+      "profiles": [
+        "integrated",
+        "upstream"
+      ],
+      "claim": "Reject missing and incorrect commitments and recover the winning branch",
+      "status": "demonstrated",
+      "artifact": "results/readiness/integrated/divergence.json",
+      "limitation": "Small private-network fixtures. The upstream binary supplied the legacy headers.",
+      "verify": "python3 scripts/check_review.py --recovery"
     }
   }
 }

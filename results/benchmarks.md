@@ -61,6 +61,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Roots across 30 mainnet epochs | `cloud-encoder` | [Seven complete pairs](#encoder-replay-results) matched. Median validation p99 rose 0.266 ms. Replay excludes sync and forging. | `replay` |
 | Peak memory in that replay | `cloud-encoder` | Threshold missed in three pairs. [Maximum increase](readiness/encoder-replay/bounds.json) was 4.94%. Pair eight was interrupted. | `memory` |
 | Epoch 667 collector overlap | `gc-trace` | [Incomplete](#partial-results-for-epoch-667). One round showed +0.16 ms against controls that differed by 0.23 ms. | `collector` |
+| Integrated rejection and recovery | `integrated`, `upstream` | [Both invalid headers rejected](#integrated-recovery). Recovered the winning stake in all three small fork tests. | `integrated-recovery` |
 | Invalid commitments | `compact`, `precompute` | [Rejected both invalid blocks](readiness/validation/scenarios.json). The second build supplied the negative producer. | `rejection` |
 | Fork recovery | `compact` | [Recovered the winning stake root](#cold-synchronization-and-recovery) on small private fixtures. | `recovery` |
 | Scheduled production | `validate-compact`, `validate-original` | [Forging p99](#validation-and-forging) rose at most 0.131 ms. Validation missed the limit twice in ten pairs. | `scheduled` |
@@ -2572,6 +2573,14 @@ The median forging increase exceeded the 1 ms target. The disabled candidate add
 Validation varied sharply in both directions. The far proxy recorded a write 68 ms late in the third upstream run and 769 ms late in the fifth enabled run. The near proxy recorded a write 837 ms late in the sixth disabled run. We retained all three. These are maximum write delays over whole runs. They do not identify which validation intervals were affected.
 
 Peak memory varied even with commitments disabled. The disabled producer exceeded the upstream peak by 11.35% at the median. The enabled producer exceeded it by 0.45%. In the two enabled runs that missed the producer memory limit, the runtime reported 101 and 106 MiB in use against upstream readings of 78 and 79 MiB. The upstream runtime itself reached 105 MiB in round six. These observations warrant matching the exact block bodies and allocation traces before attributing the differences to commitment computation.
+
+### Integrated recovery
+
+On the same candidate the validator rejected a missing root and a signed root for the wrong network at height zero. It adopted no blocks from either producer. A relay restored a snapshot at restart and advanced from height 35 to 47. In a separate test the short branch discarded 15 blocks after both branches crossed slot 800. See the [rejection and restart record](readiness/integrated/scenarios.json).
+
+In [three further trials](readiness/integrated/divergence.json) only the losing branch included a payment that changed active stake by 100 ADA two epochs later. After discarding 60, 72 and 67 blocks respectively, the node recovered the winning tip and stake root. Both still matched after restart in every trial. The runs used three pools and one payment. They establish recovery on these fixtures. Recovery under mainnet-scale load remains open.
+
+The integrated commitment library passed its unit tests and all 76 cross-language requests on the local machine. On Linux the commitment tests and all 11 protocol examples passed. The [review checker](../scripts/check_review.py) checks the retained rejection, rollback and restart outcomes. Repeating the actual node interactions requires the commands below.
 
 ### Reproduce the integrated pilot
 

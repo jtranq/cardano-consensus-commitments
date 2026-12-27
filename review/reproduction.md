@@ -8,7 +8,7 @@ Run `python3 scripts/check_review.py` to check the current checkout. It verifies
 
 | Operation | Prerequisites and scope |
 | --- | --- |
-| [Snapshot](../README.md#start-reviewing), `recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
+| [Snapshot](../README.md#start-reviewing), `recovery`, `integrated-recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
 | `--archives` or individual report checks | [Install the pinned Python packages](../results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. Reprocesses retained evidence. |
 | `--evidence vectors` | [Native prerequisites](../specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. This is the only check that builds Haskell. On a fresh machine, follow the linked instructions to fetch both package indexes first. |
 | [Fresh experiments](../results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
