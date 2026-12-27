@@ -44,6 +44,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
 | [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
+| [Allocation study](#allocation-results) | Kept all 800 runs. System swap counters advanced during 215. | Neither local comparison measures live relay performance. |
 | [Revised producer](#live-results-after-preparing-stake) | All 24 live runs completed. The first snapshot setup ended before the write finished. | Four restart pairs completed after waiting for the write. Relay validation still missed the target. |
 | [Matched forging](#fixed-body-results) | All 18 layouts in three conditions. Each cold pair saw system swap activity. | The startup comparison cannot establish a latency bound or characterize normal epoch transitions. |
 | [Integrated node](#integrated-cold-synchronization) | Six rounds per workload with a source-built upstream control. No guest paging. | Physical isolation is unknown. Simulated links had late writes. Live blocks varied and used synthetic payments. |
@@ -75,6 +76,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Forging on identical bodies | `integrated-forge`, `upstream-forge` | [Cold p99](#fixed-body-results) missed in two of 18 layouts. A preceding block moved the cost earlier. | `forging` |
 | Live production after priming | `primed`, `integrated`, `upstream` | [All six forging deltas](#live-results-after-preparing-stake) stayed below 1 ms. Relay validation missed in two and three rounds. | `primed` |
 | Matched relay validation | `primed-relay`, `upstream-relay`, `trace-relay` | [Median +0.071 ms](#matched-relay-results). Missed in 30/96 pairs. Identical controls reached +1 ms in 26/96. | `relay` |
+| Validation allocation | `lean-relay`, `ranges-relay`, `primed-relay` | [37.3% less extra allocation](#allocation-results) at the median. Validation p99 still rose by at least 1 ms in 28/96 pairs. | `allocation` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
@@ -172,6 +174,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Forging latency investigation](#forging-latency-investigation) | [Reproduce the matched schedules](#reproduce-the-forging-investigation) |
 | [Preparing the active stake root](#preparing-the-active-stake-root) | [Repeat live forging and snapshot recovery](#reproduce-the-live-comparison) |
 | [Matched relay validation](#relay-validation-with-matched-blocks) | [Replay signed blocks or generate fresh inputs](#reproduce-the-relay-comparison) |
+| [Reducing allocation during validation](#reducing-allocation-during-validation) | [Replay signed chains and decoded mainnet inputs](#reproduce-the-allocation-comparison) |
 
 ## Original three-subtree format
 
@@ -2854,7 +2857,7 @@ To generate new private chains as in the original run replace `--archive results
 
 ## Reducing allocation during validation
 
-### Allocation comparison design
+### Matched allocation design
 
 The [matched relay experiment](#matched-relay-results) found an additional 52.3 kB of allocation per block on the validation thread. Test whether removing intermediate hash conversions, folding the pool map directly and deriving transaction index ranges without retaining a list of keys reduces this cost. Keep the commitment encoding and the 16-pool preparation budget fixed.
 
@@ -2863,3 +2866,97 @@ Compare the [primed implementation](../review/implementation.md#preparing-active
 Run all 24 layouts in four balanced orders per layout. Each of the four build and network combinations occupies each position once. Also replay the [signed fork schedule](#replaying-fixed-arrivals-on-linux) in four balanced orders. Check expected adoptions and branch switches. Use the earlier marked schedule to distinguish empty sibling blocks with and without stake preparation. Group the 24 straight chains by transaction count to assess how allocation changes with block size.
 
 The design reuses inputs examined during development. Three straight layouts and the fork schedule were used to check an intermediate implementation. There is no independent holdout. Record system swap activity and retain every run. A reduction in bytes allocated during validation does not establish a reduction in peak memory or relay latency.
+
+### Allocation results
+
+**Extra validation allocation fell from 52.3 to 32.8 kB per block.** The final revision reduced it in all 96 straight-chain comparisons and all four fork comparisons. The [retained measurements](readiness/allocation/summary.json) use decimal kB and MB. Each entry compares the increase from enabling commitments in the [primed build](../review/implementation.md#preparing-active-stake-before-forging) with the increase in a [revised build](../review/implementation.md#reducing-allocation-during-validation). The percentage is the median of the paired reductions.
+
+| Revised build and input | Pairs | Primed median (MB) | Revised median (MB) | Median reduction | Range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Index ranges, straight | 96 | 6.802 | 4.275 | 37.12% | 35.46–37.31% |
+| Single-transaction fix, straight | 96 | 6.802 | 4.267 | 37.26% | 35.60–37.49% |
+| Index ranges, forks | 4 | 35.435 | 23.744 | 33.03% | 32.93–33.19% |
+| Single-transaction fix, forks | 4 | 35.448 | 23.704 | 33.18% | 33.02–33.45% |
+
+Each comparison ran 400 processes on a 16 GB arm64 Mac with GHC 9.6.7 and two runtime capabilities. All 66,336 validation intervals per comparison were retained. The straight chains each included 1,579 payments in 130 blocks. Each fork run submitted 1,156 arrivals and measured 1,026 intervals including 130 two-block switches. All selected tips matched the schedule. Both revisions use the same consensus changes. The second comparison includes a library fix prompted by the mainnet measurements below. It reuses the same inputs.
+
+On straight chains the median increase in validation-thread allocation fell from 2.32% to 1.49% in the final comparison. The extra bytes allocated by the entire process fell by a median of 34.0%. Both metrics measure cumulative allocation. The memory target concerns peak resident memory.
+
+#### Where the savings occurred
+
+For each block take the median extra bytes across four passes. The table gives the median of those values in each group for the final comparison. The sibling labels infer preparation from agreement between six earlier instrumented runs on the same signed schedule.
+
+| Block group | Blocks | Primed (bytes) | Final (bytes) |
+| --- | ---: | ---: | ---: |
+| Empty | 617 | 26,344 | 18,604 |
+| One transaction | 280 | 28,380 | 19,720 |
+| 2–9 transactions | 1,424 | 35,692 | 25,136 |
+| 10–99 transactions | 745 | 58,972 | 38,768 |
+| At least 100 transactions | 54 | 420,874 | 229,020 |
+| Empty sibling during preparation | 72 | 26,252 | 18,532 |
+| Empty sibling after preparation | 58 | 2,710 | 2,360 |
+
+One sibling after preparation had a higher median. The 130-block straight chains end before preparation can finish. They overrepresent the cost of preparing the next stake distribution relative to a full epoch. The savings on large blocks and on empty siblings during preparation suggest both changes matter. This experiment does not isolate their individual effects.
+
+#### Mainnet root computation
+
+The [standalone driver](../scripts/Allocation.hs) measured GHC thread allocation on decoded inputs from epochs 640–669. It forced each input list before measuring, computed one stake root per epoch and computed transaction and combined roots for each block. Measurements include the driver work inside those calls. They exclude file I/O, block decoding, ledger validation and network traffic. This reuses the published pool rows and cannot independently establish the ledger distribution.
+
+Both revisions matched the reference transaction roots for all 638,103 blocks containing 5,570,192 transaction IDs. The [runner](../readiness/allocation_mainnet.py) checked the Python stake roots, compared every combined root with the primed library and matched the [published sequence hashes](readiness/0-on.csv). A second build using the commands below reproduced both sets of counters across all 30 epochs.
+
+| Cumulative allocation | Primed (MB) | Final (MB) | Reduction |
+| --- | ---: | ---: | ---: |
+| Transaction roots | 7,841.1 | 4,695.9 | 40.11% |
+| Stake roots | 108.1 | 78.2 | 27.68% |
+| Combined roots | 1,046.0 | 882.7 | 15.62% |
+| Total | 8,995.2 | 5,656.7 | 37.11% |
+
+The first revision saved 36.37% overall but increased transaction-root allocation from 92.3 to 96.9 MB across 83,029 single-transaction blocks. Reusing the encoded prefix for index zero brought that figure down to 29.9 MB. Transaction-root allocation exceeded the reference in 23 individual blocks after the fix. Overall savings ranged from 29.39% to 47.89% by epoch.
+
+#### Timing and peak memory
+
+**The allocation improvement did not establish a latency improvement.** These are enabled minus disabled results on the straight chains. The control is the same binary on a private network with commitments disabled. The study did not include a fresh upstream timing control.
+
+| Comparison | Build | Median p99 change (ms) | At least 1 ms | Median peak RSS change | At least 2% |
+| --- | --- | ---: | ---: | ---: | ---: |
+| First | Primed | +0.186 | 28/96 | +0.64% | 2/96 |
+| First | Index ranges | +0.177 | 20/96 | +0.04% | 0/96 |
+| Second | Primed | +0.258 | 24/96 | +0.05% | 1/96 |
+| Second | Final | +0.033 | 28/96 | +0.07% | 2/96 |
+
+System swap counters advanced during 117 of 400 runs in the first comparison and 98 of 400 in the second. Even among the 58 final pairs with no observed swap activity, 16 missed the latency target. In 18 of the 28 misses the enabled p99 interval overlapped at least 1 ms of garbage collection. In eight it overlapped at least 1 ms more collection than the disabled p99 interval.
+
+The largest increase was 89.501 ms in the first pass of layout `3-upstream`. The enabled p99 occurred at slot 4177 with no recorded collection overlap. System swap counters advanced during that process. The disabled p99 occurred at slot 2609. Neither observation identifies the cause. On forks the final build missed the validation target once and the memory target once in four pairs. Retest on longer chains with swap disabled, repeated upstream controls and live receivers before drawing conclusions about production latency.
+
+### Reproduce the allocation comparison
+
+With the [Python dependencies](#reproduce-the-replay), run `python3 scripts/check_review.py --evidence allocation`. This checks the signed input schedules, event ordering, chain changes, paired counters and published epoch summaries. The archive contains counter samples and digests. Recomputing roots requires the decoded inputs.
+
+For a fresh run use the [native build prerequisites](#mainnet-fixtures-and-replay-commands). Set `data` to a directory with the `trace/640` through `trace/669` directories produced by [the archive decoder](#fresh-ledger-replay). To create them in a new directory run `python3 readiness/fixtures.py "$data"` then `python3 readiness/archive.py "$data"`. No full ledger replay is required. The private chains use the published signed blocks. The library build uses the existing package indexes after the relay build. For a standalone build on a fresh machine append `--update-index` after `--library`.
+
+```bash
+set -eu
+base="$PWD/.work/allocation-study"
+for name in primed ranges lean
+do
+  bash devnet/build.sh "$base/$name" "$name-relay"
+  bash devnet/build.sh "$base/lib-$name" "$name-relay" --library
+done
+mkdir -p "$base/results"
+for name in ranges lean
+do
+  out="$base/results/ranges"
+  if [ "$name" = lean ]
+  then
+    out="$base/results/final"
+  fi
+  python3 readiness/allocation.py "$out" \
+    "$base/primed/relay-meter" "$base/$name/relay-meter" \
+    "$base/primed/dist-newstyle/cache/plan.json" "$base/$name/dist-newstyle/cache/plan.json"
+  python3 readiness/allocation_mainnet.py "$out" --run "$data" \
+    "$base/lib-primed/Allocation" "$base/lib-$name/Allocation"
+done
+python3 readiness/allocation_report.py "$base/results" --export
+```
+
+The [comparison driver](../readiness/allocation.py) requires matching package plans within a trial. The [report](../readiness/allocation_report.py) checks that both trials used the same control binary and mainnet input traces. In the retained files `lean` identifies the revised arm within each directory. It means `ranges-relay` in `ranges` and `lean-relay` in `final`.

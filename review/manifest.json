@@ -458,6 +458,18 @@
       "artifact": "results/readiness/relay/summary.json",
       "limitation": "At least 1 ms slower in 30 of 96 pairs and 26 of 96 identical upstream repeats. One VM, sequential ChainDB replay, synthetic payments and no network traffic.",
       "verify": "python3 readiness/relay_report.py results/readiness/relay"
+    },
+    "allocation": {
+      "profiles": [
+        "lean-relay",
+        "ranges-relay",
+        "primed-relay"
+      ],
+      "claim": "Reduced incremental validation allocation on 24 signed layouts and one fork schedule. Matched the published commitments across 30 epochs of decoded mainnet inputs.",
+      "status": "demonstrated",
+      "artifact": "results/readiness/allocation/summary.json",
+      "limitation": "Local allocation study. The final comparison missed the 1 ms validation limit in 28 of 96 straight pairs. System swap activity occurred in 98 of its 400 runs. Mainnet inputs exercise only the root computation.",
+      "verify": "python3 readiness/allocation_report.py results/readiness/allocation"
     }
   }
 }

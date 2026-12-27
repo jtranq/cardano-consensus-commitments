@@ -58,6 +58,6 @@ Only `trace-relay` adds [commitment timers and partial-tree controls](https://gi
 
 ## Reducing allocation during validation
 
-Both revised builds keep the same signed bytes, pool preparation budget and relay driver as `primed-relay`. The [consensus change](https://github.com/jtranq/ouroboros-consensus/compare/45d93882bddb530de3a2d762a5adb809b63cbe81...66f6aaac24f1a6429d021df9703d3cccef602ae2) folds the active pool map directly and avoids copying pool IDs and transaction hashes.
+Both revised builds keep the same signed bytes, pool preparation budget and relay driver as `primed-relay`. The [consensus change](https://github.com/jtranq/ouroboros-consensus/compare/45d93882bddb530de3a2d762a5adb809b63cbe81...66f6aaac24f1a6429d021df9703d3cccef602ae2) folds the active pool map directly and avoids copying pool IDs and repacking transaction hashes.
 
 The [first library revision](https://github.com/jtranq/cardano-ledger/compare/434efbc57b86c71cf40f9a9a40245ee3a13b3a4f...74b76fb6313c48a79fd1a6f2940d4d8a0a49274e) computes trie branches from contiguous ranges of transaction indices. It removes a table of encoded keys and uses the existing BLAKE2b provider directly. That revision (`ranges-relay`) increased allocation for single-transaction blocks. The [final revision](https://github.com/jtranq/cardano-ledger/commit/1ea0023867f39cb065daa8c77038aefff576539d) (`lean-relay`) reuses the fixed prefix for index zero in those blocks. The proof builder still constructs the full trie. Library tests compare the two paths across changes in CBOR index width.

@@ -5,7 +5,7 @@
 
 ## Abstract
 
-We propose one Merkle root in each signed Cardano block header. Given an independently authenticated, settled header, a light client could verify transaction inclusion or a pool’s active stake with a compact proof. Preparing the stake root at startup kept added forging latency below 1 ms at the 99th percentile (p99) in six private trials. Relay validation still missed that limit, with substantial variation even between identical controls. **Mainnet readiness remains unproven.**
+We propose one Merkle root in each signed Cardano block header. Given an independently authenticated, settled header, a light client could verify transaction inclusion or a pool’s active stake with a compact proof. Added forging latency stayed below 1 ms at the 99th percentile (p99) in six private trials after preparing stake at startup. Cutting extra relay allocation by 37% still left validation above target in some trials. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -48,7 +48,7 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-Single-VM network trials used simulated links. Matched replay used one validator without network traffic.
+Network trials used simulated links on one VM. Replay used one validator.
 
 | Workload | Result |
 | --- | --- |
@@ -56,9 +56,9 @@ Single-VM network trials used simulated links. Matched replay used one validator
 | [Original producer](results/benchmarks.md#integrated-live-production) | Forging p99 rose by a median of 1.063 ms. Three of six rounds missed the 1 ms target. |
 | [Revised producer](results/benchmarks.md#live-results-after-preparing-stake) | Forging p99 rose by a median of 0.064 ms and at most 0.403 ms. The near relay missed the validation target twice. The far relay missed three times. |
 | [Matched relay replay](results/benchmarks.md#matched-relay-results) | Median added validation p99 was 0.071 ms. Increases reached at least 1 ms in 30 of 96 pairs and 26 of 96 identical upstream repeats. |
+| [Revised relay](results/benchmarks.md#allocation-results) | Extra allocation fell from 52.3 to 32.8 kB per block. Validation p99 still rose ≥1 ms in 28/96 local pairs. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
-| [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, the median increase was 0.19% for replay time and 0.266 ms for validation p99. The eighth pair was interrupted. |
-| [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded 2%. The maximum was 4.94%. |
+| [Offline replay](results/readiness/encoder-replay/summary.json) | Seven pairs had median increases of 0.19% in time and 0.266 ms in validation p99. [Peak memory](results/readiness/encoder-replay/bounds.json) missed in three. Pair eight was interrupted. |
 | [Recovery](results/benchmarks.md#recovery-after-preparing-stake) | The revised node rejected both invalid headers, restored a previous snapshot and recovered the correct stake after three small forks. |
 
 Only one planned pair finished in the [earlier three-host trial](results/benchmarks.md#limits-of-the-review-evidence). The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one implementation to meet every target under realistic network conditions with mainnet-scale UTxOs and script workloads.
