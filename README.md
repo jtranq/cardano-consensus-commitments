@@ -5,7 +5,7 @@
 
 ## Abstract
 
-A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** The prototype reproduced the expected roots during replay but missed several performance targets.
+A light client should be able to verify that a transaction appeared in a Cardano block or that a pool had a particular share of active stake in that epoch. We propose adding one Merkle root to each signed block header. Given an independently authenticated, settled header, a client could verify either claim with a compact proof. **Mainnet readiness remains unproven.** An integrated prototype reproduced the expected roots on a private network. Median synchronization overhead was small, but forging latency exceeded the target and memory varied across runs.
 
 ## Problem statement
 
@@ -48,17 +48,18 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-The trials used different prototypes. Each pair compares runs with commitments enabled and disabled.
+The latest pilot compared one integrated candidate with an unmodified node on one Linux VM. Earlier studies used different prototypes.
 
 | Workload | Result |
 | --- | --- |
+| [Cold synchronization](results/benchmarks.md#integrated-cold-synchronization) | Across six rounds the median increase was 0.115% for sync time and 1.21% for peak memory. One round missed the 1% sync target. Three missed the 2% memory target. |
+| [Live production](results/benchmarks.md#integrated-live-production) | The 99th percentile (p99) for forging rose by a median of 1.063 ms. Three of six rounds missed the 1 ms target. Both relays also recorded validation misses. The links were simulated. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#encoder-replay-results) | Haskell and Python agreed on the roots for all 638,103 blocks. Both used the same ledger-supplied pool weights. |
-| [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, the median increase was 0.19% for replay time and 0.266 ms for 99th percentile (p99) validation time. The eighth pair was interrupted. |
+| [Offline replay](results/readiness/encoder-replay/summary.json) | Across seven complete pairs, the median increase was 0.19% for replay time and 0.266 ms for validation p99. The eighth pair was interrupted. |
 | [Peak memory](results/readiness/encoder-replay/bounds.json) | Three of seven pairs exceeded the 2% limit. The largest increase was 4.94%. |
 | [Private networks](results/benchmarks.md#cold-synchronization-and-recovery) | Nodes rejected invalid roots and recovered the winning stake root after forks, rollbacks and restarts. |
-| [Network performance](results/benchmarks.md#limits-of-the-review-evidence) | Some trials exceeded the 1% synchronization and 1 ms validation p99 limits. Only one planned pair completed in the live three-host trial. |
 
-Offline replay cannot measure live synchronization or forging. The [full acceptance criteria](results/benchmarks.md#acceptance-criteria) also require less than 1 ms of added p99 forging latency. One implementation must meet all targets on a multi-node testnet with realistic network conditions, mainnet-scale UTxOs and script workloads.
+Only one planned pair finished in the [earlier three-host trial](results/benchmarks.md#limits-of-the-review-evidence). The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one implementation to meet every target under realistic network conditions with mainnet-scale UTxOs and script workloads.
 
 ## Open questions
 
