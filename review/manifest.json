@@ -25,6 +25,10 @@
     "replayConsensus": {
       "repo": "jtranq/ouroboros-consensus",
       "baseline": "c85b71d7e98c32fa95b4011a892ab910ffb4bb93"
+    },
+    "forgeMeter": {
+      "repo": "jtranq/ouroboros-consensus",
+      "baseline": "88ae3dbc203891130b77247d9efd0f5606da1533"
     }
   },
   "profiles": {
@@ -139,6 +143,26 @@
         "privateConsensus": "24107227a664a68e50d61e3b8fb04f9f7fb6aa8a"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/integrated\" integrated"
+    },
+    "upstream-forge": {
+      "purpose": "Fixed block bodies with allocation counters on the upstream libraries",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "526942ec923cff341ade0560740e5f2834e582ee",
+        "privateConsensus": "88ae3dbc203891130b77247d9efd0f5606da1533",
+        "forgeMeter": "644b70988e41f6ec03fc03487af5f25f8f7bd50a"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/upstream-forge\" upstream-forge"
+    },
+    "integrated-forge": {
+      "purpose": "Fixed block bodies with allocation counters on the integrated libraries",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "434efbc57b86c71cf40f9a9a40245ee3a13b3a4f",
+        "privateConsensus": "24107227a664a68e50d61e3b8fb04f9f7fb6aa8a",
+        "forgeMeter": "644b70988e41f6ec03fc03487af5f25f8f7bd50a"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/integrated-forge\" integrated-forge"
     }
   },
   "toolchain": {

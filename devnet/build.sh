@@ -25,6 +25,12 @@ checkout() {
 }
 
 mode=${2:-original}
+forge=false
+if [[ $mode == upstream-forge || $mode == integrated-forge ]]; then
+  mode=${mode%-forge}
+  forge=true
+  checkout meter jtranq/ouroboros-consensus 644b70988e41f6ec03fc03487af5f25f8f7bd50a
+fi
 replay=false
 if [[ $mode == fork-replay || $mode == encoding-* ]]; then
   replay=true
@@ -112,6 +118,16 @@ if [[ $mode == upstream || $mode == integrated ]]; then
     sed 's|^  commitments$|  ledger/experimental/commitments|' "$here/cabal.project" >cabal.project
   fi
   cabal update
+  if [[ $forge == true ]]; then
+    # Only the synthesizer changes. Keep the node libraries at their pinned revisions.
+    files=(ouroboros-consensus-cardano/app/DBSynthesizer/Parsers.hs
+           ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBSynthesizer/{Forging,Run,Types}.hs)
+    trap 'git -C consensus archive HEAD -- "${files[@]}" | tar -xf - -C consensus' EXIT
+    git -C meter archive HEAD -- "${files[@]}" | tar -xf - -C consensus
+    cabal build -j"${JOBS:-4}" exe:db-synthesizer "${opts[@]}"
+    cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" forge-meter
+    exit 0
+  fi
   build_node honest
   if [[ $mode == integrated && $inspect == --negative ]]; then
     build_incompatible

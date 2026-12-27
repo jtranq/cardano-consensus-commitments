@@ -126,6 +126,7 @@ def check_pins(m, name, script):
         "ledger": "codec",
         "pair": "library",
         "consensus": "privateConsensus",
+        "meter": "forgeMeter",
         "cardano-ledger": "library",
         "ouroboros-consensus": "replayConsensus",
     }
@@ -139,7 +140,7 @@ def check_pins(m, name, script):
         role = roles[path]
         source = m["sources"][role]
         expected = source["repo"]
-        if name == "upstream":
+        if name in ("upstream", "upstream-forge") and path != "meter":
             expected = "IntersectMBO/" + expected.split("/")[1]
             require(revision == source["baseline"], f"modified control {path}")
         require(expected == repo and role not in found, f"wrong source {name}")
@@ -166,6 +167,14 @@ def check_manifest(m, covered):
         )
         if name in ("upstream", "integrated"):
             required = {"node", "codec", "privateConsensus"}
+        if name in ("upstream-forge", "integrated-forge"):
+            required = {"node", "codec", "privateConsensus", "forgeMeter"}
+            base = m["profiles"][name.removesuffix("-forge")]["revisions"]
+            require(
+                all(revs.get(k) == v for k,v in base.items())
+                and revs.get("forgeMeter") == m["profiles"]["upstream-forge"]["revisions"]["forgeMeter"],
+                f"unmatched forging build {name}",
+            )
         require(
             revs.keys() == required
             and profile["build"] == f'bash {script} "$PWD/.work/review-build/{name}" {name}',
