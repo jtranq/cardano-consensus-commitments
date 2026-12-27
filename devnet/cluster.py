@@ -170,7 +170,7 @@ def check_cpus(pid, cpus):
 @contextmanager
 def node(
     binary, seed, root, name, port, peers, pool=None, *,
-    heap_mib=128, usage=None, ipc=False, eventlog=False, cpus=None,
+    heap_mib=128, usage=None, ipc=False, eventlog=False, cpus=None, startup_timeout=30,
 ):
     folder = root / name
     folder.mkdir(exist_ok=True)
@@ -229,7 +229,7 @@ def node(
                     raise RuntimeError(f"{name} exited. Check {folder}/stderr and {log}")
                 return sock.exists()
 
-            wait_for(ready, 30, f"{name} did not create a socket")
+            wait_for(ready, startup_timeout, f"{name} did not create a socket")
             if cpus is not None:
                 check_cpus(process.pid, cpus)
             yield log

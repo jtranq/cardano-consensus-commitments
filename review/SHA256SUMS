@@ -2,9 +2,9 @@ a59819a3dcd03543f9977200e4f53bf94a20d711f3c9e35dba1db70cd723e0e6  ../.github/wor
 da07a5dbad075d08606a62e5f74880b3289c4123f9a6a0bcd6a0b58e184f4f8d  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
-c1b257ba8a66eab6368be0f2a58c1eca0e845bc0390fb5f1c8f67c1e6fd2c144  ../devnet/build.sh
+7122ecc21de4902e3cd66ee2908eb74c8d99c504106f44e65fd28bd07f9096be  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
-a1347c992d3bfd28ee82b8047d05d55aaac496edc45e3479866b59a89932f78d  ../devnet/cluster.py
+a5ff0c85d75faf40fe461cec0791277e80a21060aafbc237d3be3a3ed51d98c7  ../devnet/cluster.py
 047580adf3db56894d2f0e4c7143f57bba3c9581c9bdd5ba8fa60dc5f968ac71  ../devnet/measure.py
 51a422f7ad659197eb586effff9a51f4663ca0e3b7ba02280ee4f705cc235cfc  ../devnet/replay.py
 9f1c5de11552951b31a523d7d908ceccd7fcef54e768834530f408e8ef20ff62  ../devnet/scenarios.py
@@ -32,8 +32,8 @@ e1bafa24831161dcb430bf7f1b6551e3c5bd2787d75b4b5e51f462a2767a4842  ../readiness/f
 f94dba4faabe937edc6f01d5a45732426f936c0cdee3b5a22f4c089121d5cf63  ../readiness/linux_report.py
 e4a0769241e6f2c5e0ab7944da5c3679099c7cf55ac5f8e239091a745b043139  ../readiness/linux_tail.py
 00fce6e02c4918dabbafceee88a3b6d81a35080b2cc87969a965880edb07002c  ../readiness/linux_trial.py
-9730bd3e8d3945baab9301ebb30e4a4ef84f103687bee933165ff241e233d30a  ../readiness/long_sync.py
-636688a8cac4384c61dc762fb071884ba1e06565b81f1f4f7ddc5253d1b6ca86  ../readiness/long_sync_report.py
+2edfbffdee0c3155b00940ea853e37095d7b5ffa537a7fe6ac410bc83f3b13cc  ../readiness/long_sync.py
+e2ad26b71bda504e231f0d681313ba0236a6712ed8aa30619e12c26daf03ebfa  ../readiness/long_sync_report.py
 5556fa604dbc5e8912e998a29a194c8e67c41b081d1fda9a22b74d9aca1fb016  ../readiness/network_report.py
 9c0ffac2d8d07a7c5bdd94324277c850b9de22c9967afaa92104ef502b4d6eea  ../readiness/partial_epoch.py
 3da186f12f267154c4d731e2d01d8504ad13ea1625bb139f0327ecca3617ec45  ../readiness/phases.py
@@ -68,7 +68,7 @@ de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/t
 4b6985f067e2a7ccb43913e5f703f7b46f1bafb6a3212a18952ac43f899f9c77  ../readiness/test_sync_affinity.py
 4d8bb54d108c863c075e37d16b0de47a78d64992da0575d1a710f61af88480d9  ../readiness/test_wan.py
 f5eee9759830d9892eb062f4254e075c117803c74d689d80b19ec343dc2b99a9  ../readiness/test_workload.py
-ea5ee148950ad4ead3b4ee3be835ad3fd08846d0f5a8cf4c4e9ff359e512b4d1  ../readiness/testnet.py
+53edb5cfd4533975cea7b8c9321672739bae85399c994cbf63d419390d32f235  ../readiness/testnet.py
 382b25fc0d8e979cc48e1652560f2665be97335f628cf5c442abc95a28c2431e  ../readiness/traffic.py
 1636976f91ac7f5845c2953748347bab7445294c08364477d0d91a2a46d1459e  ../readiness/wan.py
 012ae6e3de000e461fd0c5382e63183173d99b40633e2685831390f804315980  ../readiness/wan_clock.py

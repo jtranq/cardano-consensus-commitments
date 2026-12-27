@@ -87,6 +87,22 @@ build_node() {
   "./$1" --version
 }
 
+build_incompatible() {
+  # The negative producer signs a root for a different network while using the
+  # same genesis, KES and network handshake. Never add a node flag for this.
+  file=consensus/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
+  backup=$(mktemp)
+  cp "$file" "$backup"
+  trap 'cp "$backup" "$file" && rm "$backup"' EXIT
+  sed 's/C.Context (fromIntegral magic) slot epoch/C.Context (fromIntegral magic + 1) slot epoch/' \
+      "$backup" > "$file"
+  if cmp -s "$backup" "$file"; then
+    echo "Could not create the incompatible fixture" >&2
+    exit 1
+  fi
+  build_node incompatible
+}
+
 # Both arms use the same node and package indexes. The integrated ledger
 # supplies the codec and the library from one checkout.
 if [[ $mode == upstream || $mode == integrated ]]; then
@@ -97,6 +113,9 @@ if [[ $mode == upstream || $mode == integrated ]]; then
   fi
   cabal update
   build_node honest
+  if [[ $mode == integrated && $inspect == --negative ]]; then
+    build_incompatible
+  fi
   exit 0
 fi
 
@@ -136,17 +155,4 @@ if [[ $mode == schedule || $mode == compact || $mode == validate-* || $replay ==
   cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" scheduled
   exit 0
 fi
-
-# The negative producer signs a root for a different network while using the
-# same genesis, KES and network handshake. Never add a node flag for this.
-file=consensus/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
-backup=$(mktemp)
-cp "$file" "$backup"
-trap 'cp "$backup" "$file" && rm "$backup"' EXIT
-sed 's/C.Context (fromIntegral magic) slot epoch/C.Context (fromIntegral magic + 1) slot epoch/' \
-    "$backup" > "$file"
-if cmp -s "$backup" "$file"; then
-  echo "Could not create the incompatible fixture" >&2
-  exit 1
-fi
-build_node incompatible
+build_incompatible

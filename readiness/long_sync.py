@@ -136,8 +136,10 @@ def await_validation(log, key):
 
 
 def measure(
-    binary, cli, root, magic, source, keys, role, placement, *, paths=PATHS, trace=None
+    binary, cli, root, magic, source, keys, role, placement, *, paths=PATHS, trace=None, ledger=None
 ):
+    if trace is not None and ledger is not None:
+        raise ValueError("select a single source for ledger timestamps")
     port = ports(1)[0]
     usage = {}
     before = vm()
@@ -163,7 +165,7 @@ def measure(
                 stake = endpoint(cli, log, magic, keys[-1])
         after = vm()
         origin = stats.pop("firstReadNs")
-        times = progress(log, keys, origin, trace)
+        times = progress(log, keys, origin, trace if trace is not None else ledger)
         if trace is not None:
             from fetch_trace import parse, pauses
 
@@ -215,7 +217,9 @@ def environment(synth, binary, cli):
     )
 
 
-def sources(stack, binary, cli, work, output, placement, *, listen=None):
+def sources(
+    stack, binary, cli, work, output, placement, *, listen=None, heap_mib=512, startup_timeout=30
+):
     ready = {}
     for magic, mode in MODES.items():
         root = work / mode
@@ -234,8 +238,9 @@ def sources(stack, binary, cli, work, output, placement, *, listen=None):
                 base.name,
                 port,
                 [],
-                heap_mib=512,
+                heap_mib=heap_mib,
                 cpus=placement.get(mode),
+                startup_timeout=startup_timeout,
             )
         )
         if not find_event(log, "ReplayFromGenesis"):

@@ -166,7 +166,8 @@ def check(root, magic, weights, batches, snapshots, end, trial):
     return samples
 
 
-def trial(binary, cli, seed, byron, root, weights, batches, magic, index, trace=False):
+def trial(binary, cli, seed, byron, root, weights, batches, magic, index, trace=False, *, placement=None):
+    placement = placement or {}
     start = network(seed, byron, root, magic)
     print("trial", index, magic, flush=True)
     usage = {}
@@ -187,13 +188,14 @@ def trial(binary, cli, seed, byron, root, weights, batches, magic, index, trace=
                     usage=usage,
                     ipc=trace,
                     eventlog=trace,
+                    cpus=placement.get(ROLES[i]),
                 )
             )
 
         producer = launch(0, [])
-        near, near_stats = stack.enter_context(link(addresses[0], 90.84, 0.17))
+        near, near_stats = stack.enter_context(link(addresses[0], 90.84, 0.17, cpus=placement.get("near")))
         relay = launch(1, [near])
-        far, far_stats = stack.enter_context(link(addresses[0], 209.39, 2.53))
+        far, far_stats = stack.enter_context(link(addresses[0], 209.39, 2.53, cpus=placement.get("far")))
         edge = launch(2, [far])
         logs = dict(producer=producer, relay=relay, edge=edge)
         # The first node opens its socket only after genesis.

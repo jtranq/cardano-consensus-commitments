@@ -27,7 +27,7 @@ def collection(prefix, items):
     return bytes([prefix + 31]) + data + b"\xff"
 
 
-def payment_block(payments):
+def payment_parts(payments):
     """Rebuild the four hashed body components from the exact payment bytes."""
     bodies, witnesses, metadata = [], [], []
     for i, raw in enumerate(payments):
@@ -50,7 +50,12 @@ def payment_block(payments):
         collection(160, metadata),
         b"\x80",
     )
-    return [h(body) for body in bodies], (
+    return [h(body) for body in bodies], parts
+
+
+def payment_block(payments):
+    ids, parts = payment_parts(payments)
+    return ids, (
         sum(map(len, parts)),
         h(b"".join(map(h, parts))),
     )
