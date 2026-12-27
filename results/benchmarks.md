@@ -2851,3 +2851,15 @@ python3 readiness/relay_report.py "$base/results" --export
 ```
 
 To generate new private chains as in the original run replace `--archive results/readiness/relay` with `--cli "$(command -v cardano-cli)"`. Keep the disposable keys in the work directory private. The results contain the public genesis files, signed headers, schedules identified by digest, event timestamps, allocation counters and merged GC intervals. Use `--cpus A B` to change the default CPU IDs 0 and 1. The binary uses `+RTS -N2 -M512m -T -s -l-agu`. The [report checker](../readiness/relay_report.py) reconstructs the inputs and p99 results. It checks the header fields and roots. The Haskell node libraries check signatures during replay.
+
+## Reducing allocation during validation
+
+### Allocation comparison design
+
+The [matched relay experiment](#matched-relay-results) found an additional 52.3 kB of allocation per block on the validation thread. Test whether removing intermediate hash conversions, folding the pool map directly and deriving transaction index ranges without retaining a list of keys reduces this cost. Keep the commitment encoding and the 16-pool preparation budget fixed.
+
+Compare the [primed implementation](../review/implementation.md#preparing-active-stake-before-forging) with the revised implementation on the same signed inputs. For each build subtract the total validation-thread bytes with commitments disabled from the total with them enabled. Compare these differences within each of four passes per layout. Report the median reduction, its range and any regressions. Count all validation intervals including first blocks and garbage collection. Measure whole-process allocation, peak RSS and validation p99 separately. Use the same push-to-valid interval as the matched relay experiment. This is a local allocation study. Timing and memory are descriptive only.
+
+Run all 24 layouts in four balanced orders per layout. Each of the four build and network combinations occupies each position once. Also replay the [signed fork schedule](#replaying-fixed-arrivals-on-linux) in four balanced orders. Check expected adoptions and branch switches. Use the earlier marked schedule to distinguish empty sibling blocks with and without stake preparation. Group the 24 straight chains by transaction count to assess how allocation changes with block size.
+
+The design reuses inputs examined during development. Three straight layouts and the fork schedule were used to check an intermediate implementation. There is no independent holdout. Record system swap activity and retain every run. A reduction in bytes allocated during validation does not establish a reduction in peak memory or relay latency.
