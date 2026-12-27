@@ -19,7 +19,7 @@ e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/f
 0cbd8882b93d24de1f610a837c13000b2829aab0c6184b06e2b7770eea3d8a84  ../readiness/fetch_trace.py
 087c11396d1cbd32492b3e50006c5ec2e3c95163bc3ff426daab871bab29f899  ../readiness/fixtures.py
 eb5101d34b6b6867552981729a06385b0019cfe0d777989d72ae8dd320b6c1c5  ../readiness/forge_replay.py
-eb2370166aea6b2bff598e31b25a516410939cc7ae4984f3302f3c71fbeb5ffb  ../readiness/forge_report.py
+c37e49644564021c866bd28c9ecbe7c6b5ce4211fc8742567273cdf0aa38a862  ../readiness/forge_report.py
 edb18c1c9f1822b7f3c08b6cda232ab1bb0e8f2c48e910714a75fc9b7a575101  ../readiness/fork_compare.py
 847955face678bdc106e0e142ba4c3068f64b3a40e37f05b3627611ce96fe465  ../readiness/fork_evidence.py
 e1bafa24831161dcb430bf7f1b6551e3c5bd2787d75b4b5e51f462a2767a4842  ../readiness/fork_report.py
@@ -58,7 +58,7 @@ cc89ce450c04761272c815a341cf767e6796aeb8311fdac792ae6582c40500e0  ../readiness/s
 8b778cf57346975c1137b783eb4d7e8a76af0e45487b8a7d7425455931fea131  ../readiness/test_efficiency.py
 a9af029d2351cedbb1a7024b8f5f1882e4a709ac25efe2104880f372cf7a93b1  ../readiness/test_evidence.py
 ce8891e00d81dcc0409d3d8ac774c59e2a60e21d67d5d75875b903f8b38bd477  ../readiness/test_fetch.py
-4ce9ee30287ae2b64f747aa443c1d0b6765a8dfeee2b1a8c4d5029c3fbf2f8eb  ../readiness/test_forge.py
+20fb0e09692961a3cf66baef9b13cb3cfd1a2a510dee00b36c9295972c4033f8  ../readiness/test_forge.py
 bc4d9d14a771d902d74debc226c060cf7d014555e1541f6b120e22922ce38470  ../readiness/test_fork_replay.py
 01920c5ce42ff53ab1f0268c41ef9115ad76c50bc8485ca6913c7c421b7e6c96  ../readiness/test_fork_report.py
 fa7783a658cf305df6775e73ee3260c29a79ff7474bee532652ffd230fcef9b6  ../readiness/test_gc_trial.py
@@ -93,6 +93,7 @@ ca25e86cfa54951234eb76a5a5647a6bb695c23e50c2e6c59ce786f153cb6675  ../results/rea
 9f5f598ea05678c9a7bec0d5173ddfc6ee1edea7f57ad57c338c90ab79076e23  ../results/readiness/encoding-linux/SHA256SUMS
 57ad6307baebbc72b7f1f326b2f55dd710d5e2c889e91fad40970e5b1f010752  ../results/readiness/encoding/SHA256SUMS
 830ac9c41c9deedff688b5a79624076075e7cd879e1b49fd7ede2ec18bf6fcb6  ../results/readiness/fetch-timing/SHA256SUMS
+cca34ab1bf989b009aa6d3026cd7ce31476ac4fc5e12e4d4151040348b2ba455  ../results/readiness/forging/SHA256SUMS
 fe0ed6b0b98c523ffb96bfc1456d14e41f96a92bed6262c9004cb974c155ae52  ../results/readiness/fork-latency/SHA256SUMS
 2266240186efd0c96ce5e9184748c65e205601292650b3969a5e47788c4691db  ../results/readiness/fork-replay/SHA256SUMS
 8f18a3dc0a98384a16acecae6769d0cd4de92132dea3192eaca90259c3af7d45  ../results/readiness/gc-trial/SHA256SUMS

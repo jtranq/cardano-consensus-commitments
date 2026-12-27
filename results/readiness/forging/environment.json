@@ -1,0 +1,21 @@
+{
+  "platform": "Darwin",
+  "cpu": "Apple M5",
+  "arch": "arm64",
+  "release": "25.4.0",
+  "python": "3.11.8",
+  "toolchain": {
+    "compiler-id": "ghc-9.6.7",
+    "cabal-version": "3.12.1.0",
+    "cabal-lib-version": "3.12.1.0",
+    "os": "osx",
+    "arch": "aarch64"
+  },
+  "commonComponents": 676,
+  "cli": "92fb56f8c96dab3728c756a8ff5ac9c4ef32afad3791cbc5087f63ae1992b5b9",
+  "binaries": {
+    "upstream": "1aef23336f0cae366916dfbb6c6fded56648809df3b93709dbcc8cdf917de0d6",
+    "candidate": "c48bf8f1e1a53b4ec559dce42d724c6bb5d53e1dbe3cf5cbd71c713baeaf14bf"
+  },
+  "cliVersion": "cardano-cli 11.7.0.0 - darwin-aarch64 - ghc-9.6\ngit rev 206291115de9cc2c6661827e60748468062f421b"
+}

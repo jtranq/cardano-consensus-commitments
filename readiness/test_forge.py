@@ -5,7 +5,7 @@ import itertools
 import unittest
 
 from forge_replay import ARMS, CASES, design, trace
-from forge_report import check_run, contrast, live_diagnostic, validate_timing
+from forge_report import check_run, contrast, live_diagnostic, paging, validate_timing
 
 
 class ForgeTest(unittest.TestCase):
@@ -36,6 +36,12 @@ class ForgeTest(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 trace(text, sample)
+
+    def test_system_paging_does_not_exclude_a_run(self):
+        self.assertTrue(paging(dict(before=[0, 0], after=[1, 0])))
+        self.assertFalse(paging(dict(before=[1, 2], after=[1, 2])))
+        with self.assertRaises(ValueError):
+            paging(dict(before=[1, 1], after=[0, 1]))
 
     def test_bad_collection_or_allocation_counters(self):
         for fields in (

@@ -131,6 +131,19 @@ def by_size(layouts, groups):
     }
 
 
+def paging(row):
+    before, after = row["before"], row["after"]
+    if (
+        len(before) != 2
+        or len(after) != 2
+        or any(type(x) is not int or x < 0 for x in before + after)
+    ):
+        raise ValueError("invalid system swap counters")
+    if any(b < a for a, b in zip(before, after, strict=True)):
+        raise ValueError("swap counters reset")
+    return before != after
+
+
 def report(folder):
     host = read(folder / "environment.json")
     if host["binaries"]["upstream"] == host["binaries"]["candidate"]:
@@ -152,11 +165,11 @@ def report(folder):
     groups = {case: defaultdict(dict) for case in CASES}
     for row in runs:
         groups[row["case"]][row["source"]][row["arm"]] = row
-        if any(b < a for a, b in zip(row["before"], row["after"], strict=True)):
-            raise ValueError("swap counters reset")
-        report["pagingRuns"] += row["before"] != row["after"]
+        report["pagingRuns"] += paging(row)
     for case in CASES:
         details = []
+        clean_pairs = 0
+        misses = []
         stats = {
             arm: dict(
                 firstWithGC=0,
@@ -183,6 +196,7 @@ def report(folder):
                 for i, (ids, _) in enumerate(decoded)
             ]
             data = {}
+            ranks = {}
             for arm, row in group.items():
                 data[arm] = check_run(row, bodies, commitments)
                 samples = row["timings"][prefix:]
@@ -191,10 +205,24 @@ def report(folder):
                 stat["firstGcNs"].append(samples[0][4])
                 stat["blocksWithGC"] += sum(x[2] > 0 for x in samples)
                 stat["majorCollections"] += sum(x[3] for x in samples)
-                stat["p99WithGC"] += sorted(samples, key=lambda x: x[0])[-2][2] > 0
+                index, sample = sorted(enumerate(samples), key=lambda x: x[1][0])[-2]
+                stat["p99WithGC"] += sample[2] > 0
+                ranks[arm] = dict(
+                    bodyIndex=index,
+                    forgeNs=sample[0],
+                    collections=sample[2],
+                    paging=paging(row),
+                )
+            clean_pairs += not any(ranks[a]["paging"] for a in ("enabled", "upstream"))
+            if ranks["enabled"]["forgeNs"] - ranks["upstream"]["forgeNs"] >= 1_000_000:
+                misses.append(dict(layout=name, observations=ranks))
             details.append(data)
         report["cases"][case] = dict(
-            comparisons=contrast(details), gc=stats, measurements=details
+            comparisons=contrast(details),
+            gc=stats,
+            measurements=details,
+            pairsWithoutPaging=clean_pairs,
+            misses=misses,
         )
         if prefix:
             report["cases"][case]["prefixFirstMs"] = {
