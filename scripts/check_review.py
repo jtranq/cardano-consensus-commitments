@@ -122,7 +122,12 @@ def check_pins(m, name, script):
     for line in output.splitlines():
         path, repo, revision = line.split()
         role = roles[path]
-        require(m["sources"][role]["repo"] == repo and role not in found, f"wrong source {name}")
+        source = m["sources"][role]
+        expected = source["repo"]
+        if name == "upstream":
+            expected = "IntersectMBO/" + expected.split("/")[1]
+            require(revision == source["baseline"], f"modified control {path}")
+        require(expected == repo and role not in found, f"wrong source {name}")
         found[role] = revision
     require(found == m["profiles"][name]["revisions"], f"source pin mismatch for {name}")
 
@@ -144,6 +149,8 @@ def check_manifest(m, covered):
             if private
             else {"library", "replayConsensus"}
         )
+        if name in ("upstream", "integrated"):
+            required = {"node", "codec", "privateConsensus"}
         require(
             revs.keys() == required
             and profile["build"] == f'bash {script} "$PWD/.work/review-build/{name}" {name}',

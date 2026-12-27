@@ -84,6 +84,12 @@ class Review(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing target"):
                 review.links(guide)
 
+    def test_upstream_must_match_unmodified_sources(self):
+        m = json.loads(review.INDEX.read_bytes())
+        m["sources"]["codec"]["baseline"] = m["profiles"]["integrated"]["revisions"]["codec"]
+        with self.assertRaisesRegex(ValueError, "modified control ledger"):
+            review.check_pins(m, "upstream", "devnet/build.sh")
+
     def test_wrong_consensus_pin_even_when_both_builds_exist(self):
         m = json.loads(review.INDEX.read_bytes())
         actual = m["profiles"]["compact"]["revisions"]

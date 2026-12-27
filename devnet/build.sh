@@ -30,12 +30,22 @@ if [[ $mode == fork-replay || $mode == encoding-* ]]; then
   replay=true
 fi
 checkout node IntersectMBO/cardano-node 206291115de9cc2c6661827e60748468062f421b
-if [[ $replay == true ]]; then
+if [[ $mode == upstream ]]; then
+  checkout ledger IntersectMBO/cardano-ledger 526942ec923cff341ade0560740e5f2834e582ee
+elif [[ $mode == integrated ]]; then
+  checkout ledger jtranq/cardano-ledger 434efbc57b86c71cf40f9a9a40245ee3a13b3a4f
+elif [[ $replay == true ]]; then
   checkout ledger jtranq/cardano-ledger 1b9b2ad0b4ff6af299258bd370cfe0d0a25ba11d
 else
   checkout ledger jtranq/cardano-ledger 4d36cc26f1bd9542db73623119b2f80476ee0d35
 fi
 case $mode in
+  upstream)
+    checkout consensus IntersectMBO/ouroboros-consensus 88ae3dbc203891130b77247d9efd0f5606da1533
+    ;;
+  integrated)
+    checkout consensus jtranq/ouroboros-consensus 24107227a664a68e50d61e3b8fb04f9f7fb6aa8a
+    ;;
   original)
     checkout consensus jtranq/ouroboros-consensus b534566f5cb636fba9852e0e12ad8f34114e3585
     checkout pair jtranq/cardano-ledger ea75106906023027ca5a15cee87ac2d133967891
@@ -66,6 +76,30 @@ esac
 if [[ $inspect == --print-revisions ]]; then
   exit 0
 fi
+opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
+      --disable-library-profiling --disable-executable-profiling)
+if [[ -n ${VRF_ARCHIVE:-} ]]; then
+  opts+=("--ghc-option=-optl$VRF_ARCHIVE")
+fi
+build_node() {
+  cabal build -j"${JOBS:-4}" exe:cardano-node "${opts[@]}"
+  cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" "$1"
+  "./$1" --version
+}
+
+# Both arms use the same node and package indexes. The integrated ledger
+# supplies the codec and the library from one checkout.
+if [[ $mode == upstream || $mode == integrated ]]; then
+  if [[ $mode == upstream ]]; then
+    sed '/^  commitments$/d' "$here/cabal.project" >cabal.project
+  else
+    sed 's|^  commitments$|  ledger/experimental/commitments|' "$here/cabal.project" >cabal.project
+  fi
+  cabal update
+  build_node honest
+  exit 0
+fi
+
 # The standalone v1 library predates the protocol package pinned by this node.
 if [[ ! -e commitments ]]; then
   ln -s pair/experimental/commitments commitments
@@ -88,21 +122,10 @@ package cardano-commitment-poc
   tests: True
 END
 
-opts=(--enable-optimization=1 --disable-benchmarks --disable-documentation
-      --disable-library-profiling --disable-executable-profiling)
-if [[ -n ${VRF_ARCHIVE:-} ]]; then
-  opts+=("--ghc-option=-optl$VRF_ARCHIVE")
-fi
 cabal update
 cabal test --builddir=dist-check -j"${JOBS:-4}" --project-file=cabal.devtests \
     cardano-protocol:test:tests cardano-commitment-poc:commitment-tests \
     "${opts[@]}" --test-show-details=direct
-
-build_node() {
-  cabal build -j"${JOBS:-4}" exe:cardano-node "${opts[@]}"
-  cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" "$1"
-  "./$1" --version
-}
 
 if [[ $mode != validate-* && $replay == false ]]; then
   build_node honest

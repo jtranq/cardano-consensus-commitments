@@ -121,6 +121,24 @@
         "replayConsensus": "bd36227894aef623a5c8ff76690a540fc0081772"
       },
       "build": "bash scripts/build.sh \"$PWD/.work/review-build/gc-trace\" gc-trace"
+    },
+    "upstream": {
+      "purpose": "Unmodified upstream sources for the private network comparison",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "526942ec923cff341ade0560740e5f2834e582ee",
+        "privateConsensus": "88ae3dbc203891130b77247d9efd0f5606da1533"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/upstream\" upstream"
+    },
+    "integrated": {
+      "purpose": "Signed header, transaction trie and incremental stake cache in one node",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "434efbc57b86c71cf40f9a9a40245ee3a13b3a4f",
+        "privateConsensus": "24107227a664a68e50d61e3b8fb04f9f7fb6aa8a"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/integrated\" integrated"
     }
   },
   "toolchain": {
