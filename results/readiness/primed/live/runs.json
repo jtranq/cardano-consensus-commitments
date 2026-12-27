@@ -1,0 +1,2306 @@
+[
+  {
+    "index": 0,
+    "arm": "previous",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3416,
+      "ticks": 1856835
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3464,
+      "ticks": 1907235
+    },
+    "resources": [
+      {
+        "trial": 0,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4192239888,
+        "maxResidencyBytes": 19699960,
+        "memoryMiB": 79,
+        "cpuSeconds": 4.994,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1420683,
+        "peakRss": 206913536
+      },
+      {
+        "trial": 0,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2366011880,
+        "maxResidencyBytes": 19951760,
+        "memoryMiB": 74,
+        "cpuSeconds": 2.07,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1420683,
+        "peakRss": 201650176
+      },
+      {
+        "trial": 0,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2362762960,
+        "maxResidencyBytes": 20031424,
+        "memoryMiB": 75,
+        "cpuSeconds": 1.988,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418901,
+        "peakRss": 201859072
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1562399,
+        "writes": 620,
+        "maxLateMs": 3.086123279445019,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558827,
+        "writes": 566,
+        "maxLateMs": 4.649275425890664,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "5a88358510af860d085be59f605a50076ebec5aca8264c5d5f221215eb697a5b",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "5a88358510af860d085be59f605a50076ebec5aca8264c5d5f221215eb697a5b",
+      "headerSequenceSha256": "8b9ebb7f2db2570b11b503df221e438d7e86da9f66e534d6db08db5b8824afdf",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "1234aced728606f4a2b60235643c51650c46ffcec6092d38978a9dba0e27ebe4",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 0,
+    "arm": "upstream",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3464,
+      "ticks": 1907235
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3474,
+      "ticks": 1971124
+    },
+    "resources": [
+      {
+        "trial": 0,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4723090208,
+        "maxResidencyBytes": 29640472,
+        "memoryMiB": 103,
+        "cpuSeconds": 5.034,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1415295,
+        "peakRss": 231677952
+      },
+      {
+        "trial": 0,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2485322376,
+        "maxResidencyBytes": 29274040,
+        "memoryMiB": 94,
+        "cpuSeconds": 1.942,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1415295,
+        "peakRss": 221405184
+      },
+      {
+        "trial": 0,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2485847248,
+        "maxResidencyBytes": 29317888,
+        "memoryMiB": 95,
+        "cpuSeconds": 1.941,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414438,
+        "peakRss": 222117888
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1551897,
+        "writes": 616,
+        "maxLateMs": 2.127388195503954,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1550150,
+        "writes": 551,
+        "maxLateMs": 4.041723361751792,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "9596068b890143d5ac2a6f41a2b3c3afee0931ed35115c20f6ab4e44ef983e0b",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "9596068b890143d5ac2a6f41a2b3c3afee0931ed35115c20f6ab4e44ef983e0b",
+      "headerSequenceSha256": "ac6df76492355a4d446585ab6cc3dfcfcea79f3451162654cab4b3ef206d0784",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 0,
+    "arm": "disabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3474,
+      "ticks": 1971124
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3492,
+      "ticks": 2030863
+    },
+    "resources": [
+      {
+        "trial": 0,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4401619288,
+        "maxResidencyBytes": 19548720,
+        "memoryMiB": 79,
+        "cpuSeconds": 4.986,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414453,
+        "peakRss": 206704640
+      },
+      {
+        "trial": 0,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2366474488,
+        "maxResidencyBytes": 19779008,
+        "memoryMiB": 74,
+        "cpuSeconds": 1.855,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414453,
+        "peakRss": 200392704
+      },
+      {
+        "trial": 0,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2366808016,
+        "maxResidencyBytes": 19810600,
+        "memoryMiB": 76,
+        "cpuSeconds": 1.891,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414453,
+        "peakRss": 203030528
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1550205,
+        "writes": 629,
+        "maxLateMs": 2.1398658225280087,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549146,
+        "writes": 573,
+        "maxLateMs": 2.304837632664203,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "5342ca5ca5916f45190e810ce336c7041b037870e24922890a832bb46be48369",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "5342ca5ca5916f45190e810ce336c7041b037870e24922890a832bb46be48369",
+      "headerSequenceSha256": "8600c05d3c4679f147a076f5a9c67c521a7eb0427c21510c0209445a3060e062",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 0,
+    "arm": "enabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3492,
+      "ticks": 2030864
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3500,
+      "ticks": 2098801
+    },
+    "resources": [
+      {
+        "trial": 0,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4826647792,
+        "maxResidencyBytes": 29351312,
+        "memoryMiB": 100,
+        "cpuSeconds": 5.705,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419781,
+        "peakRss": 228810752
+      },
+      {
+        "trial": 0,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2502383536,
+        "maxResidencyBytes": 29451624,
+        "memoryMiB": 94,
+        "cpuSeconds": 2.07,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419781,
+        "peakRss": 222326784
+      },
+      {
+        "trial": 0,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2503626952,
+        "maxResidencyBytes": 29428952,
+        "memoryMiB": 96,
+        "cpuSeconds": 2.084,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418890,
+        "peakRss": 223539200
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1561027,
+        "writes": 642,
+        "maxLateMs": 2.1173100340092788,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558617,
+        "writes": 599,
+        "maxLateMs": 2.2023113654086046,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "7be78732f7775ee77515c01fc7b6944b2fbe8ce97306e33d4fc5fa39e0bbd55d",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "7be78732f7775ee77515c01fc7b6944b2fbe8ce97306e33d4fc5fa39e0bbd55d",
+      "headerSequenceSha256": "516f887aeade79376f6b460ee4d2e514c81a540cf4594fa71ba4f8e09fef874c",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "ef97e53310c8389f55ce88089a372b8bc3a86df349fce896402432931013e56c",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 1,
+    "arm": "upstream",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3500,
+      "ticks": 2098802
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3520,
+      "ticks": 2153801
+    },
+    "resources": [
+      {
+        "trial": 1,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4294567648,
+        "maxResidencyBytes": 19539680,
+        "memoryMiB": 80,
+        "cpuSeconds": 5.179,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1416103,
+        "peakRss": 207548416
+      },
+      {
+        "trial": 1,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2361634408,
+        "maxResidencyBytes": 19930112,
+        "memoryMiB": 75,
+        "cpuSeconds": 2.033,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1415246,
+        "peakRss": 201281536
+      },
+      {
+        "trial": 1,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2360852672,
+        "maxResidencyBytes": 19885608,
+        "memoryMiB": 75,
+        "cpuSeconds": 1.962,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414389,
+        "peakRss": 202022912
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1552756,
+        "writes": 613,
+        "maxLateMs": 5.090462906082394,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549907,
+        "writes": 581,
+        "maxLateMs": 2.2700802292092703,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "c0897e6bab1ce53c714215197fb98c54488c7f7c5e49e5df3894a6a2b22bc938",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "c0897e6bab1ce53c714215197fb98c54488c7f7c5e49e5df3894a6a2b22bc938",
+      "headerSequenceSha256": "8e7729e8269a4f53e7029d7d7e7befb2bdcd21018b4ef91a9927b52ad04b4cb6",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 1,
+    "arm": "previous",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3520,
+      "ticks": 2153802
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3545,
+      "ticks": 2222907
+    },
+    "resources": [
+      {
+        "trial": 1,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4861284920,
+        "maxResidencyBytes": 30960496,
+        "memoryMiB": 105,
+        "cpuSeconds": 5.899,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418878,
+        "peakRss": 234024960
+      },
+      {
+        "trial": 1,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2502622944,
+        "maxResidencyBytes": 29457272,
+        "memoryMiB": 95,
+        "cpuSeconds": 2.201,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418878,
+        "peakRss": 223309824
+      },
+      {
+        "trial": 1,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2509332208,
+        "maxResidencyBytes": 29438928,
+        "memoryMiB": 97,
+        "cpuSeconds": 2.115,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418878,
+        "peakRss": 224956416
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1559284,
+        "writes": 642,
+        "maxLateMs": 1.9472950871204375,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558804,
+        "writes": 630,
+        "maxLateMs": 4.002383275292232,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "ee6c50b332eaa8a277bf897cd0832da231863f1380c6767a188da056c6f2a618",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "ee6c50b332eaa8a277bf897cd0832da231863f1380c6767a188da056c6f2a618",
+      "headerSequenceSha256": "ce8c7ca9ef98ff1bd429fe2cb755f6e6f2e475453e44fde4d1f826cb634ba0b0",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "ded4525d1389667fa87cdd9690a81006c1797d807cd2e42bbfca944d21c1de79",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 1,
+    "arm": "enabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3545,
+      "ticks": 2222907
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3562,
+      "ticks": 2284046
+    },
+    "resources": [
+      {
+        "trial": 1,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4477416544,
+        "maxResidencyBytes": 19660592,
+        "memoryMiB": 79,
+        "cpuSeconds": 5.615,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419753,
+        "peakRss": 206639104
+      },
+      {
+        "trial": 1,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2385129152,
+        "maxResidencyBytes": 20019888,
+        "memoryMiB": 74,
+        "cpuSeconds": 2.24,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419753,
+        "peakRss": 201330688
+      },
+      {
+        "trial": 1,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2384824544,
+        "maxResidencyBytes": 19987840,
+        "memoryMiB": 78,
+        "cpuSeconds": 2.014,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418862,
+        "peakRss": 205361152
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1560821,
+        "writes": 629,
+        "maxLateMs": 1.8867531803152815,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558420,
+        "writes": 587,
+        "maxLateMs": 3.96157340355785,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "81be4c26d78a3744dadec295959b449f979660cb2bcc6f50554ecae44fd500c5",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "81be4c26d78a3744dadec295959b449f979660cb2bcc6f50554ecae44fd500c5",
+      "headerSequenceSha256": "f3403d37058efc77ad80136bc3c3f6e4d6d7fb0364ed69b17adc93b57a4a463e",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "e3bb9097971cfeab66f6ac3209c907a247585c5f3bbaba473f7f6d0bfeb3b857",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 1,
+    "arm": "disabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3562,
+      "ticks": 2284047
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3564,
+      "ticks": 2344633
+    },
+    "resources": [
+      {
+        "trial": 1,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4437564600,
+        "maxResidencyBytes": 19535960,
+        "memoryMiB": 79,
+        "cpuSeconds": 4.715,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1416094,
+        "peakRss": 206569472
+      },
+      {
+        "trial": 1,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2372304456,
+        "maxResidencyBytes": 19774368,
+        "memoryMiB": 76,
+        "cpuSeconds": 1.827,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1415237,
+        "peakRss": 202395648
+      },
+      {
+        "trial": 1,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2376469016,
+        "maxResidencyBytes": 19714904,
+        "memoryMiB": 78,
+        "cpuSeconds": 1.837,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414380,
+        "peakRss": 204251136
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1552192,
+        "writes": 622,
+        "maxLateMs": 1.9125771027574956,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1550386,
+        "writes": 575,
+        "maxLateMs": 2.188769498388865,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "d95be50b866718f520dad1e683ca87b2fbaaa70f013a4a57f8b81bbfd319f715",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "d95be50b866718f520dad1e683ca87b2fbaaa70f013a4a57f8b81bbfd319f715",
+      "headerSequenceSha256": "3d23c572ae700cdd056a7f90f2b11ab0c3435d3ddc67a6a025f8b650da79085e",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 2,
+    "arm": "previous",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3564,
+      "ticks": 2344634
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3564,
+      "ticks": 2407654
+    },
+    "resources": [
+      {
+        "trial": 2,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4722019016,
+        "maxResidencyBytes": 29066176,
+        "memoryMiB": 100,
+        "cpuSeconds": 4.659,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1420546,
+        "peakRss": 228876288
+      },
+      {
+        "trial": 2,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2496720256,
+        "maxResidencyBytes": 29388928,
+        "memoryMiB": 95,
+        "cpuSeconds": 1.797,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419655,
+        "peakRss": 222961664
+      },
+      {
+        "trial": 2,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2495349928,
+        "maxResidencyBytes": 29420176,
+        "memoryMiB": 95,
+        "cpuSeconds": 1.786,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418764,
+        "peakRss": 223260672
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1560985,
+        "writes": 637,
+        "maxLateMs": 2.086420453451865,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1559041,
+        "writes": 604,
+        "maxLateMs": 2.218022879333148,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "56d1c3295e8f1857029b673ea0e3463ad442f01a8ea1bc654a83d9dfd0030fcd",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "56d1c3295e8f1857029b673ea0e3463ad442f01a8ea1bc654a83d9dfd0030fcd",
+      "headerSequenceSha256": "0fc8431d99ba579e157aea41059b36741af51ed740e6a4c32c76998c5a1ba5e6",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "a7b7df269864d76a4382df556bea98eea016dc5583fd78e2978328945845b034",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 2,
+    "arm": "disabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3564,
+      "ticks": 2407655
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3608,
+      "ticks": 2471396
+    },
+    "resources": [
+      {
+        "trial": 2,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4722592392,
+        "maxResidencyBytes": 28956560,
+        "memoryMiB": 101,
+        "cpuSeconds": 5.689,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414359,
+        "peakRss": 229826560
+      },
+      {
+        "trial": 2,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2484929472,
+        "maxResidencyBytes": 29256416,
+        "memoryMiB": 95,
+        "cpuSeconds": 2.191,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414359,
+        "peakRss": 222937088
+      },
+      {
+        "trial": 2,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2484627016,
+        "maxResidencyBytes": 29230272,
+        "memoryMiB": 94,
+        "cpuSeconds": 2.246,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414359,
+        "peakRss": 221896704
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1550149,
+        "writes": 625,
+        "maxLateMs": 3.7953295645820617,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549437,
+        "writes": 601,
+        "maxLateMs": 2.226218912710465,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "bd8972900b5f89dc945bc5ee8e9fa08654f11eb3c6c9d783f3e9592246bf6a0f",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "bd8972900b5f89dc945bc5ee8e9fa08654f11eb3c6c9d783f3e9592246bf6a0f",
+      "headerSequenceSha256": "f613520237965520e1bc429cc039a30b45eabe2593cd3367f33491b06d248440",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 2,
+    "arm": "upstream",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3608,
+      "ticks": 2471397
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3716,
+      "ticks": 2533945
+    },
+    "resources": [
+      {
+        "trial": 2,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4686517264,
+        "maxResidencyBytes": 30658688,
+        "memoryMiB": 105,
+        "cpuSeconds": 6.052,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414466,
+        "peakRss": 233766912
+      },
+      {
+        "trial": 2,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2480638936,
+        "maxResidencyBytes": 29256272,
+        "memoryMiB": 94,
+        "cpuSeconds": 2.336,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414466,
+        "peakRss": 220917760
+      },
+      {
+        "trial": 2,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2482575680,
+        "maxResidencyBytes": 29209288,
+        "memoryMiB": 93,
+        "cpuSeconds": 2.233,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414466,
+        "peakRss": 219959296
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1550310,
+        "writes": 635,
+        "maxLateMs": 4.723910451048141,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549667,
+        "writes": 624,
+        "maxLateMs": 4.498851294101769,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "7736bed09b8fb82e48a518141c4291763509a1a2ad7ddbbdf8d224bf1b34a3ce",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "7736bed09b8fb82e48a518141c4291763509a1a2ad7ddbbdf8d224bf1b34a3ce",
+      "headerSequenceSha256": "ee35d3964215bffbafdd0af006d4e94945175f70d4bb9c1e15f1f38c879ffc3c",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 2,
+    "arm": "enabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3716,
+      "ticks": 2533947
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3805,
+      "ticks": 2589154
+    },
+    "resources": [
+      {
+        "trial": 2,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4297926664,
+        "maxResidencyBytes": 19798952,
+        "memoryMiB": 79,
+        "cpuSeconds": 5.55,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419678,
+        "peakRss": 206675968
+      },
+      {
+        "trial": 2,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2369265048,
+        "maxResidencyBytes": 20515320,
+        "memoryMiB": 75,
+        "cpuSeconds": 2.076,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418787,
+        "peakRss": 201875456
+      },
+      {
+        "trial": 2,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2366300944,
+        "maxResidencyBytes": 20528128,
+        "memoryMiB": 75,
+        "cpuSeconds": 2.422,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418787,
+        "peakRss": 201850880
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1558739,
+        "writes": 623,
+        "maxLateMs": 2.4067171011665778,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1557963,
+        "writes": 586,
+        "maxLateMs": 3.6053342610102845,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "f580f94fac2a532c6eda63b42d434dcfff5e1899f8ce65968b6ba8560c6d6c0d",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "f580f94fac2a532c6eda63b42d434dcfff5e1899f8ce65968b6ba8560c6d6c0d",
+      "headerSequenceSha256": "d8d05168f18379e05dbf7bc700362ff3197bda06d0444e6a46816c2d202fa095",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "9fd4b961561f0a8960ceb206d3b8dcd3054cea30e87a35300767052c1c648348",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 3,
+    "arm": "disabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 3805,
+      "ticks": 2589156
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4148,
+      "ticks": 2653266
+    },
+    "resources": [
+      {
+        "trial": 3,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4710438944,
+        "maxResidencyBytes": 30291024,
+        "memoryMiB": 104,
+        "cpuSeconds": 9.612,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1416162,
+        "peakRss": 232890368
+      },
+      {
+        "trial": 3,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2483445760,
+        "maxResidencyBytes": 29300856,
+        "memoryMiB": 94,
+        "cpuSeconds": 3.006,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1416162,
+        "peakRss": 221708288
+      },
+      {
+        "trial": 3,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2481070248,
+        "maxResidencyBytes": 29253384,
+        "memoryMiB": 94,
+        "cpuSeconds": 3.093,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414448,
+        "peakRss": 221257728
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1553547,
+        "writes": 650,
+        "maxLateMs": 4.188797782262554,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1550284,
+        "writes": 624,
+        "maxLateMs": 4.555335031454888,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "2b25a69f10a59d9ecf42987ddcda97fbcc67a47d0928ae727f8c3c722487f409",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "2b25a69f10a59d9ecf42987ddcda97fbcc67a47d0928ae727f8c3c722487f409",
+      "headerSequenceSha256": "d39d2490c6cca183a1afb6cceccb8420b1414231b07d18a4ac56d7b50a4ecb5b",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 3,
+    "arm": "enabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4148,
+      "ticks": 2653267
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4367,
+      "ticks": 2711104
+    },
+    "resources": [
+      {
+        "trial": 3,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4374028984,
+        "maxResidencyBytes": 19747856,
+        "memoryMiB": 78,
+        "cpuSeconds": 8.583,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1420548,
+        "peakRss": 205606912
+      },
+      {
+        "trial": 3,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2375092216,
+        "maxResidencyBytes": 19785224,
+        "memoryMiB": 73,
+        "cpuSeconds": 2.633,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1420548,
+        "peakRss": 200421376
+      },
+      {
+        "trial": 3,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2369574032,
+        "maxResidencyBytes": 19663680,
+        "memoryMiB": 73,
+        "cpuSeconds": 2.502,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418766,
+        "peakRss": 200355840
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1562104,
+        "writes": 622,
+        "maxLateMs": 3.2677519334356475,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558304,
+        "writes": 597,
+        "maxLateMs": 2.914271353802178,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "bc63811e0b9b3dc0a770fc73c09e7cd466d0278744dd7ae497dc891b98aa64d9",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "bc63811e0b9b3dc0a770fc73c09e7cd466d0278744dd7ae497dc891b98aa64d9",
+      "headerSequenceSha256": "7856a45f66a5d472ffb83e9bfb39477443ebae81d14b114bdb589501a7c12a08",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "a5e2803506d4059c60ce417ac030a0ce0c8985144e498dcbb01ba89ddc1d9537",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 3,
+    "arm": "previous",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4367,
+      "ticks": 2711105
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4369,
+      "ticks": 2764024
+    },
+    "resources": [
+      {
+        "trial": 3,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4251662648,
+        "maxResidencyBytes": 19632576,
+        "memoryMiB": 78,
+        "cpuSeconds": 7.276,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419750,
+        "peakRss": 205934592
+      },
+      {
+        "trial": 3,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2365213496,
+        "maxResidencyBytes": 19912120,
+        "memoryMiB": 74,
+        "cpuSeconds": 2.272,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419750,
+        "peakRss": 201539584
+      },
+      {
+        "trial": 3,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2376983336,
+        "maxResidencyBytes": 19966720,
+        "memoryMiB": 77,
+        "cpuSeconds": 2.055,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418859,
+        "peakRss": 204341248
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1560399,
+        "writes": 655,
+        "maxLateMs": 2.1398244907686603,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558306,
+        "writes": 586,
+        "maxLateMs": 2.2069846554586547,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "89acd9400ec3cd5d7a070a98a4a37eee59eba01909542210f3bc9407a320dcdf",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "89acd9400ec3cd5d7a070a98a4a37eee59eba01909542210f3bc9407a320dcdf",
+      "headerSequenceSha256": "c3bdd5a7b184038c1161874024f37040cefc9c6e261ba93ffb89bdbdacad07d9",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "f3546599a134a8dac4373df585f7e665a76a63591e825abb8460064cc7b351fc",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 3,
+    "arm": "upstream",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4369,
+      "ticks": 2764025
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4396,
+      "ticks": 2834222
+    },
+    "resources": [
+      {
+        "trial": 3,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4869152136,
+        "maxResidencyBytes": 29378600,
+        "memoryMiB": 101,
+        "cpuSeconds": 8.908,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1417873,
+        "peakRss": 229560320
+      },
+      {
+        "trial": 3,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2494531976,
+        "maxResidencyBytes": 29319032,
+        "memoryMiB": 95,
+        "cpuSeconds": 2.764,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1417873,
+        "peakRss": 222810112
+      },
+      {
+        "trial": 3,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2493908464,
+        "maxResidencyBytes": 29277120,
+        "memoryMiB": 97,
+        "cpuSeconds": 2.514,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414445,
+        "peakRss": 224763904
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1556923,
+        "writes": 637,
+        "maxLateMs": 2.084540371924959,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1550754,
+        "writes": 636,
+        "maxLateMs": 2.28974719038888,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "36a0549402fffb537cbbff45a071f4300074f9a1abaf2ef603a87154b1317003",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "36a0549402fffb537cbbff45a071f4300074f9a1abaf2ef603a87154b1317003",
+      "headerSequenceSha256": "5c9157a520aacd14e0711ea145b2399ffad01556fd2b516e6dab3ba4f761fef4",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 4,
+    "arm": "enabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4396,
+      "ticks": 2834224
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4396,
+      "ticks": 2891794
+    },
+    "resources": [
+      {
+        "trial": 4,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4354316936,
+        "maxResidencyBytes": 19504272,
+        "memoryMiB": 78,
+        "cpuSeconds": 7.248,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419667,
+        "peakRss": 205033472
+      },
+      {
+        "trial": 4,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2364449480,
+        "maxResidencyBytes": 19764608,
+        "memoryMiB": 75,
+        "cpuSeconds": 2.444,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418776,
+        "peakRss": 201850880
+      },
+      {
+        "trial": 4,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2373089080,
+        "maxResidencyBytes": 19593200,
+        "memoryMiB": 74,
+        "cpuSeconds": 1.716,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418776,
+        "peakRss": 201330688
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1558376,
+        "writes": 638,
+        "maxLateMs": 2.122361355304747,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1557527,
+        "writes": 581,
+        "maxLateMs": 2.2232827559491852,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "05ea1fd4d20f9e41c88b2a968ad0f19b6ad930fbc27f17683e5349a6e3c6dabb",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "05ea1fd4d20f9e41c88b2a968ad0f19b6ad930fbc27f17683e5349a6e3c6dabb",
+      "headerSequenceSha256": "1552a3155f599f88bad1a4b61f44dea5e46900b2761a29348df4d519bff2e71c",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "3e66bfd890ddc829cf8b9d573b4780c8c72d51df27607bd8be170b5968bfca42",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 4,
+    "arm": "upstream",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4396,
+      "ticks": 2891797
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4438,
+      "ticks": 2953025
+    },
+    "resources": [
+      {
+        "trial": 4,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4423292736,
+        "maxResidencyBytes": 19425632,
+        "memoryMiB": 80,
+        "cpuSeconds": 8.059,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1416907,
+        "peakRss": 207462400
+      },
+      {
+        "trial": 4,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2371181592,
+        "maxResidencyBytes": 19806672,
+        "memoryMiB": 75,
+        "cpuSeconds": 2.049,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1416050,
+        "peakRss": 201474048
+      },
+      {
+        "trial": 4,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2369262456,
+        "maxResidencyBytes": 19598264,
+        "memoryMiB": 82,
+        "cpuSeconds": 1.976,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414336,
+        "peakRss": 209317888
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1554407,
+        "writes": 669,
+        "maxLateMs": 3.0139160476210236,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549888,
+        "writes": 615,
+        "maxLateMs": 3.26779263878052,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "5a496784f543a6618bd92c37c912929f2b8fd761087cdced0983a4f2a80fc2af",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "5a496784f543a6618bd92c37c912929f2b8fd761087cdced0983a4f2a80fc2af",
+      "headerSequenceSha256": "bd9028f1b984d078532a4a129a14ba5d1ece9f73b53a3dca606599b44afdef26",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 4,
+    "arm": "disabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4438,
+      "ticks": 2953026
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4458,
+      "ticks": 3015376
+    },
+    "resources": [
+      {
+        "trial": 4,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4699835880,
+        "maxResidencyBytes": 29666576,
+        "memoryMiB": 102,
+        "cpuSeconds": 5.522,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1416067,
+        "peakRss": 230842368
+      },
+      {
+        "trial": 4,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2480087576,
+        "maxResidencyBytes": 29274000,
+        "memoryMiB": 93,
+        "cpuSeconds": 2.541,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1415210,
+        "peakRss": 220979200
+      },
+      {
+        "trial": 4,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2477166568,
+        "maxResidencyBytes": 29246664,
+        "memoryMiB": 93,
+        "cpuSeconds": 2.263,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414353,
+        "peakRss": 220528640
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1552882,
+        "writes": 696,
+        "maxLateMs": 2.9381672279669147,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549202,
+        "writes": 626,
+        "maxLateMs": 2.284695049183938,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "898edcede5762b2142f8b02ece7d2f917d48b17715e82e054ab98f5124ce0871",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "898edcede5762b2142f8b02ece7d2f917d48b17715e82e054ab98f5124ce0871",
+      "headerSequenceSha256": "b2d2345d861aa087cb2bf12454c68a289a3ca2acfe43914076a74b4fe8bd34ce",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 4,
+    "arm": "previous",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4458,
+      "ticks": 3015380
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4488,
+      "ticks": 3083161
+    },
+    "resources": [
+      {
+        "trial": 4,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4826066464,
+        "maxResidencyBytes": 29345672,
+        "memoryMiB": 101,
+        "cpuSeconds": 6.074,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1420658,
+        "peakRss": 230076416
+      },
+      {
+        "trial": 4,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2500783112,
+        "maxResidencyBytes": 29489752,
+        "memoryMiB": 95,
+        "cpuSeconds": 2.414,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1420658,
+        "peakRss": 223150080
+      },
+      {
+        "trial": 4,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2501952936,
+        "maxResidencyBytes": 29395216,
+        "memoryMiB": 95,
+        "cpuSeconds": 2.187,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418876,
+        "peakRss": 222887936
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1562981,
+        "writes": 682,
+        "maxLateMs": 2.143960361536301,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1559288,
+        "writes": 594,
+        "maxLateMs": 2.215017102571437,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "2226f86b656937d3f7b8ad1d454d858876730c8eb08d321049308f1a9e1bcad9",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "2226f86b656937d3f7b8ad1d454d858876730c8eb08d321049308f1a9e1bcad9",
+      "headerSequenceSha256": "fbacea5906f1ace18ba49d1884ca304e056f0a0e2c949ba56455d1b4a4bcb7c5",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "9538ee623a62e5dbeeebd7d14d292a85221bcf0afd323b2bb98ab052be906860",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 5,
+    "arm": "enabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4488,
+      "ticks": 3083162
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4496,
+      "ticks": 3144707
+    },
+    "resources": [
+      {
+        "trial": 5,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4451525888,
+        "maxResidencyBytes": 19500352,
+        "memoryMiB": 79,
+        "cpuSeconds": 6.04,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418874,
+        "peakRss": 206684160
+      },
+      {
+        "trial": 5,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2378793928,
+        "maxResidencyBytes": 19737344,
+        "memoryMiB": 74,
+        "cpuSeconds": 2.09,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418874,
+        "peakRss": 200699904
+      },
+      {
+        "trial": 5,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2381070160,
+        "maxResidencyBytes": 19833512,
+        "memoryMiB": 74,
+        "cpuSeconds": 2.015,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418874,
+        "peakRss": 200441856
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1558875,
+        "writes": 645,
+        "maxLateMs": 2.1318027866072953,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558169,
+        "writes": 595,
+        "maxLateMs": 2.4813404884298507,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "698f82af72e8467a14c5bb75cc6a30a8c3b034e85eef188fb9d32502919a4cc0",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "698f82af72e8467a14c5bb75cc6a30a8c3b034e85eef188fb9d32502919a4cc0",
+      "headerSequenceSha256": "68608eb7d5ae0e2c1cd105723bb4ffa7bfade9642d2eee81187c7b41edff7994",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "45181344c8868c05d1e44e69caf2339cd311f888e83253fa33149c3733c38960",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 5,
+    "arm": "disabled",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4496,
+      "ticks": 3144708
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4500,
+      "ticks": 3204919
+    },
+    "resources": [
+      {
+        "trial": 5,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4451491072,
+        "maxResidencyBytes": 19699872,
+        "memoryMiB": 80,
+        "cpuSeconds": 5.008,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414461,
+        "peakRss": 207839232
+      },
+      {
+        "trial": 5,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2364425552,
+        "maxResidencyBytes": 19725392,
+        "memoryMiB": 75,
+        "cpuSeconds": 2.224,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414461,
+        "peakRss": 201842688
+      },
+      {
+        "trial": 5,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2365852800,
+        "maxResidencyBytes": 19507704,
+        "memoryMiB": 74,
+        "cpuSeconds": 2.0,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414461,
+        "peakRss": 201228288
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1550113,
+        "writes": 635,
+        "maxLateMs": 4.749274586174579,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549281,
+        "writes": 608,
+        "maxLateMs": 4.417065800680575,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "3b5116879533bdc3667475a13640a52bac259d7a64ca7a41bcf3433434c7054c",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "3b5116879533bdc3667475a13640a52bac259d7a64ca7a41bcf3433434c7054c",
+      "headerSequenceSha256": "b6feefec596a3aaab0e9c01597c891df568fa317545e06e28cd1cff180c59c44",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 5,
+    "arm": "upstream",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4500,
+      "ticks": 3204920
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4500,
+      "ticks": 3259051
+    },
+    "resources": [
+      {
+        "trial": 5,
+        "mode": "off",
+        "role": "producer",
+        "allocatedBytes": 4264194984,
+        "maxResidencyBytes": 19633816,
+        "memoryMiB": 87,
+        "cpuSeconds": 4.6,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414448,
+        "peakRss": 214863872
+      },
+      {
+        "trial": 5,
+        "mode": "off",
+        "role": "relay",
+        "allocatedBytes": 2358151360,
+        "maxResidencyBytes": 20193280,
+        "memoryMiB": 75,
+        "cpuSeconds": 2.026,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414448,
+        "peakRss": 202080256
+      },
+      {
+        "trial": 5,
+        "mode": "off",
+        "role": "edge",
+        "allocatedBytes": 2361840232,
+        "maxResidencyBytes": 20193664,
+        "memoryMiB": 75,
+        "cpuSeconds": 1.889,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1414448,
+        "peakRss": 201465856
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1549888,
+        "writes": 623,
+        "maxLateMs": 4.423881168349908,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1549190,
+        "writes": 585,
+        "maxLateMs": 4.975029976776568,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "6f7e36faccb2f12ed0fc187ae83d9abf77d5064c0e6d4e5f63751ca0ceebf508",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "6f7e36faccb2f12ed0fc187ae83d9abf77d5064c0e6d4e5f63751ca0ceebf508",
+      "headerSequenceSha256": "b00273008e4df5bab55f9805d49d92ed5f6cef3a2f32c956f1cf855c9a283a67",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": null,
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  },
+  {
+    "index": 5,
+    "arm": "previous",
+    "before": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4500,
+      "ticks": 3259052
+    },
+    "after": {
+      "swapKiB": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "steal": 4504,
+      "ticks": 3329078
+    },
+    "resources": [
+      {
+        "trial": 5,
+        "mode": "on",
+        "role": "producer",
+        "allocatedBytes": 4920494896,
+        "maxResidencyBytes": 29459280,
+        "memoryMiB": 100,
+        "cpuSeconds": 5.884,
+        "dbEntries": "clean immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1419759,
+        "peakRss": 228892672
+      },
+      {
+        "trial": 5,
+        "mode": "on",
+        "role": "relay",
+        "allocatedBytes": 2502300480,
+        "maxResidencyBytes": 29439960,
+        "memoryMiB": 95,
+        "cpuSeconds": 2.198,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418868,
+        "peakRss": 223199232
+      },
+      {
+        "trial": 5,
+        "mode": "on",
+        "role": "edge",
+        "allocatedBytes": 2502077472,
+        "maxResidencyBytes": 29389784,
+        "memoryMiB": 96,
+        "cpuSeconds": 2.246,
+        "dbEntries": "clean gsm immutable ledger lock protocolMagicId volatile",
+        "dbBytes": 1418868,
+        "peakRss": 223801344
+      }
+    ],
+    "links": {
+      "relay": {
+        "targetRttMs": 90.84,
+        "oneWayJitterMs": 0.17,
+        "mbps": 100,
+        "bytes": 1560050,
+        "writes": 661,
+        "maxLateMs": 4.758771906381298,
+        "cpus": [
+          6
+        ]
+      },
+      "edge": {
+        "targetRttMs": 209.39,
+        "oneWayJitterMs": 2.53,
+        "mbps": 100,
+        "bytes": 1558159,
+        "writes": 616,
+        "maxLateMs": 8.596020616096212,
+        "cpus": [
+          7
+        ]
+      }
+    },
+    "chain": {
+      "frozenTip": "0605c91ec4bc21d93c34006aee530c90d25a38e9c56214daa0557807158d55fd",
+      "frozenBlocks": 130,
+      "frozenStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+      "measuredBlocks": 130,
+      "tip": "0605c91ec4bc21d93c34006aee530c90d25a38e9c56214daa0557807158d55fd",
+      "headerSequenceSha256": "d0e14dc10720a4dee5f07cc2e34220d98d8871e111fce5cd777543862e31d9fd",
+      "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+      "commitmentSequenceSha256": "b10b0cd5bb1b1e8af07ffa6f13ce156f4a97b95cd3ec43edadb886540ea12f73",
+      "stakeRoots": {
+        "0": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b"
+      },
+      "activeStake": {
+        "0": 21428692770431788
+      }
+    }
+  }
+]

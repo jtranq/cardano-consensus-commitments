@@ -1,0 +1,1489 @@
+{
+  "rounds": 6,
+  "inputs": {
+    "initialStakeRoot": "259552cba92db2e01ee52d17470b9f46684c40e310b198ad5293c27be1f1e42b",
+    "txSequenceSha256": "c997f9e3d812a4d4d41758726f5b45f8787e6bfae0674de46048997cce58ace0",
+    "databaseEntries": {
+      "upstream": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ],
+      "disabled": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ],
+      "enabled": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ],
+      "previous": [
+        "clean",
+        "gsm",
+        "immutable",
+        "ledger",
+        "lock",
+        "protocolMagicId",
+        "volatile"
+      ]
+    },
+    "addedEntries": []
+  },
+  "transactions": 1579,
+  "measurements": [
+    [
+      0,
+      "previous",
+      {
+        "producerPeakRss": 206913536,
+        "relayPeakRss": 201650176,
+        "edgePeakRss": 201859072,
+        "forgeP99Us": 973,
+        "relayValidationP99Us": 26181,
+        "edgeValidationP99Us": 33322
+      }
+    ],
+    [
+      0,
+      "upstream",
+      {
+        "producerPeakRss": 231677952,
+        "relayPeakRss": 221405184,
+        "edgePeakRss": 222117888,
+        "forgeP99Us": 692,
+        "relayValidationP99Us": 45019,
+        "edgeValidationP99Us": 42627
+      }
+    ],
+    [
+      0,
+      "disabled",
+      {
+        "producerPeakRss": 206704640,
+        "relayPeakRss": 200392704,
+        "edgePeakRss": 203030528,
+        "forgeP99Us": 600,
+        "relayValidationP99Us": 26169,
+        "edgeValidationP99Us": 27832
+      }
+    ],
+    [
+      0,
+      "enabled",
+      {
+        "producerPeakRss": 228810752,
+        "relayPeakRss": 222326784,
+        "edgePeakRss": 223539200,
+        "forgeP99Us": 909,
+        "relayValidationP99Us": 43003,
+        "edgeValidationP99Us": 42340
+      }
+    ],
+    [
+      1,
+      "upstream",
+      {
+        "producerPeakRss": 207548416,
+        "relayPeakRss": 201281536,
+        "edgePeakRss": 202022912,
+        "forgeP99Us": 532,
+        "relayValidationP99Us": 27216,
+        "edgeValidationP99Us": 26601
+      }
+    ],
+    [
+      1,
+      "previous",
+      {
+        "producerPeakRss": 234024960,
+        "relayPeakRss": 223309824,
+        "edgePeakRss": 224956416,
+        "forgeP99Us": 986,
+        "relayValidationP99Us": 43277,
+        "edgeValidationP99Us": 47329
+      }
+    ],
+    [
+      1,
+      "enabled",
+      {
+        "producerPeakRss": 206639104,
+        "relayPeakRss": 201330688,
+        "edgePeakRss": 205361152,
+        "forgeP99Us": 548,
+        "relayValidationP99Us": 24856,
+        "edgeValidationP99Us": 22982
+      }
+    ],
+    [
+      1,
+      "disabled",
+      {
+        "producerPeakRss": 206569472,
+        "relayPeakRss": 202395648,
+        "edgePeakRss": 204251136,
+        "forgeP99Us": 445,
+        "relayValidationP99Us": 22247,
+        "edgeValidationP99Us": 22098
+      }
+    ],
+    [
+      2,
+      "previous",
+      {
+        "producerPeakRss": 228876288,
+        "relayPeakRss": 222961664,
+        "edgePeakRss": 223260672,
+        "forgeP99Us": 615,
+        "relayValidationP99Us": 40930,
+        "edgeValidationP99Us": 31270
+      }
+    ],
+    [
+      2,
+      "disabled",
+      {
+        "producerPeakRss": 229826560,
+        "relayPeakRss": 222937088,
+        "edgePeakRss": 221896704,
+        "forgeP99Us": 528,
+        "relayValidationP99Us": 46655,
+        "edgeValidationP99Us": 34867
+      }
+    ],
+    [
+      2,
+      "upstream",
+      {
+        "producerPeakRss": 233766912,
+        "relayPeakRss": 220917760,
+        "edgePeakRss": 219959296,
+        "forgeP99Us": 752,
+        "relayValidationP99Us": 44532,
+        "edgeValidationP99Us": 41927
+      }
+    ],
+    [
+      2,
+      "enabled",
+      {
+        "producerPeakRss": 206675968,
+        "relayPeakRss": 201875456,
+        "edgePeakRss": 201850880,
+        "forgeP99Us": 1155,
+        "relayValidationP99Us": 32217,
+        "edgeValidationP99Us": 48014
+      }
+    ],
+    [
+      3,
+      "disabled",
+      {
+        "producerPeakRss": 232890368,
+        "relayPeakRss": 221708288,
+        "edgePeakRss": 221257728,
+        "forgeP99Us": 962,
+        "relayValidationP99Us": 44616,
+        "edgeValidationP99Us": 43848
+      }
+    ],
+    [
+      3,
+      "enabled",
+      {
+        "producerPeakRss": 205606912,
+        "relayPeakRss": 200421376,
+        "edgePeakRss": 200355840,
+        "forgeP99Us": 879,
+        "relayValidationP99Us": 30587,
+        "edgeValidationP99Us": 41709
+      }
+    ],
+    [
+      3,
+      "previous",
+      {
+        "producerPeakRss": 205934592,
+        "relayPeakRss": 201539584,
+        "edgePeakRss": 204341248,
+        "forgeP99Us": 1012,
+        "relayValidationP99Us": 23982,
+        "edgeValidationP99Us": 28389
+      }
+    ],
+    [
+      3,
+      "upstream",
+      {
+        "producerPeakRss": 229560320,
+        "relayPeakRss": 222810112,
+        "edgePeakRss": 224763904,
+        "forgeP99Us": 1081,
+        "relayValidationP99Us": 53544,
+        "edgeValidationP99Us": 56163
+      }
+    ],
+    [
+      4,
+      "enabled",
+      {
+        "producerPeakRss": 205033472,
+        "relayPeakRss": 201850880,
+        "edgePeakRss": 201330688,
+        "forgeP99Us": 772,
+        "relayValidationP99Us": 34983,
+        "edgeValidationP99Us": 25810
+      }
+    ],
+    [
+      4,
+      "upstream",
+      {
+        "producerPeakRss": 207462400,
+        "relayPeakRss": 201474048,
+        "edgePeakRss": 209317888,
+        "forgeP99Us": 1055,
+        "relayValidationP99Us": 31021,
+        "edgeValidationP99Us": 23643
+      }
+    ],
+    [
+      4,
+      "disabled",
+      {
+        "producerPeakRss": 230842368,
+        "relayPeakRss": 220979200,
+        "edgePeakRss": 220528640,
+        "forgeP99Us": 841,
+        "relayValidationP99Us": 36353,
+        "edgeValidationP99Us": 44480
+      }
+    ],
+    [
+      4,
+      "previous",
+      {
+        "producerPeakRss": 230076416,
+        "relayPeakRss": 223150080,
+        "edgePeakRss": 222887936,
+        "forgeP99Us": 1118,
+        "relayValidationP99Us": 42751,
+        "edgeValidationP99Us": 44655
+      }
+    ],
+    [
+      5,
+      "enabled",
+      {
+        "producerPeakRss": 206684160,
+        "relayPeakRss": 200699904,
+        "edgePeakRss": 200441856,
+        "forgeP99Us": 583,
+        "relayValidationP99Us": 28289,
+        "edgeValidationP99Us": 37680
+      }
+    ],
+    [
+      5,
+      "disabled",
+      {
+        "producerPeakRss": 207839232,
+        "relayPeakRss": 201842688,
+        "edgePeakRss": 201228288,
+        "forgeP99Us": 722,
+        "relayValidationP99Us": 27745,
+        "edgeValidationP99Us": 22369
+      }
+    ],
+    [
+      5,
+      "upstream",
+      {
+        "producerPeakRss": 214863872,
+        "relayPeakRss": 202080256,
+        "edgePeakRss": 201465856,
+        "forgeP99Us": 472,
+        "relayValidationP99Us": 25205,
+        "edgeValidationP99Us": 25841
+      }
+    ],
+    [
+      5,
+      "previous",
+      {
+        "producerPeakRss": 228892672,
+        "relayPeakRss": 223199232,
+        "edgePeakRss": 223801344,
+        "forgeP99Us": 2456,
+        "relayValidationP99Us": 46975,
+        "edgeValidationP99Us": 57336
+      }
+    ]
+  ],
+  "coverage": [
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    },
+    {
+      "blocks": 130,
+      "forge": 130,
+      "relayValidation": 130,
+      "edgeValidation": 130
+    }
+  ],
+  "guestStealPct": [
+    0.09523809523809523,
+    0.015652146691918795,
+    0.03013107015517501,
+    0.011775615643905384,
+    0.036364297532682416,
+    0.03617683235655886,
+    0.027805492402558106,
+    0.003301092661671013,
+    0.0,
+    0.06902935316358388,
+    0.17266739144337148,
+    0.16121144057818754,
+    0.5350179379192014,
+    0.37865034493490324,
+    0.0037793609100701072,
+    0.03846318218727296,
+    0.0,
+    0.06859606715881623,
+    0.03207698476343224,
+    0.04426019090895679,
+    0.01299861889674222,
+    0.006643304379598413,
+    0.0,
+    0.005712164053351613
+  ],
+  "comparisons": {
+    "enabledVsUpstream": {
+      "producerPeakRss": {
+        "unit": "%",
+        "paired": [
+          -1.2375800007071887,
+          -0.4381204239111129,
+          -11.588870199046818,
+          -10.43447229904541,
+          -1.1707798617966436,
+          -3.8069275787788093
+        ],
+        "median": -2.522253789742999,
+        "maximum": -0.4381204239111129,
+        "misses": 0
+      },
+      "relayPeakRss": {
+        "unit": "%",
+        "paired": [
+          0.41625041625041626,
+          0.02441952748214322,
+          -8.619634745527023,
+          -10.048348254499329,
+          0.187037488818411,
+          -0.6830711853413329
+        ],
+        "median": -0.32932582892959483,
+        "maximum": 0.41625041625041626,
+        "misses": 0
+      },
+      "edgePeakRss": {
+        "unit": "%",
+        "paired": [
+          0.6398908313048609,
+          1.6524066339564494,
+          -8.232621366455001,
+          -10.85942340634909,
+          -3.8158229458153143,
+          -0.5082747123165128
+        ],
+        "median": -2.1620488290659137,
+        "maximum": 1.6524066339564494,
+        "misses": 0
+      },
+      "forgeP99Us": {
+        "unit": "ms",
+        "paired": [
+          0.217,
+          0.016,
+          0.403,
+          -0.202,
+          -0.283,
+          0.111
+        ],
+        "median": 0.0635,
+        "maximum": 0.403,
+        "misses": 0
+      },
+      "relayValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          -2.016,
+          -2.36,
+          -12.315,
+          -22.957,
+          3.962,
+          3.084
+        ],
+        "median": -2.1879999999999997,
+        "maximum": 3.962,
+        "misses": 2
+      },
+      "edgeValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          -0.287,
+          -3.619,
+          6.087,
+          -14.454,
+          2.167,
+          11.839
+        ],
+        "median": 0.94,
+        "maximum": 11.839,
+        "misses": 3
+      }
+    },
+    "disabledVsUpstream": {
+      "producerPeakRss": {
+        "unit": "%",
+        "paired": [
+          -10.779321806159613,
+          -0.4716701861025044,
+          -1.6855901317633866,
+          1.4506200374698903,
+          11.269496544916091,
+          -3.269344415425968
+        ],
+        "median": -1.0786301589329454,
+        "maximum": 11.269496544916091,
+        "misses": 1
+      },
+      "relayPeakRss": {
+        "unit": "%",
+        "paired": [
+          -9.49050949050949,
+          0.5535092895952464,
+          0.9140632242514137,
+          -0.4945125650311598,
+          9.681223062535578,
+          -0.11756121290741041
+        ],
+        "median": 0.217974038343918,
+        "maximum": 9.681223062535578,
+        "misses": 1
+      },
+      "edgePeakRss": {
+        "unit": "%",
+        "paired": [
+          -8.593346610607066,
+          1.1029560845059,
+          0.8808029645630435,
+          -1.5599373109304953,
+          5.355849950100777,
+          -0.11791973325743098
+        ],
+        "median": 0.38144161565280627,
+        "maximum": 5.355849950100777,
+        "misses": 1
+      },
+      "forgeP99Us": {
+        "unit": "ms",
+        "paired": [
+          -0.092,
+          -0.087,
+          -0.224,
+          -0.119,
+          -0.214,
+          0.25
+        ],
+        "median": -0.1055,
+        "maximum": 0.25,
+        "misses": 0
+      },
+      "relayValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          -18.85,
+          -4.969,
+          2.123,
+          -8.928,
+          5.332,
+          2.54
+        ],
+        "median": -1.423,
+        "maximum": 5.332,
+        "misses": 3
+      },
+      "edgeValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          -14.795,
+          -4.503,
+          -7.06,
+          -12.315,
+          20.837,
+          -3.472
+        ],
+        "median": -5.781499999999999,
+        "maximum": 20.837,
+        "misses": 1
+      }
+    },
+    "enabledVsDisabled": {
+      "producerPeakRss": {
+        "unit": "%",
+        "paired": [
+          10.694540770831269,
+          0.033708756345177664,
+          -10.073070753876314,
+          -11.715150022863977,
+          -11.180311579545052,
+          -0.555752630956604
+        ],
+        "median": -5.314411692416459,
+        "maximum": 10.694540770831269,
+        "misses": 1
+      },
+      "relayPeakRss": {
+        "unit": "%",
+        "paired": [
+          10.945548197203827,
+          -0.5261773217574323,
+          -9.447343279194532,
+          -9.601315400532073,
+          -8.65616311399444,
+          -0.5661755753074394
+        ],
+        "median": -4.61116934465094,
+        "maximum": 10.945548197203827,
+        "misses": 1
+      },
+      "edgePeakRss": {
+        "unit": "%",
+        "paired": [
+          10.101275016139445,
+          0.5434564633217022,
+          -9.033853878244177,
+          -9.446851049650117,
+          -8.705423476968797,
+          -0.39081582804103565
+        ],
+        "median": -4.548119652504916,
+        "maximum": 10.101275016139445,
+        "misses": 1
+      },
+      "forgeP99Us": {
+        "unit": "ms",
+        "paired": [
+          0.309,
+          0.103,
+          0.627,
+          -0.083,
+          -0.069,
+          -0.139
+        ],
+        "median": 0.016999999999999994,
+        "maximum": 0.627,
+        "misses": 0
+      },
+      "relayValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          16.834,
+          2.609,
+          -14.438,
+          -14.029,
+          -1.37,
+          0.544
+        ],
+        "median": -0.41300000000000003,
+        "maximum": 16.834,
+        "misses": 2
+      },
+      "edgeValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          14.508,
+          0.884,
+          13.147,
+          -2.139,
+          -18.67,
+          15.311
+        ],
+        "median": 7.0155,
+        "maximum": 15.311,
+        "misses": 3
+      }
+    },
+    "previousVsUpstream": {
+      "producerPeakRss": {
+        "unit": "%",
+        "paired": [
+          -10.689155263250946,
+          12.756803694420872,
+          -2.092094196804037,
+          -10.291729859933982,
+          10.900296150049359,
+          6.529157214480431
+        ],
+        "median": 2.218531508838197,
+        "maximum": 12.756803694420872,
+        "misses": 3
+      },
+      "relayPeakRss": {
+        "unit": "%",
+        "paired": [
+          -8.922558922558922,
+          10.944018233247187,
+          0.925187725966441,
+          -9.546482342776256,
+          10.75872163942425,
+          10.450786443976002
+        ],
+        "median": 5.687987084971222,
+        "maximum": 10.944018233247187,
+        "misses": 3
+      },
+      "edgePeakRss": {
+        "unit": "%",
+        "paired": [
+          -9.120749428339604,
+          11.351932200640688,
+          1.5009031489171525,
+          -9.086270364835805,
+          6.482985343326224,
+          11.086488025047778
+        ],
+        "median": 3.991944246121688,
+        "maximum": 11.351932200640688,
+        "misses": 3
+      },
+      "forgeP99Us": {
+        "unit": "ms",
+        "paired": [
+          0.281,
+          0.454,
+          -0.137,
+          -0.069,
+          0.063,
+          1.984
+        ],
+        "median": 0.17200000000000001,
+        "maximum": 1.984,
+        "misses": 1
+      },
+      "relayValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          -18.838,
+          16.061,
+          -3.602,
+          -29.562,
+          11.73,
+          21.77
+        ],
+        "median": 4.064,
+        "maximum": 21.77,
+        "misses": 3
+      },
+      "edgeValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          -9.305,
+          20.728,
+          -10.657,
+          -27.774,
+          21.012,
+          31.495
+        ],
+        "median": 5.711500000000001,
+        "maximum": 31.495,
+        "misses": 3
+      }
+    },
+    "enabledVsPrevious": {
+      "producerPeakRss": {
+        "unit": "%",
+        "paired": [
+          10.582785652070632,
+          -11.702109039993,
+          -9.699702924227783,
+          -0.1591184836008513,
+          -10.884620177671753,
+          -9.702587595290076
+        ],
+        "median": -9.70114525975893,
+        "maximum": 10.582785652070632,
+        "misses": 1
+      },
+      "relayPeakRss": {
+        "unit": "%",
+        "paired": [
+          10.253701935772176,
+          -9.842440250188007,
+          -9.457324466326194,
+          -0.5548329404113487,
+          -9.544787077826726,
+          -10.080378771195772
+        ],
+        "median": -9.501055772076459,
+        "maximum": 10.253701935772176,
+        "misses": 1
+      },
+      "edgePeakRss": {
+        "unit": "%",
+        "paired": [
+          10.74022969847003,
+          -8.710693541632526,
+          -9.58959399710129,
+          -1.9503688261706222,
+          -9.671787709497206,
+          -10.437599516828639
+        ],
+        "median": -9.150143769366908,
+        "maximum": 10.74022969847003,
+        "misses": 1
+      },
+      "forgeP99Us": {
+        "unit": "ms",
+        "paired": [
+          -0.064,
+          -0.438,
+          0.54,
+          -0.133,
+          -0.346,
+          -1.873
+        ],
+        "median": -0.2395,
+        "maximum": 0.54,
+        "misses": 0
+      },
+      "relayValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          16.822,
+          -18.421,
+          -8.713,
+          6.605,
+          -7.768,
+          -18.686
+        ],
+        "median": -8.240499999999999,
+        "maximum": 16.822,
+        "misses": 2
+      },
+      "edgeValidationP99Us": {
+        "unit": "ms",
+        "paired": [
+          9.018,
+          -24.347,
+          16.744,
+          13.32,
+          -18.845,
+          -19.656
+        ],
+        "median": -4.913499999999999,
+        "maximum": 16.744,
+        "misses": 3
+      }
+    }
+  },
+  "producerTimings": [
+    {
+      "previous": {
+        "setupToDbOpenMs": 865.333,
+        "ledgerOpenMs": 10.634,
+        "firstForgeMs": 3.957,
+        "firstSlotToSnapshotMs": 1.249,
+        "firstSlotToForgeMs": 5.206,
+        "slotToForgeP99Ms": 22.69
+      },
+      "upstream": {
+        "setupToDbOpenMs": 834.894,
+        "ledgerOpenMs": 12.485,
+        "firstForgeMs": 0.196,
+        "firstSlotToSnapshotMs": 1.226,
+        "firstSlotToForgeMs": 1.422,
+        "slotToForgeP99Ms": 26.621
+      },
+      "disabled": {
+        "setupToDbOpenMs": 749.256,
+        "ledgerOpenMs": 0.461,
+        "firstForgeMs": 0.158,
+        "firstSlotToSnapshotMs": 1.646,
+        "firstSlotToForgeMs": 1.804,
+        "slotToForgeP99Ms": 24.946
+      },
+      "enabled": {
+        "setupToDbOpenMs": 806.429,
+        "ledgerOpenMs": 0.471,
+        "firstForgeMs": 0.18,
+        "firstSlotToSnapshotMs": 0.676,
+        "firstSlotToForgeMs": 0.856,
+        "slotToForgeP99Ms": 28.862
+      }
+    },
+    {
+      "upstream": {
+        "setupToDbOpenMs": 941.778,
+        "ledgerOpenMs": 13.375,
+        "firstForgeMs": 0.23,
+        "firstSlotToSnapshotMs": 1.421,
+        "firstSlotToForgeMs": 1.651,
+        "slotToForgeP99Ms": 17.574
+      },
+      "previous": {
+        "setupToDbOpenMs": 769.904,
+        "ledgerOpenMs": 9.103,
+        "firstForgeMs": 2.777,
+        "firstSlotToSnapshotMs": 1.425,
+        "firstSlotToForgeMs": 4.202,
+        "slotToForgeP99Ms": 34.021
+      },
+      "enabled": {
+        "setupToDbOpenMs": 855.393,
+        "ledgerOpenMs": 0.481,
+        "firstForgeMs": 0.149,
+        "firstSlotToSnapshotMs": 1.542,
+        "firstSlotToForgeMs": 1.691,
+        "slotToForgeP99Ms": 24.739
+      },
+      "disabled": {
+        "setupToDbOpenMs": 876.861,
+        "ledgerOpenMs": 0.52,
+        "firstForgeMs": 0.265,
+        "firstSlotToSnapshotMs": 1.575,
+        "firstSlotToForgeMs": 1.84,
+        "slotToForgeP99Ms": 17.309
+      }
+    },
+    {
+      "previous": {
+        "setupToDbOpenMs": 731.879,
+        "ledgerOpenMs": 8.067,
+        "firstForgeMs": 4.563,
+        "firstSlotToSnapshotMs": 1.059,
+        "firstSlotToForgeMs": 5.622,
+        "slotToForgeP99Ms": 26.564
+      },
+      "disabled": {
+        "setupToDbOpenMs": 840.823,
+        "ledgerOpenMs": 0.464,
+        "firstForgeMs": 0.159,
+        "firstSlotToSnapshotMs": 1.582,
+        "firstSlotToForgeMs": 1.741,
+        "slotToForgeP99Ms": 22.53
+      },
+      "upstream": {
+        "setupToDbOpenMs": 936.057,
+        "ledgerOpenMs": 12.684,
+        "firstForgeMs": 0.305,
+        "firstSlotToSnapshotMs": 1.733,
+        "firstSlotToForgeMs": 2.038,
+        "slotToForgeP99Ms": 28.53
+      },
+      "enabled": {
+        "setupToDbOpenMs": 765.511,
+        "ledgerOpenMs": 0.437,
+        "firstForgeMs": 0.121,
+        "firstSlotToSnapshotMs": 1.19,
+        "firstSlotToForgeMs": 1.311,
+        "slotToForgeP99Ms": 25.013
+      }
+    },
+    {
+      "disabled": {
+        "setupToDbOpenMs": 861.065,
+        "ledgerOpenMs": 0.486,
+        "firstForgeMs": 0.16,
+        "firstSlotToSnapshotMs": 0.995,
+        "firstSlotToForgeMs": 1.155,
+        "slotToForgeP99Ms": 36.624
+      },
+      "enabled": {
+        "setupToDbOpenMs": 953.238,
+        "ledgerOpenMs": 1.033,
+        "firstForgeMs": 0.309,
+        "firstSlotToSnapshotMs": 2.074,
+        "firstSlotToForgeMs": 2.383,
+        "slotToForgeP99Ms": 28.461
+      },
+      "previous": {
+        "setupToDbOpenMs": 920.331,
+        "ledgerOpenMs": 9.917,
+        "firstForgeMs": 3.42,
+        "firstSlotToSnapshotMs": 1.279,
+        "firstSlotToForgeMs": 4.699,
+        "slotToForgeP99Ms": 20.304
+      },
+      "upstream": {
+        "setupToDbOpenMs": 797.074,
+        "ledgerOpenMs": 11.228,
+        "firstForgeMs": 0.12,
+        "firstSlotToSnapshotMs": 0.641,
+        "firstSlotToForgeMs": 0.761,
+        "slotToForgeP99Ms": 39.014
+      }
+    },
+    {
+      "enabled": {
+        "setupToDbOpenMs": 775.673,
+        "ledgerOpenMs": 0.652,
+        "firstForgeMs": 0.13,
+        "firstSlotToSnapshotMs": 1.543,
+        "firstSlotToForgeMs": 1.673,
+        "slotToForgeP99Ms": 17.319
+      },
+      "upstream": {
+        "setupToDbOpenMs": 761.014,
+        "ledgerOpenMs": 9.156,
+        "firstForgeMs": 0.124,
+        "firstSlotToSnapshotMs": 1.253,
+        "firstSlotToForgeMs": 1.377,
+        "slotToForgeP99Ms": 18.174
+      },
+      "disabled": {
+        "setupToDbOpenMs": 813.731,
+        "ledgerOpenMs": 0.517,
+        "firstForgeMs": 0.306,
+        "firstSlotToSnapshotMs": 1.482,
+        "firstSlotToForgeMs": 1.788,
+        "slotToForgeP99Ms": 29.86
+      },
+      "previous": {
+        "setupToDbOpenMs": 785.421,
+        "ledgerOpenMs": 10.722,
+        "firstForgeMs": 2.416,
+        "firstSlotToSnapshotMs": 1.492,
+        "firstSlotToForgeMs": 3.908,
+        "slotToForgeP99Ms": 42.287
+      }
+    },
+    {
+      "enabled": {
+        "setupToDbOpenMs": 873.828,
+        "ledgerOpenMs": 0.496,
+        "firstForgeMs": 0.167,
+        "firstSlotToSnapshotMs": 1.038,
+        "firstSlotToForgeMs": 1.205,
+        "slotToForgeP99Ms": 22.855
+      },
+      "disabled": {
+        "setupToDbOpenMs": 796.223,
+        "ledgerOpenMs": 0.473,
+        "firstForgeMs": 0.188,
+        "firstSlotToSnapshotMs": 0.983,
+        "firstSlotToForgeMs": 1.171,
+        "slotToForgeP99Ms": 22.528
+      },
+      "upstream": {
+        "setupToDbOpenMs": 797.025,
+        "ledgerOpenMs": 8.73,
+        "firstForgeMs": 0.122,
+        "firstSlotToSnapshotMs": 0.672,
+        "firstSlotToForgeMs": 0.794,
+        "slotToForgeP99Ms": 21.991
+      },
+      "previous": {
+        "setupToDbOpenMs": 753.842,
+        "ledgerOpenMs": 9.903,
+        "firstForgeMs": 2.456,
+        "firstSlotToSnapshotMs": 1.192,
+        "firstSlotToForgeMs": 3.648,
+        "slotToForgeP99Ms": 26.638
+      }
+    }
+  ],
+  "timingDifferences": {
+    "enabledVsUpstream": {
+      "setupToDbOpenMs": {
+        "paired": [
+          -28.465,
+          -86.385,
+          -170.546,
+          156.164,
+          14.659,
+          76.803
+        ],
+        "median": -6.903
+      },
+      "ledgerOpenMs": {
+        "paired": [
+          -12.014,
+          -12.894,
+          -12.247,
+          -10.195,
+          -8.504,
+          -8.234
+        ],
+        "median": -11.1045
+      },
+      "firstForgeMs": {
+        "paired": [
+          -0.016,
+          -0.081,
+          -0.184,
+          0.189,
+          0.006,
+          0.045
+        ],
+        "median": -0.005
+      },
+      "firstSlotToSnapshotMs": {
+        "paired": [
+          -0.55,
+          0.121,
+          -0.543,
+          1.433,
+          0.29,
+          0.366
+        ],
+        "median": 0.2055
+      },
+      "firstSlotToForgeMs": {
+        "paired": [
+          -0.566,
+          0.04,
+          -0.727,
+          1.622,
+          0.296,
+          0.411
+        ],
+        "median": 0.16799999999999998
+      },
+      "slotToForgeP99Ms": {
+        "paired": [
+          2.241,
+          7.165,
+          -3.517,
+          -10.553,
+          -0.855,
+          0.864
+        ],
+        "median": 0.004500000000000004
+      }
+    },
+    "disabledVsUpstream": {
+      "setupToDbOpenMs": {
+        "paired": [
+          -85.638,
+          -64.917,
+          -95.234,
+          63.991,
+          52.717,
+          -0.802
+        ],
+        "median": -32.859500000000004
+      },
+      "ledgerOpenMs": {
+        "paired": [
+          -12.024,
+          -12.855,
+          -12.22,
+          -10.742,
+          -8.639,
+          -8.257
+        ],
+        "median": -11.383
+      },
+      "firstForgeMs": {
+        "paired": [
+          -0.038,
+          0.035,
+          -0.146,
+          0.04,
+          0.182,
+          0.066
+        ],
+        "median": 0.037500000000000006
+      },
+      "firstSlotToSnapshotMs": {
+        "paired": [
+          0.42,
+          0.154,
+          -0.151,
+          0.354,
+          0.229,
+          0.311
+        ],
+        "median": 0.27
+      },
+      "firstSlotToForgeMs": {
+        "paired": [
+          0.382,
+          0.189,
+          -0.297,
+          0.394,
+          0.411,
+          0.377
+        ],
+        "median": 0.3795
+      },
+      "slotToForgeP99Ms": {
+        "paired": [
+          -1.675,
+          -0.265,
+          -6.0,
+          -2.39,
+          11.686,
+          0.537
+        ],
+        "median": -0.97
+      }
+    },
+    "enabledVsDisabled": {
+      "setupToDbOpenMs": {
+        "paired": [
+          57.173,
+          -21.468,
+          -75.312,
+          92.173,
+          -38.058,
+          77.605
+        ],
+        "median": 17.8525
+      },
+      "ledgerOpenMs": {
+        "paired": [
+          0.01,
+          -0.039,
+          -0.027,
+          0.547,
+          0.135,
+          0.023
+        ],
+        "median": 0.0165
+      },
+      "firstForgeMs": {
+        "paired": [
+          0.022,
+          -0.116,
+          -0.038,
+          0.149,
+          -0.176,
+          -0.021
+        ],
+        "median": -0.0295
+      },
+      "firstSlotToSnapshotMs": {
+        "paired": [
+          -0.97,
+          -0.033,
+          -0.392,
+          1.079,
+          0.061,
+          0.055
+        ],
+        "median": 0.011
+      },
+      "firstSlotToForgeMs": {
+        "paired": [
+          -0.948,
+          -0.149,
+          -0.43,
+          1.228,
+          -0.115,
+          0.034
+        ],
+        "median": -0.132
+      },
+      "slotToForgeP99Ms": {
+        "paired": [
+          3.916,
+          7.43,
+          2.483,
+          -8.163,
+          -12.541,
+          0.327
+        ],
+        "median": 1.405
+      }
+    },
+    "previousVsUpstream": {
+      "setupToDbOpenMs": {
+        "paired": [
+          30.439,
+          -171.874,
+          -204.178,
+          123.257,
+          24.407,
+          -43.183
+        ],
+        "median": -9.388
+      },
+      "ledgerOpenMs": {
+        "paired": [
+          -1.851,
+          -4.272,
+          -4.617,
+          -1.311,
+          1.566,
+          1.173
+        ],
+        "median": -1.581
+      },
+      "firstForgeMs": {
+        "paired": [
+          3.761,
+          2.547,
+          4.258,
+          3.3,
+          2.292,
+          2.334
+        ],
+        "median": 2.9234999999999998
+      },
+      "firstSlotToSnapshotMs": {
+        "paired": [
+          0.023,
+          0.004,
+          -0.674,
+          0.638,
+          0.239,
+          0.52
+        ],
+        "median": 0.131
+      },
+      "firstSlotToForgeMs": {
+        "paired": [
+          3.784,
+          2.551,
+          3.584,
+          3.938,
+          2.531,
+          2.854
+        ],
+        "median": 3.2190000000000003
+      },
+      "slotToForgeP99Ms": {
+        "paired": [
+          -3.931,
+          16.447,
+          -1.966,
+          -18.71,
+          24.113,
+          4.647
+        ],
+        "median": 1.3405
+      }
+    },
+    "enabledVsPrevious": {
+      "setupToDbOpenMs": {
+        "paired": [
+          -58.904,
+          85.489,
+          33.632,
+          32.907,
+          -9.748,
+          119.986
+        ],
+        "median": 33.269499999999994
+      },
+      "ledgerOpenMs": {
+        "paired": [
+          -10.163,
+          -8.622,
+          -7.63,
+          -8.884,
+          -10.07,
+          -9.407
+        ],
+        "median": -9.1455
+      },
+      "firstForgeMs": {
+        "paired": [
+          -3.777,
+          -2.628,
+          -4.442,
+          -3.111,
+          -2.286,
+          -2.289
+        ],
+        "median": -2.8695000000000004
+      },
+      "firstSlotToSnapshotMs": {
+        "paired": [
+          -0.573,
+          0.117,
+          0.131,
+          0.795,
+          0.051,
+          -0.154
+        ],
+        "median": 0.084
+      },
+      "firstSlotToForgeMs": {
+        "paired": [
+          -4.35,
+          -2.511,
+          -4.311,
+          -2.316,
+          -2.235,
+          -2.443
+        ],
+        "median": -2.4770000000000003
+      },
+      "slotToForgeP99Ms": {
+        "paired": [
+          6.172,
+          -9.282,
+          -1.551,
+          8.157,
+          -24.968,
+          -3.783
+        ],
+        "median": -2.667
+      }
+    }
+  }
+}

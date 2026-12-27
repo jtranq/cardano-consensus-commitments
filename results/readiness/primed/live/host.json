@@ -1,0 +1,93 @@
+{
+  "workload": "live",
+  "order": [
+    [
+      "previous",
+      "upstream",
+      "disabled",
+      "enabled"
+    ],
+    [
+      "upstream",
+      "previous",
+      "enabled",
+      "disabled"
+    ],
+    [
+      "previous",
+      "disabled",
+      "upstream",
+      "enabled"
+    ],
+    [
+      "disabled",
+      "enabled",
+      "previous",
+      "upstream"
+    ],
+    [
+      "enabled",
+      "upstream",
+      "disabled",
+      "previous"
+    ],
+    [
+      "enabled",
+      "disabled",
+      "upstream",
+      "previous"
+    ]
+  ],
+  "placement": {
+    "producer": [
+      0,
+      1
+    ],
+    "relay": [
+      2,
+      3
+    ],
+    "edge": [
+      4,
+      5
+    ],
+    "near": [
+      6
+    ],
+    "far": [
+      7
+    ],
+    "driver": [
+      8
+    ]
+  },
+  "allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+  "memKiB": 34378612,
+  "kernel": "6.8.0-59-generic",
+  "python": "3.11.18",
+  "binaries": {
+    "upstream": "52aff5fd1f27fb7ac4212b97430b3b15e7f53d1ca9896346d77672f87a6b7eff",
+    "disabled": "b82ce89b42bef9b82ea315edd96de987d3c4ca3babf072b634bbb4ff3976a5af",
+    "enabled": "b82ce89b42bef9b82ea315edd96de987d3c4ca3babf072b634bbb4ff3976a5af",
+    "previous": "d18d2c2284ce13f0f69e04b3bc4c3716821c4c67847af0b29c6ac54396b85d81"
+  },
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "versions": {
+    "upstream": "cardano-node 11.2.4 - linux-x86_64 - ghc-9.6\ngit rev 0000000000000000000000000000000000000000",
+    "disabled": "cardano-node 11.2.4 - linux-x86_64 - ghc-9.6\ngit rev 0000000000000000000000000000000000000000",
+    "enabled": "cardano-node 11.2.4 - linux-x86_64 - ghc-9.6\ngit rev 0000000000000000000000000000000000000000",
+    "previous": "cardano-node 11.2.4 - linux-x86_64 - ghc-9.6\ngit rev 0000000000000000000000000000000000000000"
+  }
+}

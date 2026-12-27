@@ -1,0 +1,242 @@
+{
+  "binaries": {
+    "previous": "d18d2c2284ce13f0f69e04b3bc4c3716821c4c67847af0b29c6ac54396b85d81",
+    "enabled": "b82ce89b42bef9b82ea315edd96de987d3c4ca3babf072b634bbb4ff3976a5af"
+  },
+  "runs": [
+    {
+      "index": 0,
+      "arm": "previous",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4803,
+        "ticks": 3838684
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4805,
+        "ticks": 3842732
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 1081079,
+        "ReplayFromSnapshot": 1349321,
+        "OpenedLgrDB": 1353135,
+        "OpenedDB": 2977277
+      }
+    },
+    {
+      "index": 0,
+      "arm": "enabled",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4805,
+        "ticks": 3842909
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4806,
+        "ticks": 3846955
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 1050915,
+        "ReplayFromSnapshot": 1337272,
+        "OpenedLgrDB": 1338718,
+        "OpenedDB": 3095830
+      }
+    },
+    {
+      "index": 1,
+      "arm": "enabled",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4806,
+        "ticks": 3847129
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4808,
+        "ticks": 3851117
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 1030855,
+        "ReplayFromSnapshot": 1336554,
+        "OpenedLgrDB": 1338718,
+        "OpenedDB": 3045744
+      }
+    },
+    {
+      "index": 1,
+      "arm": "previous",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4808,
+        "ticks": 3851277
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4808,
+        "ticks": 3855024
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 1023334,
+        "ReplayFromSnapshot": 1289611,
+        "OpenedLgrDB": 1295724,
+        "OpenedDB": 2820998
+      }
+    },
+    {
+      "index": 2,
+      "arm": "previous",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4808,
+        "ticks": 3855214
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4809,
+        "ticks": 3858857
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 978006,
+        "ReplayFromSnapshot": 1204609,
+        "OpenedLgrDB": 1208322,
+        "OpenedDB": 2657666
+      }
+    },
+    {
+      "index": 2,
+      "arm": "enabled",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4809,
+        "ticks": 3859016
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4809,
+        "ticks": 3862602
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 958938,
+        "ReplayFromSnapshot": 1207531,
+        "OpenedLgrDB": 1209125,
+        "OpenedDB": 2681791
+      }
+    },
+    {
+      "index": 3,
+      "arm": "enabled",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4809,
+        "ticks": 3862761
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4809,
+        "ticks": 3866257
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 913461,
+        "ReplayFromSnapshot": 1159098,
+        "OpenedLgrDB": 1160655,
+        "OpenedDB": 2585629
+      }
+    },
+    {
+      "index": 3,
+      "arm": "previous",
+      "stakeRoot": "7b7a8a8be87b2b4b124bfd5d5acc39b45babbfdf1b0117c91d68a298d777f9cf",
+      "tip": "cf7eb2000d7a0951912cee421cc1b0c9d85d16f0c47ff3568441e7b1f2b81fd3",
+      "before": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4809,
+        "ticks": 3866413
+      },
+      "after": {
+        "swapKiB": 0,
+        "pswpin": 0,
+        "pswpout": 0,
+        "steal": 4809,
+        "ticks": 3870066
+      },
+      "snapshotTip": "9fb266173b748c9858f052c56e32f5b78043bd4fa62e7fab9a6571bea011ab5b",
+      "clock": {
+        "StartedOpeningDB": 0,
+        "StartedOpeningLgrDB": 1004493,
+        "ReplayFromSnapshot": 1241278,
+        "OpenedLgrDB": 1245160,
+        "OpenedDB": 2795227
+      }
+    }
+  ],
+  "summary": {
+    "blocksAfterSnapshot": 701,
+    "databaseOpenDeltaMs": [
+      118.553,
+      224.746,
+      24.125,
+      -209.598
+    ],
+    "medianMs": 71.339
+  }
+}

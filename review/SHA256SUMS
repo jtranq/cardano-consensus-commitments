@@ -107,6 +107,7 @@ d7ba6f12be8406bb3f2b28f3e24f3680fb79bc4c08ef1968ea612c1323d750b1  ../results/rea
 3603719dbf1a5751ef5d801f207706df9ddce1b4a7ee665ab2a5fcc4c419af7d  ../results/readiness/linux-trace/SHA256SUMS
 99536161854f81ca5989259f2cd71a8e1e7e038a3d6da55f510304be152cd19f  ../results/readiness/linux/SHA256SUMS
 6768924cba376fa3f8f889f8bbadd7ce2af311c8e80515389e2a4d8c1f01b766  ../results/readiness/long-sync/SHA256SUMS
+ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/readiness/primed/SHA256SUMS
 9e8adb2d24629713de95affe90da689b476646428f69d142fdc464f4b9863852  ../results/readiness/schedule/SHA256SUMS
 1e292d0b8d9c90e94e5ec0f33fa8e56048e7d68b79431909fd7170dc61d98613  ../results/readiness/validation/SHA256SUMS
 4161cdcfa73a56cd176e93ed62ac6e83a00a4d6dd88b0f3d5c3ef27b2d04f9fb  ../results/readiness/wan-long-sync/SHA256SUMS
