@@ -276,6 +276,28 @@
       "artifact": "results/readiness/gc-trial/summary.json",
       "limitation": "One of six rounds. No causal conclusion.",
       "verify": "python3 readiness/gc_report.py results/readiness/gc-trial --interrupted"
+    },
+    "integrated": {
+      "profiles": [
+        "integrated",
+        "upstream"
+      ],
+      "claim": "Cold synchronization against upstream",
+      "status": "threshold missed",
+      "artifact": "results/readiness/integrated/sync/summary.json",
+      "limitation": "One VM with simulated links and synthetic payments. No physical host isolation or production bound.",
+      "verify": "python3 readiness/integrated_report.py results/readiness/integrated"
+    },
+    "integrated-live": {
+      "profiles": [
+        "integrated",
+        "upstream"
+      ],
+      "claim": "Live forging and relay validation against upstream",
+      "status": "threshold missed",
+      "artifact": "results/readiness/integrated/live/summary.json",
+      "limitation": "One VM with simulated links and synthetic payments. No physical host isolation or production bound.",
+      "verify": "python3 readiness/integrated_report.py results/readiness/integrated"
     }
   }
 }

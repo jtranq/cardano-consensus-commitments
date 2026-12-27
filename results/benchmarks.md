@@ -36,13 +36,14 @@ Each [one-sided 95% upper confidence bound](#analysis-and-reporting) must fall s
 
 For a future [CIP](https://cips.cardano.org/cip/CIP-0001), agree on the [relationship to CIP-0178](../specification/v1.md#relationship-to-cip-0178), the complete input domain, the era boundary and legacy decoding. Publish the agreed CDDL and vectors. Have independent teams reproduce the bytes and verify distribution selection from ledger state.
 
-Then compare a single integrated build with an unmodified node and an instrumented control. Repeat the 30-epoch replay and exercise the [full checklist](#acceptance-criteria) on a representative multi-node testnet. Publish failed runs and [confidence bounds](#analysis-and-reporting). Review the codec, block size, API and operator implications with maintainers before proposing any activation.
+Repeat the [integrated comparison](#integrated-node-pilot) on independent operator machines with a separate instrumented control. Repeat the 30-epoch replay and exercise the [full checklist](#acceptance-criteria) on a representative multi-node testnet. Publish failed runs and [confidence bounds](#analysis-and-reporting). Review the codec, block size, API and operator implications with maintainers before proposing any activation.
 
 ## Limits of the review evidence
 
 | Record | What was retained | Consequence for review |
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
+| [Integrated node](#integrated-cold-synchronization) | Six rounds per workload with a source-built upstream control. No guest paging. | Physical isolation is unknown. Simulated links had late writes. Live blocks varied and used synthetic payments. |
 | [Cold receivers](#recovery-after-the-japan-route-stalled) | All six UK rounds and the first two Japan rounds. The Japan route stalled during a disabled run. | The incomplete route cannot represent stable synchronization or isolate protocol cost. |
 | [Full replay](#encoder-replay-results) | Seven complete pairs. The eighth enabled pass was interrupted after its control completed. Every pair recorded host swap reads. | Order is unbalanced. Three pairs missed the memory limit. No swap-free subset exists. |
 | [Collector overlap](#partial-results-for-epoch-667) | A reader failure is recorded separately. One full round and one unpaired enabled pass completed after the fix. | Only one comparison. It cannot explain the earlier overruns or establish a memory saving. |
@@ -65,6 +66,8 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Scheduled production | `validate-compact`, `validate-original` | [Forging p99](#validation-and-forging) rose at most 0.131 ms. Validation missed the limit twice in ten pairs. | `scheduled` |
 | Live three-host production | `validate-compact` | [One complete pair](#live-results). UK relay validation p99 rose 21.30 ms. The next control diverged. | `live` |
 | Fixed block arrivals | `encoding-new`, `encoding-base` | [One of ten pairs](#linux-encoder-results) exceeded the validation limit. Arrival times came from a recording. | `arrivals` |
+| Integrated cold sync | `integrated`, `upstream` | [Six rounds](#integrated-cold-synchronization). Median sync rose 0.115%. One sync miss, one validation miss and three memory misses. | `integrated` |
+| Integrated live production | `integrated`, `upstream` | [Six rounds](#integrated-live-production). Median forging p99 rose 1.063 ms. Validation and peak RSS also missed in some rounds. | `integrated-live` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
 
 Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
@@ -77,7 +80,7 @@ The panels use different workloads and scales. Pair labels start at 1 in executi
 
 ![Build profiles and measured outcomes by workload, including missing production evidence](figures/coverage.svg)
 
-[Regenerate both figures](../scripts/review_figures.py) with `python3 scripts/review_figures.py`. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](#linux-encoder-results) uses recorded blocks and omits live synchronization.
+[Regenerate both figures](../scripts/review_figures.py) with `python3 scripts/review_figures.py`. The integrated rows compare enabled with upstream. The replay validation column uses p99 across the full window. [Three individual epoch comparisons](#garbage-collection-in-epoch-667) missed the limit. The [fixed-arrival trial](#linux-encoder-results) uses recorded blocks and omits live synchronization.
 
 ## Research history
 
@@ -2547,9 +2550,28 @@ All 18 receivers reproduced the correct tip and final active stake. Every block 
 
 The median receiver CPU increase was 0.28%. Traffic across both directions rose 0.70% at the median. Headers accounted for 278,596 extra bytes in each signed chain. The measured traffic includes both header announcements and fetched blocks. The second upstream run recorded a proxy write 193 ms late. All runs remain in the table.
 
-The disabled candidate differed from upstream by +0.044% in median sync time, −0.587 ms in validation p99 and +0.141% in peak RSS. It also exceeded the validation and memory limits once each. Enabling the rule in that same binary added 0.133%, 0.417 ms and 1.945% at the median respectively. The three separate comparisons cannot identify which allocations caused a peak. The median changes do not add because the comparisons are paired before taking medians.
+The disabled candidate differed from upstream by +0.044% in median sync time, −0.587 ms in validation p99 and +0.141% in peak RSS. It also exceeded the validation and memory limits once each. Enabling the rule in that same binary added 0.133%, 0.4165 ms and 1.945% at the median respectively. The three separate comparisons cannot identify which allocations caused a peak. The median changes do not add because the comparisons are paired before taking medians.
 
 An untimed setup check with the release binary timed out after 30 seconds during initial chain selection. The source had to open all 8,194 blocks in one volatile file. We allowed 180 seconds and a 4 GiB heap for the two sources. All measured receivers started empty with a 512 MiB heap limit. Source startup falls outside the measured interval.
+
+### Integrated live production
+
+All 18 runs delivered the same 1,579 signed payments in order. The producer and both relays agreed on the measured chain in each run. All 2,340 blocks had a forging interval and both relay validation intervals. The [raw observations](readiness/integrated/live) include the signed headers, payment bytes and initial stake weights. The [paired results](readiness/integrated/live/summary.json) compare enabled with upstream below. Positive changes are slower or use more memory.
+
+| Metric | 1 | 2 | 3 | 4 | 5 | 6 | Median | Misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Forging p99 (ms) | +1.606 | +0.899 | +1.127 | −0.378 | +0.999 | +1.449 | +1.063 | 3/6 |
+| Near relay validation p99 (ms) | −7.915 | −14.626 | +13.006 | +0.901 | −2.121 | −19.845 | −5.018 | 1/6 |
+| Far relay validation p99 (ms) | −10.837 | −4.364 | −5.429 | +2.617 | +8.460 | −25.914 | −4.8965 | 2/6 |
+| Producer peak RSS (%) | +0.236 | +0.656 | +0.206 | +13.925 | +11.987 | −11.463 | +0.446 | 2/6 |
+| Near relay peak RSS (%) | +0.039 | +0.399 | −0.251 | +9.596 | +5.758 | −7.794 | +0.219 | 2/6 |
+| Far relay peak RSS (%) | −0.352 | −0.505 | −0.399 | +1.049 | +4.873 | −7.532 | −0.376 | 1/6 |
+
+The median forging increase exceeded the 1 ms target. The disabled candidate added 0.2705 ms against upstream at the median. Enabling the rule added 0.819 ms against disabled. In each 130-block run the second slowest block determines p99. The same payments landed in different blocks. All live samples were in epoch zero. Use the cold runs for epoch crossings.
+
+Validation varied sharply in both directions. The far proxy recorded a write 68 ms late in the third upstream run and 769 ms late in the fifth enabled run. The near proxy recorded a write 837 ms late in the sixth disabled run. We retained all three. These are maximum write delays over whole runs. They do not identify which validation intervals were affected.
+
+Peak memory varied even with commitments disabled. The disabled producer exceeded the upstream peak by 11.35% at the median. The enabled producer exceeded it by 0.45%. In the two enabled runs that missed the producer memory limit, the runtime reported 101 and 106 MiB in use against upstream readings of 78 and 79 MiB. The upstream runtime itself reached 105 MiB in round six. These observations warrant matching the exact block bodies and allocation traces before attributing the differences to commitment computation.
 
 ### Reproduce the integrated pilot
 

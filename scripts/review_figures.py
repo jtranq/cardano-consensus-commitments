@@ -232,6 +232,8 @@ def coverage():
     def relative(r, key):
         return 100 * (r["on"][key] / r["off"][key] - 1)
 
+    cold = record("integrated")["comparisons"]["enabledVsUpstream"]
+    live = record("integrated-live")["comparisons"]["enabledVsUpstream"]
     table = [
         ("recovery", "Stake-changing forks", ["Checked", None, None, None, None]),
         (
@@ -294,10 +296,33 @@ def coverage():
             ],
         ),
         ("collector", "Epoch 667 · 1/6 rounds", [None, None, None, "Partial", "Partial"]),
+        (
+            "integrated",
+            "Cold sync · 6 rounds",
+            [
+                None,
+                sync(cold["syncUs"]["maximum"]),
+                None,
+                validation(cold["validationP99Us"]["maximum"]),
+                memory(cold["peakRss"]["maximum"]),
+            ],
+        ),
+        (
+            "integrated-live",
+            "Live VM · 6 rounds",
+            [
+                None,
+                None,
+                forge(live["forgeP99Us"]["maximum"]),
+                validation(max(live[role + "ValidationP99Us"]["maximum"] for role in ("relay", "edge"))),
+                memory(max(live[role + "PeakRss"]["maximum"] for role in ("producer", "relay", "edge"))),
+            ],
+        ),
         (None, "Required production trial", ["Open"] * 5),
     ]
+    bottom = 166 + len(table) * 40
     svg = Figure(
-        600,
+        bottom + 114,
         "Experimental coverage by implementation",
         "Outcomes for each build and workload. Blank cells fall outside the selected comparison.",
     )
@@ -332,24 +357,24 @@ def coverage():
                     align="middle",
                     italic=status in ("Partial", "Open"),
                 )
-    svg.line(36, 486, 1164, 486, width=2.5)
+    svg.line(36, bottom, 1164, bottom, width=2.5)
     svg.label(
         36,
-        519,
+        bottom + 33,
         "Checked indicates observed recovery. Sample means all measured pairs were below the proposed limit.",
         18,
         MUTED,
     )
     svg.label(
         36,
-        548,
+        bottom + 62,
         "Miss indicates at least one pair at or above the limit. Partial marks an incomplete diagnostic trial.",
         18,
         MUTED,
     )
     svg.label(
         36,
-        577,
+        bottom + 91,
         "Open marks the evidence still required at production scale. No sample establishes a deployment bound.",
         18,
         MUTED,
