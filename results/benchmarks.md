@@ -175,6 +175,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Preparing the active stake root](#preparing-the-active-stake-root) | [Repeat live forging and snapshot recovery](#reproduce-the-live-comparison) |
 | [Matched relay validation](#relay-validation-with-matched-blocks) | [Replay signed blocks or generate fresh inputs](#reproduce-the-relay-comparison) |
 | [Reducing allocation during validation](#reducing-allocation-during-validation) | [Replay signed chains and decoded mainnet inputs](#reproduce-the-allocation-comparison) |
+| [Swap-free Linux qualification](#swap-free-linux-qualification) | [Check the host](#check-the-linux-environment) and [repeat both comparisons](#reproduce-the-linux-comparisons) |
 
 ## Original three-subtree format
 
@@ -2978,3 +2979,52 @@ For relay validation use the 24 signed private layouts in the following randomly
 For the 30-epoch replay use the original Consensus 4.1 snapshot decoder and unmodified upstream analyser (U), a matched analyser with the commitment calculation off (D) and the optimized calculation on (E). Each process starts from the same checkpoint. After 128-block warm-ups use all six permutations in the drawn order `DEU UDE UED EUD EDU DUE`. Compare E against U and D. Report D against U to expose the cost of recording samples. Time the common benchmark start-to-done interval, peak resident memory and the nearest-rank p99 of each block's ledger time plus any timed commitment hook. Check the ordered block inputs in every arm, all roots against the independent reference in E and matching pool rows in D and E.
 
 Report the median, all threshold misses and exact one-sided 95% upper bounds for the median using the sign test. Six rounds give a conservative bound at the largest observation. Never count individual blocks as independent replicates. A partial trial cannot qualify. These workloads measure validation and offline replay. Live synchronization and forging still require separate comparisons.
+
+### Check the Linux environment
+
+Use a disposable Linux VM or a dedicated machine with at least two cores for measurement and a separate core for background work. Choose two logical CPUs on different cores using `lscpu -e=CPU,CORE,SOCKET`. The [launcher](../readiness/qualify.sh) reserves their sibling groups in an isolated cgroup v2 partition. It requires Bash 5.1+, `setpriv`, `taskset`, pressure counters, the CPU, cpuset and memory controllers enabled at the root and support for isolated partitions. It refuses active swap. Start with swap disabled. The launcher does not change the machine's swap configuration.
+
+Run from a clean checkout as a regular user with permission to launch the partition setup through sudo. The setup requires administrative access to create and remove a CPU partition. It drops privileges before running the measurement and monitor. The [monitor](../readiness/qualification_host.py) samples once a second outside the reserved cores. Each process has additional observations at its boundaries. The probes use only the Python standard library.
+
+```bash
+set -eu
+base="$PWD/.work/qualification"
+mkdir -p "$base"
+cpus=2,4
+account=$(id -un)
+for task in relay replay
+do
+  sudo bash readiness/qualify.sh "$account" "$cpus" "$base/probe-$task" /usr/bin/python3 probe "$task"
+done
+```
+
+The [local smoke records](readiness/qualification/probes.cbor.gz) cover four attempts in a 6 GiB Linux guest. The first crossed the 4 GiB floor. The other three passed the short CPU probe. Both explicit historical probes refused the machine before replay. These exercises tested admission and cleanup only. Neither local CPU timing nor the earlier allocation study qualifies as performance evidence under this protocol.
+
+### Reproduce the Linux comparisons
+
+Use the [native prerequisites](#reproduce-the-pilot), GHC 9.6.7, Cabal 3.12.1.0 and Python 3.11. Use a fresh output directory for each attempt. The examples assume the native libraries are available system-wide or under `$HOME/native/lib`. Keep the package indexes, compiler and build flags fixed. Avoid compiling, decoding archives or uploading results while a measurement is running.
+
+```bash
+python3 -m venv "$base/env"
+py="$base/env/bin/python3"
+"$py" -m pip install -r requirements.txt
+for name in upstream lean
+do
+  bash devnet/build.sh "$base/$name-relay" "$name-relay"
+  bash scripts/build.sh "$base/$name-replay" "$name-replay"
+done
+data="$base/data"
+"$py" readiness/fixtures.py "$data"
+"$py" readiness/archive.py "$data" --keep-from 8844
+sudo bash readiness/qualify.sh "$account" "$cpus" "$base/relay" "$py" relay \
+  "$base/upstream-relay" "$base/lean-relay"
+sudo bash readiness/qualify.sh "$account" "$cpus" "$base/replay" "$py" replay \
+  "$base/upstream-replay" "$base/lean-replay" "$data" --deadline "${REPLAY_STOP_AT:?Set a Unix timestamp}"
+```
+
+Set `REPLAY_STOP_AT` before starting the replay. It limits the analyser processes. The operator must allow time for export and remove any rented machine. All 18 full passes and the four warm-ups run sequentially. The upstream process writes its normal ledger CSV. Only the adapter writes pool rows and per-block commitment samples. The replay interval uses the analyser's own start and finish messages in all arms. The [historical checker](../readiness/qualification_replay.py) rechecks slots, transaction counts, pool rows, epoch totals and roots during collection. The [report checker](../readiness/qualification.py) recomputes the paired statistics and environmental checks from compressed records. Keep the raw files for an independent root audit. Reprocess completed runs with the following commands.
+
+```bash
+"$py" readiness/qualification.py "$base/relay" report
+"$py" readiness/qualification.py "$base/replay" report
+```
