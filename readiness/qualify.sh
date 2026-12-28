@@ -38,6 +38,11 @@ cleanup() {
     kill "$watcher" 2>/dev/null || true
     wait "$watcher" || true
   fi
+  # The analyser can outlive the Python process while cgroup.kill drains.
+  for i in {1..100}; do
+    if grep -qx 'populated 0' "$partition/cgroup.events"; then break; fi
+    sleep 0.1
+  done
   rmdir "$partition"
 }
 trap cleanup EXIT
