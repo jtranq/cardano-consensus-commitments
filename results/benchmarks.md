@@ -44,6 +44,8 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
 | [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
+| [Swap-free relay](#swap-free-relay-results) | All 384 processes completed. The upstream repeat missed in 38/96 pairs. | Small synthetic inputs and unstable tails. |
+| [Swap-free replay interruption](#historical-replay-interruption-and-retry) | A 12.810 s monitoring gap interrupted the first upstream pass. | Exclude the entire first attempt. |
 | [Allocation study](#relay-allocation-results) | Kept all 800 runs. System swap counters advanced during 215. | Neither local comparison measures live relay performance. |
 | [Revised producer](#live-results-after-preparing-stake) | All 24 live runs completed. The first snapshot setup ended before the write finished. | Four restart pairs completed after waiting for the write. Relay validation still missed the target. |
 | [Matched forging](#fixed-body-results) | All 18 layouts in three conditions. Each cold pair saw system swap activity. | The startup comparison cannot establish a latency bound or characterize normal epoch transitions. |
@@ -77,6 +79,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Live production after priming | `primed`, `integrated`, `upstream` | [All six forging deltas](#live-results-after-preparing-stake) stayed below 1 ms. Relay validation missed in two and three rounds. | `primed` |
 | Matched relay validation | `primed-relay`, `upstream-relay`, `trace-relay` | [Median +0.071 ms](#matched-relay-results). Missed in 30/96 pairs. Identical controls reached +1 ms in 26/96. | `relay` |
 | Validation allocation | `lean-relay`, `ranges-relay`, `primed-relay` | [37.3% less extra allocation](#relay-allocation-results) at the median. Validation p99 still rose by at least 1 ms in 28/96 pairs. | `allocation` |
+| Swap-free relay | `lean-relay`, `upstream-relay` | [Median +0.235 ms across layouts](#swap-free-relay-results). Upper bound +2.451 ms. Identical controls also missed. | `linux-relay` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
@@ -3029,8 +3032,25 @@ Set `REPLAY_STOP_AT` before starting the replay. It limits the analyser processe
 "$py" readiness/qualification.py "$base/replay" report
 ```
 
+### Swap-free relay results
+
+The [384 processes](readiness/qualification/relay/summary.json) produced 49,920 validation intervals. Each process validated 130 signed blocks. Its p99 is the second slowest interval. For each of 24 layouts we took the median of four paired p99 differences. The bounds use the 17th smallest layout median, with 96.8% sign-test coverage under independence. The same host and payments recur across layouts. Treat these bounds as exploratory.
+
+| Comparison | Median p99 change | Upper bound | Pairs ≥1 ms | Median peak RSS change | Upper bound | Pairs ≥2% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Enabled vs upstream | +0.235 ms | +2.451 ms | 42/96 | +0.653% | +0.844% | 3/96 |
+| Identical upstream repeat vs upstream | +0.179 ms | +1.541 ms | 38/96 | −0.048% | −0.031% | 0/96 |
+| Disabled vs upstream | +0.002 ms | +0.857 ms | 39/96 | +0.552% | +0.568% | 1/96 |
+| Enabled vs disabled | +0.817 ms | +1.787 ms | 39/96 | +0.108% | +0.338% | 1/96 |
+
+**The relay missed the validation target even with swap disabled.** The identical upstream comparison also missed. In all 42 enabled misses the p99 block overlapped at least 1 ms of garbage collection. Only 22 had at least 1 ms more overlap than upstream. The p99 blocks occurred at different heights in 33 misses. Timing noise alone can move this statistic beyond the target. These results cannot attribute the difference to commitment computation or rule out an effect.
+
+The median extra allocation on the validation thread was 4,350,364 bytes per layout against upstream, about 33.5 kB per block. The upper bound for median peak resident memory stayed below 2% on these small private inputs. A longer live test with an identical upstream repeat is still needed.
+
+The guest reported an Intel Xeon W-2133 with five virtual CPUs. We reserved CPUs 2 and 4. The [monitor](readiness/qualification/relay/monitor.cbor.gz) covered all 384 runs with 628 observations, at least 47.9 GiB available, no guest swap or throttling and 3 stolen ticks out of 125,797. Physical CPU sharing and the host's own swap activity were unobservable. Recheck the retained timings with `python3 scripts/check_review.py --evidence linux-relay`.
+
 ### Historical replay interruption and retry
 
-The first swap-free attempt stopped during the first upstream measurement. The monitor recorded a 12.810 s gap after about 4 h 21 min. The limit is 5 s. Both instrumented passes finished and the enabled roots matched. The upstream CSV contained 439,021 complete lines of block data followed by a partial line. There is no complete three-way round. Exclude this attempt from performance estimates.
+The first swap-free replay attempt stopped during the first upstream measurement. The [monitor](readiness/qualification/replay-attempt1/monitor.cbor.gz) recorded a 12.810 s gap after about 4 h 21 min. The limit is 5 s. Both instrumented passes finished and the enabled roots matched. The upstream CSV contained 439,021 complete lines of block data followed by a partial line. There is no complete three-way round. Exclude this attempt from performance estimates.
 
 Guest I/O pressure was elevated immediately after the stop. The records do not establish why the monitor stalled. For a second attempt on the same guest, put the measurement output directory under `/dev/shm` for all three arms. This keeps the monitor journal and analyser output off the guest disk. Keep the ledger, block archive, binaries and checkpoint in their original locations. Repeat all warm-ups and all six permutations from the beginning. Apply the original monitoring and acceptance rules. The comparison measures replay with temporary measurement files in memory. It cannot establish the cost of writing those files to disk.

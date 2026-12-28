@@ -485,6 +485,17 @@
       "artifact": "results/readiness/allocation/summary.json",
       "limitation": "Local allocation study. The final comparison missed the 1 ms validation limit in 28 of 96 straight pairs. System swap activity occurred in 98 of its 400 runs. Mainnet inputs exercise only the root computation.",
       "verify": "python3 readiness/allocation_report.py results/readiness/allocation"
+    },
+    "linux-relay": {
+      "profiles": [
+        "lean-relay",
+        "upstream-relay"
+      ],
+      "claim": "Validation p99 and peak resident memory in 384 Linux ChainDB processes with guest swap disabled",
+      "status": "threshold missed",
+      "artifact": "results/readiness/qualification/relay/summary.json",
+      "limitation": "The upper bound on the median layout p99 difference was 2.451 ms. Identical upstream repeats reached 1.541 ms. One VM, shared payments and no live network.",
+      "verify": "python3 readiness/qualification.py results/readiness/qualification/relay report"
     }
   }
 }
