@@ -81,7 +81,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-efc558de54728147687154ffc84201a1ba19aa44c943fc6d1fe02706048f5268  ../readiness/test_qualification.py
+5ed7609f0697d01f0e7e1769c5f39af052384fefdccff3fb9b9922abf88851d9  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
 de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/test_replay_gc.py

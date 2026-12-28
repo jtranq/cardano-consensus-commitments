@@ -60,6 +60,22 @@ class Host(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "out-of-order"):
             check_coverage(self.samples, self.runs, False)
 
+    def test_reject_interrupted_linux_replay(self):
+        attempt = DATA / "qualification/replay-attempt1"
+        samples = read_cbor(attempt, "monitor")
+        windows = []
+        for name, arm in list(order())[:6]:
+            row = read_cbor(attempt, name)
+            self.assertEqual((row["name"], row["arm"]), (name, arm))
+            windows.append((row["before"], row["after"]))
+        self.assertFalse((attempt / "0-upstream.cbor.gz").exists())
+        self.assertFalse((attempt / "summary.json").exists())
+        # The gap follows two completed passes. Neither may count as a pair.
+        check_coverage(samples[:-1], windows, True)
+        self.assertEqual(samples[-1]["ns"] - samples[-2]["ns"], 12809842042)
+        with self.assertRaisesRegex(ValueError, "missing or out-of-order"):
+            check_coverage(samples, windows, True)
+
     def test_steal_threshold(self):
         a, b = self.samples[0], self.samples[-1]
         b.update(cpuTicks=a["cpuTicks"] + 1000, stealTicks=a["stealTicks"] + 1)
