@@ -1,0 +1,7 @@
+{
+  "workload": "relay",
+  "binaries": {
+    "stock": "cf2fd0daa16063f5c7290517d554e2ccc53d88b6f4f6ba7541b3f8a7eba12d05",
+    "candidate": "55d1fdd4a1f2956fb8a9ab691befd68cb27973559d2ae563aa7b47a4723df0f1"
+  }
+}
