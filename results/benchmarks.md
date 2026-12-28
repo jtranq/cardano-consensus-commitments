@@ -3028,3 +3028,9 @@ Set `REPLAY_STOP_AT` before starting the replay. It limits the analyser processe
 "$py" readiness/qualification.py "$base/relay" report
 "$py" readiness/qualification.py "$base/replay" report
 ```
+
+### Historical replay interruption and retry
+
+The first swap-free attempt stopped during the first upstream measurement. The monitor recorded a 12.810 s gap after about 4 h 21 min. The limit is 5 s. Both instrumented passes finished and the enabled roots matched. The upstream CSV contained 439,021 complete lines of block data followed by a partial line. There is no complete three-way round. Exclude this attempt from performance estimates.
+
+Guest I/O pressure was elevated immediately after the stop. The records do not establish why the monitor stalled. For a second attempt on the same guest, put the measurement output directory under `/dev/shm` for all three arms. This keeps the monitor journal and analyser output off the guest disk. Keep the ledger, block archive, binaries and checkpoint in their original locations. Repeat all warm-ups and all six permutations from the beginning. Apply the original monitoring and acceptance rules. The comparison measures replay with temporary measurement files in memory. It cannot establish the cost of writing those files to disk.
