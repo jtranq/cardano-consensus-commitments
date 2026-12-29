@@ -180,6 +180,14 @@ def check_clocks(clocks, arm, epochs):
     return percentile(values, 0.99)
 
 
+def hook_diagnostics(clocks):
+    """Describe the timed hook alone, excluding the ledger clock and file writes."""
+    hooks = array("Q", (ns for _, ns in CLOCK.iter_unpack(clocks)))
+    if len(hooks) != BLOCKS:
+        raise ValueError("incomplete hook timings")
+    return sum(hooks), percentile(hooks, 0.99), max(hooks)
+
+
 def replay_report(folder, windows):
     ref = reference()
     rounds = [{} for _ in ROUNDS]

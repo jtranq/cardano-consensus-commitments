@@ -11,7 +11,14 @@ from integrated import DATA
 from long_sync import read_cbor
 from qualification import check_plans, LAYOUTS, LIB
 from qualification_host import check_coverage, cpulist, GIB, verify
-from qualification_replay import CLOCK, ROUNDS, check_clocks, order, retained_log
+from qualification_replay import (
+    CLOCK,
+    ROUNDS,
+    check_clocks,
+    hook_diagnostics,
+    order,
+    retained_log,
+)
 from readiness_report import process
 from replay_mainnet import FINAL
 
@@ -180,3 +187,10 @@ process_seconds=5
             check_clocks(clocks[:-1], "E", [row])
         with self.assertRaisesRegex(ValueError, "inconsistent"):
             check_clocks(clocks, "D", [{**row, "firstHookNs": 0}])
+
+    @patch("qualification_replay.BLOCKS", 100)
+    def test_hook_diagnostics_exclude_ledger_clock(self):
+        clocks = CLOCK.pack(300, 0) * 98 + CLOCK.pack(1, 850) + CLOCK.pack(0, 900)
+        self.assertEqual(hook_diagnostics(clocks), (1750, 850, 900))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            hook_diagnostics(clocks[CLOCK.size:])

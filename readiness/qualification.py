@@ -195,7 +195,7 @@ def report(folder, export=False):
     check_plans(read_cbor(folder, "plans"), replay)
     windows = []
     if replay:
-        from qualification_replay import replay_report
+        from qualification_replay import hook_diagnostics, order, replay_report
 
         results = replay_report(folder, windows)
     else:
@@ -219,6 +219,12 @@ def report(folder, export=False):
         len(samples),
         "monitor samples",
     )
+    if replay:
+        print("Enabled hook only (ns)       total      p99       max")
+        for name, arm in order():
+            if arm == "E" and not name.startswith("warmup"):
+                total, tail, worst = hook_diagnostics(read_cbor(folder, name)["clocks"])
+                print(f"{name:<22} {total:11d} {tail:8d} {worst:9d}")
 
 
 if __name__ == "__main__":
