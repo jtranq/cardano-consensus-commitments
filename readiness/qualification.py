@@ -188,7 +188,7 @@ def report(folder, export=False):
     calibration = trial["workload"] == "calibration"
     expected = {"stock"} if calibration else {"stock", "candidate"}
     if (
-        trial["workload"] not in ("relay", "replay", "calibration")
+        trial["workload"] not in ("relay", "replay", "calibration", "comparison")
         or set(trial["binaries"]) != expected
         or len(set(trial["binaries"].values())) != len(expected)
         or not all(re.fullmatch("[0-9a-f]{64}", v) for v in trial["binaries"].values())
@@ -201,6 +201,10 @@ def report(folder, export=False):
         from relay_calibration import report as calibration_report
 
         results = calibration_report(folder, windows, trial)
+    elif trial["workload"] == "comparison":
+        from relay_comparison import report as comparison_report
+
+        results = comparison_report(folder, windows, trial)
     elif replay:
         from qualification_replay import hook_diagnostics, order, replay_report
 
@@ -242,10 +246,12 @@ if __name__ == "__main__":
     calibration = commands.add_parser("calibration")
     calibration.add_argument("upstream", type=Path)
     calibration.add_argument("fixture", type=Path)
-    for workload in ("relay", "replay"):
+    for workload in ("relay", "replay", "comparison"):
         cmd = commands.add_parser(workload)
         cmd.add_argument("upstream", type=Path)
         cmd.add_argument("candidate", type=Path)
+        if workload == "comparison":
+            cmd.add_argument("fixture", type=Path)
         if workload == "replay":
             cmd.add_argument("data", type=Path)
             cmd.add_argument("--deadline", type=int, required=True)
@@ -265,6 +271,10 @@ if __name__ == "__main__":
         )
         if args.operation == "relay":
             run_relay(out, binaries)
+        elif args.operation == "comparison":
+            from relay_comparison import run
+
+            run(out, binaries, args.fixture.resolve())
         else:
             from qualification_replay import run_replay
 

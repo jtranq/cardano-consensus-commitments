@@ -136,11 +136,11 @@ def configs(root):
     }
 
 
-def verify_configs(files):
-    if set(files) != set(TRACE):
+def verify_configs(files, *, modes=TRACE):
+    if set(files) != set(modes):
         raise ValueError("missing comparison network")
     base = settings = None
-    for mode in TRACE:
+    for mode in modes:
         config = files[mode]
         if set(config) != set(CONFIG):
             raise ValueError("unexpected genesis file")

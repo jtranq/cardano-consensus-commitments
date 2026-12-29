@@ -61,6 +61,13 @@ def measure(binary, source, work):
     return raw
 
 
+def virtualization():
+    virt = subprocess.run(["systemd-detect-virt"], capture_output=True, text=True)
+    if virt.returncode not in (0, 1) or not virt.stdout.strip():
+        raise ValueError("could not record virtualization status")
+    return virt.stdout.strip()
+
+
 def run(folder, upstream, fixture):
     binary = upstream / "relay-meter"
     plan = build_info(upstream / "dist-newstyle/cache/plan.json")
@@ -68,9 +75,6 @@ def run(folder, upstream, fixture):
     encode(folder / "plans.cbor.gz", plan)
     exe = digest(binary)
     shutil.copyfile(fixture / "chain.cbor.gz", folder / "chain.cbor.gz")
-    virt = subprocess.run(["systemd-detect-virt"], capture_output=True, text=True)
-    if virt.returncode not in (0, 1) or not virt.stdout.strip():
-        raise ValueError("could not record virtualization status")
     with TemporaryDirectory(dir=folder) as tmp:
         source = Path(tmp) / "chain"
         key = inspect(folder, source)
@@ -79,7 +83,7 @@ def run(folder, upstream, fixture):
             rssSource="gnu-time",
             binaries=dict(stock=exe),
             schedule=key,
-            virtualization=virt.stdout.strip(),
+            virtualization=virtualization(),
         )
         write(folder / "trial.json", trial)
         for index in range(2 * PAIRS):
