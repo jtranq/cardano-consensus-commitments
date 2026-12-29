@@ -181,6 +181,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Matched relay validation](#relay-validation-with-matched-blocks) | [Replay signed blocks or generate fresh inputs](#reproduce-the-relay-comparison) |
 | [Reducing allocation during validation](#reducing-allocation-during-validation) | [Replay signed chains and decoded mainnet inputs](#reproduce-the-allocation-comparison) |
 | [Swap-free Linux qualification](#swap-free-linux-qualification) | [Check the host](#check-the-linux-environment) and [repeat both comparisons](#reproduce-the-linux-comparisons) |
+| [Upstream relay repeatability](#upstream-relay-repeatability) | [Run the long control pairs](#reproduce-the-repeatability-test) |
 
 ## Original three-subtree format
 
@@ -3102,3 +3103,32 @@ Use the `upstream-relay` build with the existing ChainDB measurement driver. Gen
 Run eight consecutive pairs with fresh databases and processes. Exclude the first 256 validations in **each** process from steady-state latency and validation-thread allocation. Report full-chain p99 too. Retain the whole process for peak RSS, CPU pressure and total allocation. Measure ledger push to valid candidate including any overlapping garbage collection. Record each run's nearest-rank p99, second minus first and absolute difference. Compare peak RSS in both directions using the larger value divided by the smaller. The main repeatability check requires the one-sided 95% upper bounds for median absolute p99 difference and median symmetric peak RSS difference to fall strictly below 1 ms and 2% respectively. Report every individual miss, including negative latency differences with magnitude at least 1 ms. A median bound cannot guarantee every run meets a limit.
 
 For scale sensitivity compare the same processes over the first 130, 1,000, 5,000 and 10,000 validations after warm-up. These nested windows are diagnostics. The eight process pairs are the units of analysis. The seventh order statistic gives 96.48% sign-test coverage if pairs are independent. All pairs share one host and input. Report per-process garbage collection overlap, allocation counters and Linux scheduling pressure without subtracting them. Retain failed attempts and exclude incomplete trials. This exercise calibrates the measurement and cannot satisfy any additional mainnet acceptance criterion.
+
+### Reproduce the repeatability test
+
+Use the [Linux setup and environment probe](#check-the-linux-environment) for `relay`. The launcher also needs `systemd-detect-virt` for this test. Reserve at least 2 GiB in `/dev/shm` for the temporary chain, fresh databases, event logs and measurements. Install the [native dependencies](#reproduce-the-pilot), GHC 9.6.7, Cabal 3.12.1.0 and Python 3.11. From the repository root run the following commands after a successful probe.
+
+```bash
+set -eu
+base="$PWD/.work/qualification"
+python3 -m venv "$base/env"
+py="$base/env/bin/python3"
+"$py" -m pip install -r requirements.txt
+bash devnet/build.sh "$base/upstream-relay" upstream-relay
+fixture="$PWD/results/readiness/qualification/calibration"
+"$py" readiness/relay_fixture.py "$fixture"
+work=$(mktemp -d /dev/shm/calibration.XXXXXXXX)
+sudo bash readiness/qualify.sh "$(id -un)" "$cpus" "$work/output" "$py" \
+  calibration "$base/upstream-relay" "$fixture"
+"$py" readiness/qualification.py "$work/output" report
+cp -R "$work/output" "$base/calibration-$(basename "$work")"
+```
+
+The [signed chain](readiness/qualification/calibration/chain.cbor.gz) contains the public genesis configuration, signed headers and payments. The fixture checker rebuilds the body components and verifies the header links and body hashes. The relay validates the signed blocks. The harness checks the binary and chain digests before every run and again after the last run. Use the archived chain for exact comparisons.
+
+To create an independent fixture with fresh signing keys, use `cardano-cli` 11.7.0.0 and the same measurement driver. The [generator](../readiness/relay_fixture.py) creates keys in a temporary directory. This is a new chain with the same demand.
+
+```bash
+"$py" readiness/relay_fixture.py "$base/fresh" --generate \
+  "$(command -v cardano-cli)" "$base/upstream-relay/relay-meter"
+```
