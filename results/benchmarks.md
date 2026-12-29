@@ -45,6 +45,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
 | [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
 | [Upstream repeatability](#repeatability-results) | Two series of eight pairs with 10,000 measured validations per process. | First memory readings excluded. The second latency bound exceeded 1 ms. |
+| [Optimized relay](#optimized-relay-results) | Eight four-way rounds on paired chains. | Peak memory met the target on this workload. Validation p99 and control repeatability missed. |
 | [Swap-free relay](#swap-free-relay-results) | All 384 processes completed. The upstream repeat missed in 38/96 pairs. | Small synthetic inputs and unstable tails. |
 | [Swap-free replay retry](#swap-free-mainnet-replay-results) | All six rounds with identical block inputs and a separate upstream control. | Two memory misses against upstream. Historical adapter with temporary output in memory. |
 | [Swap-free replay interruption](#historical-replay-interruption-and-retry) | A 12.810 s monitoring gap interrupted the first upstream pass. | Exclude the entire first attempt. |
@@ -85,6 +86,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Swap-free mainnet replay | `lean-replay`, `upstream-replay` | [Median +0.498% replay time](#swap-free-mainnet-replay-results). Validation p99 rose at most 0.933 ms against upstream. Peak memory rose up to 8.431%. | `linux-replay` |
 | Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
+| Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
@@ -185,6 +187,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Reducing allocation during validation](#reducing-allocation-during-validation) | [Replay signed chains and decoded mainnet inputs](#reproduce-the-allocation-comparison) |
 | [Swap-free Linux qualification](#swap-free-linux-qualification) | [Check the host](#check-the-linux-environment) and [repeat both comparisons](#reproduce-the-linux-comparisons) |
 | [Upstream relay repeatability](#upstream-relay-repeatability) | [Run the long control pairs](#reproduce-the-repeatability-test) |
+| [Optimized relay comparison](#optimized-relay-results) | [Run all four configurations](#reproduce-the-optimized-relay-comparison) |
 
 ## Original three-subtree format
 
@@ -3178,7 +3181,7 @@ The [long controls](#repeatability-results) measured how much identical relays v
 
 Use the [archived payments](readiness/qualification/calibration/chain.cbor.gz) to sign two fresh chains at slots 0 through 10,255. Both contain the same 89,988 transfers. They share Shelley stake and funds. The network magic selects the header format. The private Byron keys, signatures and parent hashes can differ. Verify the genesis files, body bytes, header links, 34-byte increase and commitments against the Python implementation. Restore both chains from public files only. Check the input digest before and after each process.
 
-Run eight consecutive rounds. Each uses four fresh processes with separate databases. The first two labels use the identical upstream binary and legacy chain. The other two use one optimized binary with the feature disabled or enabled. Only the enabled process sees the new headers. Use the two sets of four orders in [the runner](../readiness/relay_comparison.py). Each label appears twice in each position and each ordered pair of adjacent labels occurs twice within rounds.
+Run eight consecutive rounds. Each uses four fresh processes with separate databases. The upstream and repeat labels use the identical upstream binary and legacy chain. The disabled and enabled labels use one optimized binary. Only the enabled process sees the new headers. Use the two sets of four orders in [the runner](../readiness/relay_comparison.py). Each label appears twice in each position and each ordered pair of adjacent labels occurs twice within rounds.
 
 - **Primary comparison.** Subtract upstream p99 from enabled p99 in each round. Time ledger push through valid candidate, including overlapping garbage collection. Discard the first 256 validations from each latency sample. Take the nearest-rank p99 of the remaining 10,000 (88,208 transfers). Also report full-run p99. Measure peak RSS over the entire relay child with GNU time. Express its increase as a percentage of upstream RSS.
 - **Other comparisons.** Report enabled against disabled, disabled against upstream and the repeated upstream against upstream with the same signs and denominators. Also apply the [absolute repeatability test](#protocol-before-timing) to the two upstream processes in each round. Never deduct control variation from candidate results.
@@ -3201,3 +3204,39 @@ cp -R "$work/output" "$base/comparison-$(basename "$work")"
 ```
 
 To sign new chains with disposable keys replace the fixture path with a new directory name and run `"$py" readiness/relay_pair.py "$fixture" --generate "$cli" "$base/lean-relay/relay-meter"` with `cli` pointing to Cardano CLI 11.7.0.0. This changes the signed headers. Reproduction with the archived pair needs no keys or CLI.
+
+### Optimized relay results
+
+**Peak memory stayed within 2% in all eight rounds. Added validation p99 exceeded 1 ms in three.** The median increase against upstream was 0.520 ms. The upper bound on the median was 2.203 ms. This bound describes uncertainty about the median of eight differences. The largest observed increase was 3.021 ms.
+
+We fixed the [chains and protocol](https://github.com/jtranq/cardano-consensus-commitments/tree/4ad8197) before collecting timings. All 32 processes completed on one KVM guest. Each row below compares run-level p99s on the same 10,000 blocks after warm-up. The controls reused exactly the same signed input. The enabled chain added 34 bytes per header. RSS includes warm-up. A miss means the signed increase reached or exceeded the limit.
+
+| Comparison | Median p99 change | Upper bound | Misses (1 ms) | Median RSS change | Upper bound | Misses (2%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Enabled vs upstream | +0.520 ms | +2.203 ms | 3/8 | +0.434% | +0.843% | 0/8 |
+| Enabled vs disabled | +0.312 ms | +0.945 ms | 1/8 | +0.387% | +0.848% | 0/8 |
+| Disabled vs upstream | +0.680 ms | +1.482 ms | 3/8 | +0.205% | +0.394% | 0/8 |
+| Repeat vs upstream | +0.176 ms | +0.796 ms | 1/8 | +0.019% | +0.437% | 0/8 |
+
+The comparison within the optimized binary had a smaller upper bound of 0.945 ms. One round reached 1.078 ms. Including the first 256 blocks raised that bound to 1.036 ms. Against upstream the full-chain bound was 2.167 ms. The disabled binary also exceeded 1 ms against upstream in three rounds.
+
+| Round | Enabled minus upstream p99 | Enabled minus disabled p99 | Repeat minus upstream p99 | Enabled vs upstream peak RSS |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | +3.021 ms | +0.945 ms | +4.013 ms | +0.010% |
+| 2 | +0.803 ms | -0.679 ms | +0.716 ms | -0.143% |
+| 3 | +2.203 ms | +1.078 ms | +0.066 ms | +0.843% |
+| 4 | +0.236 ms | -0.367 ms | +0.796 ms | +0.835% |
+| 5 | -2.847 ms | +0.198 ms | -3.590 ms | +1.245% |
+| 6 | +1.089 ms | +0.333 ms | +0.285 ms | +0.454% |
+| 7 | -1.430 ms | +0.513 ms | -0.701 ms | +0.415% |
+| 8 | +0.061 ms | +0.291 ms | -0.223 ms | +0.334% |
+
+Two upstream repeats differed by at least 1 ms in absolute value. Round 1 had both the largest apparent slowdown and a still larger slowdown between identical controls. In round 5 both differences changed sign. The median absolute control difference was 0.708 ms with a 3.590 ms upper bound. Symmetric peak RSS differences stayed below 0.472%. These controls show that timing varied substantially even without a code change. They cannot tell us how much of any individual difference came from the implementation.
+
+#### Allocation and scheduling observations
+
+Across the eight runs per configuration, GC overlapped 647 of the enabled relay's 800 slowest validations and 646 of upstream's 800. We took the slowest 100 in each run. GC overlapped the block at the p99 rank in four enabled runs and seven upstream runs. The validation thread allocated a median 1.587 MB per measured block with commitments and 1.573 MB upstream. The paired allocation increase ranged from 0.830% to 0.838%. Median CPU pressure was 49.19 seconds per enabled invocation and 49.40 seconds upstream. Median involuntary context switches were 63,622 and 64,639 respectively. These process windows include trace extraction. The observations do not identify a cause for the timing variation.
+
+The guest reported a Xeon E5-2673 v4. The relay used CPUs 2 and 4, two GHC capabilities and a 512 MiB heap cap. The 2,598 monitor samples recorded 14 stolen ticks out of 521,088, no swap activity, no throttling and no memory pressure stalls. Physical CPU sharing and host swap were outside the monitor's view. No trial was discarded. The VM cost an estimated **US$0.13** for 1.68 hours at US$0.07292 per hour including disk and about 1.90 GB of traffic at US$0.00391 per GB.
+
+Recompute the [report](readiness/qualification/comparison/summary.json) from the [signed inputs, event records and host samples](readiness/qualification/comparison) with `python3 scripts/check_review.py --evidence comparison`. Before interpreting a sub-millisecond change as reliable, repeat this design on dedicated swap-free hardware. This workload has no live peers, mainnet-scale UTxO set, script execution or epoch boundary. The [production criteria](#acceptance-criteria) remain unchanged.

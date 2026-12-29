@@ -5,7 +5,7 @@
 
 ## Abstract
 
-We propose one Merkle root in each signed Cardano block header. Given an independently authenticated, settled header, a light client could verify transaction inclusion or a pool’s active stake with a compact proof. Across 30 mainnet epochs, median offline replay time rose 0.50% against upstream. Peak memory and private relay validation missed their targets. Even identical upstream relays sometimes differed by over 1 ms at the 99th percentile (p99). **Mainnet readiness remains unproven.**
+We propose one Merkle root in each signed Cardano block header. Given an independently authenticated, settled header, a light client could verify transaction inclusion or a pool’s active stake with a compact proof. Across 30 mainnet epochs, median offline replay time rose 0.50% against upstream. Peak memory missed its replay target. On a private chain, the optimized relay met the memory target but missed the 1 ms limit on added 99th-percentile (p99) validation latency. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -48,16 +48,15 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-The network trials below used simulated links on one VM. Replay used one validator.
+Network trials used simulated links on one VM. Replay used one validator.
 
 | Workload | Result |
 | --- | --- |
 | [Cold synchronization](results/benchmarks.md#integrated-cold-synchronization) | Median sync time rose 0.115% and peak memory rose 1.21%. One of six rounds missed the 1% sync target. Three missed the 2% memory target. |
 | [Original producer](results/benchmarks.md#integrated-live-production) | Forging p99 rose 1.063 ms at the median. Three of six rounds missed 1 ms. |
 | [Revised producer](results/benchmarks.md#live-results-after-preparing-stake) | Forging p99 rose by a median of 0.064 ms and at most 0.403 ms. Both relays missed the validation target in some rounds. |
-| [Revised relay](results/benchmarks.md#relay-allocation-results) | Extra validation allocation fell 37% in a local comparison. |
 | [Swap-free Linux relay](results/benchmarks.md#swap-free-relay-results) | Median validation p99 rose 0.235 ms across layouts. Misses occurred in 42/96 pairs and 38/96 identical controls. |
-| [10,000-block controls](results/benchmarks.md#repeatability-results) | Identical upstream runs differed by ≥1 ms in 0/8 pairs, then 2/8 on repetition. Peak memory differed by at most 0.895% in the repeat. |
+| [Optimized relay, 10,000 blocks](results/benchmarks.md#optimized-relay-results) | Median added p99 was 0.520 ms. Three of eight rounds exceeded 1 ms. Identical controls differed by up to 4.013 ms. Peak memory rose at most 1.245%. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#swap-free-mainnet-replay-results) | Six enabled passes matched all 638,103 reference roots. Both implementations used ledger-supplied pool weights. |
 | [Offline replay](results/readiness/qualification/replay/summary.json) | Validation p99 rose at most 0.933 ms against upstream and 1.704 ms against the disabled adapter. Peak memory rose up to 8.43% against upstream. |
 | [Recovery](results/benchmarks.md#recovery-after-preparing-stake) | The revised node rejected both invalid headers, restored a previous snapshot and recovered the correct stake after three small forks. |
