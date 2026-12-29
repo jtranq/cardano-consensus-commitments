@@ -95,7 +95,7 @@ def schedule(root):
     return digest.hexdigest()
 
 
-def once(binary, root, work, *, require_phases=True):
+def once(binary, root, work, *, require_phases=True, child_rss=False):
     cmd = [
         binary,
         "--config",
@@ -113,6 +113,10 @@ def once(binary, root, work, *, require_phases=True):
         "-olrun.eventlog",
         "-RTS",
     ]
+    if child_rss:
+        # The outer wait4 can include the Python parent's pre-exec footprint.
+        # GNU time forks the measured child from a small, fresh process.
+        cmd[:0] = ["/usr/bin/time", "-f", "%M", "-o", "child-peak-kib"]
     with (work / "stdout").open("w") as out, (work / "stderr").open("w") as err:
         start = time.monotonic_ns()
         with subprocess.Popen(cmd, cwd=work, stdout=out, stderr=err) as proc:
@@ -127,7 +131,7 @@ def once(binary, root, work, *, require_phases=True):
         (n,) = re.findall(r"([0-9,]+) bytes " + field, stderr)
         return int(n.replace(",", ""))
 
-    return dict(
+    record = dict(
         elapsedNs=elapsed,
         cpuSeconds=usage.ru_utime + usage.ru_stime,
         peakRssBytes=usage.ru_maxrss * (1 if platform.system() == "Darwin" else 1024),
@@ -135,6 +139,9 @@ def once(binary, root, work, *, require_phases=True):
         residencyBytes=number("maximum residency"),
         **extract(work / "run.eventlog", require_phases=require_phases),
     )
+    if child_rss:
+        record["childPeakKiB"] = int((work / "child-peak-kib").read_text())
+    return record
 
 
 def run(binary, inputs, folder, smoke):

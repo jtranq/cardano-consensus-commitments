@@ -49,7 +49,7 @@ def measure(binary, source, work):
     start = resource.getrusage(resource.RUSAGE_CHILDREN)
     before = boundary()
     verify([before])
-    raw = once(binary, source, work, require_phases=False)
+    raw = once(binary, source, work, require_phases=False, child_rss=True)
     after = boundary()
     end = resource.getrusage(resource.RUSAGE_CHILDREN)
     raw.update(
@@ -76,6 +76,7 @@ def run(folder, upstream, fixture):
         key = inspect(folder, source)
         trial = dict(
             workload="calibration",
+            rssSource="gnu-time",
             binaries=dict(stock=exe),
             schedule=key,
             virtualization=virt.stdout.strip(),
@@ -89,7 +90,7 @@ def run(folder, upstream, fixture):
             record.update(index=index, executable=exe, schedule=key)
             encode(folder / f"run-{index:02}.cbor.gz", record)
             verify([record["before"], record["after"]])
-            summarize(record, index, exe, key)
+            summarize(record, index, exe, key, child_rss=True)
             print("Verified process", index + 1, "of", 2 * PAIRS, flush=True)
         if digest(binary) != exe or schedule(source) != key:
             raise ValueError("changed input after measurement")
@@ -117,12 +118,14 @@ def timings(rows):
     )
 
 
-def summarize(raw, index, exe, key):
+def summarize(raw, index, exe, key, *, child_rss=False):
     a, b = raw["before"], raw["after"]
     elapsed = raw["elapsedNs"]
     if (
         (raw["index"], raw["executable"], raw["schedule"]) != (index, exe, key)
         or not 0 < elapsed <= b["ns"] - a["ns"]
+        or (child_rss != ("childPeakKiB" in raw))
+        or (child_rss and not 0 < raw["childPeakKiB"] * 1024 <= raw["peakRssBytes"])
         or raw["phases"]
         or len(raw["marks"]) != BLOCKS * 6
         or not 0 <= raw["marks"][0][0] <= raw["marks"][-1][0] <= elapsed
@@ -137,7 +140,8 @@ def summarize(raw, index, exe, key):
     return dict(
         **timings(rows),
         elapsedNs=elapsed,
-        peakRssBytes=raw["peakRssBytes"],
+        peakRssBytes=raw["childPeakKiB"] * 1024 if child_rss else None,
+        outerWait4Bytes=raw["peakRssBytes"],
         allocatedBytes=raw["allocatedBytes"],
         cpuSeconds=raw["cpuSeconds"],
         gcNs=sum(end - start for start, end in raw["gc"]),
@@ -168,23 +172,32 @@ def compare(runs):
     for length in LENGTHS:
         k = str(length)
         windows[k] = differences([b["p99Ns"][k] - a["p99Ns"][k] for a, b in groups], MS)
-    rss = []
-    for a, b in groups:
-        x, y = a["peakRssBytes"], b["peakRssBytes"]
-        rss.append(100 * (y - x) / min(x, y))
-    peak = differences(rss, 2)
+    peak = passed = None
+    # The first archived trial has only the contaminated outer counter.
+    if any(r["peakRssBytes"] is not None for r in runs):
+        if not all(r["peakRssBytes"] for r in runs):
+            raise ValueError("missing child RSS")
+        rss = []
+        for a, b in groups:
+            x, y = a["peakRssBytes"], b["peakRssBytes"]
+            rss.append(100 * (y - x) / min(x, y))
+        peak = differences(rss, 2)
+        passed = windows[str(MEASURED)]["upper"] < MS and peak["upper"] < 2
     return dict(
         latencyNs=windows,
         fullLatencyNs=differences(
             [b["fullP99Ns"] - a["fullP99Ns"] for a, b in groups], MS
         ),
         peakRssPct=peak,
-        withinBounds=windows[str(MEASURED)]["upper"] < MS and peak["upper"] < 2,
+        withinBounds=passed,
     )
 
 
 def report(folder, windows, trial):
     check_plan(read_cbor(folder, "plans"))
+    source = trial.get("rssSource", "wait4")
+    if source not in ("wait4", "gnu-time"):
+        raise ValueError("unknown memory source")
     key = inspect(folder)
     if trial["schedule"] != key or not trial["virtualization"]:
         raise ValueError("unexpected calibration input")
@@ -192,6 +205,6 @@ def report(folder, windows, trial):
     runs = []
     for i in range(2 * PAIRS):
         raw = read_cbor(folder, f"run-{i:02}")
-        runs.append(summarize(raw, i, exe, key))
+        runs.append(summarize(raw, i, exe, key, child_rss=source == "gnu-time"))
         windows.append((raw["before"], raw["after"]))
     return dict(processes=runs, comparisons=compare(runs))

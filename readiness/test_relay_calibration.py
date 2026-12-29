@@ -81,6 +81,15 @@ class Calibration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incomplete"):
             compare(good[:-1])
 
+    def test_unknown_peak_cannot_pass(self):
+        incomplete = [process(MS, None) for _ in range(PAIRS * 2)]
+        comparison = compare(incomplete)
+        self.assertIsNone(comparison["peakRssPct"])
+        self.assertIsNone(comparison["withinBounds"])
+        incomplete[0]["peakRssBytes"] = 128
+        with self.assertRaisesRegex(ValueError, "missing child RSS"):
+            compare(incomplete)
+
     def test_upstream_plan_only(self):
         plans = read_cbor(DATA / "qualification/relay", "plans")
         check_plan(plans["stock"])
@@ -109,6 +118,16 @@ class Calibration(unittest.TestCase):
             return summarize(r, 0, "original", key)
 
         self.assertGreater(check(raw)["threadBytes"], 0)
+        self.assertIsNone(check(raw)["peakRssBytes"])
+        for change in ({}, {"childPeakKiB": 0}, {"childPeakKiB": raw["peakRssBytes"]}):
+            with self.assertRaises(ValueError):
+                summarize({**raw, **change}, 0, "original", key, child_rss=True)
+        child = {**raw, "childPeakKiB": 110000}
+        stats = summarize(child, 0, "original", key, child_rss=True)
+        self.assertEqual(stats["peakRssBytes"], 110000 * 1024)
+        self.assertEqual(stats["outerWait4Bytes"], raw["peakRssBytes"])
+        with self.assertRaises(ValueError):
+            check(child)
         for change in (
             dict(executable="different"),
             dict(schedule="other"),
