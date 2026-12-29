@@ -51,3 +51,5 @@ The [README estimate](../README.md#start-reviewing) covers temporary rentals. Th
 The [allocation study](../results/benchmarks.md#reproduce-the-allocation-comparison) ran locally without a rental. Use `python3 scripts/check_review.py --evidence allocation` to recompute the results from counters. Recomputing the mainnet roots also requires the original transaction IDs.
 
 Before a new performance trial, [check the Linux host](../results/benchmarks.md#check-the-linux-environment). The [swap-free comparison](../results/benchmarks.md#reproduce-the-linux-comparisons) uses an isolated CPU partition and a separate upstream build. Earlier timings remain measurements of their original environments.
+
+The [two swap-free Linux trials](../results/benchmarks.md#cost-of-both-linux-trials) together cost about US$3.40, including the interrupted attempt and full retry. Use `python3 scripts/check_review.py --evidence linux-relay` or `python3 scripts/check_review.py --evidence linux-replay` to check the retained records locally. For a fresh historical replay follow the [retry conditions](../results/benchmarks.md#historical-replay-interruption-and-retry).
