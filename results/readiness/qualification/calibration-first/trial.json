@@ -1,0 +1,8 @@
+{
+  "workload": "calibration",
+  "binaries": {
+    "stock": "a789a2172a2b346e7d203176d8d96231a590e758c6723a8e68a43767292cd063"
+  },
+  "schedule": "581189a7fadf104dac64f360755eec4216ffa105fa744f20f976c74d23c04ef3",
+  "virtualization": "kvm"
+}
