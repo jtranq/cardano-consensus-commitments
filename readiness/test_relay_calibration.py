@@ -1,6 +1,7 @@
 """Checks for the upstream vs upstream repeatability experiment."""
 
 from copy import deepcopy
+import json
 import unittest
 from unittest.mock import patch
 
@@ -31,6 +32,25 @@ def process(latency, rss):
 
 
 class Calibration(unittest.TestCase):
+    def test_repeat_kept_the_binary_and_workload(self):
+        first = DATA / "qualification/calibration-first"
+        second = DATA / "qualification/calibration"
+        original = json.loads((first / "trial.json").read_bytes())
+        repeated = json.loads((second / "trial.json").read_bytes())
+        self.assertEqual(repeated.pop("rssSource"), "gnu-time")
+        self.assertEqual(original, repeated)
+        for name in ("plans.cbor.gz", "chain.cbor.gz"):
+            self.assertTrue((first / name).read_bytes() == (second / name).read_bytes())
+        initial = json.loads((first / "summary.json").read_bytes())["results"]
+        rerun = json.loads((second / "summary.json").read_bytes())["results"]
+        self.assertIsNone(initial["comparisons"]["peakRssPct"])
+        self.assertIsNone(initial["comparisons"]["withinBounds"])
+        self.assertEqual(len({r["outerWait4Bytes"] for r in rerun["processes"]}), 1)
+        self.assertGreater(len({r["peakRssBytes"] for r in rerun["processes"]}), 1)
+        self.assertTrue(
+            all(r["peakRssBytes"] < r["outerWait4Bytes"] for r in rerun["processes"])
+        )
+
     def test_payment_demand(self):
         rows = traffic()
         self.assertEqual(len(rows), BLOCKS)
