@@ -49,11 +49,13 @@ ecf47c9ee25f59c3c9c11bdb9f327c3ad4d539f944e80e14be37fa622218c2f0  ../readiness/p
 0c11813223db05fa990d1221a8b7f9dd45e3e1bb50391466f2b5e0bab0db406c  ../readiness/pool_cost.py
 4c9790193dab19124374ff2499f0430bab3411f5ea50fd7c62362b7e83d90ad2  ../readiness/primed_report.py
 e929e1d9faed9ceaa9b63023739f1dff99714fba49c4a54cfd72d8bfccb2dbf3  ../readiness/primed_restore.py
-7384128c93e6f47ed2f257976a447e0c44f0522f51c72f09a786151a4ce078cb  ../readiness/qualification.py
+8ecb643ec7e7e2e5ab6cbf78e8496ad6e49db13ee714709fa0a0f9a0d49f0843  ../readiness/qualification.py
 c0b93ba6157b4a4d95c032cf4a535542b1f5a46887ff94ddba97b48118d03a9a  ../readiness/qualification_host.py
 022e146c4395401b0b9cd1e55d8f65991a4b26bd3a0eabc788c03ab1538991e1  ../readiness/qualification_replay.py
-e2e29756358066bd5d26861fb46a55e40d8c78e1ee1f6e314f788e6e05e96c25  ../readiness/qualify.sh
+07f39496a789e7523cefe55479e5612e73a34cc6d79c12418a474718687e1c5a  ../readiness/qualify.sh
 4d2c60f509299e924b7d8f1bb4d6ffd7b55e6f7742392966fd5a57d0edd6a9ea  ../readiness/readiness_report.py
+5e0d764e87c49a4def1434b62fbe92fc2d1fff517d8cfa9a203d4326a87c9d3d  ../readiness/relay_calibration.py
+c9ba5a355515eb49b3db6e3cdc4d2df85ab49b04d8517a24ecd87c788e5a9db5  ../readiness/relay_fixture.py
 1076a971e09b179f25e087bb1a318615ae709319d44c80a30a0bb3654f2c7985  ../readiness/relay_replay.py
 c6937b00c8c5ac8c72a8d30a228a644be71bf7d49be4e43682324648ef726d46  ../readiness/relay_report.py
 8065b70c5844c76153db70afaae9f03eea9593cc6dc2225e01e37a6e634a9c88  ../readiness/replay_gc.py
@@ -84,6 +86,7 @@ c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/t
 dcbda66034e2bf00db3f82e035c1cb593c3d3a1a8774e7c096eec354ddf35fcc  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
+c4e99fb587cb9cd5ef124c48a5d7e78b5ea237897f8269ca68c99d199dd94f46  ../readiness/test_relay_calibration.py
 de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/test_replay_gc.py
 3ea132726df08ef787ec4e101dfc9c59beb85b2008d7b25f6fdf8567a488b670  ../readiness/test_scheduled.py
 4b6985f067e2a7ccb43913e5f703f7b46f1bafb6a3212a18952ac43f899f9c77  ../readiness/test_sync_affinity.py

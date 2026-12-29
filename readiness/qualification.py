@@ -185,16 +185,23 @@ def relay_report(folder, windows):
 def report(folder, export=False):
     trial = read(folder / "trial.json")
     replay = trial["workload"] == "replay"
+    calibration = trial["workload"] == "calibration"
+    expected = {"stock"} if calibration else {"stock", "candidate"}
     if (
-        trial["workload"] not in ("relay", "replay")
-        or set(trial["binaries"]) != {"stock", "candidate"}
-        or len(set(trial["binaries"].values())) != 2
+        trial["workload"] not in ("relay", "replay", "calibration")
+        or set(trial["binaries"]) != expected
+        or len(set(trial["binaries"].values())) != len(expected)
         or not all(re.fullmatch("[0-9a-f]{64}", v) for v in trial["binaries"].values())
     ):
         raise ValueError("unexpected trial")
-    check_plans(read_cbor(folder, "plans"), replay)
+    if not calibration:
+        check_plans(read_cbor(folder, "plans"), replay)
     windows = []
-    if replay:
+    if calibration:
+        from relay_calibration import report as calibration_report
+
+        results = calibration_report(folder, windows, trial)
+    elif replay:
         from qualification_replay import hook_diagnostics, order, replay_report
 
         results = replay_report(folder, windows)
@@ -232,6 +239,9 @@ if __name__ == "__main__":
     cli.add_argument("folder", type=Path)
     commands = cli.add_subparsers(dest="operation", required=True)
     commands.add_parser("report").add_argument("--export", action="store_true")
+    calibration = commands.add_parser("calibration")
+    calibration.add_argument("upstream", type=Path)
+    calibration.add_argument("fixture", type=Path)
     for workload in ("relay", "replay"):
         cmd = commands.add_parser(workload)
         cmd.add_argument("upstream", type=Path)
@@ -243,6 +253,11 @@ if __name__ == "__main__":
     out = args.folder.resolve()
     if args.operation == "report":
         report(out, args.export)
+    elif args.operation == "calibration":
+        from relay_calibration import run
+
+        verify([boundary()])
+        run(out, args.upstream.resolve(), args.fixture.resolve())
     else:
         verify([boundary()], replay=args.operation == "replay")
         binaries = builds(

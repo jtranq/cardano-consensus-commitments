@@ -3,7 +3,7 @@
 # creates the partition. Only the unprivileged account touches the results.
 set -euo pipefail
 if (( EUID != 0 || $# < 6 )); then
-  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON [probe] relay|replay ARGS..." >&2
+  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON relay|replay|calibration ARGS... or probe relay|replay" >&2
   exit 2
 fi
 user=$1
