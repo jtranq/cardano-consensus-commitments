@@ -3132,3 +3132,9 @@ To create an independent fixture with fresh signing keys, use `cardano-cli` 11.7
 "$py" readiness/relay_fixture.py "$base/fresh" --generate \
   "$(command -v cardano-cli)" "$base/upstream-relay/relay-meter"
 ```
+
+### Peak memory correction before repeating the trial
+
+All 16 processes in the first trial reported exactly 253,820,928 bytes of peak RSS. We investigated before interpreting the result. On the same guest we launched `/usr/bin/time -f %M /usr/bin/true` from Python with the same working directory option as the relay launcher. Python's outer `wait4` returned 33,992 KiB before restoring the chain and 243,656 KiB after restoration. GNU time reported 1,152 KiB for the child both times. The outer counter can include memory from the launcher before it executes the new program.
+
+Keep all first-trial traces and latency differences. Discard the outer counter as evidence of relay RSS. Repeat all eight pairs on this VM with GNU time between Python and the relay. Retain both readings for comparison. Use only the inner child's peak RSS for the memory bound. Keep the same executable, chain, resource controls, warm-up, process order, estimators and thresholds. Report both trials separately, including any disagreement. This changes the measurement of process memory. The latency clock remains inside ChainDB.
