@@ -19,7 +19,7 @@ A check mark records a result on the linked workload. The results span several p
 
 ### Production testing
 
-- [x] Replay [30 consecutive mainnet epochs](#encoder-replay-results) with full ledger validation using the fixed-width encoder. Seven complete pairs covered epochs 640 through 669. The eighth enabled pass stopped after its control completed.
+- [x] Replay [30 consecutive mainnet epochs](#encoder-replay-results) with full ledger validation using the fixed-width encoder. Seven complete pairs covered epochs 640 through 669. The eighth enabled pass stopped after its control completed. The [swap-free comparison](#swap-free-mainnet-replay-results) completed six three-way rounds.
 - [ ] Sustain a multi-node testnet under realistic network conditions with mainnet-scale UTxOs, transaction loads and script execution.
 - [ ] Repeat invalid commitment and recovery tests under that load across epoch transitions, competing forks, rollbacks and restarts.
 
@@ -45,6 +45,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
 | [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
 | [Swap-free relay](#swap-free-relay-results) | All 384 processes completed. The upstream repeat missed in 38/96 pairs. | Small synthetic inputs and unstable tails. |
+| [Swap-free replay retry](#swap-free-mainnet-replay-results) | All six rounds with identical block inputs and a separate upstream control. | Two memory misses against upstream. Historical adapter with temporary output in memory. |
 | [Swap-free replay interruption](#historical-replay-interruption-and-retry) | A 12.810 s monitoring gap interrupted the first upstream pass. | Exclude the entire first attempt. |
 | [Allocation study](#relay-allocation-results) | Kept all 800 runs. System swap counters advanced during 215. | Neither local comparison measures live relay performance. |
 | [Revised producer](#live-results-after-preparing-stake) | All 24 live runs completed. The first snapshot setup ended before the write finished. | Four restart pairs completed after waiting for the write. Relay validation still missed the target. |
@@ -80,6 +81,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Matched relay validation | `primed-relay`, `upstream-relay`, `trace-relay` | [Median +0.071 ms](#matched-relay-results). Missed in 30/96 pairs. Identical controls reached +1 ms in 26/96. | `relay` |
 | Validation allocation | `lean-relay`, `ranges-relay`, `primed-relay` | [37.3% less extra allocation](#relay-allocation-results) at the median. Validation p99 still rose by at least 1 ms in 28/96 pairs. | `allocation` |
 | Swap-free relay | `lean-relay`, `upstream-relay` | [Median +0.235 ms across layouts](#swap-free-relay-results). Upper bound +2.451 ms. Identical controls also missed. | `linux-relay` |
+| Swap-free mainnet replay | `lean-replay`, `upstream-replay` | [Median +0.498% replay time](#swap-free-mainnet-replay-results). Validation p99 rose at most 0.933 ms against upstream. Peak memory rose up to 8.431%. | `linux-replay` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
@@ -3054,3 +3056,31 @@ The guest reported an Intel Xeon W-2133 with five virtual CPUs. We reserved CPUs
 The first swap-free replay attempt stopped during the first upstream measurement. The [monitor](readiness/qualification/replay-attempt1/monitor.cbor.gz) recorded a 12.810 s gap after about 4 h 21 min. The limit is 5 s. Both instrumented passes finished and the enabled roots matched. The upstream CSV contained 439,021 complete lines of block data followed by a partial line. There is no complete three-way round. Exclude this attempt from performance estimates.
 
 Guest I/O pressure was elevated immediately after the stop. The records do not establish why the monitor stalled. For a second attempt on the same guest, put the measurement output directory under `/dev/shm` for all three arms. This keeps the monitor journal and analyser output off the guest disk. Keep the ledger, block archive, binaries and checkpoint in their original locations. Repeat all warm-ups and all six permutations from the beginning. Apply the original monitoring and acceptance rules. The comparison measures replay with temporary measurement files in memory. It cannot establish the cost of writing those files to disk.
+
+### Swap-free mainnet replay results
+
+All six rounds finished. Each of the 18 full passes validated the same 638,103 blocks with 5,570,192 transactions across epochs 640 through 669. Each enabled pass matched the reference commitment sequence in every epoch. The Python and Haskell calculations share the ledger's active pool distribution. We checked the initial distribution against the snapshot and positive weights against the stake archive. This does not independently implement Cardano's stake selection rules.
+
+**Against upstream, the median replay time increased by 0.498% and validation p99 increased by 0.311 ms.** All six p99 differences stayed below 1 ms. Two peak memory differences exceeded 2%. The replay comparison with the calculation disabled also missed the validation target twice. The evidence does not establish consistently low overhead.
+
+Read the [paired differences and process counters](readiness/qualification/replay/summary.json) with the [protocol](#protocol-before-measurement). The table shows the median, one-sided upper bound and number of misses across six rounds. The bound is the maximum for these six observations, with nominal 98.4% sign-test coverage under independence. The rounds share a guest and inputs.
+
+| Comparison | Replay time | Validation p99 | Peak resident memory |
+| --- | ---: | ---: | ---: |
+| Enabled vs upstream | +0.498%, +2.241%, 1/6 | +0.311 ms, +0.933 ms, 0/6 | −2.560%, +8.431%, 2/6 |
+| Enabled vs disabled | +0.414%, +2.759%, 2/6 | +0.415 ms, +1.704 ms, 2/6 | +0.015%, +6.194%, 2/6 |
+| Disabled vs upstream | +0.388%, +4.035%, 2/6 | −0.258 ms, +0.864 ms, 0/6 | +1.160%, +3.478%, 3/6 |
+
+The 1% limit is a comparison point for offline replay. Only live network synchronization can establish the synchronization criterion. The replay uses a Consensus 4.1 adapter to read the historical checkpoint. The relay uses Consensus 5.5. They share a [commitment library](https://github.com/jtranq/cardano-ledger/commit/1ea0023867f39cb065daa8c77038aefff576539d). The replay adds the calculation to full ledger validation of historical blocks. Those blocks lack the proposed header field.
+
+#### What the controls show
+
+The disabled adapter still records samples and writes pool weights. Its replay time differed from upstream by as much as +4.035%. Its peak resident memory ranged from 14.21 to 15.72 GiB. Upstream ranged from 14.57 to 15.92 GiB and enabled from 14.63 to 15.94 GiB. The negative median memory difference against upstream is insufficient evidence of a memory saving. Total allocation increased by a median of 0.736% against upstream and 0.088% against the disabled adapter. Total allocation counts bytes over a process lifetime. Peak resident memory measures the largest resident footprint at any one time.
+
+As a diagnostic we also timed the calculation alone. Across six enabled passes the [commitment code](https://github.com/jtranq/ouroboros-consensus/blob/8fcd4f7715ef88dd921a7947e12b74096c64152d/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser/Commitments.hs#L201-L246) took 41.7 to 42.8 seconds per pass. Its p99 ranged from 0.383 to 0.400 ms. The longest individual observation was 88.933 ms. This interval includes pauses during the calculation and excludes sample writes. Subtracting the p99 of two validation runs answers a different question from taking the p99 of this interval.
+
+#### Monitoring and reproduction
+
+The [retry](readiness/qualification/replay) ran for 29 hours 13 minutes including warm-ups and audits. The monitor collected 104,820 observations with a maximum gap of 1.009 s. Available memory remained above 30.5 GiB. We recorded zero guest swap, zero memory pressure stalls in the partition, no throttling and 486 stolen ticks out of 21,037,074. These checks apply to the guest. We could not verify physical isolation.
+
+Run `python3 scripts/check_review.py --evidence linux-replay` to recheck the plans, run order, monitor coverage, clocks, process counters and recorded root digests. The repository retains the per-block timing pairs and epoch digests. Recomputing roots from the blocks requires the [original inputs](#reproduce-the-linux-comparisons). To match the retry, replace the replay output path in the launcher with a fresh path under `/dev/shm`. Allow at least 3 GiB there for the records. Use the same output filesystem for every arm.

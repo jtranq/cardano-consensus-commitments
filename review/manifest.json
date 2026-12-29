@@ -496,6 +496,17 @@
       "artifact": "results/readiness/qualification/relay/summary.json",
       "limitation": "The upper bound on the median layout p99 difference was 2.451 ms. Identical upstream repeats reached 1.541 ms. One VM, shared payments and no live network.",
       "verify": "python3 readiness/qualification.py results/readiness/qualification/relay report"
+    },
+    "linux-replay": {
+      "profiles": [
+        "lean-replay",
+        "upstream-replay"
+      ],
+      "claim": "Full validation of 30 consecutive epochs in six three-way rounds on Linux with guest swap disabled",
+      "status": "threshold missed",
+      "artifact": "results/readiness/qualification/replay/summary.json",
+      "limitation": "The upper bound against upstream was 0.933 ms for validation p99 and 8.431% for peak RSS. Against the disabled adapter the validation bound was 1.704 ms. Historical Consensus 4.1 adapter on one VM. No network sync or forging.",
+      "verify": "python3 readiness/qualification.py results/readiness/qualification/replay report"
     }
   }
 }
