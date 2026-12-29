@@ -3169,3 +3169,35 @@ In the repeat, garbage collection overlapped 1,326 of the 1,600 slowest validati
 Both series ran sequentially on one KVM guest reporting a Core i7-7700. We used guest CPUs 2 and 4, two GHC capabilities and the same 512 MiB heap cap. The monitor recorded 764 and 770 observations. Both series passed all guest checks with swap disabled, no throttling, no memory stalls and six stolen ticks in each series. We could not verify exclusive physical CPU use or host swap. Before using this workload for a candidate decision, repeat the controls on dedicated swap-free hardware.
 
 The VM cost approximately **US$0.11** including setup, both series and export. We used about 1.16 hours at US$0.0875 per hour including disk and recorded 1.86 GB of combined traffic. The early package index refresh and a missing Python import were corrected before collection. We rechecked the exported checksums and recomputed the paired percentiles locally. Run `python3 scripts/check_review.py --evidence calibration-first` and `python3 scripts/check_review.py --evidence calibration` to reprocess both series.
+
+## Optimized relay comparison
+
+### Comparison protocol before timing
+
+The [long controls](#repeatability-results) measured how much identical relays varied. This experiment asks how much the optimized implementation adds to ChainDB validation on the same payment workload. It is a private, single-epoch replay. It does not measure propagation, synchronization, forging or epoch transitions.
+
+Use the [archived payments](readiness/qualification/calibration/chain.cbor.gz) to sign two fresh chains at slots 0 through 10,255. Both contain the same 89,988 transfers. They share Shelley stake and funds. The network magic selects the header format. The private Byron keys, signatures and parent hashes can differ. Verify the genesis files, body bytes, header links, 34-byte increase and commitments against the Python implementation. Restore both chains from public files only. Check the input digest before and after each process.
+
+Run eight consecutive rounds. Each uses four fresh processes with separate databases. The first two labels use the identical upstream binary and legacy chain. The other two use one optimized binary with the feature disabled or enabled. Only the enabled process sees the new headers. Use the two sets of four orders in [the runner](../readiness/relay_comparison.py). Each label appears twice in each position and each ordered pair of adjacent labels occurs twice within rounds.
+
+- **Primary comparison.** Subtract upstream p99 from enabled p99 in each round. Time ledger push through valid candidate, including overlapping garbage collection. Discard the first 256 validations from each latency sample. Take the nearest-rank p99 of the remaining 10,000 (88,208 transfers). Also report full-run p99. Measure peak RSS over the entire relay child with GNU time. Express its increase as a percentage of upstream RSS.
+- **Other comparisons.** Report enabled against disabled, disabled against upstream and the repeated upstream against upstream with the same signs and denominators. Also apply the [absolute repeatability test](#protocol-before-timing) to the two upstream processes in each round. Never deduct control variation from candidate results.
+- **Interpretation.** Report all eight differences, the median, the one-sided sign bound and the number reaching or exceeding +1 ms or +2%. The seventh smallest difference has 96.48% coverage for the median under independent rounds. A bound below the target does not establish that every run meets it. The rounds share one host and workload. Retain GC overlap, allocation, CPU pressure and context switches for diagnosis. Apply the [Linux environment checks](#check-the-linux-environment) throughout. A VM cannot establish physical isolation.
+
+### Reproduce the optimized relay comparison
+
+Follow the [repeatability setup](#reproduce-the-repeatability-test) through the upstream build and Linux probe. Keep the same `base`, `py` and `cpus` variables. Reserve 3 GiB in `/dev/shm`. Run from the repository root.
+
+```bash
+set -eu
+bash devnet/build.sh "$base/lean-relay" lean-relay
+fixture="$PWD/results/readiness/qualification/comparison"
+"$py" readiness/relay_pair.py "$fixture"
+work=$(mktemp -d /dev/shm/comparison.XXXXXXXX)
+sudo bash readiness/qualify.sh "$(id -un)" "$cpus" "$work/output" "$py" \
+  comparison "$base/upstream-relay" "$base/lean-relay" "$fixture"
+"$py" readiness/qualification.py "$work/output" report
+cp -R "$work/output" "$base/comparison-$(basename "$work")"
+```
+
+To sign new chains with disposable keys replace the fixture path with a new directory name and run `"$py" readiness/relay_pair.py "$fixture" --generate "$cli" "$base/lean-relay/relay-meter"` with `cli` pointing to Cardano CLI 11.7.0.0. This changes the signed headers. Reproduction with the archived pair needs no keys or CLI.
