@@ -1,0 +1,13 @@
+{
+  "workload": "comparison",
+  "binaries": {
+    "stock": "a789a2172a2b346e7d203176d8d96231a590e758c6723a8e68a43767292cd063",
+    "candidate": "b34e4d6a2a69c41358c0f9cdd8e1c4cf962ea0bcb2d15a85f66749b0b2697b4e"
+  },
+  "rssSource": "gnu-time",
+  "schedules": {
+    "off": "45c232fc787507f27a802f82ee1230b5d2fc29cd91e7fd59e6fdeb560c5a5825",
+    "on": "8427053c07f2f8c0e8ea448981ca9e4264dc87bbc08d2a29eb66d461f0988688"
+  },
+  "virtualization": "kvm"
+}
