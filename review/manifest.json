@@ -507,6 +507,26 @@
       "artifact": "results/readiness/qualification/replay/summary.json",
       "limitation": "The upper bound against upstream was 0.933 ms for validation p99 and 8.431% for peak RSS. Against the disabled adapter the validation bound was 1.704 ms. Historical Consensus 4.1 adapter on one VM. No network sync or forging.",
       "verify": "python3 readiness/qualification.py results/readiness/qualification/replay report"
+    },
+    "calibration-first": {
+      "profiles": [
+        "upstream-relay"
+      ],
+      "claim": "Repeatability of identical upstream processes with 10,000 measured private blocks per run",
+      "status": "incomplete",
+      "artifact": "results/readiness/qualification/calibration-first/summary.json",
+      "limitation": "All eight latency differences were below 1 ms. Launcher memory contaminated peak RSS. The memory and joint results are unavailable.",
+      "verify": "python3 readiness/qualification.py results/readiness/qualification/calibration-first report"
+    },
+    "calibration": {
+      "profiles": [
+        "upstream-relay"
+      ],
+      "claim": "Repeatability of identical upstream processes with 10,000 measured private blocks per run",
+      "status": "threshold missed",
+      "artifact": "results/readiness/qualification/calibration/summary.json",
+      "limitation": "The upper bound on median absolute p99 difference reached 1.077 ms. Child peak RSS differences remained below 2%. One guest with synthetic payments. Commitments disabled throughout.",
+      "verify": "python3 readiness/qualification.py results/readiness/qualification/calibration report"
     }
   }
 }

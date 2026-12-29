@@ -44,6 +44,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | --- | --- | --- |
 | [Live three-host network](#live-results) | One planned pair converged. The second control ended on competing tips. Its retry is supplemental. | One complete planned pair cannot establish a latency bound. |
 | [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
+| [Upstream repeatability](#repeatability-results) | Two series of eight pairs with 10,000 measured validations per process. | First memory readings excluded. The second latency bound exceeded 1 ms. |
 | [Swap-free relay](#swap-free-relay-results) | All 384 processes completed. The upstream repeat missed in 38/96 pairs. | Small synthetic inputs and unstable tails. |
 | [Swap-free replay retry](#swap-free-mainnet-replay-results) | All six rounds with identical block inputs and a separate upstream control. | Two memory misses against upstream. Historical adapter with temporary output in memory. |
 | [Swap-free replay interruption](#historical-replay-interruption-and-retry) | A 12.810 s monitoring gap interrupted the first upstream pass. | Exclude the entire first attempt. |
@@ -82,6 +83,8 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Validation allocation | `lean-relay`, `ranges-relay`, `primed-relay` | [37.3% less extra allocation](#relay-allocation-results) at the median. Validation p99 still rose by at least 1 ms in 28/96 pairs. | `allocation` |
 | Swap-free relay | `lean-relay`, `upstream-relay` | [Median +0.235 ms across layouts](#swap-free-relay-results). Upper bound +2.451 ms. Identical controls also missed. | `linux-relay` |
 | Swap-free mainnet replay | `lean-replay`, `upstream-replay` | [Median +0.498% replay time](#swap-free-mainnet-replay-results). Validation p99 rose at most 0.933 ms against upstream. Peak memory rose up to 8.431%. | `linux-replay` |
+| Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
+| Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
@@ -3106,7 +3109,7 @@ For scale sensitivity compare the same processes over the first 130, 1,000, 5,00
 
 ### Reproduce the repeatability test
 
-Use the [Linux setup and environment probe](#check-the-linux-environment) for `relay`. The launcher also needs `systemd-detect-virt` for this test. Reserve at least 2 GiB in `/dev/shm` for the temporary chain, fresh databases, event logs and measurements. Install the [native dependencies](#reproduce-the-pilot), GHC 9.6.7, Cabal 3.12.1.0 and Python 3.11. From the repository root run the following commands after a successful probe.
+Use the [Linux setup and environment probe](#check-the-linux-environment) for `relay`. The launcher also needs `systemd-detect-virt` and GNU `/usr/bin/time` for this test. Reserve at least 2 GiB in `/dev/shm` for the temporary chain, fresh databases, event logs and measurements. Install the [native dependencies](#reproduce-the-pilot), GHC 9.6.7, Cabal 3.12.1.0 and Python 3.11. From the repository root run the following commands after a successful probe.
 
 ```bash
 set -eu
@@ -3138,3 +3141,31 @@ To create an independent fixture with fresh signing keys, use `cardano-cli` 11.7
 All 16 processes in the first trial reported exactly 253,820,928 bytes of peak RSS. We investigated before interpreting the result. On the same guest we launched `/usr/bin/time -f %M /usr/bin/true` from Python with the same working directory option as the relay launcher. Python's outer `wait4` returned 33,992 KiB before restoring the chain and 243,656 KiB after restoration. GNU time reported 1,152 KiB for the child both times. The outer counter can include memory from the launcher before it executes the new program.
 
 Keep all first-trial traces and latency differences. Discard the outer counter as evidence of relay RSS. Repeat all eight pairs on this VM with GNU time between Python and the relay. Retain both readings for comparison. Use only the inner child's peak RSS for the memory bound. Keep the same executable, chain, resource controls, warm-up, process order, estimators and thresholds. Report both trials separately, including any disagreement. This changes the measurement of process memory. The latency clock remains inside ChainDB.
+
+### Repeatability results
+
+**The 10,000-block control did not reliably resolve a 1 ms difference.** The first series met the latency bound. The second exceeded it with the same upstream executable and signed inputs. Neither series enabled commitments. These measurements describe the variation between repeated runs. They cannot assign a cost to the proposal.
+
+Each series ran 16 fresh processes in eight pairs. Each process validated all 10,256 blocks with 89,988 synthetic payments and 2,875 registered pools. We measured 88,208 payments over 10,000 blocks after warm-up. All slots fell in one private epoch. The input uses mainnet demand counts with synthetic payment bodies. It omits Plutus, a mainnet-sized UTxO set and network delivery.
+
+The table reports the median absolute p99 difference, its one-sided upper bound and the number of pairs with absolute difference at least 1 ms. Each row uses the same processes. The p99 moved from the second slowest validation at 130 blocks to the 101st slowest at 10,000.
+
+| Validations per process | First median | First bound | Misses | Repeat median | Repeat bound | Misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 130 | 2.444 ms | 2.578 ms | 6/8 | 0.817 ms | 2.019 ms | 3/8 |
+| 1,000 | 1.158 ms | 1.400 ms | 5/8 | 0.897 ms | 1.766 ms | 3/8 |
+| 5,000 | 0.950 ms | 1.193 ms | 4/8 | 0.521 ms | 1.158 ms | 2/8 |
+| 10,000 | 0.506 ms | 0.646 ms | 0/8 | 0.889 ms | 1.077 ms | 2/8 |
+| All 10,256 | 0.416 ms | 0.673 ms | 0/8 | 0.653 ms | 1.043 ms | 2/8 |
+
+The two misses in the repeat were −1.462 ms and −1.077 ms. In each case the second run was faster. A one-direction comparison would have missed both. The 10,000-block bound was smaller than the 130-block bound in both series. Increasing the window alone did not establish a stable baseline.
+
+The [first report](readiness/qualification/calibration-first/summary.json) excludes the contaminated RSS values and leaves the joint outcome unset. The [probe](readiness/qualification/calibration-first/rss-probe.json) records the launcher effect. In the [repeat](readiness/qualification/calibration/summary.json) the outer reading was again constant at 241.37 MiB. The inner measurement ranged from 227.74 to 230.00 MiB. The median symmetric difference was 0.242%, the upper bound was 0.564% and the largest difference was 0.895%. No pair reached 2%. This result establishes memory repeatability for this control on this guest. It does not measure the candidate's memory overhead.
+
+#### Runtime observations and limits
+
+In the repeat, garbage collection overlapped 1,326 of the 1,600 slowest validations when taking the slowest 100 per process. The validation thread allocated about 1.573 MB per measured block. Linux reported 30.7 to 34.4 seconds of CPU pressure per process window and 55,464 to 61,700 involuntary context switches per invocation. CPU pressure measures time when at least one task in the partition was waiting for CPU. It can include contention between the validator's own threads. The process window includes trace extraction. These observations cannot establish what caused either miss.
+
+Both series ran sequentially on one KVM guest reporting a Core i7-7700. We used guest CPUs 2 and 4, two GHC capabilities and the same 512 MiB heap cap. The monitor recorded 764 and 770 observations. Both series passed all guest checks with swap disabled, no throttling, no memory stalls and six stolen ticks in each series. We could not verify exclusive physical CPU use or host swap. Before using this workload for a candidate decision, repeat the controls on dedicated swap-free hardware.
+
+The VM cost approximately **US$0.11** including setup, both series and export. We used about 1.16 hours at US$0.0875 per hour including disk and recorded 1.86 GB of combined traffic. The early package index refresh and a missing Python import were corrected before collection. We rechecked the exported checksums and recomputed the paired percentiles locally. Run `python3 scripts/check_review.py --evidence calibration-first` and `python3 scripts/check_review.py --evidence calibration` to reprocess both series.

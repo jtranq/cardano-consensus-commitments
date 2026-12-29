@@ -132,7 +132,7 @@ ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/rea
 4161cdcfa73a56cd176e93ed62ac6e83a00a4d6dd88b0f3d5c3ef27b2d04f9fb  ../results/readiness/wan-long-sync/SHA256SUMS
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
-9f47e0c5b402de09c80f70b1c859d46f42676d4971c2422f9a8a8ebc9155a727  ../review/manifest.json
+7b92de3cbfe5e7cec929d8e95a55718cc8f32422f9b31d80dbf5f7a6fbeac1ce  ../review/manifest.json
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 a9c061d5890eb7e6c0c63b6cc9ac4a3ccdb95dc0dc3757ec379b1029b523e165  ../scripts/Conformance.hs
 83b2474069c585f9d375956ddafe82772238ee6c2c7ab7c68fdad22dc9554f2a  ../scripts/buckets.py
