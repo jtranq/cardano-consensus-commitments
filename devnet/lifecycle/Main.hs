@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE RankNTypes #-}
@@ -41,6 +42,9 @@ import qualified Ouroboros.Consensus.Shelley.Ledger.Ledger as S
 import Ouroboros.Consensus.Shelley.Ledger.SupportsProtocol ()
 import Ouroboros.Consensus.Storage.Serialisation (decodeDisk, encodeDisk)
 import System.Environment (getArgs)
+#ifdef ZERO_STAKE
+import ZeroStake (checkZeroStake)
+#endif
 
 type Block = CardanoBlock StandardCrypto
 type State = LedgerState Block ValuesMK
@@ -217,6 +221,9 @@ main = do
   check "snapshot changed winning branch" (c == b)
   (_, many) <- load manyConfig
   preparation probe many
+#ifdef ZERO_STAKE
+  checkZeroStake magic (fst (view many))
+#endif
   (beforeCfg, before) <- load translationConfig
   case before of
     LedgerStateBabbage st -> check "Babbage cache" (isNothing (S.shelleyStakeRoot (S.shelleyLedgerTransition st)))

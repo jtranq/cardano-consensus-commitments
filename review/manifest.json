@@ -255,6 +255,15 @@
         "privateConsensus": "66f6aaac24f1a6429d021df9703d3cccef602ae2"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/lean\" lean"
+    },
+    "zero": {
+      "purpose": "Private node with explicit zero active stake handling. No performance results for this revision.",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "3dda9d90611784ff3db012c375a184f548c2d898",
+        "privateConsensus": "f92b616a34b2836c4b1fb121663a68400754fd48"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/zero\" zero"
     }
   },
   "toolchain": {

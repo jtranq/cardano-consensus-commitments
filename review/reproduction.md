@@ -40,7 +40,7 @@ Changing a slot or amount invalidates the proof. The [v1 vectors](../specificati
 
 ## Test the full candidate
 
-The [candidate workflow](../.github/workflows/candidate.yml) runs on pushes to `main`, pull requests and manual dispatch. It builds the pinned `lean` node from source. A successful library check alone cannot establish that the node uses the right cache after a fork.
+The [candidate workflow](../.github/workflows/candidate.yml) runs on pushes to `main`, pull requests and manual dispatch. It builds the pinned `lean` and `zero` nodes in separate jobs. A successful library check alone cannot establish that the node uses the right cache after a fork.
 
 Use GHC 9.6.7, Cabal 3.12.1.0, the [native dependencies](../results/benchmarks.md#reproduce-the-pilot) and the packages in [requirements.txt](../requirements.txt). Set `stock` and `cli` to the unmodified node and CLI from the Cardano node 11.2.4 release. The workflow checks the Linux archive's SHA-256 before extracting it.
 
@@ -53,6 +53,14 @@ python3 readiness/lifecycle.py "$work" "$cli" "$stock"
 The build runs the codec and commitment tests before compiling the faulty producer. The [cluster](../readiness/lifecycle.py) checks rejection of missing and wrong commitments, recovery from an on-disk snapshot and adoption of a competing chain after stake changes. It generates temporary keys and deletes the databases after the run. Both branches are captured before the switch. The [Haskell checker](../devnet/lifecycle/Main.hs) then applies and reapplies the blocks and compares cached roots with full derivation from ledger state. The check also restores the serialized ledger with its corresponding in-memory UTxO tables. It relies on the live node test for recovery of the tables from disk.
 
 This job tests correctness on a short local network. It does not measure performance or change the [acceptance criteria](../results/benchmarks.md#acceptance-criteria).
+
+For the [zero active stake candidate](../specification/v1.md#zero-active-stake) use a separate directory. The build also runs the Haskell adapter against both corpora. The standalone Python verifier requires `--allow-zero-stake` for a zero-total opening. Use this option only for a chain that adopted that rule.
+
+```sh
+work="$PWD/.work/review-build/zero"
+bash devnet/build.sh "$work" zero --negative
+python3 readiness/lifecycle.py "$work" "$cli" "$stock"
+```
 
 ## Rerun the experiments
 

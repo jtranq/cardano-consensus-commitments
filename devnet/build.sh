@@ -57,6 +57,8 @@ elif [[ $mode == integrated || $mode == primed || $mode == relay-diagnostics ]];
   checkout ledger jtranq/cardano-ledger 434efbc57b86c71cf40f9a9a40245ee3a13b3a4f
 elif [[ $mode == ranges ]]; then
   checkout ledger jtranq/cardano-ledger 74b76fb6313c48a79fd1a6f2940d4d8a0a49274e
+elif [[ $mode == zero ]]; then
+  checkout ledger jtranq/cardano-ledger 3dda9d90611784ff3db012c375a184f548c2d898
 elif [[ $mode == lean ]]; then
   checkout ledger jtranq/cardano-ledger 1ea0023867f39cb065daa8c77038aefff576539d
 elif [[ $replay == true ]]; then
@@ -73,6 +75,9 @@ case $mode in
     ;;
   primed)
     checkout consensus jtranq/ouroboros-consensus 45d93882bddb530de3a2d762a5adb809b63cbe81
+    ;;
+  zero)
+    checkout consensus jtranq/ouroboros-consensus f92b616a34b2836c4b1fb121663a68400754fd48
     ;;
   ranges|lean)
     checkout consensus jtranq/ouroboros-consensus 66f6aaac24f1a6429d021df9703d3cccef602ae2
@@ -166,8 +171,21 @@ build_lifecycle() {
   [[ lifecycle -ef "$here/lifecycle" ]] || exit 1
   cp cabal.project cabal.candidate
   printf '\npackages: lifecycle\n' >>cabal.candidate
+  if [[ $mode == zero ]]; then
+    printf 'package candidate-lifecycle\n  flags: +zero-stake\n' >>cabal.candidate
+  fi
   cabal build -j"${JOBS:-4}" --project-file=cabal.candidate exe:check-lifecycle "${opts[@]}"
   cp "$(cabal list-bin --project-file=cabal.candidate exe:check-lifecycle "${opts[@]}")" check-lifecycle
+  if [[ $mode == zero ]]; then
+    local compiler=(ghc -Wall -O2 -package cardano-commitment-poc)
+    if [[ -n ${VRF_ARCHIVE:-} ]]; then
+      compiler+=("-optl$VRF_ARCHIVE")
+    fi
+    cabal exec --project-file=cabal.candidate -- "${compiler[@]}" -outputdir obj-Conformance \
+      -o Conformance "$here/../scripts/Conformance.hs"
+    V1_HASKELL="$PWD/Conformance" ZERO_STAKE_HASKELL="$PWD/Conformance" \
+      python3 "$here/../scripts/test_v1.py" -v
+  fi
 }
 
 build_incompatible() {
@@ -188,7 +206,7 @@ build_incompatible() {
 
 # Both arms use the same node and package indexes. The integrated ledger
 # supplies the codec and the library from one checkout.
-if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == relay-diagnostics || $mode == ranges || $mode == lean ]]; then
+if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == relay-diagnostics || $mode == ranges || $mode == lean || $mode == zero ]]; then
   if [[ $mode == upstream ]]; then
     sed '/^  commitments$/d' "$here/cabal.project" >cabal.project
   else
@@ -210,7 +228,7 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
   fi
   build_node honest
   # Use the unchanged candidate sources before constructing the faulty producer.
-  if [[ $mode == lean ]]; then
+  if [[ $mode == lean || $mode == zero ]]; then
     codec_tests
     build_lifecycle
   fi

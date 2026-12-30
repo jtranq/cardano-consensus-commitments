@@ -14,7 +14,13 @@ concurrency:
 
 jobs:
   candidate:
-    name: Full node, codecs and private forks
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [lean, zero]
+    name: Full node, codecs and private forks (${{ matrix.profile }})
+    env:
+      PROFILE: ${{ matrix.profile }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -46,8 +52,9 @@ jobs:
         with:
           path: ${{ steps.haskell.outputs.cabal-store }}
           key: candidate-ubuntu24-ghc967-${{ hashFiles('devnet/cabal.project', 'devnet/build.sh', 'devnet/lifecycle/*.cabal') }}
+          restore-keys: candidate-ubuntu24-ghc967-
       - name: Build the pinned node, run codec tests and compile the lifecycle checker
-        run: bash devnet/build.sh "$RUNNER_TEMP/lean" lean --negative
+        run: bash devnet/build.sh "$RUNNER_TEMP/$PROFILE" "$PROFILE" --negative
       - name: Fetch the pinned CLI and unmodified producer
         working-directory: ${{ runner.temp }}
         run: |
@@ -60,5 +67,5 @@ jobs:
       - name: Reject invalid headers, switch forks, restart and compare cached and fresh roots
         timeout-minutes: 10
         run: |
-          python3 readiness/lifecycle.py "$RUNNER_TEMP/lean" \
+          python3 readiness/lifecycle.py "$RUNNER_TEMP/$PROFILE" \
             "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"

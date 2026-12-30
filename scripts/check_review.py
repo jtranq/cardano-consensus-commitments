@@ -168,7 +168,7 @@ def check_manifest(m, covered):
             if private
             else {"library", "replayConsensus"}
         )
-        if name in ("upstream", "integrated", "primed", "lean"):
+        if name in ("upstream", "integrated", "primed", "lean", "zero"):
             required = {"node", "codec", "privateConsensus"}
         if name == "upstream-replay":
             required = {"replayConsensus"}

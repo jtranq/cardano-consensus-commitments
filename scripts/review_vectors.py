@@ -93,7 +93,7 @@ def stake_case(name, pools):
             for i in range(0, len(level), 2)
         ]
         depth += 1
-    root = h(b"\x06" + u64(count) + u64(total) + level[0])
+    root = h(b"\x06" + u64(count) + u64(total) + b"".join(level))
     if root != rows(4, entries, total):
         raise ValueError("inconsistent pool tree")
     return dict(
@@ -103,6 +103,36 @@ def stake_case(name, pools):
         root=root.hex(),
         paths=[p.hex() for p in paths],
     )
+
+
+def zero_stake_vectors():
+    context = dict(network=20261224, slot=201, epoch=2)
+    tx = trie([])
+
+    def parent(stake):
+        return combine(context["network"], context["slot"], context["epoch"], tx, stake).hex()
+
+    cases = []
+    for n in (0, 1, 3):
+        tree = stake_case(f"zero{n}", {f"{i:056x}": 0 for i in reversed(range(n))})
+        tree["parent"] = parent(bytes.fromhex(tree["root"]))
+        cases.append(tree)
+
+    # Give the impossible positive claim its own matching parent. A verifier
+    # that only compares digests would incorrectly accept it.
+    pool = bytes(28)
+    invalid = []
+    for n, amount in ((0, 0), (1, 1)):
+        fields = u64(n) + u64(0)
+        leaf = h(b"\x04" + u64(0) + pool + u64(amount))
+        invalid.append(
+            dict(
+                root=parent(h(b"\x06" + fields + (leaf if n else b""))),
+                claim=dict(index=0, poolId=pool.hex(), amount=amount, total=0),
+                opening=(b"\x04" + fields + u64(0)).hex(),
+            )
+        )
+    return dict(context=context, txRoot=tx.hex(), stakes=cases, invalid=invalid)
 
 
 def stakes(boundary):
@@ -220,4 +250,9 @@ def generate(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=VECTORS)
-    generate(parser.parse_args().out)
+    parser.add_argument("--zero-stake", action="store_true")
+    args = parser.parse_args()
+    if args.zero_stake:
+        write(args.out / "zero-stake", "candidate.json", zero_stake_vectors())
+    else:
+        generate(args.out)

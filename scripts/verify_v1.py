@@ -80,13 +80,14 @@ def transaction(index, tx_id, nodes):
     raise ValueError("missing transaction leaf")
 
 
-def stake(index, pool_id, amount, total, opening):
+def stake(index, pool_id, amount, total, opening, *, allow_zero_stake=False):
     require(type(opening) is str and 50 <= len(opening) <= 2 * (25 + 64 * 32))
     data = raw(opening, len(opening) // 2)
     require(data[0] == 4 and data[9:25] == u64(total) + u64(index))
     width = int.from_bytes(data[1:9], "big")
     value = digest(b"\x04" + u64(index) + pool_id + u64(amount))
-    require(index < width and 0 < total and amount <= total)
+    require(index < width and amount <= total)
+    require(total > 0 or allow_zero_stake is True)
     pos = 25
     while width > 1:
         if index ^ 1 < width:
@@ -100,7 +101,7 @@ def stake(index, pool_id, amount, total, opening):
     return digest(b"\x06" + data[1:17] + value)
 
 
-def verify(root, context, claim, proof):
+def verify(root, context, claim, proof, *, allow_zero_stake=False):
     """Return on success or raise ValueError. The proof never supplies its own context."""
     require(all(type(v) is dict for v in (context, claim, proof)))
     require(context.keys() == {"network", "slot", "epoch"})
@@ -122,6 +123,7 @@ def verify(root, context, claim, proof):
             claim["amount"],
             claim["total"],
             proof["opening"],
+            allow_zero_stake=allow_zero_stake,
         )
     require(digest(prefix + b"\x01" + tx + b"\x02" + pools) == raw(root, 32))
 
@@ -143,6 +145,11 @@ def main():
     claim.add_argument("--pool-id")
     cli.add_argument("--amount", type=int)
     cli.add_argument("--total", type=int)
+    cli.add_argument(
+        "--allow-zero-stake",
+        action="store_true",
+        help="accept zero-total membership only under the experimental zero-stake rule",
+    )
     args = cli.parse_args()
     if args.tx_id is not None:
         if args.amount is not None or args.total is not None:
@@ -164,6 +171,7 @@ def main():
             dict(network=args.network, slot=args.slot, epoch=args.epoch),
             expected,
             proof,
+            allow_zero_stake=args.allow_zero_stake,
         )
     except (ValueError, OSError, RecursionError) as error:
         cli.exit(1, f"Rejected opening: {error}\n")

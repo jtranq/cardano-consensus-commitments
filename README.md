@@ -66,6 +66,4 @@ The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require sus
 
 ## Open questions
 
-- [CIP-0178](https://cips.cardano.org/cip/CIP-0178) proposes a dedicated transaction root. Should the two commitments share a header field or activate independently? Which [transaction encoding](specification/v1.md#relationship-to-cip-0178) should both proposals use?
-- Can an eligible ledger have zero active stake? If so, how should the commitment encode it?
-- Which era would introduce the new field and how should older clients handle the transition?
+We recommend a shared parent if [CIP-0178](https://cips.cardano.org/cip/CIP-0178) activates at the same time. If its transaction field ships first, preserve it. The [trie encoding](specification/v1.md#relationship-to-cip-0178) and [activation era](specification/v1.md#version-selection-and-compatibility) still need agreement. A separate [zero stake candidate](specification/v1.md#zero-active-stake) handles an empty pool map and zero balances. The measurements above cover earlier revisions.
