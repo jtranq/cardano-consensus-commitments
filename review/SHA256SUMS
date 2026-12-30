@@ -73,6 +73,8 @@ aee5dad5c7672422a7dda3db91fecbc71f616090354d85c549ca1efc9478d2c8  ../readiness/r
 1f6e174569c3999d6c674b99ac9805b1d1127706e4ba57ff1b491e5cbe2d2803  ../readiness/scheduled_report.py
 b996a8089190f1eaceeba1e116439d2b54a13d26f679a172b7568809c49b2ede  ../readiness/scheduled_validation.py
 bbded33ad3a5cb4ca7aceeeae00a9c9d66327df0a4c6a41cc442aaf7d3285e12  ../readiness/script_workload.py
+c44e77eb993f6daf07c8548f0cea604a9fa0dade8b6548cc67a441297855cf46  ../readiness/site_latency.py
+a7e717f6d07cc549c4cb6429fc4ac2d85f08ba5f6a590d4dc08bcbf055f1c71e  ../readiness/site_timing.py
 71354b5bc6977322f8351af78a6639a3517940fec26de7d2289433bef4f01ddb  ../readiness/sites_report.py
 54caee02fa046dd531761cdb51ec83e2a7c4db4f3bdfa825f9f74da8057b27e7  ../readiness/sum.uplc
 e8bc8d2c370bad80d76a405f28dcdfdbadbe8617ccace3d1a4a6a180c4a0af77  ../readiness/sync_affinity.py
