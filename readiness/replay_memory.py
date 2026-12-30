@@ -86,7 +86,7 @@ def heap_series(path):
     return dict(sizes=sizes, live=live)
 
 
-def collect(folder, upstream, candidate, work, deadline, tuned):
+def collect(folder, upstream, candidate, work, deadline, plan):
     verify([boundary()], replay=True)
     bins = builds(folder, "replay", upstream, candidate)
     epochs = audit(work, FIRST, END)
@@ -100,8 +100,8 @@ def collect(folder, upstream, candidate, work, deadline, tuned):
     initial = snapshot(state, FIRST - 1)[FIRST]
     raw = folder / "raw"
     raw.mkdir()
-    for name, arm, factor in BASE + (TUNED if tuned else ()):
-        if name == "lower-enabled":
+    for name, arm, factor in plan:
+        if name == "lower-enabled" and plan != TUNED:
             elapsed = max(
                 read_cbor(folder, n)["metrics"]["processSeconds"] for n, _, _ in BASE
             )
@@ -193,6 +193,11 @@ def process_summary(samples, row, metrics, starts):
         ):
             raise ValueError("invalid process counters")
     peak = max(samples, key=lambda r: r["VmRSS"])
+    # VmHWM can include a transient peak between observations. Leave the
+    # time unknown if no RSS sample reaches 99% of the external maximum.
+    near = next(
+        (r for r in samples if 100 * r["VmRSS"] >= 99 * metrics["peakRss"]), None
+    )
     high = max(r["VmHWM"] for r in samples)
     if abs(high - metrics["peakRss"]) > 0.01 * metrics["peakRss"]:
         raise ValueError("sampled high water mark differs from GNU time by over 1%")
@@ -207,10 +212,55 @@ def process_summary(samples, row, metrics, starts):
         observations=len(samples),
         observedHwm=high,
         peakSample=peak,
+        nearPeakAfterNs=near["ns"] - before if near else None,
+        nearPeakSlot=near["slot"] if near else None,
         maxLazyFree=max((r["LazyFree"] for r in scans), default=None),
         scans=len(scans),
         rssByProgress=epochs,
     )
+
+
+def schedule(names):
+    for plan in (BASE, TUNED, BASE + TUNED):
+        if names == {n for n, _, _ in plan}:
+            return plan
+    raise ValueError("incomplete memory trial")
+
+
+def changes(runs):
+    plan = schedule(set(runs))
+    pairs = (
+        []
+        if plan == TUNED
+        else [
+            ("enabled", "upstream"),
+            ("enabled", "disabled"),
+            ("disabled", "upstream"),
+            ("repeat", "upstream"),
+            ("enabled", "repeat"),
+        ]
+    )
+    if plan != BASE:
+        pairs.append(("lower-enabled", "lower-upstream"))
+    if plan == BASE + TUNED:
+        pairs.extend(
+            [
+                ("lower-enabled", "enabled"),
+                ("lower-upstream", "upstream"),
+                ("lower-upstream", "repeat"),
+            ]
+        )
+    result = {}
+    for candidate, control in pairs:
+        a, b = runs[candidate], runs[control]
+        result[f"{candidate}/{control}"] = dict(
+            peakRssPct=100 * (a["peakRss"] / b["peakRss"] - 1),
+            peakRssBytes=a["peakRss"] - b["peakRss"],
+            peakHeapMiB=a["peakHeapMiB"] - b["peakHeapMiB"],
+            allocationBytes=a["allocatedBytes"] - b["allocatedBytes"],
+            replayPct=100 * (a["replayNs"] / b["replayNs"] - 1),
+        )
+    return result
 
 
 def report(folder, export=False):
@@ -231,7 +281,10 @@ def report(folder, export=False):
                 [json.loads(line) for line in path.read_text().splitlines()],
             )
     monitor, samples = (read_cbor(folder, label) for label in ("monitor", "process"))
-    plan = BASE + (TUNED if (folder / "lower-enabled.cbor.gz").exists() else ())
+    plan = schedule(
+        {p.name.removesuffix(".cbor.gz") for p in folder.glob("*.cbor.gz")}
+        - {"monitor", "plans", "process"}
+    )
     if [k for k, _ in groupby(samples, key=lambda r: r["name"])] != [
         n for n, _, _ in plan
     ]:
@@ -250,14 +303,52 @@ def report(folder, export=False):
         mem = process_summary(
             [r for r in samples if r["name"] == name], row, metrics, starts
         )
-        result[name] = dict(factor=factor, **metrics, **stats, **mem)
+        heap = row["heap"]
+        result[name] = dict(
+            factor=factor,
+            **metrics,
+            **stats,
+            **mem,
+            peakLiveAtNs=max(heap["live"], key=lambda s: s[1])[0],
+            firstHeapPeak=max(heap["sizes"], key=lambda s: s[1]),
+            firstBlocksPeak=max(heap["sizes"], key=lambda s: s[2]),
+        )
     if len(pools) != 1:
         raise ValueError("different pool inputs")
     return dict(
         host=monitor[0]["config"],
         environment=check_coverage(monitor, bounds, True),
         runs=result,
+        changes=changes(result),
     )
+
+
+def checked(folder, export=False):
+    summary = report(folder, export)
+    path = folder / "summary.json"
+    if export:
+        path.write_text(json.dumps(summary, indent=2) + "\n")
+    elif json.loads(path.read_text()) != summary:
+        raise ValueError("summary changed")
+    return summary
+
+
+def compare_followup(base, first, lower, second):
+    # The two reservations of the same CPU partition have separate monitors.
+    # Never interpolate observations across the gap between them.
+    if (
+        schedule(set(first["runs"])) != BASE
+        or schedule(set(second["runs"])) != TUNED
+        or first["host"] != second["host"]
+        or (base / "trial.json").read_bytes() != (lower / "trial.json").read_bytes()
+        or read_cbor(base, "plans") != read_cbor(lower, "plans")
+        or read_cbor(base, "enabled")["pools"]
+        != read_cbor(lower, "lower-enabled")["pools"]
+        or read_cbor(base, "repeat")["after"]["ns"]
+        >= read_cbor(lower, "lower-enabled")["before"]["ns"]
+    ):
+        raise ValueError("unmatched heap growth trials")
+    return changes(first["runs"] | second["runs"])
 
 
 def baseline(archive, logs):
@@ -359,8 +450,17 @@ if __name__ == "__main__":
     options.add_argument("--original", action="store_true")
     options.add_argument("--extract", type=Path, metavar="RAW_LOGS")
     cli.add_argument("--deadline", type=int)
-    cli.add_argument("--tuned", action="store_true")
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--tuned", action="store_true", help="append lower growth if time permits"
+    )
+    modes.add_argument(
+        "--lower-only", action="store_true", help="run the lower growth pair separately"
+    )
+    options.add_argument("--compare", type=Path, metavar="LOWER_TRIAL")
     args = cli.parse_args()
+    if (args.tuned or args.lower_only) and not args.run:
+        cli.error("heap settings require --run")
     if args.original or args.extract:
         check_original(args.folder, args.extract)
     elif args.run:
@@ -370,13 +470,14 @@ if __name__ == "__main__":
             args.folder.resolve(),
             *(p.resolve() for p in args.run),
             args.deadline,
-            args.tuned,
+            TUNED if args.lower_only else BASE + (TUNED if args.tuned else ()),
         )
     else:
-        summary = report(args.folder, args.export)
-        path = args.folder / "summary.json"
-        if args.export:
-            path.write_text(json.dumps(summary, indent=2) + "\n")
-        elif json.loads(path.read_text()) != summary:
-            raise ValueError("summary changed")
-        print("Verified", len(summary["runs"]), "30-epoch memory traces")
+        summary = checked(args.folder, args.export)
+        total = len(summary["runs"])
+        if args.compare:
+            second = checked(args.compare)
+            result = compare_followup(args.folder, summary, args.compare, second)
+            print(json.dumps(result, indent=2))
+            total += len(second["runs"])
+        print("Verified", total, "30-epoch memory traces")

@@ -3126,6 +3126,20 @@ Collect [Linux process counters](https://docs.kernel.org/filesystems/proc.html) 
 
 If the time budget permits both additional passes, run E then U with `-F1.5`. The [collector](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/GC.c#L1941-L1956) uses this factor when resizing older generations. Test whether earlier collection reduces peak RSS and what it costs in replay time. Apply the change to both arms. No node defaults change. This diagnostic cannot establish the one-sided confidence bound required for the 2% memory target.
 
+Record the first second with the largest sampled heap, the time of the largest live sample and the first Linux RSS observation within 1% of the process peak. A brief high water mark can go unobserved. Leave the last time unset in that case. Compare the lower growth pair with each other and each process with its own original setting. Keep both upstream baselines in these comparisons.
+
+To repeat the experiment use the [Linux replay inputs and builds](#reproduce-the-linux-comparisons). Reserve time for four full replays in the first window and two in the second. Set each deadline to a Unix timestamp. Use new output directories on a memory filesystem. Keep both builds and the VM unchanged between windows.
+
+```bash
+sudo bash readiness/qualify.sh "$account" "$cpus" /dev/shm/rss "$py" memory \
+  "$base/upstream-replay" "$base/lean-replay" "$data" --deadline "${REPLAY_STOP_AT:?}"
+sudo bash readiness/qualify.sh "$account" "$cpus" /dev/shm/tune "$py" memory \
+  "$base/upstream-replay" "$base/lean-replay" "$data" --deadline "${LOWER_STOP_AT:?}" --lower-only
+"$py" readiness/replay_memory.py /dev/shm/rss --compare /dev/shm/tune
+```
+
+The comparison checks executable hashes, build plans, CPU placement, input order and pool inputs. Monitoring covers each window separately. To run all six processes under one monitor instead, append `--tuned` to the first command and skip the second. The launcher skips the extra pair when less than 2.4 times the longest observed process duration plus two minutes remains. Check a single directory by omitting `--compare` and its argument.
+
 ### Cost of both Linux trials
 
 One Vast.ai VM cost an estimated **US$3.40** for both trials, including setup, the interrupted attempt, the full retry and export. At the quoted rates, 36.47 hours at US$0.09259 per hour including disk cost about US$3.38. The guest recorded 6.88 GB of traffic in both directions combined at US$0.00390625 per GB. The total uses unrounded rates and excludes tax. This is a rental estimate for research. It does not predict operator costs or guarantee the same rental price.

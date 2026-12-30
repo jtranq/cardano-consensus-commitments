@@ -26,6 +26,8 @@ from replay_memory import (
     BASE,
     TUNED,
     SECOND,
+    changes,
+    compare_followup,
     paired_summary,
     process_summary,
     verify_heap,
@@ -56,6 +58,51 @@ class MemoryTrace(unittest.TestCase):
         )
         self.assertEqual([x[1:] for x in TUNED], [("E", "1.5"), ("U", "1.5")])
 
+    def test_keep_both_baselines_and_match_tuning(self):
+        def run(n):
+            return dict(peakRss=n, peakHeapMiB=n, allocatedBytes=n, replayNs=500 - n)
+
+        values = dict(
+            upstream=run(100), enabled=run(120), disabled=run(110), repeat=run(125)
+        )
+        result = changes(values)
+        self.assertEqual(len(result), 5)
+        self.assertAlmostEqual(result["enabled/upstream"]["peakRssPct"], 20)
+        self.assertAlmostEqual(result["enabled/repeat"]["peakRssPct"], -4)
+        self.assertAlmostEqual(result["enabled/upstream"]["replayPct"], -5)
+        self.assertEqual(result["enabled/disabled"]["allocationBytes"], 10)
+        values["lower-enabled"] = run(90)
+        with self.assertRaisesRegex(ValueError, "incomplete memory"):
+            changes(values)
+        values["lower-upstream"] = run(80)
+        tuned = changes(values)
+        self.assertEqual(tuned["lower-enabled/lower-upstream"]["peakRssPct"], 12.5)
+        self.assertEqual(tuned["lower-enabled/enabled"]["peakRssPct"], -25)
+
+    def test_separate_tuning_must_use_the_same_build_and_later_clock(self):
+        def batches(plan):
+            return dict(host={}, runs={n: {} for n, _, _ in plan})
+
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            lower = base / "lower"
+            lower.mkdir()
+            for folder in (base, lower):
+                (folder / "trial.json").write_bytes(b"same")
+            first, second = batches(BASE), batches(TUNED)
+            record = dict(pools="p", after=dict(ns=40), before=dict(ns=50))
+            with patch("replay_memory.read_cbor", return_value=record), patch(
+                "replay_memory.changes", return_value={"OK": True}
+            ):
+                self.assertTrue(compare_followup(base, first, lower, second)["OK"])
+                record["before"]["ns"] = 40
+                with self.assertRaisesRegex(ValueError, "unmatched"):
+                    compare_followup(base, first, lower, second)
+                record["before"]["ns"] = 50
+                (lower / "trial.json").write_bytes(b"other")
+                with self.assertRaisesRegex(ValueError, "unmatched"):
+                    compare_followup(base, first, lower, second)
+
     def test_runtime_maxima_must_agree(self):
         row = dict(heap=dict(live=[[1, 9000], [2, 5000]], sizes=[[0, 2**20, 9500]]))
         metrics = dict(maximumResidency=9000, processSeconds=1)
@@ -81,6 +128,10 @@ class MemoryTrace(unittest.TestCase):
         self.assertEqual(
             summary(samples)["rssByProgress"], {"startup": 100, "640": 100, "641": 100}
         )
+        self.assertIsNone(summary(samples)["nearPeakAfterNs"])
+        caught = summary([*samples[:2], dict(samples[-1], VmRSS=109, RssAnon=99)])
+        self.assertEqual(caught["nearPeakAfterNs"], 8 * SECOND)
+        self.assertEqual(caught["nearPeakSlot"], 21)
         with self.assertRaisesRegex(ValueError, "sampling gap"):
             summary(samples[::2])
         for change in (
