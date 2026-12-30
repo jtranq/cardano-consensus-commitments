@@ -119,6 +119,7 @@ def recovery():
     require(check_scenarios(folder / "validation") == (19, [68, 71, 64]), "changed fork depths")
     check_scenarios(folder / "integrated")
     check_scenarios(folder / "primed")
+    check_scenarios(folder / "candidate")
 
 
 def check_pins(m, name, script):

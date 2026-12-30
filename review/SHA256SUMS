@@ -94,7 +94,7 @@ dcbda66034e2bf00db3f82e035c1cb593c3d3a1a8774e7c096eec354ddf35fcc  ../readiness/t
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
 f0d73b5ba2a143d5cb2737d016b72525a13076da3e113b1e792c8d3bb076330e  ../readiness/test_relay_calibration.py
-ebc0aee979ea7c4208747c8554cd7a77bc0096889d9dcb07cc380a21046d1e85  ../readiness/test_relay_candidate.py
+a82bbe5a899d773143f6ed6b37d955ac8f11fc40249115e9dbc60461a22f9bef  ../readiness/test_relay_candidate.py
 b42d16d1a737addcb188fa2ffb395b9214191454be22ff52eaa35e2dc13a5ada  ../readiness/test_relay_comparison.py
 de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/test_replay_gc.py
 3ea132726df08ef787ec4e101dfc9c59beb85b2008d7b25f6fdf8567a488b670  ../readiness/test_scheduled.py
@@ -147,7 +147,7 @@ a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/All
 a9c061d5890eb7e6c0c63b6cc9ac4a3ccdb95dc0dc3757ec379b1029b523e165  ../scripts/Conformance.hs
 83b2474069c585f9d375956ddafe82772238ee6c2c7ab7c68fdad22dc9554f2a  ../scripts/buckets.py
 ca483744fdb4cb785b1ca5becfb08fb9ea25647faa27bfe682344cfbe2436a11  ../scripts/build.sh
-ed64f56d6d7cabac7ba29b3d869d374a5df9671347199b9b06ea5f5456b0831e  ../scripts/check_review.py
+925cf1a79dd1e4195b644240270dfa34337a55298561d80c0af53c3211466fe8  ../scripts/check_review.py
 dbb6a6b7f1b27a2fc7c3fb966e9725c746c944be0c9e93b729d9618b674253f8  ../scripts/check_roots.py
 9914dda6620c274794c0e75fb9b55744675884dbfa627a6ecfbf9e67408b53e7  ../scripts/fixtures.sh
 70d81fd7dbbd09157802293d5262748571be7e38d6b5fb6fb054ebe82ed9f0b7  ../scripts/pair_bench.py

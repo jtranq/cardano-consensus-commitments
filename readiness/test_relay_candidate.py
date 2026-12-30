@@ -3,13 +3,15 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import cbor2
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from candidate_network import dormant, probes, reject_wrong_answer, seed_outputs
-from candidate_report import check_rejection, check_script, unpack
+from candidate_network import DATA, dormant, probes, reject_wrong_answer, seed_outputs
+from candidate_report import check_rejection, check_script, unpack, verify_fork
+from long_sync import read_cbor
 from cluster import read, write
 from script_workload import ANSWER, spend
 from workload import digest
@@ -87,3 +89,22 @@ class Candidate(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 check_rejection(item | change, False)
+
+    def test_changed_fork_field_breaks_verification(self):
+        directory = DATA / "candidate"
+        live = read(directory / "live/run.json")
+        folder = directory / "faults"
+        archive = read_cbor(folder, "fork")
+        header = cbor2.loads(archive["short"]["headers"][-1])
+        header[0][10] = bytes(32)
+        archive["short"]["headers"][-1] = cbor2.dumps(header)
+        with patch("candidate_report.read_cbor", return_value=archive):
+            with self.assertRaisesRegex(ValueError, "invalid signed fork"):
+                verify_fork(folder, live)
+
+    def test_fork_must_use_the_live_candidate(self):
+        folder = DATA / "candidate"
+        live = read(folder / "live/run.json")
+        live["node"] = "00" * 32
+        with self.assertRaisesRegex(ValueError, "different candidate"):
+            verify_fork(folder / "faults", live)
