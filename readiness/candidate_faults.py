@@ -21,7 +21,8 @@ BATCHES = 32
 
 
 class ForkWorkload:
-    def __init__(self, count, output):
+    def __init__(self, count, output, slot_ms=20):
+        self.slot_ms = slot_ms
         self.count = count
         self.output = output
 
@@ -52,7 +53,12 @@ class ForkWorkload:
             # Only the losing chain sends the funds to a delegated address.
             batches, _ = scripted(seed, (wallet, target, funds[wallet]), model, BATCHES)
             txs = [tx for batch in batches for tx in batch]
-            with closing(Submission(log.parent / "node.socket", MAGIC)) as conn:
+            # A full mempool can block submission until the 2% pool wins
+            # another slot. Allow one forecast window on the slower clock.
+            timeout = max(15, 720 * self.slot_ms / 1000)
+            with closing(
+                Submission(log.parent / "node.socket", MAGIC, timeout=timeout)
+            ) as conn:
                 for tx in txs:
                     conn.submit(tx.tx)
             self.archive[role] = dict(payments=[tx.tx for tx in txs])
@@ -114,7 +120,7 @@ def exercise(binary, cli, stock, incompatible, output, work, count, heap, slot_m
             binary,
             cli,
             work / "branches",
-            workload=ForkWorkload(count, output),
+            workload=ForkWorkload(count, output, slot_ms),
             heap_mib=heap,
             slot=slot_ms / 1000,
             large=count == MAINNET_OUTPUTS,

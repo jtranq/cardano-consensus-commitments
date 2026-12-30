@@ -160,9 +160,9 @@ def transfers(cli, seed, details, traffic, limit):
 class Submission:
     """A single local node-to-client connection for the pinned Conway devnet."""
 
-    def __init__(self, path, magic):
+    def __init__(self, path, magic, *, timeout=15):
         self.conn = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        self.conn.settimeout(15)
+        self.conn.settimeout(timeout)
         try:
             self.conn.connect(str(path))
             version = 0x8000 + 23
