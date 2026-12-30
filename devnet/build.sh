@@ -28,6 +28,10 @@ checkout() {
 }
 
 mode=${2:-original}
+if [[ $inspect == --window && $mode != upstream-relay && $mode != lean-relay ]]; then
+  echo "Window traces require upstream-relay or lean-relay" >&2
+  exit 1
+fi
 meter_name=
 if [[ $inspect == --library && $mode != primed-relay && $mode != ranges-relay && $mode != lean-relay ]]; then
   echo "Expected a matched allocation profile" >&2
@@ -217,11 +221,19 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
   fi
   cabal update
   if [[ -n $meter_name ]]; then
-    # Only the synthesizer changes. Keep the node libraries at their pinned revisions.
+    # Restore every overlay, including diagnostic probes, before leaving the build.
     files=(ouroboros-consensus-cardano/app/DBSynthesizer/Parsers.hs
            ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBSynthesizer/{Forging,Run,Types}.hs)
     trap 'git -C consensus archive HEAD -- "${files[@]}" | tar -xf - -C consensus' EXIT
     git -C meter archive HEAD -- "${files[@]}" | tar -xf - -C consensus
+    if [[ $inspect == --window ]]; then
+      meter_name=window-meter
+      git -C consensus apply "$here/../readiness/window-meter.patch"
+      if [[ $mode == lean ]]; then
+        files+=(ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs)
+        git -C consensus apply "$here/../readiness/window-ledger.patch"
+      fi
+    fi
     cabal build -j"${JOBS:-4}" exe:db-synthesizer "${opts[@]}"
     cp "$(cabal list-bin exe:db-synthesizer "${opts[@]}")" "$meter_name"
     exit 0

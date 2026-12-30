@@ -1,0 +1,43 @@
+--- a/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBSynthesizer/Run.hs
++++ b/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBSynthesizer/Run.hs
+@@ -42,6 +42,8 @@
+ import GHC.Clock (getMonotonicTimeNSec)
+ import GHC.Conc (getAllocationCounter)
+ import GHC.Stats (getRTSStatsEnabled)
++import System.CPUTime (getCPUTime)
++import qualified Ouroboros.Consensus.Storage.LedgerDB.Snapshots as Snapshot
+ import qualified Ouroboros.Consensus.Block.Forging as BlockForging
+ import Ouroboros.Consensus.Block.RealPoint (realPointSlot, realPointToPoint)
+ import Ouroboros.Consensus.Cardano
+@@ -396,6 +398,10 @@
+ replayTracer = mkTracer observe
+  where
+   mark label slot = do
++    case label of
++      "push" -> cpu "cpuStart"
++      "valid" -> cpu "cpuEnd"
++      _ -> pure ()
+     thread <- myThreadId
+     remaining <- getAllocationCounter
+     traceEventIO $
+@@ -414,4 +420,20 @@
+     ChainDB.AddBlockValidation (ChainDB.ValidCandidate fragment) ->
+       tip "valid" (AF.headPoint fragment)
+     _ -> pure ()
++  observe (ChainDB.TraceCopyToImmutableDBEvent (ChainDB.CopiedBlockToImmutableDB pt)) =
++    case pointSlot pt of
++      Origin -> fail "copied genesis"
++      At slot -> traceEventIO $ "fork copy " ++ show (unSlotNo slot)
++  observe (ChainDB.TraceLedgerDBEvent (LedgerDB.LedgerDBSnapshotEvent ev)) =
++    case ev of
++      Snapshot.TookSnapshot _ pt _ ->
++        traceEventIO $ "fork snapshot " ++ show (unSlotNo (realPointSlot pt))
++      Snapshot.SnapshotRequestDelayed{} -> traceEventIO "fork delayed 0"
++      Snapshot.SnapshotRequestCompleted -> traceEventIO "fork completed 0"
++      _ -> pure ()
+   observe _ = pure ()
++
++  -- Process CPU includes the collector and background tasks on both capabilities.
++  cpu label = do
++    ps <- getCPUTime
++    traceEventIO $ unwords ["fork", label, show (ps `div` 1000)]

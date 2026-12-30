@@ -1,0 +1,32 @@
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs
+@@ -103,6 +103,7 @@
+ import Control.Monad.Except
+ import qualified Control.State.Transition.Extended as STS
+ import Data.Coerce
++import Debug.Trace (traceEvent)
+ import Data.Functor.Identity
+ import Data.MemPack
+ import qualified Data.Text as T
+@@ -723,7 +724,11 @@
+
+   -- A correct KES signature authenticates the producer's claim only.
+   -- Compare it with the ticked state before exposing the new ledger version.
+-  unless (supplied == expected) $ Left (InvalidCommitment expected supplied)
++  let timed :: String -> a -> a
++      timed phase value =
++        let event action = unwords ["cc", action, phase, show (unSlotNo (blockSlot blk))]
++         in traceEvent (event "begin") (value `seq` traceEvent (event "end") value)
++  unless (timed "compare" (supplied == expected)) $ Left (InvalidCommitment expected supplied)
+
+   let track ::
+         LedgerState (ShelleyBlock proto era) ValuesMK ->
+@@ -747,7 +752,7 @@
+                   newNewEpochState
+               , shelleyLedgerTransition =
+                   ShelleyTransitionInfo
+-                    { shelleyStakeRoot = Commitment.prepare newNewEpochState stakeRoot
++                    { shelleyStakeRoot = timed "prepare" (Commitment.prepare newNewEpochState stakeRoot)
+                     , shelleyAfterVoting =
+                         -- We count the number of blocks that have been applied after the
+                         -- voting deadline has passed.

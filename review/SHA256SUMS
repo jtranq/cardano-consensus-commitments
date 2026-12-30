@@ -3,7 +3,7 @@ e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/wor
 769b1fa98171ec1b856986637f1d3a5b4244a131a3fbe50522d3f40e597f4452  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
-2418898b4a5fdf712018ac67f115de3ee6fcd69d75a083d3f329abe3b664130f  ../devnet/build.sh
+b9105a6780fac7fafdcc22cd99a1c5ba26adb9c1bba894f1874eae0baa2154f5  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
 7d239f95d36f9dff66af5ab0aefe0c7aba97c98e92591d6e0fe2efcb9375ae4a  ../devnet/cluster.py
 8438c6a0188cff4c8e1849ecd0ba1b5123d46e5d58f102c0acf796d382637a7d  ../devnet/lifecycle/Main.hs
@@ -30,7 +30,7 @@ e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/f
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py
 0cbd8882b93d24de1f610a837c13000b2829aab0c6184b06e2b7770eea3d8a84  ../readiness/fetch_trace.py
 087c11396d1cbd32492b3e50006c5ec2e3c95163bc3ff426daab871bab29f899  ../readiness/fixtures.py
-5dd2c9fb5629e2cef52e0e70740acd52a29b6f0970661ce3ad0895fbf6de2f6e  ../readiness/forge_replay.py
+aef1cca9003f8da952f3cba504336a384f8ef2d8154c8c8c61b509e6d16b29c8  ../readiness/forge_replay.py
 c37e49644564021c866bd28c9ecbe7c6b5ce4211fc8742567273cdf0aa38a862  ../readiness/forge_report.py
 6b59d0a516420edb0c2ea68a032ea240df35c6c4295df7e3ee9897026b06f37a  ../readiness/fork_compare.py
 847955face678bdc106e0e142ba4c3068f64b3a40e37f05b3627611ce96fe465  ../readiness/fork_evidence.py
@@ -68,7 +68,7 @@ cd473cab71bcf7bf73bffc34f1ad3e47dbe061ee821787b1666f5879a54b542a  ../readiness/r
 43a33ba996f6c1a4fa2e9915944617a0bcfd7fa5f66c7cce553f3a3fe47385cc  ../readiness/relay_comparison.py
 c9ba5a355515eb49b3db6e3cdc4d2df85ab49b04d8517a24ecd87c788e5a9db5  ../readiness/relay_fixture.py
 413763b378cda9af021b406bf72dfb421049dba6a148206b6ad4b02de20b370d  ../readiness/relay_pair.py
-1c8c6fc11433c5456e88af9c2d1fab6643dbdaa18036a7d2a3691ff6b5f22a48  ../readiness/relay_replay.py
+7dd7fb5a4e4076e7425beac37aa286c46af3dbcd1b0c08dda2e5b76a5daf5041  ../readiness/relay_replay.py
 c6937b00c8c5ac8c72a8d30a228a644be71bf7d49be4e43682324648ef726d46  ../readiness/relay_report.py
 8065b70c5844c76153db70afaae9f03eea9593cc6dc2225e01e37a6e634a9c88  ../readiness/replay_gc.py
 aee5dad5c7672422a7dda3db91fecbc71f616090354d85c549ca1efc9478d2c8  ../readiness/replay_mainnet.py
@@ -121,6 +121,9 @@ e2db6caf3a989c9e0e90a920fd48a708ce5076f8830381d34111248b31e1283a  ../readiness/w
 f4ac5a39da6fdfbbe20e103071e523ebb8db50a3aef081d122d92fe792417864  ../readiness/wan_long_report.py
 2e6cfa094f14b7d887fae6c00241e5a716ff567bbf42e6bb5b279ba18ba63d1d  ../readiness/wan_report.py
 10a50d71fc624933837b0258e465785c2d042064c2535d8bcc6c034b88f6d526  ../readiness/wan_sync.py
+dbbeec684f18084acf7ab78fb6fddc7f68fea34e6971afb039db5c89fa819374  ../readiness/window-ledger.patch
+9a2e2cc8290826d95b87d0da93a129b949902bb6ca1ddbb6376ed540c948e71b  ../readiness/window-meter.patch
+1304302108adb0c313a5d98f0b517dcf5f443fbbf50c01a81c7c76c961b83104  ../readiness/window_inputs.py
 673a0f0cc0d5737640e5993c10542cdbd06d3779e25421ac56dd259400ce30ac  ../readiness/workload.py
 4cd9b33355ed6a938c5097375ecc8efbaeeb59f2e52c6b75c551eac4ef6b19d2  ../requirements.txt
 3e9d3dd1a021386eccff9d07720b24d34addc2256b89d71938a48716da82f7fe  ../results/devnet/boundary.json

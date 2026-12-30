@@ -63,7 +63,7 @@ def layouts():
     return orders
 
 
-def setup(cli, work, payment, *, k=K, components=None):
+def setup(cli, work, payment, *, k=K, components=None, scripted=False):
     """Use disposable block keys. The original payment chain spends its genesis address."""
     seed = work / "seed"
     other = work / "legacy"
@@ -72,17 +72,24 @@ def setup(cli, work, payment, *, k=K, components=None):
     weights = read(DATA / "weights.json")
     wallet, address, balance = populate(seed, weights)
     first = cbor2.loads(payment)[0]
-    change, deposit = first[1]
+    if scripted:
+        # The change is locked by the script. The collateral output returns
+        # to the original genesis address that signed the archived payment.
+        _, deposit, collateral = first[1]
+        source = collateral[0]
+    else:
+        change, deposit = first[1]
+        source = change[0]
     if (
-        set(first[0]) != {(blake(change[0]), 0)}
-        or change[1] + deposit[1] + first[2] != balance
+        set(first[0]) != {(blake(source), 0)}
+        or sum(output[1] for output in first[1]) + first[2] != balance
     ):
         raise ValueError("wrong initial payment balance or input")
     path = seed / "shelley-genesis.json"
     genesis = read(path)
     extra = genesis["extraConfig"]
     funds = extra["initialFunds"]["data"]
-    funds[change[0].hex()] = funds.pop(wallet)
+    funds[source.hex()] = funds.pop(wallet)
     recipient = deposit[0].hex()
     funds[recipient] = funds.pop(address)
     credentials = extra["stakeCredentials"]["data"]
@@ -100,7 +107,7 @@ def setup(cli, work, payment, *, k=K, components=None):
             extra["stakePools"]["data"] = {signer: pools[signer]}
             extra["stakeCredentials"]["data"] = {recipient[-56:]: signer}
             extra["initialFunds"]["data"] = {
-                change[0].hex(): balance,
+                source.hex(): balance,
                 recipient: sum(weights),
             }
         write(path, genesis)

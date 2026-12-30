@@ -3355,7 +3355,15 @@ bash devnet/build.sh .work/site-library lean-relay --library
 python3 readiness/site_latency.py .work/site-measurement --measure .work/site-library/SiteTiming
 ```
 
-The next controlled trial should vary `k` while holding the epoch length and transaction schedule fixed. Check whether the shift follows `k` in repeated upstream runs. Alternate run order with the optimized build enabled and disabled. Pin CPUs and record per-block CPU and wall time, database events, garbage collection and commitment time. Keep startup and recovery in the primary comparison.
+#### Rollback limit experiment
+
+We fixed this design before the Linux measurements. Reforge the 1,026 block bodies from the enabled India trial under `k = 400` and `k = 700`. Use slots 0–1,025, one 14,000-slot epoch, the same 2,875 active weights and no dormant outputs. This keeps all 8,919 signed transactions including 2,230 script spends and avoids both reward windows. Changing the limit changes the genesis hash and therefore some signed header fields.
+
+Use a new database per process. Balance upstream twice, disabled and enabled in four orders per limit. Alternate which limit goes first. Repeat the design with diagnostic builds. Retain every block in the primary p99 from the first ledger push through candidate validation. Compare the enabled p99 with upstream, and the repeated upstream p99 with the first. Report signed differences in milliseconds for every pair. Keep the original target of less than 1 ms.
+
+To test for a step at each limit, pair the same heights across limits within each order and arm. Compute the geometric mean of validation time on the chain crossing its limit divided by time on the other chain in each of two 100-block windows immediately before and after height `k`. Report the percentage change in that ratio. Apply the same comparison to repeated upstream versus upstream on a single chain to gauge noise. Show where immutable copies and snapshot events actually occur. Record process CPU time, collection overlap and the elapsed time inside the commitment checks separately. Trace probes can perturb timings.
+
+This is a controlled ChainDB diagnostic. It omits the original WAN, full UTxO count, epoch changes and restart. Even a clean result cannot clear a failed live comparison.
 
 ### Rejection and recovery at full UTxO count
 

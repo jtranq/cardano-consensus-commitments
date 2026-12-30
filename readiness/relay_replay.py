@@ -136,7 +136,7 @@ def configs(root):
     }
 
 
-def verify_configs(files, *, modes=TRACE):
+def verify_configs(files, *, modes=TRACE, security_param=REPLAY_K):
     if set(files) != set(modes):
         raise ValueError("missing comparison network")
     base = settings = None
@@ -151,11 +151,11 @@ def verify_configs(files, *, modes=TRACE):
         magic = g.pop("networkMagic")
         if (
             magic != MAGICS[mode]
-            or g["securityParam"] != REPLAY_K
+            or g["securityParam"] != security_param
             or g["activeSlotsCoeff"] != 1
             or g["epochLength"] != EPOCH
             or g["slotLength"] != SLOT
-            or byron["protocolConsts"]["k"] != REPLAY_K
+            or byron["protocolConsts"]["k"] != security_param
             or byron["protocolConsts"]["protocolMagic"] != magic
         ):
             raise ValueError("wrong private genesis settings")
