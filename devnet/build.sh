@@ -128,7 +128,11 @@ if [[ $inspect == --library ]]; then
   if [[ -n ${VRF_ARCHIVE:-} ]]; then
     compiler+=("-optl$VRF_ARCHIVE")
   fi
-  for source in Conformance Allocation; do
+  programs=(Conformance Allocation)
+  if [[ $mode == lean ]]; then
+    programs+=(SiteTiming)
+  fi
+  for source in "${programs[@]}"; do
     cabal exec "$project" -- "${compiler[@]}" -outputdir "obj-$source" \
       -o "$source" "$here/../scripts/$source.hs"
   done

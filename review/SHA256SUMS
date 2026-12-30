@@ -2,7 +2,7 @@ afbb3aeb031b20804eaf11e06fba05bb40dbe867f82697510a8c86f5be953248  ../.github/wor
 769b1fa98171ec1b856986637f1d3a5b4244a131a3fbe50522d3f40e597f4452  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
-3ca94e436b80e1942f25803b09771150f6ddf1b65463cfe76dbd0516de31b4e3  ../devnet/build.sh
+a753f3f66404665ce6f5118f9aaa95e98276a2f4ceb58deb79e6f9cfc59853f4  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
 19eaae37ae6d4a93b819fe2791119fed3c16c30191e8cc9e9d1e0b480bc9bd5e  ../devnet/cluster.py
 047580adf3db56894d2f0e4c7143f57bba3c9581c9bdd5ba8fa60dc5f968ac71  ../devnet/measure.py
@@ -150,6 +150,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 16115b4307cbd2ac91e8d681847280041d7b3da846c2d6f49e61430c8a3a0e10  ../review/manifest.json
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 a9c061d5890eb7e6c0c63b6cc9ac4a3ccdb95dc0dc3757ec379b1029b523e165  ../scripts/Conformance.hs
+770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs
 83b2474069c585f9d375956ddafe82772238ee6c2c7ab7c68fdad22dc9554f2a  ../scripts/buckets.py
 ca483744fdb4cb785b1ca5becfb08fb9ea25647faa27bfe682344cfbe2436a11  ../scripts/build.sh
 925cf1a79dd1e4195b644240270dfa34337a55298561d80c0af53c3211466fe8  ../scripts/check_review.py
