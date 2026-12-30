@@ -13,7 +13,7 @@ from integrated import counters
 from linux_trial import digest
 from long_sync import encode
 from measure import blocks
-from scenarios import rejected
+from scenarios import find_event, rejected
 from script_workload import scripted
 from workload import Submission
 
@@ -82,6 +82,13 @@ class ForkWorkload:
         encode(self.output / "fork.cbor.gz", self.archive)
 
 
+def archive_rejection(work, output, mode):
+    network = work / mode
+    _, _, header, _ = min(blocks(network / "producer/db"), key=lambda row: row[1][0])
+    event = find_event(network / "validator/events.jsonl", "InvalidBlock")
+    encode(output / f"{mode}-rejection.cbor.gz", dict(header=header, event=event))
+
+
 def exercise(binary, cli, stock, incompatible, output, work, count, heap, slot_ms=20):
     output.mkdir(parents=True)
     seed = work / "seed"
@@ -111,6 +118,7 @@ def exercise(binary, cli, stock, incompatible, output, work, count, heap, slot_m
                 prepare=workload.initialize,
                 heap_mib=heap,
             )
+            archive_rejection(work, output, mode)
             results[mode]["genesis"] = workload.genesis
             write(output / "faults.json", results)
             print(mode, results[mode]["error"], flush=True)

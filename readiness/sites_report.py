@@ -8,11 +8,12 @@ from statistics import median
 import cbor2
 
 from candidate_network import DATA, DEMAND, MAINNET_OUTPUTS, ROLES, START, STOP, probes
-from candidate_report import check_genesis, verify_chain, verify_fork
+from candidate_report import check_genesis, check_rejection, verify_chain, verify_fork
 from cluster import MAGIC, PAYMENT, read, write
 from long_sync import read_cbor
 from long_sync_report import payment_block
-from measure import h
+from forge_replay import stake_root
+from measure import combine, h, trie
 from readiness_report import percentile
 from testnet import header_fields
 from workload import EPOCH
@@ -142,7 +143,7 @@ def site(role, item, live, points):
     return summary
 
 
-def check_rotation(genesis, chain):
+def initial_weights(genesis):
     # All added dormant outputs are enterprise addresses. The synthetic
     # network has no certificates or withdrawals in the measured prefix.
     extra = genesis["extraConfig"]
@@ -160,6 +161,12 @@ def check_rotation(genesis, chain):
             credit(bytes.fromhex(key), amount)
         elif len(key) != 58 or not key.startswith("60"):
             raise ValueError("unexpected genesis address")
+    return pools
+
+
+def check_rotation(genesis, chain):
+    pools = initial_weights(genesis)
+    delegates = genesis["extraConfig"]["stakeCredentials"]["data"]
     if pools != chain["active"][0] or pools != chain["active"][1]:
         raise ValueError("genesis weights do not match the first two epochs")
     cutoff = sum(row["txs"] for row in chain["samples"] if row["epoch"] == 0)
@@ -170,7 +177,7 @@ def check_rotation(genesis, chain):
             payment = cbor2.loads(batch[0])[0][1][1]
             if payment[1] != PAYMENT:
                 raise ValueError("unexpected deposit")
-            credit(payment[0], payment[1])
+            pools[bytes.fromhex(delegates[payment[0][-28:].hex()])] += payment[1]
             cutoff -= len(batch)
     if pools != chain["active"][2]:
         raise ValueError("deposits do not reproduce the epoch-two pool weights")
@@ -226,13 +233,61 @@ def compare(folder):
     return result
 
 
+def rejection(folder, mode, record):
+    missing = mode == "missing"
+    check_rejection(record, missing)
+    archive = read_cbor(folder, mode + "-rejection")
+    raw, event = archive["header"], archive["event"]
+    header, signature = cbor2.loads(raw)
+    slot = header[1]
+    genesis = read_cbor(folder, mode)
+    stake = stake_root(initial_weights(genesis))
+    _, empty = payment_block([])
+    expected = combine(MAGIC, slot, 0, trie([]), stake).hex()
+    supplied = None if missing else combine(MAGIC + 1, slot, 0, trie([]), stake).hex()
+    if (
+        not signature
+        or cbor2.dumps([header, signature]) != raw
+        or header[0] != 0
+        or header[2] is not None
+        or not 0 <= slot < genesis["epochLength"]
+        or tuple(header[6:8]) != empty
+        or header[10:] != ([] if missing else [bytes.fromhex(supplied)])
+        or (record["expected"], record["supplied"]) != (expected, supplied)
+        or event["kind"] != "InvalidBlock"
+        or event["block"]["hash"] != h(raw).hex()
+        or event["block"]["slot"] != slot
+        or "InvalidCommitment" not in event["error"]
+        or expected not in event["error"]
+        or (supplied or "Nothing") not in event["error"]
+    ):
+        raise ValueError("invalid rejection evidence")
+    return h(raw).hex()
+
+
+def check_negatives(folder, live, control):
+    record = read(folder / "faults.json")
+    if record["stock"] != control or any(
+        record[k] != live[k] for k in ("node", "cli", "heapMiB", "genesisOutputs")
+    ):
+        raise ValueError("inconsistent rejection setup")
+    return {
+        mode: rejection(folder, mode, record[mode]) for mode in ("missing", "wrong")
+    }
+
+
 def verify(folder, *, regenerate=False):
     if regenerate:
         check_genesis(folder, paired=True)
     result = compare(folder)
     live = read(folder / "live/run.json")
-    if read(folder / "faults/faults.json")["stock"] != result["upstream"]["node"]:
-        raise ValueError("different control and negative fixture")
+    result["rejected"] = check_negatives(
+        folder / "faults", live, result["upstream"]["node"]
+    )
+    if (folder / "interrupted").exists():
+        result["interruptedRejections"] = check_negatives(
+            folder / "interrupted", live, result["upstream"]["node"]
+        )
     no_swap(read(folder / "faults/faults.json"))
     result["fork"] = verify_fork(folder / "faults", live)
     return result
