@@ -29,7 +29,7 @@ def no_swap(record):
         raise ValueError("missing swap-free interval")
 
 
-def endpoints(live, chain):
+def endpoints(live, chain, *, upstream=False):
     headers = chain["headers"]
     roots = live["chain"]["stakeRoots"]
     _, empty = payment_block([])
@@ -45,7 +45,12 @@ def endpoints(live, chain):
                 or slot <= points[-1]["slot"]
                 or body[2].hex() != points[-1]["hash"]
                 or tuple(body[6:8]) != empty
-                or body[10:] != header_fields(MAGIC, slot, slot // EPOCH, [], stake)
+                or body[10:]
+                != (
+                    []
+                    if upstream
+                    else header_fields(MAGIC, slot, slot // EPOCH, [], stake)
+                )
                 or cbor2.dumps([body, sig]) != raw
             ):
                 raise ValueError("invalid trailing header")
@@ -130,16 +135,13 @@ def site(role, item, live, points):
     return summary
 
 
-def verify(folder, *, regenerate=False):
-    root = folder / "live"
+def verify_live(root, *, upstream=False):
     live = read(root / "run.json")
     if live["genesisOutputs"] != MAINNET_OUTPUTS:
         raise ValueError("wrong UTxO count")
-    if regenerate:
-        check_genesis(folder)
     chain = read_cbor(root, "chain")
-    result = verify_chain(live, chain)
-    points = endpoints(live, chain)
+    result = verify_chain(live, chain, upstream=upstream)
+    points = endpoints(live, chain, upstream=upstream)
     result["sites"] = {
         role: site(
             role,
@@ -149,6 +151,46 @@ def verify(folder, *, regenerate=False):
         )
         for role in ROLES
     }
+    return result
+
+
+def compare(folder):
+    main = folder / "live"
+    reference = folder / "control"
+    enabled = read(main / "run.json")
+    control = read(reference / "run.json")
+    a, b = (read_cbor(path, "genesis") for path in (main, reference))
+    if (
+        a.pop("systemStart") == b.pop("systemStart")
+        or a != b
+        or enabled["node"] == control["node"]
+        or any(enabled[k] != control[k] for k in ("genesisOutputs", "heapMiB", "cli"))
+        or enabled["chain"]["txSequenceSha256"] != control["chain"]["txSequenceSha256"]
+    ):
+        raise ValueError("unmatched control")
+    x, y = (read_cbor(path, "chain") for path in (main, reference))
+    if any(x[k] != y[k] for k in ("payments", "bad", "model")):
+        raise ValueError("different transaction bytes")
+    result = verify_live(main)
+    result["upstream"] = verify_live(reference, upstream=True)
+    changes = {}
+    for role, site in result["sites"].items():
+        base = result["upstream"]["sites"][role]
+        changes[role] = dict(
+            p99Us=site["p99Us"] - base["p99Us"],
+            peakPercent=round(100 * (site["peakKiB"] / base["peakKiB"] - 1), 4),
+        )
+    result["difference"] = changes
+    return result
+
+
+def verify(folder, *, regenerate=False):
+    if regenerate:
+        check_genesis(folder, paired=True)
+    result = compare(folder)
+    live = read(folder / "live/run.json")
+    if read(folder / "faults/faults.json")["stock"] != result["upstream"]["node"]:
+        raise ValueError("different control and negative fixture")
     no_swap(read(folder / "faults/faults.json"))
     result["fork"] = verify_fork(folder / "faults", live)
     return result

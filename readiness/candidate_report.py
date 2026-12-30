@@ -20,7 +20,7 @@ from candidate_network import (
     probes,
     seed_outputs,
 )
-from cluster import MAGIC, PAYMENT, read, write
+from cluster import CONTROL, MAGIC, PAYMENT, read, write
 from integrated_report import signed_blocks
 from long_sync import read_cbor
 from script_workload import ADDRESS, ANSWER, COLLATERAL, FEE, SCRIPT, TRAFFIC, integrity
@@ -232,13 +232,14 @@ def verify_fork(folder, live):
     )
 
 
-def genesis_records(folder, count, *, stream=False):
+def genesis_records(folder, count, *, stream=False, paired=False):
     records = {}
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         write(root / "config.json", {})
         for name in (
             "live/genesis",
+            *(["control/genesis"] if paired else []),
             "faults/initial",
             "faults/missing",
             "faults/wrong",
@@ -268,7 +269,7 @@ def genesis_records(folder, count, *, stream=False):
     return records
 
 
-def check_genesis(folder):
+def check_genesis(folder, *, paired=False):
     live = read(folder / "live/run.json")
     faults = read(folder / "faults/faults.json")
     expected = {
@@ -277,18 +278,24 @@ def check_genesis(folder):
         "faults/missing": faults["missing"]["genesis"],
         "faults/wrong": faults["wrong"]["genesis"],
     }
+    if paired:
+        expected["control/genesis"] = read(folder / "control/run.json")["genesisHash"]
     generated = genesis_records(
-        folder, live["genesisOutputs"], stream=live["genesisOutputs"] == MAINNET_OUTPUTS
+        folder, live["genesisOutputs"], stream=paired, paired=paired
     )
     if {k: r["hash"] for k, r in generated.items()} != expected:
         raise ValueError("genesis templates do not match the tested networks")
 
 
-def verify_chain(run, data):
+def verify_chain(run, data, *, upstream=False):
     txs, scripts, deposits = inspect_payments(data)
     samples, active = data["samples"], data["active"]
     record = run["chain"]
-    signed_blocks(record, active, data["headers"], samples, txs, MAGIC)
+    # CONTROL selects the ten-field layout in the offline checker. The
+    # upstream binary never signs a commitment, even on the same magic.
+    signed_blocks(
+        record, active, data["headers"], samples, txs, CONTROL if upstream else MAGIC
+    )
     if not {0, 1, 2} <= active.keys() or active[0] != active[1]:
         raise ValueError("missing or unexpected stake rotation")
     first = sum(s["txs"] for s in samples if s["epoch"] == 0)

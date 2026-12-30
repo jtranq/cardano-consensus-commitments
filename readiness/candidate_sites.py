@@ -5,6 +5,7 @@ from contextlib import closing, contextmanager
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 import socket
 import socketserver
 from threading import Thread
@@ -60,11 +61,17 @@ def status():
             return json.load(stream)
 
 
-def prepare(cli, work, delay, slot_ms):
+def prepare(cli, work, delay, slot_ms, repeat=None):
     work.mkdir(mode=0o700)
     seed = work / "seed"
-    generate(cli, seed)
-    write(work / "details.json", populate(seed, read(DATA / "weights.json")))
+    if repeat is None:
+        generate(cli, seed)
+        write(work / "details.json", populate(seed, read(DATA / "weights.json")))
+    else:
+        # Reuse disposable keys only within this isolated test. Both arms
+        # must offer the same signatures, inputs and pool identities.
+        shutil.copytree(repeat / "seed", seed)
+        shutil.copyfile(repeat / "details.json", work / "details.json")
     network(
         seed,
         seed,
@@ -203,7 +210,8 @@ def trace(root, role, anchor, final):
         height, slot = body[:2]
         signed.update(bytes.fromhex(key))
         txs.update(b"".join(ids))
-        commitments.update(u64(slot) + body[10])
+        if len(body) == 11:
+            commitments.update(u64(slot) + body[10])
         headers.append(raw)
         samples.append(
             dict(
@@ -228,7 +236,9 @@ def trace(root, role, anchor, final):
         tip=anchor["hash"],
         headerSequenceSha256=signed.hexdigest(),
         txSequenceSha256=txs.hexdigest(),
-        commitmentSequenceSha256=commitments.hexdigest(),
+        commitmentSequenceSha256=commitments.hexdigest()
+        if len(chain[0][1]) == 11
+        else None,
     )
     return record, samples, headers, latency, tail
 
@@ -317,11 +327,20 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--delay", type=int, default=300)
     parser.add_argument("--slot-ms", type=int, default=10)
+    parser.add_argument(
+        "--repeat", type=Path, help="prior private producer work directory"
+    )
     parser.add_argument("--outputs", type=int, default=MAINNET_OUTPUTS)
     parser.add_argument("--heap-mib", type=int, required=True)
     args = parser.parse_args()
     if args.role == "prepare":
-        prepare(args.cli.resolve(), args.work.resolve(), args.delay, args.slot_ms)
+        prepare(
+            args.cli.resolve(),
+            args.work.resolve(),
+            args.delay,
+            args.slot_ms,
+            args.repeat,
+        )
     else:
         run(
             args.binary.resolve(),
