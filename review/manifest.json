@@ -558,6 +558,17 @@
       "artifact": "results/readiness/candidate/summary.json",
       "limitation": "Functional test on one Mac with swap, simulated links, one synthetic Plutus V2 program and 250,000 initial UTxOs. The 10,734,520-output genesis files were generated only. No performance qualification.",
       "verify": "python3 readiness/candidate_report.py results/readiness/candidate"
+    },
+    "sites": {
+      "profiles": [
+        "lean",
+        "upstream"
+      ],
+      "claim": "Three live nodes with 10,734,520 UTxOs each, the same signed Plutus payments in both arms and separate rejection and recovery tests",
+      "status": "threshold missed",
+      "artifact": "results/readiness/sites/summary.json",
+      "limitation": "One pair, candidate first. India validation p99 rose 12.446 ms. One synthetic script and mostly dormant UTxOs. Fault tests used separate private networks on one guest. No cold sync measurement or confidence bound.",
+      "verify": "python3 readiness/sites_report.py results/readiness/sites"
     }
   }
 }

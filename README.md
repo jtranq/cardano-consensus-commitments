@@ -5,7 +5,7 @@
 
 ## Abstract
 
-We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Median offline replay time across 30 mainnet epochs rose 0.50% against upstream. Peak memory missed its target. In [eight private-chain trials](results/benchmarks.md#optimized-relay-results) using the same optimized relay binary, enabling commitments raised 99th-percentile (p99) validation latency by a median **0.312 ms**. Every increase was below **1.1 ms**. A [single optimized build](results/benchmarks.md#combined-node-results) passed private Plutus and recovery trials. Timing variability limits production claims. **Mainnet readiness remains unproven.**
+We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Across 30 mainnet epochs the median increase in offline replay time was 0.50%. Peak memory missed its target. In a [three-host trial](results/benchmarks.md#three-host-results) with 10.7 million initial UTxOs, all nodes agreed on 1,026 blocks. Against upstream, 99th-percentile (p99) validation time rose 0.350 ms in Latvia and 12.446 ms in India. The target is below 1 ms. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -48,19 +48,20 @@ We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-Trials below used simulated links or offline replay.
+Only the three-host trial used live intercontinental links.
 
 | Workload | Result |
 | --- | --- |
-| [Cold synchronization](results/benchmarks.md#integrated-cold-synchronization) | Median sync time rose 0.115% and peak memory rose 1.21%. One of six rounds missed the 1% sync target. Three missed the 2% memory target. |
-| [Revised producer](results/benchmarks.md#live-results-after-preparing-stake) | Forging p99 rose by a median of 0.064 ms and at most 0.403 ms. Both relays missed the validation target in some rounds. |
-| [Swap-free Linux relay](results/benchmarks.md#swap-free-relay-results) | Median validation p99 rose 0.235 ms across layouts. Misses occurred in 42/96 pairs and 38/96 identical controls. |
-| [Optimized relay, 10,000 blocks](results/benchmarks.md#optimized-relay-results) | Against upstream, p99 rose 0.520 ms at the median (maximum 3.021 ms). 3/8 rounds exceeded 1 ms. Identical controls differed by up to 4.013 ms. Peak memory rose ≤1.245%. |
+| [Cold synchronization](results/benchmarks.md#integrated-cold-synchronization) | Median time rose 0.115% and peak memory rose 1.21%. One round missed the 1% sync target. Three missed the 2% memory target. |
+| [Revised producer](results/benchmarks.md#live-results-after-preparing-stake) | Forging p99 rose 0.064 ms at the median and at most 0.403 ms. |
+| [Swap-free Linux relay](results/benchmarks.md#swap-free-relay-results) | Validation p99 rose 0.235 ms at the median. 42/96 pairs and 38/96 identical controls missed. |
+| [Optimized relay, 10,000 blocks](results/benchmarks.md#optimized-relay-results) | Within one binary, p99 rose 0.312 ms at the median and at most 1.078 ms. Against upstream, 3/8 rounds exceeded 1 ms. Identical controls differed by up to 4.013 ms. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#swap-free-mainnet-replay-results) | Six enabled passes matched all 638,103 reference roots. Both implementations used ledger-supplied pool weights. |
 | [Offline replay](results/readiness/qualification/replay/summary.json) | Validation p99 rose at most 0.933 ms against upstream and 1.704 ms against the disabled adapter. Peak memory rose up to 8.43% against upstream. |
-| [Combined node](results/benchmarks.md#combined-node-results) | Three nodes agreed on 1,026 blocks with 2,230 Plutus spends. The same build recovered from a relay outage and a separate 68-block rollback at 250,000 initial UTxOs. |
+| [Three-host Plutus trial](results/benchmarks.md#three-host-results) | Both runs included 8,919 identical transactions with 2,230 script spends. Forging p99 rose 0.250 ms. Peak memory rose at most 0.394%. |
+| [Full-size recovery tests](results/benchmarks.md#rejection-and-recovery-at-full-utxo-count) | The India relay recovered from a snapshot. Separately, the same build rejected both invalid headers and recovered the winning stake after a 57-block rollback and restart. |
 
-Only one planned pair finished in the [earlier three-host trial](results/benchmarks.md#limits-of-the-review-evidence). The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one implementation to meet every target under realistic network conditions with mainnet-scale UTxOs and script workloads.
+The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require sustained representative traffic and repeated measurements on one candidate. The latest comparison used one pair, one synthetic script and mostly dormant UTxOs.
 
 ## Open questions
 

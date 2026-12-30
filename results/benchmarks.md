@@ -21,7 +21,7 @@ A check mark records a result on the linked workload. The results span several p
 
 - [x] Replay [30 consecutive mainnet epochs](#encoder-replay-results) with full ledger validation using the fixed-width encoder. Seven complete pairs covered epochs 640 through 669. The eighth enabled pass stopped after its control completed. The [swap-free comparison](#swap-free-mainnet-replay-results) completed six three-way rounds.
 - [ ] Sustain a multi-node testnet under realistic network conditions with mainnet-scale UTxOs, transaction loads and script execution.
-- [ ] Repeat invalid commitment and recovery tests under that load across epoch transitions, competing forks, rollbacks and restarts. The [combined node trial](#combined-node-results) reached 250,000 UTxOs on one machine.
+- [ ] Repeat invalid commitment and recovery tests under that load across epoch transitions, competing forks, rollbacks and restarts. The [three-host trial](#three-host-results) used 10,734,520 mostly dormant UTxOs per node and a single script. Rejection and competing forks ran separately on one host.
 
 ### Performance
 
@@ -46,6 +46,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | [Matched relay](#matched-relay-results) | All 504 runs completed. Identical upstream repeats were at least 1 ms slower in 26 of 96 pairs. | Short sequential replays on one guest cannot isolate the cause of the live delays. |
 | [Upstream repeatability](#repeatability-results) | Two series of eight pairs with 10,000 measured validations per process. | First memory readings excluded. The second latency bound exceeded 1 ms. |
 | [Optimized relay](#optimized-relay-results) | Eight four-way rounds on paired chains. | Peak memory met the target on this workload. Validation p99 and control repeatability missed. |
+| [Three-host Plutus trial](#three-host-results) | Both runs finished. We retained a separate interrupted fork test. | One pair with a validation miss in India. No cold sync measurement. |
 | [Combined full node](#combined-node-results) | Three nodes with 250,000 initial UTxOs plus separate rejection and fork trials. | Shared host using swap. The full-size genesis files were generated only. |
 | [Swap-free relay](#swap-free-relay-results) | All 384 processes completed. The upstream repeat missed in 38/96 pairs. | Small synthetic inputs and unstable tails. |
 | [Swap-free replay retry](#swap-free-mainnet-replay-results) | All six rounds with identical block inputs and a separate upstream control. | Two memory misses against upstream. Historical adapter with temporary output in memory. |
@@ -88,12 +89,13 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
 | Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
+| Three hosts at mainnet UTxO count | `lean`, `upstream` | [All signed commitments matched](#three-host-results). India validation p99 rose 12.446 ms in the only pair. | `sites` |
 | Full node with Plutus | `lean`, `upstream` | [1,026 matching blocks](#combined-node-results), relay restart and a separate 68-block stake rollback. Local functional tests only. | `candidate` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
 
-Production performance on one implementation with realistic script execution and mainnet-scale UTxOs remains **unmeasured**. No result above establishes the required confidence bounds.
+The three-host comparison used a single synthetic script. No result above establishes all the required bounds on one implementation under sustained production conditions.
 
 ## Performance and coverage figures
 
@@ -191,6 +193,7 @@ These tables summarize individual experiments in their original contexts. A resu
 | [Upstream relay repeatability](#upstream-relay-repeatability) | [Run the long control pairs](#reproduce-the-repeatability-test) |
 | [Optimized relay comparison](#optimized-relay-results) | [Run all four configurations](#reproduce-the-optimized-relay-comparison) |
 | [Combined node with Plutus and recovery](#combined-node-results) | [Run the live and fork tests](#reproduce-the-combined-node-trial) |
+| [Three-host Plutus trial](#three-host-results) | [Run both arms and the fault tests](#reproduce-the-three-host-trial) |
 
 ## Original three-subtree format
 
@@ -3266,7 +3269,7 @@ The [script](../readiness/sum.uplc) checks that the redeemer equals the sum of 1
 
 The [published records](readiness/candidate) include the public genesis inputs, transaction witnesses, headers, node observations and a [summary](readiness/candidate/summary.json). The offline checker verifies payment signatures, dependencies, collateral, script witnesses and integrity hashes. It recomputes body hashes, stake roots and header commitments. The nodes executed the scripts and validated block signatures. The archived checks do not independently rerun Plutus, verify KES or derive the initial stake distribution from ledger state.
 
-We also generated and counted [four larger genesis files](readiness/candidate/full-genesis.json) with 10,734,520 outputs each, matching the count in the [earlier mainnet sample](#what-was-checked). That count requires additional funds in the three-pool fixture. The large templates use a 45 billion ADA supply. **Only the smaller files were loaded into running nodes.** The larger files test the input generator. Production-scale recovery, multiple physical hosts, diverse script execution and the four performance bounds remain open.
+We also generated and counted [four larger genesis files](readiness/candidate/full-genesis.json) with 10,734,520 outputs each, matching the count in the [earlier mainnet sample](#what-was-checked). That count requires additional funds in the three-pool fixture. The large templates use a 45 billion ADA supply. **Only the smaller files were loaded into running nodes in this initial experiment.** See the [subsequent three-host trial](#three-host-results) for results at the larger count. The larger files test the input generator. Production-scale recovery, multiple physical hosts, diverse script execution and the four performance bounds remain open.
 
 ### Reproduce the combined node trial
 
@@ -3291,3 +3294,82 @@ python3 readiness/divergence.py "$node" "$cli" "$out" --rounds 3
 ```
 
 The [generator](../readiness/script_workload.py) contains the compiled script. To check the encoding independently, compare `aiken uplc encode --cbor --hex readiness/sum.uplc` with `SCRIPT` using Aiken 1.1.21.
+
+## Three-host Plutus trial
+
+A relay that restarts with millions of UTxOs must restore a much larger snapshot than the one used in our first private trial. We repeated the [combined node workload](#combined-node-results) with **10,734,520 initial UTxOs per node** on three separate Linux VMs. That matches the count in the [mainnet sample](#what-was-checked). Most were dormant 2 ADA enterprise outputs. The initial number of UTxOs says little about which outputs a production workload would touch.
+
+### Three-host results
+
+The producer in Quebec and the receivers in Latvia and India agreed on 1,026 signed headers spanning four accelerated private epochs. The [checker](../readiness/sites_report.py) reproduced all 1,026 commitments. It also derived all 2,875 starting pool weights from the private genesis. The 291 payments into delegated stake in epoch zero increased active stake by 29,100 ADA in epoch two. The checker matched every pool in that distribution. Later roots use the node's observed weights.
+
+Both runs submitted the same 8,919 signed transactions including 2,230 Plutus V2 spends. Both producers rejected the incorrect redeemer. We stopped the India relay at height 832 in the enabled run. The producer moved from height 840 to 905 while the relay process was down. The relay restored a snapshot and reached height 1,055. The checker matched its observed tip and stake against the producer. The common measured prefix ends at height 1,025 in both runs.
+
+| Local interval | Upstream p99 | Enabled p99 | Difference | Peak RSS change |
+| --- | ---: | ---: | ---: | ---: |
+| Quebec forging | 1.730 ms | 1.980 ms | +0.250 ms | +0.394% |
+| Latvia validation | 32.181 ms | 32.531 ms | +0.350 ms | −0.038% |
+| India validation | 22.288 ms | 34.734 ms | **+12.446 ms** | +0.019% |
+
+**The India comparison missed the 1 ms target.** A check after the run found a similar gap before the outage. Across heights 0 through 829, p99 was 22.612 ms upstream and 34.734 ms enabled. In that interval 10 upstream and 32 enabled observations exceeded 20 ms. Excluding the restart alone would not resolve the miss.
+
+Each p99 uses 1,026 intervals on the same machine. We measured forging from mempool snapshot to forged block and validation from the start of the ledger push to the valid candidate event. We used the nearest rank and subtracted the upstream p99. Peak RSS is the largest child high-water mark per role including startup and the edge restart. These figures exclude propagation time. We did not measure cold synchronization.
+
+The [records](readiness/sites/summary.json) cover one pair. We ran the optimized build first. We added the upstream control after the enabled run. The control reused the private signing keys and genesis allocations with a later start time. The blocks differed in slot and packing. Each node used two GHC capabilities and a 32 GiB heap cap. The hosts reported zero guest swap. We could not establish exclusive hardware access or physical host swap status. Compilation and separate fault tests overlapped parts of the runs. The experiment cannot isolate the effect of the commitments or establish any confidence bound.
+
+SSH tunnels carried real inter-host traffic. The median of the short round-trip probes in the enabled run was 161 ms to Latvia and 214 ms to India. The upstream figures were 189 ms and 208 ms. These are observations of the tunneled paths. The topology had a single producer, 10 ms slots and 14,000 slots per epoch. The single [script](../readiness/sum.uplc) and chained payments exercise a narrow range of ledger behavior.
+
+### Rejection and recovery at full UTxO count
+
+The Quebec guest ran the [fault tests](readiness/sites/faults/faults.json) on separate loopback networks with the same optimized executable and initial output count. The validator rejected an upstream block missing the commitment and a signed block carrying the wrong network's root. Each test used an empty first block. Neither invalid chain was adopted. The offline check reconstructs the expected and supplied roots and matches each signed header hash to the validator's recorded rejection.
+
+The [first attempt](readiness/sites/interrupted/submission.json) timed out while submitting transactions on the short fork. Its first three blocks contained 62 transactions. The client used a 15-second response deadline. With 600 ms slots the 2% producer can wait much longer for another block. We retained both rejection records and reran the suite with a 432-second response limit for fork submission. This changed only the test client.
+
+On the retry each branch included 222 transactions and 56 Plutus spends. The short branch had 59 blocks and the long branch had 1,075. They shared two blocks. Payments increased delegated stake by 2,700 ADA on the losing branch only. After two epoch transitions the short node rolled back **57 blocks** and adopted the longer chain. The winning tip and active stake root survived another restart. The checker derives each branch's final pool weights from the initial balances and payments. Neither branch earned new stake from rewards in this fixture.
+
+The archived checks verify payment signatures, body and header hashes, pool roots and signed chain links. They rely on the nodes for KES verification and script execution. The invalid blocks and competing forks were separate from the live three-host workload. Sustained multi-producer traffic, varied scripts, realistic state access, recovery under that load and repeated controlled performance measurements remain open.
+
+### Startup and cost
+
+The [embedded](readiness/sites/boot/embedded.json) stock node probe answered the first three-output query in 461 seconds with a peak RSS of 16.3 GiB. The [streamed](readiness/sites/boot/streamed.json) probe took 182 seconds and 6.5 GiB. Both used the official Linux 11.2.4 binary. The two heap limits were 51 and 40 GiB and both runs shared the builder with compilation. These are sizing observations. All full trials used the ledger's existing hashed initial funds file. Nodes queried three dormant outputs per site. The offline generator rechecks the complete emitted allocation count and hashes.
+
+We estimate [US$1.04 in rentals and traffic](readiness/sites/cost.json) including builds, the interrupted attempt and cleanup. The producer ran for 2.18 hours at US$0.212 per hour. The two receivers each ran for about 48 minutes at US$0.340 and US$0.360 per hour. Those rates include disk. We priced each guest's combined non-loopback traffic at the higher of its upload and download rates. This is an estimate before tax. The research rentals do not measure recurring operator costs.
+
+### Reproduce the three-host trial
+
+Run `python3 scripts/check_review.py --evidence sites` with the [Python dependencies](../requirements.txt) to verify the retained records. Run `python3 readiness/sites_report.py results/readiness/sites --regenerate` to expand and count the allocations and compare the genesis hashes. Allow 1 GB of temporary space. This check writes the files one at a time.
+
+For a fresh trial use three Linux guests with swap disabled. We used x86-64 KVM guests with 98 GiB for the producer and 49 GiB per receiver. The node used two GHC capabilities and a 32 GiB heap limit. Build on the producer with the [native prerequisites](#reproduce-the-pilot). Copy the two honest binaries, their runtime libraries and the CLI to both receivers. Confirm their SHA-256 digests match. Run the scripts from the same checkout on every guest. Set `cli` to the path to Cardano CLI 11.7.0.0 and `base` to a new private directory on each guest.
+
+```sh
+mkdir -p "$base"
+JOBS=14 bash devnet/build.sh "$base/lean" lean --negative
+JOBS=14 bash devnet/build.sh "$base/upstream" upstream
+```
+
+To reproduce just the stock startup tests, run `python3 readiness/candidate_boot.py "$stock" "$cli" embedded.json --heap-mib 52224` with the official Linux cardano-node 11.2.4 release. Repeat with `streamed.json --heap-mib 40960 --stream`. These two probes use fresh keys and a different heap cap. Both overlapped compilation.
+
+Use a private SSH connection from each receiver to the producer. Forward receiver loopback ports `24101`, `24102` and `24201` to producer loopback ports `24100`, `24102` and `24200` respectively. These carry Cardano traffic, the current public tip and round-trip probes. Start the producer first. Prepare the network on the producer and copy **only** the public `config.json` and `*-genesis.json` files from `$base/live/network` to the same relative directory on both receivers before starting the nodes. Each site expands the same output set locally. Keep the generated keys on the producer.
+
+```sh
+python3 readiness/candidate_sites.py prepare "$base/lean/honest" "$cli" \
+  "$base/live" "$base/live-out" --heap-mib 32768 --delay 360
+```
+
+Set `role` to `producer`, `relay` or `edge` on the corresponding machine. Launch all three within the startup window. Increase the preparation delay on slower hosts. After both receivers print `Finished`, run `touch "$base/live/release"` on the producer. The producer keeps serving the chain until then.
+
+```sh
+python3 -u readiness/candidate_sites.py "$role" "$base/lean/honest" "$cli" \
+  "$base/live" "$base/live-out" --heap-mib 32768
+```
+
+Repeat with fresh working directories `control` and `control-out` in place of `live` and `live-out`. Use `upstream/honest` and add `--repeat "$base/live"` to the preparation command. This copies the disposable private seed locally to reproduce the signed payments. Use `control/release` for the second run. Collect the files from the three output directories for each arm under `$out/live` and `$out/control`.
+
+Run the following on the producer. The rejection and fork tests use separate databases. Allow at least an hour. The 600 ms slots leave time for cold starts within the forecast window. The three pools hold 2%, 45% and 53% of stake. The last pool stays offline. The fork needs two 2,400-slot epochs for the stake change to become active.
+
+```sh
+python3 -u readiness/candidate_faults.py "$base/lean/honest" "$cli" \
+  "$base/upstream/honest" "$base/lean/incompatible" "$out/faults" \
+  --outputs 10734520 --heap-mib 32768 --fork-slot-ms 600
+python3 readiness/sites_report.py "$out" --export
+```
