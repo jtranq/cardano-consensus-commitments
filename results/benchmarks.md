@@ -90,7 +90,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
 | Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
 | Three hosts at mainnet UTxO count | `lean`, `upstream` | [All signed commitments matched](#three-host-results). India validation p99 rose 12.446 ms in the only pair. | `sites` |
-| India validation timing | `lean`, `upstream` | [568 identical nonempty bodies](readiness/site-latency/summary.json) in the same pair. The slowdown was concentrated in the first 700 blocks. The cause remains open. | `site-latency` |
+| India validation timing | `lean`, `upstream` | [568 identical nonempty bodies](#india-relay-latency) in the same pair. The slowdown was concentrated in the first 700 blocks. The cause remains open. | `site-latency` |
 | Full node with Plutus | `lean`, `upstream` | [1,026 matching blocks](#combined-node-results), relay restart and a separate 68-block stake rollback. Local functional tests only. | `candidate` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
@@ -3319,6 +3319,43 @@ Each p99 uses 1,026 intervals on the same machine. We measured forging from memp
 The [records](readiness/sites/summary.json) cover one pair. We ran the optimized build first. We added the upstream control after the enabled run. The control reused the private signing keys and genesis allocations with a later start time. The blocks differed in slot and packing. Each node used two GHC capabilities and a 32 GiB heap cap. The hosts reported zero guest swap. We could not establish exclusive hardware access or physical host swap status. Compilation and separate fault tests overlapped parts of the runs. The experiment cannot isolate the effect of the commitments or establish any confidence bound.
 
 SSH tunnels carried real inter-host traffic. The median of the short round-trip probes in the enabled run was 161 ms to Latvia and 214 ms to India. The upstream figures were 189 ms and 208 ms. These are observations of the tunneled paths. The topology had a single producer, 10 ms slots and 14,000 slots per epoch. The single [script](../readiness/sum.uplc) and chained payments exercise a narrow range of ledger behavior.
+
+### India relay latency
+
+**All 22 extra intervals over 20 ms occurred in the first 700 blocks.** The India relay was already slower before the planned outage at height 830. The full comparison still misses the p99 target by a wide margin. This is an exploratory analysis of the [original pair](#three-host-results).
+
+| Heights | India above 20 ms, upstream → enabled | India p99, upstream → enabled | Matched bodies | Median change in India | Median change in Latvia |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0–699 | 8 → 30 | 22.612 → 34.734 ms | 402 | +2.978 ms | +0.040 ms |
+| 700–829 | 2 → 2 | 21.535 → 22.076 ms | 67 | +0.022 ms | −0.119 ms |
+| 830–1,025 | 3 → 3 | 22.288 → 39.680 ms | 99 | −0.033 ms | +0.035 ms |
+
+The first two columns use every interval. For the medians we paired unique nonempty block body hashes within each range. The [checker](../readiness/site_latency.py) reconstructs the bodies from the signed transactions. Matching holds the body fixed but allows different slots, headers, ledger states and machine conditions. Only 568 bodies matched, covering 4,221 transactions. Across heights 700–1,025 the median matched difference in India was −0.024 ms. **The p99 difference for all 326 blocks there was still +5.147 ms.** Four observations determine which interval ranks at p99 in that range.
+
+Before height 700, each run had 28 blocks with at least ten script spends. In India, 24 exceeded 20 ms with commitments and five did upstream. Only six of those bodies matched. We chose this grouping after seeing the data. A slowdown was also visible on the 81 matched bodies without scripts, where the median increase was 1.741 ms. Even empty blocks went from a median of 0.523 ms to 1.838 ms. None of the six blocks crossing an epoch boundary exceeded 20 ms in India.
+
+![India to Latvia validation time ratio by block height for both runs](figures/sites.svg)
+
+Within each run the two relays validated the same signed blocks. The plot groups their time ratios into consecutive sets of 50 blocks with 26 in the last set. A change in either relay affects the ratio. The upstream ratio also exceeded 2.5 in two ranges before height 700.
+
+We fitted one change in the mean log ratio separately for each run. We tried every split leaving at least 10% of blocks on either side and minimized squared error. Both fits selected height **702**, even when restricted to heights 0–829. Over the full run the geometric mean ratio fell from 2.35 to 0.63 with commitments and from 1.00 to 0.59 upstream.
+
+The private network allowed rollbacks of `k = 700` blocks. Once the chain exceeds [that window](https://github.com/jtranq/ouroboros-consensus/blob/66f6aaac24f1a6429d021df9703d3cccef602ae2/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/Peras/Weight.hs#L361-L375), the [database can copy older blocks and trigger ledger work](https://github.com/jtranq/ouroboros-consensus/blob/66f6aaac24f1a6429d021df9703d3cccef602ae2/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/Storage/ChainDB/Impl/Background.hs#L267-L285). This gives us a hypothesis to test. We did not record when those tasks ran, garbage collection pauses or CPU placement. The enabled run entered epoch two at height 653. Its [16-pool batches](https://github.com/jtranq/ouroboros-consensus/blob/66f6aaac24f1a6429d021df9703d3cccef602ae2/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs#L77-L93) would span both sides of the change.
+
+#### Cost of the commitment functions
+
+We ran the [Haskell library](../scripts/SiteTiming.hs) on the enabled trace using an Apple M5 and GHC 9.6.7. Each of 12 fresh processes consumed all 1,026 transaction ID lists and four active distributions of 2,875 pools. All block and stake roots matched. The median of the 12 per-process p99s was **0.051 ms** for the transaction root plus parent and **0.016 ms** for a pool batch. The last batch includes finalization. The largest individual calls took 0.107 ms and 0.784 ms respectively.
+
+The [record](readiness/site-latency/summary.json) includes a preliminary direct GHC build at `-O2` with the same median p99s. Its largest pool batch took 1.064 ms. The main run used the standard Cabal library build. Swap was enabled on the Mac. The swap counters did not change during either series. Inputs were decoded before timing. These calls omit ledger access, transaction ID extraction, script execution and the rest of block validation. They cannot bound the cost in the Linux node or explain the India result on their own.
+
+Check both retained series with `python3 scripts/check_review.py --evidence site-latency`. To repeat the Cabal series with the [native prerequisites](#reproduce-the-pilot), use a new output directory.
+
+```sh
+bash devnet/build.sh .work/site-library lean-relay --library
+python3 readiness/site_latency.py .work/site-measurement --measure .work/site-library/SiteTiming
+```
+
+The next controlled trial should vary `k` while holding the epoch length and transaction schedule fixed. Check whether the shift follows `k` in repeated upstream runs. Alternate run order with the optimized build enabled and disabled. Pin CPUs and record per-block CPU and wall time, database events, garbage collection and commitment time. Keep startup and recovery in the primary comparison.
 
 ### Rejection and recovery at full UTxO count
 

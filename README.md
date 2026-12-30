@@ -5,7 +5,7 @@
 
 ## Abstract
 
-We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Across 30 mainnet epochs the median increase in offline replay time was 0.50%. Peak memory missed its target. In a [three-host trial](results/benchmarks.md#three-host-results) with 10.7 million initial UTxOs, all nodes agreed on 1,026 blocks. Against upstream, 99th-percentile (p99) validation time rose 0.350 ms in Latvia and 12.446 ms in India. The target is below 1 ms. **Mainnet readiness remains unproven.**
+We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Across 30 mainnet epochs the median increase in offline replay time was 0.50%. Peak memory missed its target. In a [three-host trial](results/benchmarks.md#three-host-results) with 10.7 million initial UTxOs, all nodes agreed on 1,026 blocks. Against upstream, 99th-percentile (p99) validation time rose 0.350 ms in Latvia and [12.446 ms in India](results/benchmarks.md#india-relay-latency). The target is below 1 ms. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
