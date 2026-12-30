@@ -1,0 +1,32 @@
+{
+  "count": 10734520,
+  "genesisHash": "31c68c672e0c1bde20deac4a888fcc688e4bbc004c710053679a7e9cbd980ca9",
+  "markers": [
+    "f930a501e1335e2d371283adb41f80e2c72f6ebf3b8b4968e579f2464ee49be7#0",
+    "3eac162d66e5447fa47a445994213f7f9a14181860c53a641d5a1dedeb42792f#0",
+    "a2abfd088e890ac3576022ef4acdb79a8af8c7ddd14a6fbe4a601e0188865d07#0"
+  ],
+  "node": "811e12bbc9bb035fa8f840d3fdab205abd53a2a46031a4eb05f434451f189ceb",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "heapMiB": 40960,
+  "bootToSocketSeconds": 181.56861732000004,
+  "bootToQuerySeconds": 181.60591870200005,
+  "beforeKiB": 81798776,
+  "readyKiB": 91532300,
+  "peakKiB": 6854636,
+  "before": {
+    "swapKiB": 0,
+    "pswpin": 0,
+    "pswpout": 0,
+    "steal": 87,
+    "ticks": 2797067
+  },
+  "after": {
+    "swapKiB": 0,
+    "pswpin": 0,
+    "pswpout": 0,
+    "steal": 107,
+    "ticks": 3495875
+  },
+  "machine": "x86_64"
+}

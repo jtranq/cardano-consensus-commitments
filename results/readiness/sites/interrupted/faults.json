@@ -1,0 +1,34 @@
+{
+  "genesisOutputs": 10734520,
+  "heapMiB": 32768,
+  "forkSlotMs": 600,
+  "node": "beedc2473ae01e4ce9521c58c81687b7e196d44942774a13db95888c8cd5a967",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "stock": "9d4253c81533164f77e189fd33c16ebcd00386b9dbff658ba256b24126b62592",
+  "incompatible": "c08b59ce18c79e0ea28ca1d504d9b30c941a972d4cb87622b9efbdf9856a4060",
+  "before": {
+    "swapKiB": 0,
+    "pswpin": 0,
+    "pswpout": 0,
+    "steal": 413,
+    "ticks": 13839765
+  },
+  "missing": {
+    "error": "InvalidCommitment",
+    "fields": 10,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "0c52433fe9d35451f8c8f601ab9d0b7a522585b561b126521bf06a8a42d07158",
+    "supplied": null,
+    "genesis": "dcc6b89d5abd716f19fb0cd4b0d81a3ffa67d268f04b14d1840bb4b09f119316"
+  },
+  "wrong": {
+    "error": "InvalidCommitment",
+    "fields": 11,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "0f48b6c1a706fd980a9d94479e6e52c5c400a27ce6cf3ef9f4eb50981ed1b4f2",
+    "supplied": "1fae0002bb0fb7f97a961dc69c56c2355adcb0f0e5cc79addd26204119b4ea87",
+    "genesis": "eed4649cffb36d61a62b3015cd653ca110ff3277eca668de922165eab89fbf6d"
+  }
+}

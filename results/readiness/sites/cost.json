@@ -1,0 +1,26 @@
+{
+  "producer": {
+    "location": "Quebec, Canada",
+    "seconds": 7857,
+    "hourlyWithDiskUSD": 0.21155555555555555,
+    "estimatedTrafficGB": 2.31179,
+    "maximumTransferRateUSDPerGB": 0.00390625,
+    "estimatedCostUSD": 0.47075
+  },
+  "relay": {
+    "location": "Latvia",
+    "seconds": 2900,
+    "hourlyWithDiskUSD": 0.34044444444444444,
+    "estimatedTrafficGB": 1.62219,
+    "maximumTransferRateUSDPerGB": 0.0026041666666666665,
+    "estimatedCostUSD": 0.27847
+  },
+  "edge": {
+    "location": "India",
+    "seconds": 2895,
+    "hourlyWithDiskUSD": 0.36,
+    "estimatedTrafficGB": 1.44743,
+    "maximumTransferRateUSDPerGB": 0.00390625,
+    "estimatedCostUSD": 0.29515
+  }
+}

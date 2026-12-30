@@ -1,0 +1,133 @@
+{
+  "nodes": 3,
+  "blocks": 1026,
+  "epochs": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "transfers": 8919,
+  "plutusV2Spends": 2230,
+  "stakeIncreaseLovelace": 29100000000,
+  "genesisOutputs": 10734520,
+  "node": "beedc2473ae01e4ce9521c58c81687b7e196d44942774a13db95888c8cd5a967",
+  "signedHeaderDigest": "54d9d0f22930f49c4f3734e871f72f5342e3b8a1ce61fe7d751507ee31e3d097",
+  "scriptHash": "1893d89cc784a2825f37921d412cf0a58c7c531ace844bbe82772187",
+  "modelDigest": "e2f68ce3ac876b54e6e344cc09ee2749e1a0b1e12ac35d053e09ffd3547f87b7",
+  "tip": "d21705e7045ed919b2cf953bc786e58ae365c03391e183e5445010b831bd15d0",
+  "sites": {
+    "producer": {
+      "peakKiB": 8140872,
+      "timedBlocks": 1026,
+      "p99Us": 1980
+    },
+    "relay": {
+      "peakKiB": 8109020,
+      "medianProbeRttUs": 160951.469,
+      "finalObservedHeight": 1031,
+      "timedBlocks": 1026,
+      "p99Us": 32531
+    },
+    "edge": {
+      "peakKiB": 8543608,
+      "offlineBlocks": 65,
+      "medianProbeRttUs": 214048.066,
+      "finalObservedHeight": 1055,
+      "timedBlocks": 1026,
+      "p99Us": 34734,
+      "beforeOutage": {
+        "blocks": 830,
+        "p99Us": 34734,
+        "above20ms": 32
+      }
+    }
+  },
+  "upstream": {
+    "nodes": 3,
+    "blocks": 1026,
+    "epochs": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "transfers": 8919,
+    "plutusV2Spends": 2230,
+    "stakeIncreaseLovelace": 31600000000,
+    "genesisOutputs": 10734520,
+    "node": "9d4253c81533164f77e189fd33c16ebcd00386b9dbff658ba256b24126b62592",
+    "signedHeaderDigest": "16a7100e6baab565954efff98d702a5e797b7e8a66f31610ff6ed16e37b1a1b6",
+    "scriptHash": "1893d89cc784a2825f37921d412cf0a58c7c531ace844bbe82772187",
+    "modelDigest": "e2f68ce3ac876b54e6e344cc09ee2749e1a0b1e12ac35d053e09ffd3547f87b7",
+    "tip": "fd2e6493f9ecdcd690868b574ca463f5bbd9f990d684e13154932f5258173f38",
+    "sites": {
+      "producer": {
+        "peakKiB": 8108948,
+        "timedBlocks": 1026,
+        "p99Us": 1730
+      },
+      "relay": {
+        "peakKiB": 8112084,
+        "medianProbeRttUs": 189305.1005,
+        "finalObservedHeight": 1032,
+        "timedBlocks": 1026,
+        "p99Us": 32181
+      },
+      "edge": {
+        "peakKiB": 8541952,
+        "offlineBlocks": 66,
+        "medianProbeRttUs": 208179.997,
+        "finalObservedHeight": 1092,
+        "timedBlocks": 1026,
+        "p99Us": 22288,
+        "beforeOutage": {
+          "blocks": 830,
+          "p99Us": 22612,
+          "above20ms": 10
+        }
+      }
+    }
+  },
+  "difference": {
+    "producer": {
+      "p99Us": 250,
+      "peakPercent": 0.3937
+    },
+    "relay": {
+      "p99Us": 350,
+      "peakPercent": -0.0378
+    },
+    "edge": {
+      "p99Us": 12446,
+      "peakPercent": 0.0194
+    }
+  },
+  "rejected": {
+    "missing": "c02a42eb9ed98a6ccf7f9d12fa882edf4d0c1869a93461f8d7abf9a288b7eb45",
+    "wrong": "7f34e8375825a3db27f0019f36277eb077c1f26c32fb3a7c507a4d740e49014f"
+  },
+  "interruptedRejections": {
+    "missing": "b21780583b4c7e13a80660f180e5ad925d26dcb1dacdde0a054b17aad0641fc7",
+    "wrong": "b0df212508295bef488544eadbdb83e016faccffdef4456d5bd14561d256ef3a"
+  },
+  "fork": {
+    "branches": {
+      "short": {
+        "blocks": 59,
+        "transactions": 222,
+        "plutusV2Spends": 56,
+        "stakePayments": 27
+      },
+      "long": {
+        "blocks": 1075,
+        "transactions": 222,
+        "plutusV2Spends": 56,
+        "stakePayments": 0
+      }
+    },
+    "rollbackBlocks": 57,
+    "stakeChangeLovelace": 2700000000,
+    "tip": "798d56c50b14a3e2c11df9a6d2889789b6455b8c7139639406542468b3cd765f"
+  }
+}

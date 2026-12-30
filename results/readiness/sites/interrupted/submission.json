@@ -1,0 +1,8 @@
+{
+  "stage": "short branch transaction submission",
+  "exception": "TimeoutError",
+  "timeoutSeconds": 15,
+  "short": {"storedBlocks": 3, "transactions": 62, "lastSlot": 767},
+  "long": {"storedBlocks": 12, "transactions": 0, "lastSlot": 795},
+  "rollbackObserved": false
+}

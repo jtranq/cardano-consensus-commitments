@@ -1,0 +1,61 @@
+{
+  "genesisOutputs": 10734520,
+  "heapMiB": 32768,
+  "forkSlotMs": 600,
+  "node": "beedc2473ae01e4ce9521c58c81687b7e196d44942774a13db95888c8cd5a967",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "stock": "9d4253c81533164f77e189fd33c16ebcd00386b9dbff658ba256b24126b62592",
+  "incompatible": "c08b59ce18c79e0ea28ca1d504d9b30c941a972d4cb87622b9efbdf9856a4060",
+  "before": {
+    "swapKiB": 0,
+    "pswpin": 0,
+    "pswpout": 0,
+    "steal": 465,
+    "ticks": 16002930
+  },
+  "missing": {
+    "error": "InvalidCommitment",
+    "fields": 10,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "cf5e0029baf88fd54d5f6849b565960a1876e7e01a56ef5248ef553473fd4b1c",
+    "supplied": null,
+    "genesis": "f6e2defede7e16ce47b844a203b0a133f1f6bff57441ce5c42bb7f3bd5c66dac"
+  },
+  "wrong": {
+    "error": "InvalidCommitment",
+    "fields": 11,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "838053dfe8f8f631583bd4f1630b9fe338ff93870ce6ef31ce1e89f502d9bd65",
+    "supplied": "0ca665a22f386fd0a675cc204dd86f8c3d6eb0e3b279b46aa747a2a2bf74ca35",
+    "genesis": "0bbeed2e8f1e186806e54bb3f68c9e24ada03c221d668950de5860de3511a30e"
+  },
+  "fork": {
+    "commonSlot": 401,
+    "epochLength": 2400,
+    "rollbackBlocks": 57,
+    "removedPayment": "5b774b795dc68c28bc4005cc0046892d2bf6011aa25ba7ce6e6567da577e77f3",
+    "activeStakeDifference": 2700000000,
+    "discardedStakeRoot": "2feaca4656606edd29725e1ac795e6cd1e67fa2bce80b81a86c8c8d79684b0d2",
+    "recoveredStakeRoot": "cc3e00d0385cc25ce24d2b9feefc469a13b1de4a3cdc8e48252bd593cd4f2350",
+    "discarded": {
+      "hash": "edc637d8903a86a4e79f6d1ca55a57e55e5ac1b66ea7b0279a61f59855df2228",
+      "block": 58,
+      "slot": 4814
+    },
+    "recovered": {
+      "hash": "798d56c50b14a3e2c11df9a6d2889789b6455b8c7139639406542468b3cd765f",
+      "block": 1074,
+      "slot": 4818
+    },
+    "matchedAfterRestart": true
+  },
+  "after": {
+    "swapKiB": 0,
+    "pswpin": 0,
+    "pswpout": 0,
+    "steal": 623,
+    "ticks": 28847627
+  }
+}

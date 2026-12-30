@@ -1,0 +1,9 @@
+{
+  "arch": "x86_64",
+  "kernel": "6.8.0-59-generic",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz",
+  "vCPUs": 38,
+  "memKiB": 103714988,
+  "swapKiB": 0,
+  "guest": "kvm"
+}
