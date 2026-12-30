@@ -151,7 +151,7 @@ ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/rea
 4161cdcfa73a56cd176e93ed62ac6e83a00a4d6dd88b0f3d5c3ef27b2d04f9fb  ../results/readiness/wan-long-sync/SHA256SUMS
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
-16115b4307cbd2ac91e8d681847280041d7b3da846c2d6f49e61430c8a3a0e10  ../review/manifest.json
+307ae6a645837bfd980e146486b8cbff254734b42de580207b1ce9b36e6f8760  ../review/manifest.json
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 a9c061d5890eb7e6c0c63b6cc9ac4a3ccdb95dc0dc3757ec379b1029b523e165  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs

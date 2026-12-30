@@ -569,6 +569,17 @@
       "artifact": "results/readiness/sites/summary.json",
       "limitation": "One pair, candidate first. India validation p99 rose 12.446 ms. One synthetic script and mostly dormant UTxOs. Fault tests used separate private networks on one guest. No cold sync measurement or confidence bound.",
       "verify": "python3 readiness/sites_report.py results/readiness/sites"
+    },
+    "site-latency": {
+      "profiles": [
+        "lean",
+        "upstream"
+      ],
+      "claim": "India relay validation p99 over 1,026 blocks with matched-body and library timing diagnostics",
+      "status": "threshold missed",
+      "artifact": "results/readiness/site-latency/summary.json",
+      "limitation": "Exploratory analysis of the same three-host pair. The local hash measurements omit the ledger and cannot attribute the 12.446 ms difference on another machine.",
+      "verify": "python3 readiness/site_latency.py results/readiness/site-latency"
     }
   }
 }
