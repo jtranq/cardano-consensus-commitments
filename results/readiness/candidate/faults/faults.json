@@ -1,0 +1,46 @@
+{
+  "genesisOutputs": 250000,
+  "heapMiB": 1800,
+  "node": "4113423aec1c07457e6ed35a1c6c13abf321e74f864cd180107f93af8c64127a",
+  "cli": "92fb56f8c96dab3728c756a8ff5ac9c4ef32afad3791cbc5087f63ae1992b5b9",
+  "stock": "75cf2d77361b45e842400686bedd3187e86d97f32eb74da0c3448b618e962f30",
+  "incompatible": "29e2fe5f5b10fcb2b33debe2126ca73541c16aec8849ef1d19fbacf0060ab9b1",
+  "missing": {
+    "error": "InvalidCommitment",
+    "fields": 10,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "3bacaed955b2151790293d18ddaec28f7c7440333320dc76996eac5b707a9f6c",
+    "supplied": null,
+    "genesis": "04778168076a5759710c5fad1254b266f5a9376277c2350032a7164ee883d348"
+  },
+  "wrong": {
+    "error": "InvalidCommitment",
+    "fields": 11,
+    "rejectedHeight": 0,
+    "adopted": 0,
+    "expected": "3bacaed955b2151790293d18ddaec28f7c7440333320dc76996eac5b707a9f6c",
+    "supplied": "c4c84f2c46a6875223b59fd10f00a604a619d54b95741ecd484363d98d0e10b9",
+    "genesis": "61b5183270db6fd1bc032c1debacebc934cd7ee240bbbea27ecd81aa785262dd"
+  },
+  "fork": {
+    "commonSlot": 26,
+    "epochLength": 2400,
+    "rollbackBlocks": 68,
+    "removedPayment": "9caf7bd4f7c0bf66c8313e060154063e5cd0c1d45688303c1b7630bf0fa0b7a8",
+    "activeStakeDifference": 2700000000,
+    "discardedStakeRoot": "c626c15c1cfbccfa7df799b990f2801587cbc3657df1e0ba4be0b7abd4b2d8d8",
+    "recoveredStakeRoot": "6c4ed01842f9d87f3d4b127356727e5bf3af785fad7ff44d5d52f9bb2f06013c",
+    "discarded": {
+      "hash": "506bfa09cddfb9aa66e17e0be0a52cfb742504bdcadeebbebb7b6873da612439",
+      "block": 69,
+      "slot": 4802
+    },
+    "recovered": {
+      "hash": "38850f03e2bbe32dbe3e718311077dd1a2375fa68e448212f2e561aae3736f05",
+      "block": 653,
+      "slot": 4810
+    },
+    "matchedAfterRestart": true
+  }
+}

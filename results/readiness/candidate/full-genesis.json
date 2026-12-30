@@ -1,0 +1,22 @@
+{
+  "live/genesis": {
+    "hash": "94a8e2e7756c8588ea5096ad38c7803691763938f67dc1d76abb2bd2a314c246",
+    "bytes": 742365137,
+    "outputs": 10734520
+  },
+  "faults/initial": {
+    "hash": "f378771f6a3c489d22bffebe11a2f503d69ed8e4bb703ff0f76133dc76e9ed16",
+    "bytes": 740687906,
+    "outputs": 10734520
+  },
+  "faults/missing": {
+    "hash": "29c3e5f2a3affd5cad3acef4a6ff35a5e4a2e15b22e2b96cb529f5b2c094c736",
+    "bytes": 740687085,
+    "outputs": 10734520
+  },
+  "faults/wrong": {
+    "hash": "2b36f8e2c0d8d3d2685fed87610cc5638d89490ee1a47db1010bc3e45c03f7d4",
+    "bytes": 740687085,
+    "outputs": 10734520
+  }
+}

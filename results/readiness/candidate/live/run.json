@@ -1,0 +1,56 @@
+{
+  "system": "Darwin",
+  "arch": "arm64",
+  "node": "4113423aec1c07457e6ed35a1c6c13abf321e74f864cd180107f93af8c64127a",
+  "cli": "92fb56f8c96dab3728c756a8ff5ac9c4ef32afad3791cbc5087f63ae1992b5b9",
+  "genesisHash": "e6a0fb47371d3bfd399ef4835f6d812c2edb4463d7f5a1aedeb61d8e46fcd85d",
+  "genesisOutputs": 250000,
+  "heapMiB": 1800,
+  "rejection": "PlutusV2 evaluation failed",
+  "restart": {
+    "before": 828,
+    "offlineTip": 894,
+    "after": 1025,
+    "snapshot": true
+  },
+  "links": {
+    "relay": {
+      "targetRttMs": 90.84,
+      "oneWayJitterMs": 0.17,
+      "mbps": 100,
+      "bytes": 10472629,
+      "writes": 5029,
+      "maxLateMs": 32.226477400399745
+    },
+    "edge": {
+      "targetRttMs": 209.39,
+      "oneWayJitterMs": 2.53,
+      "mbps": 100,
+      "bytes": 10461429,
+      "writes": 4431,
+      "maxLateMs": 12.254626723006368
+    }
+  },
+  "chain": {
+    "frozenTip": "599076c9fd5539c0e6211556c56b75e5c81275845d815afa293dc193284ff28f",
+    "frozenBlocks": 1026,
+    "frozenStakeRoot": "989cf1fa1754b3fccfc652f2e500df9e7ac8d3223ce673795c8a6e0b278c941f",
+    "measuredBlocks": 1026,
+    "tip": "599076c9fd5539c0e6211556c56b75e5c81275845d815afa293dc193284ff28f",
+    "headerSequenceSha256": "9bf14a5790cabb9f33baab965ba71f6e20e33c6f6b583987cca7d0532f3cefea",
+    "txSequenceSha256": "70d638150334f072b4dd79d309bde95f34f6e89bc4ecd1ca3031d596fd550f6a",
+    "commitmentSequenceSha256": "5c565e1e8d20a7580155a5cb0f18510da0c91ccbf0b2ce7fb39795642bb61315",
+    "stakeRoots": {
+      "0": "bbf5f82a9b11dcfa8ee9796abec3853c29b8c1cef8516533a8ed2f52711a6c79",
+      "1": "bbf5f82a9b11dcfa8ee9796abec3853c29b8c1cef8516533a8ed2f52711a6c79",
+      "2": "c82f95ac1fb6548dccc750485b26adf9ebb84a4dc92fc913fdf226bc3e91599f",
+      "3": "989cf1fa1754b3fccfc652f2e500df9e7ac8d3223ce673795c8a6e0b278c941f"
+    },
+    "activeStake": {
+      "0": 21428692770431788,
+      "1": 21428692770431788,
+      "2": 21428718970431788,
+      "3": 21472881873710150
+    }
+  }
+}
