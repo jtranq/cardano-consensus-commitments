@@ -81,28 +81,41 @@ def check_chain(folder, common, txs, first_root, final_root, tip):
     return after
 
 
-def run(binary, cli, work):
+def run(binary, cli, work, *, workload=None, heap_mib=128):
     work.mkdir(mode=0o700)
     root = work / "fork"
     seed = work / "seed"
     generate(cli, seed, pools=3)
     split_stake(seed)
-    ((payment, txid),) = prepare_payments(cli, seed, 1)
+    if workload is None:
+        ((payment, txid),) = prepare_payments(cli, seed, 1)
     configure(seed, root, MAGIC, k=K, slot=0.02)
+    if workload is not None:
+        workload.initialize(root)
     a, b = ports(2)
+
+    def launch(*args):
+        return node(
+            binary, seed, root, *args, heap_mib=heap_mib, startup_timeout=900 if workload else 30
+        )
 
     def reached(log, slot, height):
         tip = has_tip(cli, log, height)
         return tip if tip and tip["slot"] >= slot else None
 
-    with node(binary, seed, root, "short", a, [], 1) as log:
+    with launch("short", a, [], 1) as log:
         wait_for(lambda: has_tip(cli, log, 1), 40, "common prefix")
         initial = snapshot(cli, log)
     common, prefix, *_ = max(blocks(root / "short/db"), key=lambda entry: entry[1][0])
     shutil.copytree(root / "short/db", root / "long/db")
-    with node(binary, seed, root, "long", b, [], 2) as long:
-        with node(binary, seed, root, "short", a, [], 1) as short:
-            submit(cli, short, MAGIC, payment)
+    with launch("long", b, [], 2) as long:
+        with launch("short", a, [], 1) as short:
+            if workload is None:
+                submit(cli, short, MAGIC, payment)
+                short_txs, long_txs, expected = [(0, txid)], [], PAYMENT
+            else:
+                short_txs, long_txs, expected = workload.submit(cli, seed, short, long)
+                txid = short_txs[0][1]
             losing = wait_for(lambda: reached(short, 2 * EPOCH, 1), 125, "stake rotation")
             paid = snapshot(cli, short)
         winning = wait_for(
@@ -124,12 +137,14 @@ def run(binary, cli, work):
     winning = frozen("long", winning)
     initial_root, paid_root, unpaid_root = map(distribution, (initial, paid, unpaid))
     change = paid["total"]["stakeSet"] - unpaid["total"]["stakeSet"]
-    if change != PAYMENT or initial_root != unpaid_root or paid_root == unpaid_root:
+    if change != expected or initial_root != unpaid_root or paid_root == unpaid_root:
         raise ValueError("the branches did not develop the expected stake difference")
     short_child = check_chain(
-        root / "short/db", common, [(0, txid)], initial_root, paid_root, losing
+        root / "short/db", common, short_txs, initial_root, paid_root, losing
     )
-    long_child = check_chain(root / "long/db", common, [], initial_root, unpaid_root, winning)
+    long_child = check_chain(root / "long/db", common, long_txs, initial_root, unpaid_root, winning)
+    if workload is not None:
+        workload.freeze(root, initial, paid, unpaid)
     depth = losing["block"] - prefix[0]
     if short_child == long_child or not 1 <= depth <= K or winning["block"] <= losing["block"]:
         raise ValueError("no rollbackable fork")
@@ -143,15 +158,15 @@ def run(binary, cli, work):
         ):
             raise ValueError("tip or active stake did not recover")
 
-    with node(binary, seed, root, "long", b, []) as long:
-        with node(binary, seed, root, "short", a, [b]) as short:
+    with launch("long", b, []) as long:
+        with launch("short", a, [b]) as short:
             wait_for(
                 lambda: find_event(short, "TraceAddBlockEvent.SwitchedToAFork"),
                 40,
                 "fork switch",
             )
             recovered(short)
-    with node(binary, seed, root, "short", a, []) as short:
+    with launch("short", a, []) as short:
         recovered(short)
     return dict(
         commonSlot=prefix[1],

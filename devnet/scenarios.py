@@ -20,12 +20,15 @@ def has_tip(cli, log, minimum):
     return tip if isinstance(height, int) and height >= minimum else None
 
 
-def rejected(binary, cli, peer, seed, root, missing):
+def rejected(binary, cli, peer, seed, root, missing, *, prepare=None, heap_mib=128):
     configure(seed, root, MAGIC)
+    if prepare is not None:
+        prepare(root)
+    options = dict(heap_mib=heap_mib, startup_timeout=900 if prepare else 30)
     p, r = ports(2)
     with (
-        node(binary, seed, root, "validator", r, [p]) as validator,
-        node(peer, seed, root, "producer", p, [r], 1) as producer,
+        node(binary, seed, root, "validator", r, [p], **options) as validator,
+        node(peer, seed, root, "producer", p, [r], 1, **options) as producer,
     ):
         rejection = wait_for(lambda: find_event(validator, "InvalidBlock"), 35, "block rejection")
         wait_for(lambda: has_tip(cli, producer, 2), 15, "producer did not extend its chain")

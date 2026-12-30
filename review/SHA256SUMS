@@ -7,15 +7,18 @@ fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/caba
 a5ff0c85d75faf40fe461cec0791277e80a21060aafbc237d3be3a3ed51d98c7  ../devnet/cluster.py
 047580adf3db56894d2f0e4c7143f57bba3c9581c9bdd5ba8fa60dc5f968ac71  ../devnet/measure.py
 51a422f7ad659197eb586effff9a51f4663ca0e3b7ba02280ee4f705cc235cfc  ../devnet/replay.py
-9f1c5de11552951b31a523d7d908ceccd7fcef54e768834530f408e8ef20ff62  ../devnet/scenarios.py
+e5345366ea4653e50f452aaf1bacdc4336c1a4c0de8384783171d97d0d494f2e  ../devnet/scenarios.py
 2411daf17c4d4beb739025547806be3af2b7396b8a7d2ef6287ab949ee842462  ../devnet/test_measure.py
 5b910f71d9ed9209c0ef47ea190abf2f8d9bf8190031307b052e159bb432b12c  ../readiness/allocation.py
 f9fcd326a877d0fe707bffb926564d066d4092ee5ebaf7c901f824cbe35d5d80  ../readiness/allocation_mainnet.py
 65a1df11ac88111b707bc6dfafef3e5bacd4e50644654016486207703ca650ea  ../readiness/allocation_report.py
 630202a0f94319019b69392f71da43cf90ad5ac996aab16dec843e4cca478187  ../readiness/archive.py
 9e0911b16be793cd09c87596a4c619bec5728aecf0326d1ed4d9a1241559854f  ../readiness/audit_network.py
+908ae2919c5d5f945e15dbccfc43e974f1792f26077647169ca7fbbfd8d25717  ../readiness/candidate_faults.py
+a1bbcbb8883a52de3b5ba1041843ab5d4cdf954a8805d4f906a3fbdcbec83327  ../readiness/candidate_network.py
+1f56190d262e56e5100b84120acd4378682a87042d875f49d7e8f56a58e6fef9  ../readiness/candidate_report.py
 ffd60f04a6d4d17217aeabf6786e706a1c2466ed67dec5e68cab73749594db3c  ../readiness/catchup.py
-94df6a3bd6fc9c649eaec48c9b4bb8da0d87a0304bed4cae1377682447dfa295  ../readiness/divergence.py
+dc6134f61131033514368919af3ccd3bc0bfcde913254f3d4dec49cda21d83ff  ../readiness/divergence.py
 06f52ac96afe85a141bb21d2cb5e90c0814b157a787433b8e46347c40fc2c2b0  ../readiness/encoding.py
 e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/fetch_driver.py
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py
@@ -67,6 +70,8 @@ aee5dad5c7672422a7dda3db91fecbc71f616090354d85c549ca1efc9478d2c8  ../readiness/r
 7597a7828c49b2f4a9535f836363f1033d3837712fede66188df8cd5898ea339  ../readiness/scheduled_memory.py
 1f6e174569c3999d6c674b99ac9805b1d1127706e4ba57ff1b491e5cbe2d2803  ../readiness/scheduled_report.py
 b996a8089190f1eaceeba1e116439d2b54a13d26f679a172b7568809c49b2ede  ../readiness/scheduled_validation.py
+bbded33ad3a5cb4ca7aceeeae00a9c9d66327df0a4c6a41cc442aaf7d3285e12  ../readiness/script_workload.py
+54caee02fa046dd531761cdb51ec83e2a7c4db4f3bdfa825f9f74da8057b27e7  ../readiness/sum.uplc
 e8bc8d2c370bad80d76a405f28dcdfdbadbe8617ccace3d1a4a6a180c4a0af77  ../readiness/sync_affinity.py
 24aaae5f485c8b27833cd8a5a77b01c0d0665bd25d38715b46af06afa1963749  ../readiness/sync_diagnostics.py
 cc89ce450c04761272c815a341cf767e6796aeb8311fdac792ae6582c40500e0  ../readiness/sync_plot.py
@@ -89,6 +94,7 @@ dcbda66034e2bf00db3f82e035c1cb593c3d3a1a8774e7c096eec354ddf35fcc  ../readiness/t
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
 f0d73b5ba2a143d5cb2737d016b72525a13076da3e113b1e792c8d3bb076330e  ../readiness/test_relay_calibration.py
+ebc0aee979ea7c4208747c8554cd7a77bc0096889d9dcb07cc380a21046d1e85  ../readiness/test_relay_candidate.py
 b42d16d1a737addcb188fa2ffb395b9214191454be22ff52eaa35e2dc13a5ada  ../readiness/test_relay_comparison.py
 de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/test_replay_gc.py
 3ea132726df08ef787ec4e101dfc9c59beb85b2008d7b25f6fdf8567a488b670  ../readiness/test_scheduled.py
