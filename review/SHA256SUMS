@@ -122,6 +122,7 @@ f4ac5a39da6fdfbbe20e103071e523ebb8db50a3aef081d122d92fe792417864  ../readiness/w
 fbfe9fb46be4ce2364b45e5f3e8d562fdf664c89c8945dd3043773eaea996183  ../results/figures/coverage.svg
 6ad801a94ff80eca345d7ff9c9268dd2a06c359cdd4c698b37ea1db53ce1db0d  ../results/figures/performance.svg
 3408764025c920f981b34a686b41f4df0b48a8329310f8434d907a3678926053  ../results/figures/relay.svg
+4dbfbe415d833c7e06016776deb25a9fe48a39ad61bdb3165ea70f6d525331f9  ../results/figures/sites.svg
 0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044  ../results/readiness/0-on.csv
 c30b712f6336f0e64e5a5e37ffb00f5e3dc0d5622b6599911a4ea5a14016bdde  ../results/readiness/allocation/SHA256SUMS
 97d01659cd182943d6a4eee6e6e5b49c245d719aaf6099b8124ff1eb22e10d88  ../results/readiness/candidate/SHA256SUMS
@@ -166,7 +167,7 @@ f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pai
 4f6608478f72e09672e7ed7c994638b6f8fd202c9236e7e96f3483b35eb1d52c  ../scripts/proof_cost.py
 726ac67cef4a31a24e6f17e911776d15e5b2d96e0bc3f1497bd39fb62846fee2  ../scripts/replay.py
 3c4bca242023d2d973967661bd29e0caca52a33a5342a88d37ad0827e2f3101d  ../scripts/report.py
-31deff4fb4cf64b9daff0304697f1caaf3e6ad2fd80ee06a4e0f6d9bdd762942  ../scripts/review_figures.py
+7363ec09872199b03c4bd15a69da65c21f4a50f1cd2441fbb4f5f7b11d6a0911  ../scripts/review_figures.py
 073e0abe9569fd69cdc7f1131c76882e843a9e72def1eea931715361f90f4c47  ../scripts/review_vectors.py
 07bfe24ae60c83b3f73402fbd4065a0b7fd101bac62b537320dd8dc508d14e02  ../scripts/stake.py
 ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/storage.py

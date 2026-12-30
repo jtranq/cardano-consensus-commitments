@@ -455,8 +455,64 @@ def relay():
     return svg.finish()
 
 
+def sites():
+    data = record("site-latency")
+    svg = Figure(
+        490,
+        "Relative validation time on the two relays",
+        "India validation time divided by Latvia validation time on the same block. "
+        "The ratio falls near the private network’s rollback limit in both runs.",
+    )
+    svg.label(36, 81, "India time divided by Latvia time on the same block. Each point is the median for up to 50 blocks.", 20, MUTED)
+    svg.line(90, 408, 1148, 408)
+    svg.line(90, 138, 90, 408)
+
+    def x(height):
+        return 90 + height * 1058 / data["windows"][0]["enabled"]["blocks"]
+
+    def y(ratio):
+        return 408 - 90 * ratio
+
+    for tick in (0, 0.5, 1, 1.5, 2, 2.5, 3):
+        svg.label(78, y(tick) + 6, f"{tick:g}×", 18, MUTED, align="end")
+        svg.line(85, y(tick), 90, y(tick))
+    svg.line(90, y(1), 1148, y(1), GUIDE, 1.2, dashed=True)
+    for tick in range(0, 1001, 100):
+        svg.line(x(tick), 408, x(tick), 414)
+        svg.label(x(tick), 435, tick, 18, MUTED, align="middle")
+    svg.label(618, 472, "Block height", 21, align="middle", serif=True)
+    for height, name in (
+        (data["securityParam"], "Rollback limit"),
+        (data["plannedStop"], "Planned stop"),
+    ):
+        svg.line(x(height), 138, x(height), 408, GUIDE, 1.2)
+        svg.label(x(height), 125, name, 18, align="middle", serif=True, italic=True)
+    for key, label, pos, solid in (
+        ("enabled", "Enabled", 95, True),
+        ("upstream", "Upstream", 254, False),
+    ):
+        svg.line(pos, 118, pos + 50, 118, width=2, dashed=not solid)
+        svg.marker(pos + 25, 118, solid)
+        svg.label(pos + 60, 125, label, 19)
+        points = []
+        for row in data[key]["ratioByHeight"]:
+            if not 0 < row["median"] < 3:
+                raise ValueError("relay ratio outside plot range")
+            points.append((x(row["start"] + (row["blocks"] - 1) / 2), y(row["median"])))
+        for a, b in zip(points, points[1:]):
+            svg.line(*a, *b, width=2, dashed=not solid)
+        for px, py in points:
+            svg.marker(px, py, solid)
+    return svg.finish()
+
+
 def figures():
-    return {"performance.svg": performance(), "coverage.svg": coverage(), "relay.svg": relay()}
+    return {
+        "performance.svg": performance(),
+        "coverage.svg": coverage(),
+        "relay.svg": relay(),
+        "sites.svg": sites(),
+    }
 
 
 if __name__ == "__main__":

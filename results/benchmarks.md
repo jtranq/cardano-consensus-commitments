@@ -90,6 +90,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
 | Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
 | Three hosts at mainnet UTxO count | `lean`, `upstream` | [All signed commitments matched](#three-host-results). India validation p99 rose 12.446 ms in the only pair. | `sites` |
+| India validation timing | `lean`, `upstream` | [568 identical nonempty bodies](readiness/site-latency/summary.json) in the same pair. The slowdown was concentrated in the first 700 blocks. The cause remains open. | `site-latency` |
 | Full node with Plutus | `lean`, `upstream` | [1,026 matching blocks](#combined-node-results), relay restart and a separate 68-block stake rollback. Local functional tests only. | `candidate` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
