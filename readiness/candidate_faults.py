@@ -117,6 +117,7 @@ def exercise(binary, cli, stock, incompatible, output, work, count, heap, slot_m
             workload=ForkWorkload(count, output),
             heap_mib=heap,
             slot=slot_ms / 1000,
+            large=count == MAINNET_OUTPUTS,
         )
 
     if count == MAINNET_OUTPUTS:
@@ -142,8 +143,10 @@ if __name__ == "__main__":
     cli.add_argument("--outputs", type=int, required=True)
     cli.add_argument("--heap-mib", type=int, required=True)
     cli.add_argument("--work", type=Path)
-    cli.add_argument("--fork-slot-ms", type=int, default=20)
+    cli.add_argument("--fork-slot-ms", type=int)
     args = cli.parse_args()
+    if args.fork_slot_ms is None:
+        args.fork_slot_ms = 600 if args.outputs == MAINNET_OUTPUTS else 20
     if args.work:
         args.work.mkdir(mode=0o700)
     with TemporaryDirectory() as tmp:

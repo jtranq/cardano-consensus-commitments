@@ -1,6 +1,8 @@
 """Exercise a real chain switch where two branches have different active stake."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from pathlib import Path
 import shutil
 import tempfile
@@ -29,7 +31,7 @@ K = 120
 EPOCH = K * 20
 
 
-def split_stake(seed):
+def split_stake(seed, winner=225):
     # The losing branch must stay within k blocks. The winner also has
     # to overtake it within the header forecast horizon at the fork point.
     # Otherwise ChainSync correctly disconnects with CandidateTooSparse.
@@ -37,7 +39,7 @@ def split_stake(seed):
     genesis = read(path)
     extra = genesis["extraConfig"]
     weights = {}
-    for i, share in enumerate((20, 225, 755), start=1):
+    for i, share in enumerate((20, winner, 980 - winner), start=1):
         key = read(seed / f"pools-keys/pool{i}/cold.vkey")
         weights[digest(cbor2.loads(bytes.fromhex(key["cborHex"])), 28).hex()] = share
     delegated = extra["stakeCredentials"]["data"]
@@ -81,12 +83,12 @@ def check_chain(folder, common, txs, first_root, final_root, tip):
     return after
 
 
-def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02):
+def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=False):
     work.mkdir(mode=0o700)
     root = work / "fork"
     seed = work / "seed"
     generate(cli, seed, pools=3)
-    split_stake(seed)
+    split_stake(seed, winner=450 if large else 225)
     if workload is None:
         ((payment, txid),) = prepare_payments(cli, seed, 1)
     configure(seed, root, MAGIC, k=K, slot=slot)
@@ -111,8 +113,18 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02):
         initial = snapshot(cli, log)
     common, prefix, *_ = max(blocks(root / "short/db"), key=lambda entry: entry[1][0])
     shutil.copytree(root / "short/db", root / "long/db")
-    with launch("long", b, [], 2) as long:
-        with launch("short", a, [], 1) as short:
+    with ExitStack() as winner:
+        with ExitStack() as loser:
+            # Two sequential cold starts can consume the 720-slot forecast
+            # window before the short branch even gets to elect a leader.
+            if large:
+                with ThreadPoolExecutor(max_workers=1) as executor:
+                    future = executor.submit(winner.enter_context, launch("long", b, [], 2))
+                    short = loser.enter_context(launch("short", a, [], 1))
+                    long = future.result()
+            else:
+                long = winner.enter_context(launch("long", b, [], 2))
+                short = loser.enter_context(launch("short", a, [], 1))
             if workload is None:
                 submit(cli, short, MAGIC, payment)
                 short_txs, long_txs, expected = [(0, txid)], [], PAYMENT
