@@ -2,6 +2,7 @@ import copy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import cbor2
 
@@ -9,7 +10,15 @@ from candidate_network import DATA, probes, seed_outputs
 from cluster import read, write
 from long_sync import read_cbor
 from measure import h
-from sites_report import check_rotation, endpoints, fork_weights, no_swap, outage, site
+from sites_report import (
+    check_rotation,
+    endpoints,
+    fork_weights,
+    no_swap,
+    outage,
+    rejection,
+    site,
+)
 
 
 class Sites(unittest.TestCase):
@@ -43,6 +52,17 @@ class Sites(unittest.TestCase):
         active[b] += 1
         with self.assertRaisesRegex(ValueError, "epoch-two pool weights"):
             check_rotation(genesis, chain)
+
+    def test_rejection_must_name_the_signed_header(self):
+        directory = DATA / "sites/faults"
+        records = read(directory / "faults.json")
+        for mode in ("wrong", "missing"):
+            event = read_cbor(directory, mode + "-rejection")
+            genesis = read_cbor(directory, mode)
+            event["event"]["block"]["hash"] = "ff" * 32
+            with patch("sites_report.read_cbor", side_effect=[event, genesis]):
+                with self.assertRaisesRegex(ValueError, "invalid rejection evidence"):
+                    rejection(directory, mode, records[mode])
 
     def test_fork_weights(self):
         fork_weights(DATA / "candidate/faults")
