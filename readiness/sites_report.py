@@ -9,7 +9,7 @@ import cbor2
 
 from candidate_network import DATA, DEMAND, MAINNET_OUTPUTS, ROLES, START, STOP, probes
 from candidate_report import check_genesis, verify_chain, verify_fork
-from cluster import MAGIC, read, write
+from cluster import MAGIC, PAYMENT, read, write
 from long_sync import read_cbor
 from long_sync_report import payment_block
 from measure import h
@@ -132,7 +132,48 @@ def site(role, item, live, points):
     ):
         raise ValueError("missing or malformed timing observations")
     summary.update(timedBlocks=len(times), p99Us=percentile(times, 0.99))
+    if role == "edge":
+        earlier = [v for v in item["latencyUs"][:STOP] if v is not None]
+        summary["beforeOutage"] = dict(
+            blocks=len(earlier),
+            p99Us=percentile(earlier, 0.99),
+            above20ms=sum(t > 20000 for t in earlier),
+        )
     return summary
+
+
+def check_rotation(genesis, chain):
+    # All added dormant outputs are enterprise addresses. The synthetic
+    # network has no certificates or withdrawals in the measured prefix.
+    extra = genesis["extraConfig"]
+    delegates = extra["stakeCredentials"]["data"]
+    pools = {bytes.fromhex(pool): 0 for pool in extra["stakePools"]["data"]}
+
+    def credit(address, amount):
+        if len(address) != 57 or address[0] != 0:
+            raise ValueError("expected a private base address")
+        pool = bytes.fromhex(delegates[address[-28:].hex()])
+        pools[pool] += amount
+
+    for key, amount in extra["initialFunds"]["data"].items():
+        if len(key) == 114:
+            credit(bytes.fromhex(key), amount)
+        elif len(key) != 58 or not key.startswith("60"):
+            raise ValueError("unexpected genesis address")
+    if pools != chain["active"][0] or pools != chain["active"][1]:
+        raise ValueError("genesis weights do not match the first two epochs")
+    cutoff = sum(row["txs"] for row in chain["samples"] if row["epoch"] == 0)
+    for batch in chain["payments"]:
+        if cutoff <= 0:
+            break
+        if batch:
+            payment = cbor2.loads(batch[0])[0][1][1]
+            if payment[1] != PAYMENT:
+                raise ValueError("unexpected deposit")
+            credit(payment[0], payment[1])
+            cutoff -= len(batch)
+    if pools != chain["active"][2]:
+        raise ValueError("deposits do not reproduce the epoch-two pool weights")
 
 
 def verify_live(root, *, upstream=False):
@@ -141,6 +182,7 @@ def verify_live(root, *, upstream=False):
         raise ValueError("wrong UTxO count")
     chain = read_cbor(root, "chain")
     result = verify_chain(live, chain, upstream=upstream)
+    check_rotation(read_cbor(root, "genesis"), chain)
     points = endpoints(live, chain, upstream=upstream)
     result["sites"] = {
         role: site(
