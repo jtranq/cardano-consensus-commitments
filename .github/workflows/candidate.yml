@@ -1,0 +1,64 @@
+name: Candidate lifecycle
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: candidate-lifecycle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    name: Full node, codecs and private forks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install the Python reference dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Install Cardano libsodium with VRF, secp256k1 and blst
+        uses: input-output-hk/actions/base@fc5641d3c3a9d5941bbad5a623236d799b521d9f
+        with:
+          use-sodium-vrf: 'true'
+          url-prefix: https://github.com/input-output-hk/iohk-nix/releases/download/v3.2
+      - id: haskell
+        uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2.13.1
+        with:
+          ghc-version: '9.6.7'
+          cabal-version: '3.12.1.0'
+          cabal-update: false
+      - name: Install full node build dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y --no-install-recommends protobuf-compiler libsnappy-dev liburing-dev libnuma-dev
+      - name: Reuse third-party packages only
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ steps.haskell.outputs.cabal-store }}
+          key: candidate-ubuntu24-ghc967-${{ hashFiles('devnet/cabal.project', 'devnet/build.sh', 'devnet/lifecycle/*.cabal') }}
+      - name: Build the pinned node, run codec tests and compile the lifecycle checker
+        run: bash devnet/build.sh "$RUNNER_TEMP/lean" lean --negative
+      - name: Fetch the pinned CLI and unmodified producer
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 4 https://github.com/IntersectMBO/cardano-node/releases/download/11.2.4/cardano-node-11.2.4-linux-amd64.tar.gz -o tools.tgz
+          echo 'fb69ec27ecf7ccaa9b44cdc0d4b3cc1e1a97898947b649a451faa9cd48ed5540  tools.tgz' | sha256sum -c -
+          mkdir tools
+          tar xzf tools.tgz -C tools
+          tools/bin/cardano-cli --version
+          tools/bin/cardano-node --version
+      - name: Reject invalid headers, switch forks, restart and compare cached and fresh roots
+        timeout-minutes: 10
+        run: |
+          python3 readiness/lifecycle.py "$RUNNER_TEMP/lean" \
+            "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"
