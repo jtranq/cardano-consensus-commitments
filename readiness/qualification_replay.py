@@ -138,16 +138,8 @@ def run_replay(folder, binaries, work, deadline):
             if name == "warmup-root":
                 verify_smoke(raw, 128)
             continue
-        log = prefix.with_suffix(".log")
-        record["metrics"] = process(log, common_clock=True)
-        record["log"] = retained_log(log)
-        if arm != "U":
-            pools = prefix.with_suffix(".pools")
-            if initial != inputs(pools, FIRST, epochs[0]["activeStake"]):
-                raise ValueError("checkpoint stake mismatch")
-            record["pools"] = digest(pools)
-            _, record["epochs"] = checks(work, prefix, arm == "E", epochs)
-        record["clocks"], record["slots"] = export_clocks(prefix, arm, work, epochs)
+        record["log"] = retained_log(prefix.with_suffix(".log"))
+        collect_pass(record, prefix, work, epochs, arm, initial)
         encode(folder / (name + ".cbor.gz"), record)
         print(name, "verified", record["metrics"]["replayNs"], flush=True)
 
@@ -188,10 +180,59 @@ def hook_diagnostics(clocks):
     return sum(hooks), percentile(hooks, 0.99), max(hooks)
 
 
+def collect_pass(record, prefix, work, epochs, arm, initial):
+    log = prefix.with_suffix(".log")
+    record["metrics"] = process(log, common_clock=True)
+    if arm != "U":
+        pools = prefix.with_suffix(".pools")
+        if initial != inputs(pools, FIRST, epochs[0]["activeStake"]):
+            raise ValueError("checkpoint stake mismatch")
+        record["pools"] = digest(pools)
+        _, record["epochs"] = checks(work, prefix, arm == "E", epochs)
+    record["clocks"], record["slots"] = export_clocks(prefix, arm, work, epochs)
+
+
+def check_pass(row, arm, ref, distributions):
+    with TemporaryDirectory() as d:
+        path = Path(d) / "run.log"
+        path.write_text(row["log"])
+        metrics = process(path, common_clock=True)
+    if (
+        metrics != row["metrics"]
+        or not 0 < metrics["replayNs"] <= row["after"]["ns"] - row["before"]["ns"]
+    ):
+        raise ValueError("changed process counters")
+    if row["slots"] != ORDER_DIGEST:
+        raise ValueError("mismatched input order")
+    epochs = ref
+    if arm != "U":
+        distributions.add(row["pools"])
+        epochs = row["epochs"]
+        fields = (
+            "epoch",
+            "firstSlot",
+            "lastSlot",
+            "blocks",
+            "transactions",
+            "blockBytes",
+            "activeStake",
+            "tip",
+            "pools",
+            "zeroStakePools",
+            "stakeRoot",
+        )
+        if arm == "E":
+            fields += ("sequenceSha256",)
+        for actual, expected in zip(epochs, ref, strict=True):
+            if any(str(actual[k]) != expected[k] for k in fields):
+                raise ValueError("changed mainnet commitments")
+    metrics["p99ValidationNs"] = check_clocks(row["clocks"], arm, epochs)
+    return metrics
+
+
 def replay_report(folder, windows):
     ref = reference()
     rounds = [{} for _ in ROUNDS]
-    sequences = set()
     distributions = set()
     for name, arm in order():
         row = read_cbor(folder, name)
@@ -200,41 +241,9 @@ def replay_report(folder, windows):
         windows.append((row["before"], row["after"]))
         if name.startswith("warmup"):
             continue
-        with TemporaryDirectory() as d:
-            path = Path(d) / "run.log"
-            path.write_text(row["log"])
-            metrics = process(path, common_clock=True)
-        if (
-            metrics != row["metrics"]
-            or not 0 < metrics["replayNs"] <= row["after"]["ns"] - row["before"]["ns"]
-        ):
-            raise ValueError("changed process counters")
-        sequences.add(row["slots"])
-        epochs = ref
-        if arm != "U":
-            distributions.add(row["pools"])
-            epochs = row["epochs"]
-            fields = (
-                "epoch",
-                "firstSlot",
-                "lastSlot",
-                "blocks",
-                "transactions",
-                "blockBytes",
-                "activeStake",
-                "tip",
-                "pools",
-                "zeroStakePools",
-                "stakeRoot",
-            )
-            if arm == "E":
-                fields += ("sequenceSha256",)
-            for actual, expected in zip(epochs, ref, strict=True):
-                if any(str(actual[k]) != expected[k] for k in fields):
-                    raise ValueError("changed mainnet commitments")
-        metrics["p99ValidationNs"] = check_clocks(row["clocks"], arm, epochs)
+        metrics = check_pass(row, arm, ref, distributions)
         rounds[int(name.split("-")[0])][arm] = metrics
-    if sequences != {ORDER_DIGEST} or len(distributions) != 1:
+    if len(distributions) != 1:
         raise ValueError("mismatched inputs")
     comparisons = {}
     for key in PAIRS:

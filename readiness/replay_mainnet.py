@@ -28,6 +28,7 @@ def replay(
     start_slot=START,
     trace=False,
     upstream=False,
+    memory_factor=None,
 ):
     snapshot = work / "full/db/ledger" / str(start_slot)
     for filename in ("state", "tables", "meta"):
@@ -71,6 +72,11 @@ def replay(
         "-xn",
         "-RTS",
     ]
+    if memory_factor is not None:
+        if trace or memory_factor not in ("2", "1.5"):
+            raise ValueError("unexpected memory diagnostic")
+        args[args.index("-F2")] = "-F" + memory_factor
+        args[-1:-1] = ["-l-ag", "-ol" + str(prefix.with_suffix(".eventlog"))]
     if trace:
         args[-1:-1] = ["-l-agun", "-ol" + str(prefix.with_suffix(".eventlog"))]
     if timeout is not None:

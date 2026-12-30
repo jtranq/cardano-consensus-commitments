@@ -86,6 +86,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Validation allocation | `lean-relay`, `ranges-relay`, `primed-relay` | [37.3% less extra allocation](#relay-allocation-results) at the median. Validation p99 still rose by at least 1 ms in 28/96 pairs. | `allocation` |
 | Swap-free relay | `lean-relay`, `upstream-relay` | [Median +0.235 ms across layouts](#swap-free-relay-results). Upper bound +2.451 ms. Identical controls also missed. | `linux-relay` |
 | Swap-free mainnet replay | `lean-replay`, `upstream-replay` | [Median +0.498% replay time](#swap-free-mainnet-replay-results). Validation p99 rose at most 0.933 ms against upstream. Peak memory rose up to 8.431%. | `linux-replay` |
+| Mainnet memory review | `lean-replay`, `upstream-replay` | [18 original processes](#investigating-the-memory-misses). Upstream alone varied by 9.316% across six passes. | `original-memory` |
 | Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
 | Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
@@ -3100,7 +3101,32 @@ The [retry](readiness/qualification/replay) ran for 29 hours 13 minutes includin
 
 Run `python3 scripts/check_review.py --evidence linux-replay` to recheck the plans, run order, monitor coverage, clocks, process counters and recorded root digests. The repository retains the per-block timing pairs and epoch digests. Recomputing roots from the blocks requires the [original inputs](#reproduce-the-linux-comparisons). To match the retry, replace the replay output path in the launcher with a fresh path under `/dev/shm`. Allow at least 3 GiB there for the records. Use the same output filesystem for every arm.
 
-#### Cost of both Linux trials
+### Investigating the memory misses
+
+**The 8.431% increase is a paired peak RSS difference in round two.** All three processes validated exactly the same 638,103 historical blocks. The enabled adapter (E) peaked 1,269.4 MiB above upstream (U) and 745.8 MiB above the disabled adapter (D). D itself peaked 523.7 MiB above U. These are differences between separate high water marks. They cannot identify which objects occupied memory at the peak.
+
+| Round | U MiB | D MiB | E MiB | E vs U | E vs D | D vs U | Change in GHC peak heap, E − U (MiB) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 15,707.9 | 16,096.7 | 15,103.4 | −3.848% | −6.171% | +2.475% | −602 |
+| 2 | 15,056.7 | 15,580.4 | 16,326.2 | **+8.431%** | +4.786% | +3.478% | +1,379 |
+| 3 | 14,915.7 | 15,377.8 | 15,497.1 | **+3.898%** | +0.776% | +3.098% | +686 |
+| 4 | 15,891.7 | 15,867.0 | 14,977.7 | −5.752% | −5.605% | −0.156% | −987 |
+| 5 | 15,242.8 | 15,161.9 | 15,048.8 | −1.273% | −0.746% | −0.531% | −179 |
+| 6 | 16,305.2 | 14,549.1 | 15,450.3 | −5.243% | +6.194% | −10.770% | −1,037 |
+
+The unchanged upstream executable varied by 9.316% from smallest to largest peak. The corresponding spreads were 10.637% for D and 9.003% for E. Within each arm, cumulative allocation varied by less than 0.001%. The largest E peak was 21 MiB above the largest U peak. Comparing those two maxima cannot replace the paired test. The two E vs U misses still count.
+
+We recovered the [runtime counters](readiness/memory/original.json) from the original logs and matched them to all 18 published process records. The correlation between peak RSS and GHC peak heap size was 0.998 across these processes. [GHC 9.6.7](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/Stats.c#L528-L566) records peak memory obtained from the system separately from live bytes sampled at major collections. In round two, E reported 36 such samples and U reported 39. The original logs cannot tell us when RSS peaked or which objects remained live. Check this analysis with `python3 scripts/check_review.py --evidence original-memory`.
+
+### Memory diagnostic design
+
+Run four fresh processes over epochs 640–669 in order U, E, D, U. Keep the pinned historical analysers, nonmoving collector, 64 MiB nursery, one GHC capability and heap growth factor `-F2`. Use full ledger validation and the same signed blocks throughout. Retain both U observations so the result shows sensitivity to the baseline. Compare E with the first U and with D. Use the second U to measure repeatability. Check all ordered inputs and the per-epoch root sequence.
+
+Collect [Linux process counters](https://docs.kernel.org/filesystems/proc.html) once per second from outside the isolated CPU partition. Record the latest complete CSV slot as a lower bound on replay progress. Buffers delay its visibility. Sample `LazyFree` in `smaps_rollup` every 15 seconds when available. Keep GNU time's peak RSS as the primary measure. Check the observed high water mark against it. Preserve per-second maxima of allocated megablocks and blocks from GHC events and all major collection live-byte observations. Runtime tracing and sampling can perturb the workload.
+
+If the time budget permits both additional passes, run E then U with `-F1.5`. The [collector](https://github.com/ghc/ghc/blob/ghc-9.6.7-release/rts/sm/GC.c#L1941-L1956) uses this factor when resizing older generations. Test whether earlier collection reduces peak RSS and what it costs in replay time. Apply the change to both arms. No node defaults change. This diagnostic cannot establish the one-sided confidence bound required for the 2% memory target.
+
+### Cost of both Linux trials
 
 One Vast.ai VM cost an estimated **US$3.40** for both trials, including setup, the interrupted attempt, the full retry and export. At the quoted rates, 36.47 hours at US$0.09259 per hour including disk cost about US$3.38. The guest recorded 6.88 GB of traffic in both directions combined at US$0.00390625 per GB. The total uses unrounded rates and excludes tax. This is a rental estimate for research. It does not predict operator costs or guarantee the same rental price.
 

@@ -600,6 +600,17 @@
       "artifact": "results/readiness/window/summary.json",
       "limitation": "A smaller ledger on one VM. Immutable copies followed the limit but the timing shift was inconsistent. The live validation miss remains unresolved.",
       "verify": "python3 readiness/window_trial.py results/readiness/window"
+    },
+    "original-memory": {
+      "profiles": [
+        "lean-replay",
+        "upstream-replay"
+      ],
+      "claim": "Peak RSS and GHC heap size in the six original 30-epoch rounds.",
+      "status": "threshold missed",
+      "artifact": "results/readiness/memory/original.json",
+      "limitation": "Two paired increases reached 2%. Lifetime maxima do not identify the cause or timing.",
+      "verify": "python3 readiness/replay_memory.py results/readiness/memory --original"
     }
   }
 }

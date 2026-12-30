@@ -207,7 +207,7 @@ def check_coverage(monitor, runs, replay):
     return observed
 
 
-def watch(folder, cpus):
+def watch(folder, cpus, observe=None):
     if set(os.sched_getaffinity(0)).intersection(set().union(*topology(cpus))):
         raise RuntimeError("monitor must run outside the reserved cores")
     with (folder / "monitor.jsonl").open("x") as out:
@@ -219,6 +219,8 @@ def watch(folder, cpus):
             if current is not first and current["ns"] - previous["ns"] > MAX_GAP:
                 raise ValueError("sampling interrupted")
             previous = current
+            if observe is not None:
+                observe()
             if (folder / "done").exists():
                 # The stop marker can appear while a sample is being collected.
                 print(
@@ -235,6 +237,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("cores", type=cpulist)
     cli.add_argument("--watch", type=Path)
+    cli.add_argument("--memory", action="store_true")
     cli.add_argument("--probe", type=Path)
     cli.add_argument("--check-probe", type=Path)
     cli.add_argument("--workload", choices=("relay", "replay"))
@@ -260,6 +263,11 @@ if __name__ == "__main__":
                 check_coverage(records, [bounds], args.workload == "replay"), indent=2
             )
         )
+    elif args.watch and args.memory:
+        from memory_samples import observer
+
+        with (args.watch / "process.jsonl").open("x") as out:
+            watch(args.watch, args.cores, observer(args.watch, GROUP, out))
     elif args.watch:
         watch(args.watch, args.cores)
     else:

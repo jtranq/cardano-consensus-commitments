@@ -21,6 +21,91 @@ from qualification_replay import (
 )
 from readiness_report import process
 from replay_mainnet import FINAL
+from memory_samples import fields, progress
+from replay_memory import (
+    BASE,
+    TUNED,
+    SECOND,
+    paired_summary,
+    process_summary,
+    verify_heap,
+)
+
+
+class MemoryTrace(unittest.TestCase):
+    def test_counter_units_and_duplicate_fields(self):
+        self.assertEqual(
+            fields("VmRSS: 2 kB\nName: analyser", {"VmRSS"}), {"VmRSS": 2048}
+        )
+        for line in ("VmRSS: 42 MB", "VmRSS: 1 kB\nVmRSS: 2 kB", "Name: analyser"):
+            with self.assertRaises(ValueError):
+                fields(line, {"VmRSS"})
+
+    def test_progress_uses_only_completed_rows(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.csv"
+            self.assertIsNone(progress(path))
+            path.write_bytes(b"slot\tvalue\n12\t")
+            self.assertIsNone(progress(path))
+            path.write_bytes(b"12\tx\n" * 1000 + b"42\tx\n123")
+            self.assertEqual(progress(path), 42)
+
+    def test_compare_both_upstream_passes(self):
+        self.assertEqual(
+            [x[1:] for x in BASE], [("U", "2"), ("E", "2"), ("D", "2"), ("U", "2")]
+        )
+        self.assertEqual([x[1:] for x in TUNED], [("E", "1.5"), ("U", "1.5")])
+
+    def test_runtime_maxima_must_agree(self):
+        row = dict(heap=dict(live=[[1, 9000], [2, 5000]], sizes=[[0, 2**20, 9500]]))
+        metrics = dict(maximumResidency=9000, processSeconds=1)
+        verify_heap(row, metrics, dict(major=2, peakHeapMiB=1))
+        for stats in (dict(major=3, peakHeapMiB=1), dict(major=2, peakHeapMiB=0)):
+            with self.assertRaises(ValueError):
+                verify_heap(row, metrics, stats)
+        row["heap"]["live"][0][1] -= 1
+        with self.assertRaises(ValueError):
+            verify_heap(row, metrics, dict(major=2, peakHeapMiB=1))
+
+    def test_missing_or_inconsistent_process_samples(self):
+        row = dict(before=dict(ns=0), after=dict(ns=9 * SECOND))
+        values = dict(VmRSS=100, VmHWM=110, RssAnon=90, RssFile=10, RssShmem=0)
+        samples = [
+            dict(ns=i * SECOND, slot=s, **values)
+            for i, s in ((1, None), (4, 11), (8, 21))
+        ]
+
+        def summary(records):
+            return process_summary(records, row, dict(peakRss=110), [10, 20])
+
+        self.assertEqual(
+            summary(samples)["rssByProgress"], {"startup": 100, "640": 100, "641": 100}
+        )
+        with self.assertRaisesRegex(ValueError, "sampling gap"):
+            summary(samples[::2])
+        for change in (
+            dict(RssAnon=91),
+            dict(VmHWM=99),
+            dict(VmHWM=210),
+            dict(slot=10),
+            dict(LazyFree=200, Rss=100),
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                summary([*samples[:2], dict(samples[-1], **change)])
+
+    def test_paired_differences_are_not_differences_of_maxima(self):
+        def run(n):
+            return dict(peakRss=n, peakHeapMiB=n, maximumResidency=n, allocatedBytes=n)
+
+        result = paired_summary(
+            [
+                dict(U=run(100), D=run(110), E=run(120)),
+                dict(U=run(120), D=run(110), E=run(100)),
+            ]
+        )
+        self.assertAlmostEqual(result["spans"]["U"]["rssRangePct"], 20)
+        self.assertAlmostEqual(result["rounds"][0]["differences"]["EU"]["rssPct"], 20)
+        self.assertLess(result["rounds"][1]["differences"]["EU"]["rssPct"], 0)
 
 
 class Host(unittest.TestCase):
@@ -150,7 +235,8 @@ class Trial(unittest.TestCase):
     def test_common_process_clock(self):
         with TemporaryDirectory() as d:
             path = Path(d) / "timing.log"
-            path.write_text(f"""[3.252s] Started BenchmarkLedgerOps (Just "private/path") LedgerApply
+            path.write_text(
+                f"""[3.252s] Started BenchmarkLedgerOps (Just "private/path") LedgerApply
 replay_ns=100
 [4.403s] Done
 ImmutableDB tip: {FINAL}
@@ -158,7 +244,8 @@ ImmutableDB tip: {FINAL}
 120 bytes maximum residency (1 sample)
 Maximum resident set size (kbytes): 200
 process_seconds=5
-""")
+"""
+            )
             legacy = process(path)
             path.write_text(retained_log(path))
             self.assertNotIn("private", path.read_text())
@@ -193,4 +280,4 @@ process_seconds=5
         clocks = CLOCK.pack(300, 0) * 98 + CLOCK.pack(1, 850) + CLOCK.pack(0, 900)
         self.assertEqual(hook_diagnostics(clocks), (1750, 850, 900))
         with self.assertRaisesRegex(ValueError, "incomplete"):
-            hook_diagnostics(clocks[CLOCK.size:])
+            hook_diagnostics(clocks[CLOCK.size :])

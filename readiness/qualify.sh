@@ -3,7 +3,7 @@
 # creates the partition. Only the unprivileged account touches the results.
 set -euo pipefail
 if (( EUID != 0 || $# < 6 )); then
-  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON relay|replay|calibration|comparison|window ARGS... or probe relay|replay" >&2
+  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON relay|replay|calibration|comparison|window|memory ARGS... or probe relay|replay" >&2
   exit 2
 fi
 user=$1
@@ -51,7 +51,11 @@ echo "$cores" >"$partition/cpuset.cpus"
 echo isolated >"$partition/cpuset.cpus.partition"
 [[ $(cat "$partition/cpuset.cpus.partition") == isolated ]]
 "${as_user[@]}" mkdir -m 700 "$out"
-"${as_user[@]}" "$python" "$host" "$cpus" --watch "$out" &
+watch_args=()
+if [[ $1 == memory ]]; then
+  watch_args+=(--memory)
+fi
+"${as_user[@]}" "$python" "$host" "$cpus" --watch "$out" "${watch_args[@]}" &
 watcher=$!
 for i in {1..100}; do
   kill -0 "$watcher"
@@ -63,6 +67,10 @@ done
   echo "$BASHPID" >"$partition/cgroup.procs"
   if [[ $1 == probe ]]; then
     exec "${as_user[@]}" taskset -c "$cpus" "$python" "$host" "$cpus" --probe "$out" --workload "$2"
+  fi
+  if [[ $1 == memory ]]; then
+    shift
+    exec "${as_user[@]}" taskset -c "$cpus" "$python" -u readiness/replay_memory.py "$out" --run "$@"
   fi
   if [[ $1 == window ]]; then
     shift
@@ -85,6 +93,8 @@ wait "$watcher"
 watcher=
 if [[ $1 == probe ]]; then
   "${as_user[@]}" "$python" "$host" "$cpus" --check-probe "$out" --workload "$2"
+elif [[ $1 == memory ]]; then
+  "${as_user[@]}" "$python" readiness/replay_memory.py "$out" --export
 elif [[ $1 == window ]]; then
   "${as_user[@]}" "$python" readiness/window_trial.py "$out" --export
 else

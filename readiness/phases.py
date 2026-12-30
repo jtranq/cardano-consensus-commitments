@@ -4,7 +4,7 @@ from collections import defaultdict
 import struct
 
 
-def events(data, *, wall_clock=None, fork_events=None, replay=False):
+def events(data, *, wall_clock=None, fork_events=None, replay=False, heap=None):
     """Decode lengths from the event type table, including variable-length records."""
     cursor = 0
 
@@ -42,6 +42,11 @@ def events(data, *, wall_clock=None, fork_events=None, replay=False):
         elif kind == 43 and wall_clock is not None:
             _, seconds, nanos = struct.unpack(">IQI", body)
             wall_clock.append(seconds * 10**9 + nanos - when)
+        elif heap is not None and kind in (50, 51, 91):
+            # HEAP_SIZE is memory in allocated megablocks. HEAP_LIVE is
+            # sampled at major collections. BLOCKS_SIZE excludes free blocks.
+            _, size = struct.unpack(">IQ", body)
+            heap.append((when, kind, size))
         elif replay and kind == 19 and body in (b"trial.begin", b"trial.end"):
             yield when, "ledger", None, "begin" if body == b"trial.begin" else "end"
         elif replay and kind in (200, 201, 202, 203, 204, 205):

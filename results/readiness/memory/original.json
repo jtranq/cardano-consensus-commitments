@@ -1,0 +1,413 @@
+{
+  "logs": {
+    "0-off": "[77.499850s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5765938162813\n[5843.438789s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,415,385,261,144 bytes allocated in the heap\n16,360,607,496 bytes maximum residency (37 sample(s))\nMaximum resident set size (kbytes): 16482976\nprocess_seconds=5844.416499\n180,779,355,336 bytes copied during GC\n17776 MiB total memory in use (3796 MiB lost due to fragmentation)\nGen  0     108930 colls,     0 par   547.425s  572.206s     0.0053s    0.3640s\n",
+    "0-on": "[78.155644s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5726286618519\n[5804.443096s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,421,898,954,840 bytes allocated in the heap\n15,478,041,184 bytes maximum residency (39 sample(s))\nMaximum resident set size (kbytes): 15465848\nprocess_seconds=5805.444455\n180,456,227,776 bytes copied during GC\n16686 MiB total memory in use (3508 MiB lost due to fragmentation)\nGen  0     109027 colls,     0 par   543.517s  566.493s     0.0052s    0.3339s\n",
+    "0-upstream": "[79.514764s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\n[5796.621901s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,367,690,063,104 bytes allocated in the heap\n16,107,800,984 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 16084844\nprocess_seconds=5797.590012\n180,698,314,672 bytes copied during GC\n17288 MiB total memory in use (3718 MiB lost due to fragmentation)\nGen  0     108210 colls,     0 par   548.652s  573.490s     0.0053s    0.3476s\n",
+    "1-upstream": "[77.425104s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\n[5760.842806s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,367,689,417,640 bytes allocated in the heap\n15,646,694,120 bytes maximum residency (39 sample(s))\nMaximum resident set size (kbytes): 15418104\nprocess_seconds=5761.778235\n180,662,803,208 bytes copied during GC\n16620 MiB total memory in use (3533 MiB lost due to fragmentation)\nGen  0     108209 colls,     0 par   538.851s  560.688s     0.0052s    0.2916s\n",
+    "1-off": "[78.680355s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5743067977117\n[5821.749254s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,415,387,434,480 bytes allocated in the heap\n15,524,777,216 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 15954352\nprocess_seconds=5822.725711\n180,590,043,360 bytes copied during GC\n17255 MiB total memory in use (3654 MiB lost due to fragmentation)\nGen  0     108929 colls,     0 par   545.792s  570.941s     0.0052s    0.3227s\n",
+    "1-on": "[77.719735s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5810804059221\n[5888.524861s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,421,905,429,032 bytes allocated in the heap\n16,605,733,160 bytes maximum residency (36 sample(s))\nMaximum resident set size (kbytes): 16717996\nprocess_seconds=5889.572109\n180,570,157,088 bytes copied during GC\n17999 MiB total memory in use (3811 MiB lost due to fragmentation)\nGen  0     109030 colls,     0 par   549.952s  573.807s     0.0053s    0.2894s\n",
+    "2-upstream": "[78.666851s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\n[5757.954201s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,367,691,388,592 bytes allocated in the heap\n15,466,975,080 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 15273640\nprocess_seconds=5758.906761\n180,492,042,400 bytes copied during GC\n16446 MiB total memory in use (3574 MiB lost due to fragmentation)\nGen  0     108210 colls,     0 par   530.192s  550.732s     0.0051s    0.3268s\n",
+    "2-on": "[78.271716s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5689062870407\n[5767.335630s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,421,899,806,752 bytes allocated in the heap\n15,606,302,216 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 15869024\nprocess_seconds=5768.317037\n180,476,731,272 bytes copied during GC\n17132 MiB total memory in use (3558 MiB lost due to fragmentation)\nGen  0     109028 colls,     0 par   535.886s  557.668s     0.0051s    0.3396s\n",
+    "2-off": "[78.461266s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5674829449141\n[5753.291512s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,415,383,781,600 bytes allocated in the heap\n15,104,605,944 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 15746836\nprocess_seconds=5754.265370\n180,907,855,984 bytes copied during GC\n17001 MiB total memory in use (3669 MiB lost due to fragmentation)\nGen  0     108929 colls,     0 par   533.882s  560.322s     0.0051s    0.3180s\n",
+    "3-on": "[79.980999s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5741349363779\n[5821.331350s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,421,903,058,696 bytes allocated in the heap\n15,542,787,712 bytes maximum residency (36 sample(s))\nMaximum resident set size (kbytes): 15337124\nprocess_seconds=5822.295450\n180,708,248,728 bytes copied during GC\n16564 MiB total memory in use (3536 MiB lost due to fragmentation)\nGen  0     109030 colls,     0 par   534.250s  557.183s     0.0051s    0.3402s\n",
+    "3-upstream": "[75.056232s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\n[5772.115213s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,367,691,204,408 bytes allocated in the heap\n16,302,103,520 bytes maximum residency (37 sample(s))\nMaximum resident set size (kbytes): 16273108\nprocess_seconds=5773.091215\n180,698,284,864 bytes copied during GC\n17551 MiB total memory in use (3513 MiB lost due to fragmentation)\nGen  0     108211 colls,     0 par   535.937s  557.047s     0.0051s    0.3931s\n",
+    "3-off": "[78.810653s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5926946529766\n[6005.758100s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,415,392,271,552 bytes allocated in the heap\n15,865,603,008 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 16247788\nprocess_seconds=6006.802829\n180,579,927,160 bytes copied during GC\n17534 MiB total memory in use (3761 MiB lost due to fragmentation)\nGen  0     108929 colls,     0 par   542.131s  563.438s     0.0052s    0.2219s\n",
+    "4-on": "[80.115350s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5824023161329\n[5904.139349s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,421,903,974,400 bytes allocated in the heap\n15,261,543,040 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 15409960\nprocess_seconds=5905.114233\n180,877,000,848 bytes copied during GC\n16655 MiB total memory in use (3455 MiB lost due to fragmentation)\nGen  0     109028 colls,     0 par   541.334s  563.689s     0.0052s    0.3339s\n",
+    "4-off": "[77.411407s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5667657967719\n[5745.070235s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,415,383,753,120 bytes allocated in the heap\n15,093,043,496 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 15525752\nprocess_seconds=5746.073078\n180,950,484,176 bytes copied during GC\n16684 MiB total memory in use (3632 MiB lost due to fragmentation)\nGen  0     108929 colls,     0 par   538.288s  560.784s     0.0051s    0.3065s\n",
+    "4-upstream": "[80.532731s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\n[5857.597463s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,367,693,104,760 bytes allocated in the heap\n15,560,985,000 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 15608604\nprocess_seconds=5858.583448\n180,478,207,672 bytes copied during GC\n16834 MiB total memory in use (3572 MiB lost due to fragmentation)\nGen  0     108210 colls,     0 par   546.202s  567.432s     0.0052s    0.2936s\n",
+    "5-off": "[78.178852s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5652816389571\n[5730.996171s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,415,383,084,256 bytes allocated in the heap\n14,135,777,360 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 14898312\nprocess_seconds=5731.949461\n180,820,702,040 bytes copied during GC\n16142 MiB total memory in use (3414 MiB lost due to fragmentation)\nGen  0     108929 colls,     0 par   534.057s  560.567s     0.0051s    0.3359s\n",
+    "5-upstream": "[77.278604s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\n[5750.358253s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,367,687,130,120 bytes allocated in the heap\n16,081,834,744 bytes maximum residency (38 sample(s))\nMaximum resident set size (kbytes): 16696552\nprocess_seconds=5751.477589\n180,670,187,928 bytes copied during GC\n18048 MiB total memory in use (3826 MiB lost due to fragmentation)\nGen  0     108210 colls,     0 par   535.705s  558.631s     0.0052s    0.2497s\n",
+    "5-on": "[77.375557s] Started BenchmarkLedgerOps (Just \"run.csv\") LedgerApply\nreplay_ns=5685497349957\n[5762.873798s] Done\nImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 204076791, blockPointHash = 005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e}))\n7,421,904,878,816 bytes allocated in the heap\n16,059,352,264 bytes maximum residency (39 sample(s))\nMaximum resident set size (kbytes): 15821140\nprocess_seconds=5763.840076\n180,809,984,096 bytes copied during GC\n17011 MiB total memory in use (3597 MiB lost due to fragmentation)\nGen  0     109027 colls,     0 par   530.836s  551.833s     0.0051s    0.3197s\n"
+  },
+  "summary": {
+    "spans": {
+      "U": {
+        "minRss": 15640207360,
+        "maxRss": 17097269248,
+        "rssRangePct": 9.316128964673776,
+        "allocationRangePct": 8.10924771110777e-05
+      },
+      "D": {
+        "minRss": 15255871488,
+        "maxRss": 16878567424,
+        "rssRangePct": 10.63653385698997,
+        "allocationRangePct": 0.000123895096115767
+      },
+      "E": {
+        "minRss": 15705214976,
+        "maxRss": 17119227904,
+        "rssRangePct": 9.003461144344914,
+        "allocationRangePct": 8.723093698481676e-05
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "runs": {
+          "D": {
+            "replayNs": 5765938939000,
+            "processSeconds": 5844.416499,
+            "allocatedBytes": 7415385261144,
+            "maximumResidency": 16360607496,
+            "peakRss": 16878567424,
+            "peakHeapMiB": 17776,
+            "major": 37,
+            "minor": 108930,
+            "copied": 180779355336
+          },
+          "E": {
+            "replayNs": 5726287452000,
+            "processSeconds": 5805.444455,
+            "allocatedBytes": 7421898954840,
+            "maximumResidency": 15478041184,
+            "peakRss": 15837028352,
+            "peakHeapMiB": 16686,
+            "major": 39,
+            "minor": 109027,
+            "copied": 180456227776
+          },
+          "U": {
+            "replayNs": 5717107137000,
+            "processSeconds": 5797.590012,
+            "allocatedBytes": 7367690063104,
+            "maximumResidency": 16107800984,
+            "peakRss": 16470880256,
+            "peakHeapMiB": 17288,
+            "major": 38,
+            "minor": 108210,
+            "copied": 180698314672
+          }
+        },
+        "differences": {
+          "EU": {
+            "rssPct": -3.8483183299757195,
+            "rssBytes": -633851904,
+            "heapMiB": -602,
+            "liveBytes": -629759800,
+            "allocationBytes": 54208891736
+          },
+          "ED": {
+            "rssPct": -6.170778869058601,
+            "rssBytes": -1041539072,
+            "heapMiB": -1090,
+            "liveBytes": -882566312,
+            "allocationBytes": 6513693696
+          },
+          "DU": {
+            "rssPct": 2.475199635134784,
+            "rssBytes": 407687168,
+            "heapMiB": 488,
+            "liveBytes": 252806512,
+            "allocationBytes": 47695198040
+          }
+        }
+      },
+      {
+        "round": 2,
+        "runs": {
+          "U": {
+            "replayNs": 5683417702000,
+            "processSeconds": 5761.778235,
+            "allocatedBytes": 7367689417640,
+            "maximumResidency": 15646694120,
+            "peakRss": 15788138496,
+            "peakHeapMiB": 16620,
+            "major": 39,
+            "minor": 108209,
+            "copied": 180662803208
+          },
+          "D": {
+            "replayNs": 5743068899000,
+            "processSeconds": 5822.725711,
+            "allocatedBytes": 7415387434480,
+            "maximumResidency": 15524777216,
+            "peakRss": 16337256448,
+            "peakHeapMiB": 17255,
+            "major": 38,
+            "minor": 108929,
+            "copied": 180590043360
+          },
+          "E": {
+            "replayNs": 5810805126000,
+            "processSeconds": 5889.572109,
+            "allocatedBytes": 7421905429032,
+            "maximumResidency": 16605733160,
+            "peakRss": 17119227904,
+            "peakHeapMiB": 17999,
+            "major": 36,
+            "minor": 109030,
+            "copied": 180570157088
+          }
+        },
+        "differences": {
+          "EU": {
+            "rssPct": 8.430945854302196,
+            "rssBytes": 1331089408,
+            "heapMiB": 1379,
+            "liveBytes": 959039040,
+            "allocationBytes": 54216011392
+          },
+          "ED": {
+            "rssPct": 4.786430686749288,
+            "rssBytes": 781971456,
+            "heapMiB": 744,
+            "liveBytes": 1080955944,
+            "allocationBytes": 6517994552
+          },
+          "DU": {
+            "rssPct": 3.478041139169896,
+            "rssBytes": 549117952,
+            "heapMiB": 635,
+            "liveBytes": -121916904,
+            "allocationBytes": 47698016840
+          }
+        }
+      },
+      {
+        "round": 3,
+        "runs": {
+          "U": {
+            "replayNs": 5679287350000,
+            "processSeconds": 5758.906761,
+            "allocatedBytes": 7367691388592,
+            "maximumResidency": 15466975080,
+            "peakRss": 15640207360,
+            "peakHeapMiB": 16446,
+            "major": 38,
+            "minor": 108210,
+            "copied": 180492042400
+          },
+          "E": {
+            "replayNs": 5689063914000,
+            "processSeconds": 5768.317037,
+            "allocatedBytes": 7421899806752,
+            "maximumResidency": 15606302216,
+            "peakRss": 16249880576,
+            "peakHeapMiB": 17132,
+            "major": 38,
+            "minor": 109028,
+            "copied": 180476731272
+          },
+          "D": {
+            "replayNs": 5674830246000,
+            "processSeconds": 5754.26537,
+            "allocatedBytes": 7415383781600,
+            "maximumResidency": 15104605944,
+            "peakRss": 16124760064,
+            "peakHeapMiB": 17001,
+            "major": 38,
+            "minor": 108929,
+            "copied": 180907855984
+          }
+        },
+        "differences": {
+          "EU": {
+            "rssPct": 3.8981146602905303,
+            "rssBytes": 609673216,
+            "heapMiB": 686,
+            "liveBytes": 139327136,
+            "allocationBytes": 54208418160
+          },
+          "ED": {
+            "rssPct": 0.7759527056736992,
+            "rssBytes": 125120512,
+            "heapMiB": 131,
+            "liveBytes": 501696272,
+            "allocationBytes": 6516025152
+          },
+          "DU": {
+            "rssPct": 3.098121993185643,
+            "rssBytes": 484552704,
+            "heapMiB": 555,
+            "liveBytes": -362369136,
+            "allocationBytes": 47692393008
+          }
+        }
+      },
+      {
+        "round": 4,
+        "runs": {
+          "E": {
+            "replayNs": 5741350351000,
+            "processSeconds": 5822.29545,
+            "allocatedBytes": 7421903058696,
+            "maximumResidency": 15542787712,
+            "peakRss": 15705214976,
+            "peakHeapMiB": 16564,
+            "major": 36,
+            "minor": 109030,
+            "copied": 180708248728
+          },
+          "U": {
+            "replayNs": 5697058981000,
+            "processSeconds": 5773.091215,
+            "allocatedBytes": 7367691204408,
+            "maximumResidency": 16302103520,
+            "peakRss": 16663662592,
+            "peakHeapMiB": 17551,
+            "major": 37,
+            "minor": 108211,
+            "copied": 180698284864
+          },
+          "D": {
+            "replayNs": 5926947447000,
+            "processSeconds": 6006.802829,
+            "allocatedBytes": 7415392271552,
+            "maximumResidency": 15865603008,
+            "peakRss": 16637734912,
+            "peakHeapMiB": 17534,
+            "major": 38,
+            "minor": 108929,
+            "copied": 180579927160
+          }
+        },
+        "differences": {
+          "EU": {
+            "rssPct": -5.751722412215299,
+            "rssBytes": -958447616,
+            "heapMiB": -987,
+            "liveBytes": -759315808,
+            "allocationBytes": 54211854288
+          },
+          "ED": {
+            "rssPct": -5.604849103151766,
+            "rssBytes": -932519936,
+            "heapMiB": -970,
+            "liveBytes": -322815296,
+            "allocationBytes": 6510787144
+          },
+          "DU": {
+            "rssPct": -0.1555941249821502,
+            "rssBytes": -25927680,
+            "heapMiB": -17,
+            "liveBytes": -436500512,
+            "allocationBytes": 47701067144
+          }
+        }
+      },
+      {
+        "round": 5,
+        "runs": {
+          "E": {
+            "replayNs": 5824023999000,
+            "processSeconds": 5905.114233,
+            "allocatedBytes": 7421903974400,
+            "maximumResidency": 15261543040,
+            "peakRss": 15779799040,
+            "peakHeapMiB": 16655,
+            "major": 38,
+            "minor": 109028,
+            "copied": 180877000848
+          },
+          "D": {
+            "replayNs": 5667658828000,
+            "processSeconds": 5746.073078,
+            "allocatedBytes": 7415383753120,
+            "maximumResidency": 15093043496,
+            "peakRss": 15898370048,
+            "peakHeapMiB": 16684,
+            "major": 38,
+            "minor": 108929,
+            "copied": 180950484176
+          },
+          "U": {
+            "replayNs": 5777064732000,
+            "processSeconds": 5858.583448,
+            "allocatedBytes": 7367693104760,
+            "maximumResidency": 15560985000,
+            "peakRss": 15983210496,
+            "peakHeapMiB": 16834,
+            "major": 38,
+            "minor": 108210,
+            "copied": 180478207672
+          }
+        },
+        "differences": {
+          "EU": {
+            "rssPct": -1.272657055044768,
+            "rssBytes": -203411456,
+            "heapMiB": -179,
+            "liveBytes": -299441960,
+            "allocationBytes": 54210869640
+          },
+          "ED": {
+            "rssPct": -0.7458060646595377,
+            "rssBytes": -118571008,
+            "heapMiB": -29,
+            "liveBytes": 168499544,
+            "allocationBytes": 6520221280
+          },
+          "DU": {
+            "rssPct": -0.530809802080956,
+            "rssBytes": -84840448,
+            "heapMiB": -150,
+            "liveBytes": -467941504,
+            "allocationBytes": 47690648360
+          }
+        }
+      },
+      {
+        "round": 6,
+        "runs": {
+          "D": {
+            "replayNs": 5652817319000,
+            "processSeconds": 5731.949461,
+            "allocatedBytes": 7415383084256,
+            "maximumResidency": 14135777360,
+            "peakRss": 15255871488,
+            "peakHeapMiB": 16142,
+            "major": 38,
+            "minor": 108929,
+            "copied": 180820702040
+          },
+          "U": {
+            "replayNs": 5673079649000,
+            "processSeconds": 5751.477589,
+            "allocatedBytes": 7367687130120,
+            "maximumResidency": 16081834744,
+            "peakRss": 17097269248,
+            "peakHeapMiB": 18048,
+            "major": 38,
+            "minor": 108210,
+            "copied": 180670187928
+          },
+          "E": {
+            "replayNs": 5685498241000,
+            "processSeconds": 5763.840076,
+            "allocatedBytes": 7421904878816,
+            "maximumResidency": 16059352264,
+            "peakRss": 16200847360,
+            "peakHeapMiB": 17011,
+            "major": 39,
+            "minor": 109027,
+            "copied": 180809984096
+          }
+        },
+        "differences": {
+          "EU": {
+            "rssPct": -5.2430705453437305,
+            "rssBytes": -896421888,
+            "heapMiB": -1037,
+            "liveBytes": -22482480,
+            "allocationBytes": 54217748696
+          },
+          "ED": {
+            "rssPct": 6.194178239789849,
+            "rssBytes": 944975872,
+            "heapMiB": 869,
+            "liveBytes": 1923574904,
+            "allocationBytes": 6521794560
+          },
+          "DU": {
+            "rssPct": -10.77012786831676,
+            "rssBytes": -1841397760,
+            "heapMiB": -1906,
+            "liveBytes": -1946057384,
+            "allocationBytes": 47695954136
+          }
+        }
+      }
+    ],
+    "peakHeapRssCorrelation": 0.99775
+  }
+}
