@@ -5,11 +5,21 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import cbor2
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-from candidate_network import DATA, DEMAND, ROLES, START, STOP, probes
+from candidate_network import (
+    DATA,
+    DEMAND,
+    MAINNET_OUTPUTS,
+    ROLES,
+    START,
+    STOP,
+    probes,
+    seed_outputs,
+)
 from cluster import MAGIC, PAYMENT, read, write
 from integrated_report import signed_blocks
 from long_sync import read_cbor
@@ -85,9 +95,8 @@ def inspect_payments(data, *, limit=DEMAND, delegated=True):
             remaining -= FEE
             if j == 0:
                 address = outputs[1][0]
-                if (len(address) != 57 if delegated else address != wallet) or outputs[
-                    1
-                ][1] != PAYMENT:
+                valid_target = len(address) == 57 if delegated else address == wallet
+                if not valid_target or outputs[1][1] != PAYMENT:
                     raise ValueError("missing stake payment")
                 if delegated:
                     deposits.add(txid)
@@ -223,6 +232,55 @@ def verify_fork(folder, live):
     )
 
 
+def genesis_records(folder, count):
+    records = {}
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write(root / "config.json", {})
+        for name in (
+            "live/genesis",
+            "faults/initial",
+            "faults/missing",
+            "faults/wrong",
+        ):
+            template = read_cbor(folder, name)
+            genesis = root / "shelley-genesis.json"
+            write(genesis, template)
+            key = seed_outputs(root, count)
+            # Count the emitted 2 ADA allocations independently of the
+            # generator. The archived templates have no such allocations.
+            pattern = b'":2000000,'
+            encoded = json.dumps(template, separators=(",", ":")).encode()
+            funds = template["extraConfig"]["initialFunds"]["data"]
+            if pattern in encoded or b'":2000000}' in encoded:
+                raise ValueError("template contains the dormant amount")
+            with genesis.open("rb") as f:
+                pending = b""
+                n = 0
+                while block := f.read(1024 * 1024):
+                    block = pending + block
+                    n += block.count(pattern) + block.count(b'":2000000}')
+                    pending = block[1 - len(pattern) :]
+            if not n or n + len(funds) != count:
+                raise ValueError("incorrect number of populated outputs")
+            records[name] = dict(hash=key, bytes=genesis.stat().st_size, outputs=count)
+    return records
+
+
+def check_genesis(folder):
+    live = read(folder / "live/run.json")
+    faults = read(folder / "faults/faults.json")
+    expected = {
+        "live/genesis": live["genesisHash"],
+        "faults/initial": read_cbor(folder / "faults", "fork")["genesis"],
+        "faults/missing": faults["missing"]["genesis"],
+        "faults/wrong": faults["wrong"]["genesis"],
+    }
+    generated = genesis_records(folder, live["genesisOutputs"])
+    if {k: r["hash"] for k, r in generated.items()} != expected:
+        raise ValueError("genesis templates do not match the tested networks")
+
+
 def verify(folder):
     run = read(folder / "run.json")
     keys = probes(run["genesisOutputs"], read(DATA / "weights.json"))
@@ -281,7 +339,22 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("--export", action="store_true")
+    cli.add_argument(
+        "--full-genesis",
+        action="store_true",
+        help="generate large genesis files without starting nodes",
+    )
     args = cli.parse_args()
+    if args.full_genesis:
+        observations = genesis_records(args.folder, MAINNET_OUTPUTS)
+        target = args.folder / "full-genesis.json"
+        if args.export:
+            write(target, observations)
+        if read(target) != observations:
+            raise ValueError("changed large genesis")
+        print(json.dumps(observations, indent=2))
+        raise SystemExit
+    check_genesis(args.folder)
     result = verify(args.folder / "live")
     result["fork"] = verify_fork(
         args.folder / "faults", read(args.folder / "live/run.json")

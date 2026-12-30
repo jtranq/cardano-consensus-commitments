@@ -5,6 +5,7 @@ from contextlib import ExitStack, closing
 from hashlib import blake2b, file_digest
 import json
 from pathlib import Path
+from shutil import copyfile
 import platform
 from tempfile import TemporaryDirectory
 
@@ -52,10 +53,16 @@ def check_outputs(cli, logs, count, weights):
     return result
 
 
-def seed_outputs(root, count):
+def seed_outputs(root, count, *, archive=None):
     """Add dormant enterprise outputs without changing delegated stake."""
     path = root / "shelley-genesis.json"
     genesis = read(path)
+    if archive is not None:
+        encode(archive, genesis)
+    if count == MAINNET_OUTPUTS:
+        # At this scale the 2 ADA dormant outputs and the three-pool fork
+        # allocation together exceed the CLI's smaller test supply.
+        genesis["maxLovelaceSupply"] = 45_000_000_000_000_000
     funds = genesis["extraConfig"]["initialFunds"]["data"]
     extra = count - len(funds)
     if (
@@ -103,7 +110,7 @@ def run(binary, cli, output, work, count, heap):
     details = populate(seed, weights)
     root = work / "network"
     network(seed, seed, root, MAGIC)
-    genesis_hash = seed_outputs(root, count)
+    genesis_hash = seed_outputs(root, count, archive=work / "genesis.cbor.gz")
     addresses = dict(zip(ROLES, ports(3), strict=True))
     logs = {}
     snapshots = {}
@@ -191,6 +198,7 @@ def run(binary, cli, output, work, count, heap):
     }
     headers = sorted(blocks(root / "producer/db"), key=lambda b: b[1][0])
     output.mkdir(parents=True)
+    copyfile(work / "genesis.cbor.gz", output / "genesis.cbor.gz")
     write(output / "probes.json", markers)
     encode(
         output / "chain.cbor.gz",

@@ -14,9 +14,9 @@ f9fcd326a877d0fe707bffb926564d066d4092ee5ebaf7c901f824cbe35d5d80  ../readiness/a
 65a1df11ac88111b707bc6dfafef3e5bacd4e50644654016486207703ca650ea  ../readiness/allocation_report.py
 630202a0f94319019b69392f71da43cf90ad5ac996aab16dec843e4cca478187  ../readiness/archive.py
 9e0911b16be793cd09c87596a4c619bec5728aecf0326d1ed4d9a1241559854f  ../readiness/audit_network.py
-908ae2919c5d5f945e15dbccfc43e974f1792f26077647169ca7fbbfd8d25717  ../readiness/candidate_faults.py
-a1bbcbb8883a52de3b5ba1041843ab5d4cdf954a8805d4f906a3fbdcbec83327  ../readiness/candidate_network.py
-1f56190d262e56e5100b84120acd4378682a87042d875f49d7e8f56a58e6fef9  ../readiness/candidate_report.py
+0e1f60a308658913b8c8e6af405b5088409c0ee3944ae3dc1508343dfb0499d1  ../readiness/candidate_faults.py
+528ccebbfc68228104da1257fd676ab3bc7aafb8944f4af75ecdba795e668e79  ../readiness/candidate_network.py
+20a823547a1cf2ea78a93bbbde6bad8261022e8a8684f5ba9085a7a253520335  ../readiness/candidate_report.py
 ffd60f04a6d4d17217aeabf6786e706a1c2466ed67dec5e68cab73749594db3c  ../readiness/catchup.py
 dc6134f61131033514368919af3ccd3bc0bfcde913254f3d4dec49cda21d83ff  ../readiness/divergence.py
 06f52ac96afe85a141bb21d2cb5e90c0814b157a787433b8e46347c40fc2c2b0  ../readiness/encoding.py

@@ -24,7 +24,15 @@ class ForkWorkload:
         self.output = output
 
     def initialize(self, root):
-        self.genesis = seed_outputs(root, self.count)
+        self.genesis = seed_outputs(
+            root,
+            self.count,
+            archive=(
+                self.output / f"{root.name}.cbor.gz"
+                if root.name != "fork"
+                else self.output / "initial.cbor.gz"
+            ),
+        )
 
     def submit(self, cli, seed, short, long):
         g = read(seed / "shelley-genesis.json")
