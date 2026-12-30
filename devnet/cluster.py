@@ -74,7 +74,7 @@ def ports(n):
         return [s.getsockname()[1] for s in sockets]
 
 
-def configure(seed, root, magic, k=5, slot=0.2, byron_seed=None, start=None):
+def configure(seed, root, magic, k=5, slot=0.2, byron_seed=None, start=None, major=10):
     root.mkdir(mode=0o700)
     if start is None:
         start = int(time.time()) + 5
@@ -88,7 +88,7 @@ def configure(seed, root, magic, k=5, slot=0.2, byron_seed=None, start=None):
         activeSlotsCoeff=0.5,
         slotsPerKESPeriod=10000,
     )
-    genesis["protocolParams"]["protocolVersion"] = dict(major=10, minor=0)
+    genesis["protocolParams"]["protocolVersion"] = dict(major=major, minor=0)
     write(root / "shelley-genesis.json", genesis)
     byron = read((byron_seed or seed) / "byron-genesis.json")
     byron.update(startTime=start)

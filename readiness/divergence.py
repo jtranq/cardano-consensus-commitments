@@ -83,7 +83,7 @@ def check_chain(folder, common, txs, first_root, final_root, tip):
     return after
 
 
-def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=False):
+def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=False, on_frozen=None):
     work.mkdir(mode=0o700)
     root = work / "fork"
     seed = work / "seed"
@@ -168,6 +168,10 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=Fals
     depth = losing["block"] - prefix[0]
     if short_child == long_child or not 1 <= depth <= K or winning["block"] <= losing["block"]:
         raise ValueError("no rollbackable fork")
+
+    # After adoption the node can discard the losing branch's volatile blocks.
+    if on_frozen is not None:
+        on_frozen(root)
 
     def recovered(log):
         tip = wait_for(lambda: has_tip(cli, log, winning["block"]), 180 if workload else 40, "winning tip")

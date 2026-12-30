@@ -30,6 +30,11 @@ def distribution(snapshot):
 
 
 def blocks(db):
+    for key, body, header, ids, _ in block_records(db):
+        yield key, body, header, ids
+
+
+def block_records(db):
     # The pinned Conway disk codec is [7, [header, tx bodies, witnesses,
     # metadata, invalid indices]]. Hash the exact header and body bytes.
     paths = sorted((db / "immutable").glob("*.chunk")) + sorted((db / "volatile").glob("blocks-*.dat"))
@@ -38,6 +43,7 @@ def blocks(db):
         data = path.read_bytes()
         stream = BytesIO(data)
         while stream.tell() < len(data):
+            offset = stream.tell()
             if stream.read(3) != b"\x82\x07\x85":
                 raise ValueError("unexpected disk encoding")
             start = stream.tell()
@@ -55,7 +61,7 @@ def blocks(db):
                 legacy = cbor2.dumps([body[:10], signature])
                 if end - start != len(legacy) + 34 or data[start:end] != cbor2.dumps([body, signature]):
                     raise ValueError("unexpected extension encoding")
-            yield key, body, data[start:end], transactions(data, end)
+            yield key, body, data[start:end], transactions(data, end), memoryview(data)[offset:stream.tell()]
 
 
 def times(log, kinds):

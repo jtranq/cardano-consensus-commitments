@@ -9,7 +9,7 @@ import cbor2
 
 from boundary import verify
 from cluster import CONTROL, MAGIC, PAYMENT, read
-from measure import check, combine, distribution, h, summary, trie
+from measure import block_records, check, combine, distribution, h, summary, trie
 
 
 def snapshot(total):
@@ -57,6 +57,15 @@ class AuditTests(unittest.TestCase):
 
     def audit(self, magic=MAGIC):
         return check(self.root, 1, magic, self.snapshots, self.payments, 240)
+
+    def test_preserve_raw_candidate_blocks_for_replay(self):
+        self.make_chain()
+        db = self.root / "edge/db"
+        original = (db / "volatile/blocks-0.dat").read_bytes()
+        raw = [bytes(block[-1]) for block in block_records(db)]
+        self.assertEqual(len(raw), 3)
+        self.assertEqual(b"".join(raw), original)
+        self.assertEqual([cbor2.loads(b)[1][0][0][0] for b in raw], [0, 1, 2])
 
     def test_chain_and_trace(self):
         self.make_chain()

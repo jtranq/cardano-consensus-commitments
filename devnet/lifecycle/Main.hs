@@ -1,0 +1,233 @@
+{-# LANGUAGE DataKinds #-}
+{-# LANGUAGE GADTs #-}
+{-# LANGUAGE RankNTypes #-}
+
+-- Replay the actual private forks through the candidate, including the ledger
+-- tables. Equality of LedgerState alone deliberately ignores ShelleyStakeRoot.
+module Main where
+
+import Cardano.Binary (DecoderError)
+import qualified Cardano.Ledger.Core as Core
+import qualified Cardano.Ledger.Shelley.API as SL
+import Cardano.Ledger.Shelley.LedgerState (NewEpochState (..), esSnapshots)
+import Cardano.Ledger.State (ssStakeMarkPoolDistr, unPoolDistr)
+import qualified Cardano.Protocol.Praos.BlockHeader as Praos
+import Cardano.Slotting.Slot (EpochNo (..), SlotNo (..))
+import Cardano.Tools.DBAnalyser.Block.Cardano (Args (CardanoBlockArgs))
+import Cardano.Tools.DBAnalyser.HasAnalysis (mkProtocolInfo)
+import Codec.CBOR.Decoding (Decoder, decodeBytes, decodeListLen)
+import Codec.CBOR.Read (deserialiseFromBytes)
+import Codec.CBOR.Write (toLazyByteString)
+import Control.Monad (foldM, replicateM, unless)
+import Control.Monad.Except (runExcept)
+import qualified Data.ByteString.Lazy as L
+import qualified Data.Map.Strict as Map
+import Data.Maybe (isJust, isNothing)
+import Data.SOP.Strict (NS (..))
+import Data.Word (Word32)
+import Ouroboros.Consensus.Block (blockHash, blockSlot)
+import Ouroboros.Consensus.Cardano.Block
+import Ouroboros.Consensus.Config (TopLevelConfig, configCodec, configLedger)
+import qualified Ouroboros.Consensus.HardFork.Combinator.Basics as HF
+import qualified Ouroboros.Consensus.HardFork.Combinator.Ledger as HF
+import qualified Ouroboros.Consensus.HardFork.Combinator.State as HF
+import Ouroboros.Consensus.Ledger.Abstract
+import Ouroboros.Consensus.Ledger.Extended (ledgerState)
+import Ouroboros.Consensus.Ledger.Tables.Utils
+import Ouroboros.Consensus.Node.ProtocolInfo (ProtocolInfo (..))
+import Ouroboros.Consensus.Shelley.Ledger.Block (shelleyBlockRaw)
+import qualified Ouroboros.Consensus.Shelley.Ledger.Commitment as C
+import qualified Ouroboros.Consensus.Shelley.Ledger.Ledger as S
+import Ouroboros.Consensus.Shelley.Ledger.SupportsProtocol ()
+import Ouroboros.Consensus.Storage.Serialisation (decodeDisk, encodeDisk)
+import System.Environment (getArgs)
+
+type Block = CardanoBlock StandardCrypto
+type State = LedgerState Block ValuesMK
+type Config = TopLevelConfig Block
+type NES = NewEpochState ConwayEra
+type Body = Core.BlockBody ConwayEra
+
+magic :: Word32
+magic = 20261224
+
+check :: String -> Bool -> IO ()
+check label ok = unless ok (fail label)
+
+decode :: (forall s. Decoder s a) -> L.ByteString -> IO a
+decode decoder bytes = do
+  (rest, value) <- either (fail . show) pure (deserialiseFromBytes decoder bytes)
+  check "trailing bytes" (L.null rest)
+  pure value
+
+load :: FilePath -> IO (Config, State)
+load path = do
+  info <- mkProtocolInfo (CardanoBlockArgs path Nothing)
+  pure (pInfoConfig info, ledgerState (pInfoInitLedger info))
+
+readBlocks :: Config -> FilePath -> IO [Block]
+readBlocks cfg path = do
+  raw <- L.readFile path >>= decode (decodeListLen >>= flip replicateM decodeBytes)
+  let readOne bs = do
+        let bytes = L.fromStrict bs
+        finish <- decode (decodeDisk (configCodec cfg)) bytes
+          :: IO (L.ByteString -> Either DecoderError Block)
+        either (fail . show) pure (finish bytes)
+  mapM readOne raw
+
+view :: LedgerState Block mk -> (NES, Maybe C.Cache)
+view (LedgerStateConway st) =
+  (S.shelleyLedgerState st, S.shelleyStakeRoot (S.shelleyLedgerTransition st))
+view _ = error "expected a Conway state"
+
+ticked :: Config -> SlotNo -> State -> (NES, Maybe C.Cache)
+ticked cfg slot st =
+  case HF.tip (HF.tickedHardForkLedgerStatePerEra result) of
+    S (S (S (S (S (S (Z (HF.FlipTickedLedgerState t))))))) ->
+      (S.tickedShelleyLedgerState t, S.shelleyStakeRoot (S.tickedShelleyLedgerTransition t))
+    _ -> error "expected a tick into Conway"
+ where
+  result = applyChainTick OmitLedgerEvents (configLedger cfg) slot (forgetLedgerTables st)
+
+bodyOf :: Block -> (Body, Maybe C.Root)
+bodyOf (BlockConway blk) =
+  let SL.Block hdr body = shelleyBlockRaw blk
+  in (body, Praos.hbCommitment (Praos.headerBody hdr))
+bodyOf _ = error "unexpected era"
+
+-- Never let two absent roots, or a permanently disabled cache, pass.
+equivalent :: String -> SlotNo -> Body -> (NES, Maybe C.Cache) -> IO (Maybe C.Root)
+equivalent label slot body (nes, cache) = do
+  let derive = C.derive magic slot nes body
+      fresh = fst (derive Nothing)
+  check (label ++ ": stale root") (isJust fresh && fst (derive cache) == fresh)
+  pure fresh
+
+primed :: String -> SlotNo -> Body -> LedgerState Block mk -> IO (Maybe C.Root)
+primed label slot body st = do
+  check (label ++ ": missing cache") (isJust (snd (view st)))
+  equivalent label slot body (view st)
+
+restore :: Config -> State -> IO State
+restore cfg st = do
+  let codec = configCodec cfg
+      bytes = toLazyByteString (encodeDisk codec (forgetLedgerTables st))
+  recovered <- decode (decodeDisk codec) bytes :: IO (LedgerState Block EmptyMK)
+  pure (ltwith recovered (ltprj st))
+
+ready :: State -> Bool
+ready state =
+  let (nes, cache) = view state
+      e = nesEL nes
+  in isJust (C.promote e (succ e) cache)
+
+advance :: Config -> State -> Block -> IO State
+advance cfg before blk = do
+  let slot = blockSlot blk
+      label = show slot
+      (body, signed) = bodyOf blk
+      current = ticked cfg slot before
+      ledger = configLedger cfg
+  expected <- equivalent ("tick " ++ label) slot body current
+  check ("signed header " ++ label) (expected == signed)
+  applied <- either (fail . show) (pure . applyDiffs before) $
+    runExcept (tickThenApply OmitLedgerEvents ledger blk before)
+  let reapplied = applyDiffs before (tickThenReapply OmitLedgerEvents ledger blk before)
+  a <- primed ("apply " ++ label) slot body applied
+  b <- primed ("reapply " ++ label) slot body reapplied
+  check ("reapply changed result " ++ label) (a == signed && b == a)
+  -- Three pools fit in a single step on both branches. A fallback to fresh
+  -- derivation must not hide a missing prepare or promote in the integration.
+  check ("missing preparation " ++ label) (ready applied && ready reapplied)
+  check ("missing active cache " ++ label) (isJust (snd current))
+  pure applied
+
+-- A 20-pool mark takes exactly two steps with the candidate's budget of 16.
+-- Check the fast path and the fallback separately so disabling promotion fails.
+preparation :: Body -> State -> IO ()
+preparation body st = do
+  let (nes, initial) = view st
+      epoch = nesEL nes
+      mark = ssStakeMarkPoolDistr (esSnapshots (nesEs nes))
+      partial = C.prepare nes initial
+      complete = C.prepare nes partial
+      promote = C.promote epoch (succ epoch)
+      next = nes {nesEL = succ epoch, nesPd = mark}
+      skipped = nes {nesEL = succ (succ epoch)}
+  check "expected 20 mark pools" (Map.size (unPoolDistr mark) == 20)
+  check "genesis injection did not prime" (isJust initial)
+  check "partial prefix promoted" (isNothing (promote partial))
+  check "complete prefix discarded" (isJust (promote complete))
+  check "skipped epoch promoted" (isNothing (C.promote epoch (succ (succ epoch)) complete))
+  check "different source epoch promoted" (isNothing (C.promote (succ epoch) (succ (succ epoch)) complete))
+  check "non-private cache" (isNothing (C.prime 1 nes))
+  let test name state cached = do
+        _ <- equivalent name (SlotNo 0) body (state, cached)
+        pure ()
+  test "prime" nes initial
+  test "partial" nes partial
+  test "complete" nes complete
+  test "incomplete fallback" next (promote partial)
+  test "prepared successor" next (promote complete)
+  test "old epoch cache" next complete
+  test "skipped epoch" skipped (C.promote epoch (succ (succ epoch)) complete)
+
+main :: IO ()
+main = do
+  [config, shortPath, longPath, manyConfig, translationConfig] <- getArgs
+  (cfg, genesis) <- load config
+  short <- readBlocks cfg shortPath
+  long <- readBlocks cfg longPath
+  let shared = length (takeWhile id (zipWith (\a b -> blockHash a == blockHash b) short long))
+  check "missing competing branches" (shared > 0 && shared < length short && length short < length long)
+  let (probe, _) = bodyOf (head short)
+      slot = SlotNo 0
+      replay = foldM (advance cfg)
+  _ <- primed "genesis injection" slot probe genesis
+  ancestor <- replay genesis (take shared short)
+  losing <- replay ancestor (drop shared short)
+  _ <- primed "rollback" slot probe ancestor
+  winning <- replay ancestor (drop shared long)
+  let epoch = nesEL . fst . view
+  check "rollback did not cross two epochs" (epoch ancestor == EpochNo 0 && epoch losing == EpochNo 2 && epoch winning == EpochNo 2)
+  a <- primed "discarded branch" slot probe losing
+  b <- primed "winning branch" slot probe winning
+  check "branches have the same stake" (a /= b)
+  -- Restoring the old distribution must also replace a same-epoch cache.
+  let (old, _) = view losing
+      (_, other) = view winning
+  check "negative control did not detect stale cache" (fst (C.derive magic slot old probe other) /= a)
+  case (losing, winning) of
+    (LedgerStateConway st, LedgerStateConway otherSt) -> do
+      let stale = st { S.shelleyLedgerTransition = S.shelleyLedgerTransition otherSt }
+          repaired = S.primeShelleyStakeRoot magic stale
+          cache = S.shelleyStakeRoot (S.shelleyLedgerTransition repaired)
+      check "same-epoch cache not replaced" (isJust cache)
+      _ <- equivalent "same-epoch injection" slot probe (old, cache)
+      pure ()
+    _ -> fail "forks did not finish in Conway"
+  warm <- restore cfg winning
+  d <- primed "restore winning stake" slot probe warm
+  check "restore changed winning stake" (d == b)
+  restored <- restore cfg ancestor
+  check "snapshot retained a preparation" (not (ready restored || ready warm))
+  _ <- primed "snapshot" slot probe restored
+  replayed <- replay restored (drop shared long)
+  c <- primed "snapshot replay" slot probe replayed
+  check "snapshot changed winning branch" (c == b)
+  (_, many) <- load manyConfig
+  preparation probe many
+  (beforeCfg, before) <- load translationConfig
+  case before of
+    LedgerStateBabbage st -> check "Babbage cache" (isNothing (S.shelleyStakeRoot (S.shelleyLedgerTransition st)))
+    _ -> fail "translation test must start in Babbage"
+  let boundary = SlotNo 2400
+      translated = ticked beforeCfg boundary before
+      -- Check the translation itself before the boundary tick can clear its cache.
+      extended = HF.HardForkLedgerState $
+        HF.extendToSlot (configLedger beforeCfg) boundary
+          (HF.hardForkLedgerStatePerEra (forgetLedgerTables before))
+  _ <- primed "Babbage to Conway" boundary probe extended
+  _ <- equivalent "first Conway tick" boundary probe translated
+  check "translation epoch" (nesEL (fst translated) == EpochNo 1)
+  putStrLn ("Verified cache lifecycle on branches of " ++ show (length short, length long) ++ " blocks")

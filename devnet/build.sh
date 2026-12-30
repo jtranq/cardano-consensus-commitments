@@ -146,6 +146,30 @@ build_node() {
   "./$1" --version
 }
 
+codec_tests() {
+  cp cabal.project cabal.devtests
+  cat >>cabal.devtests <<'END'
+package cardano-protocol
+  tests: True
+package cardano-commitment-poc
+  tests: True
+END
+  cabal test -j"${JOBS:-4}" --project-file=cabal.devtests "$@" \
+    cardano-protocol:test:tests cardano-commitment-poc:commitment-tests \
+    "${opts[@]}" --test-show-details=direct
+}
+
+build_lifecycle() {
+  if [[ ! -e lifecycle ]]; then
+    ln -s "$here/lifecycle" lifecycle
+  fi
+  [[ lifecycle -ef "$here/lifecycle" ]] || exit 1
+  cp cabal.project cabal.candidate
+  printf '\npackages: lifecycle\n' >>cabal.candidate
+  cabal build -j"${JOBS:-4}" --project-file=cabal.candidate exe:check-lifecycle "${opts[@]}"
+  cp "$(cabal list-bin --project-file=cabal.candidate exe:check-lifecycle "${opts[@]}")" check-lifecycle
+}
+
 build_incompatible() {
   # The negative producer signs a root for a different network while using the
   # same genesis, KES and network handshake. Never add a node flag for this.
@@ -185,6 +209,11 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
     exit 0
   fi
   build_node honest
+  # Use the unchanged candidate sources before constructing the faulty producer.
+  if [[ $mode == lean ]]; then
+    codec_tests
+    build_lifecycle
+  fi
   if [[ $mode != upstream && $inspect == --negative ]]; then
     build_incompatible
   fi
@@ -205,18 +234,8 @@ if [[ $mode == encoding-* ]]; then
 elif [[ $mode == trace || $mode == fork-replay ]]; then
   printf '\npackage ouroboros-consensus\n  flags: +commitment-trace\n' >>cabal.project
 fi
-cp cabal.project cabal.devtests
-cat >>cabal.devtests <<'END'
-package cardano-protocol
-  tests: True
-package cardano-commitment-poc
-  tests: True
-END
-
 cabal update
-cabal test --builddir=dist-check -j"${JOBS:-4}" --project-file=cabal.devtests \
-    cardano-protocol:test:tests cardano-commitment-poc:commitment-tests \
-    "${opts[@]}" --test-show-details=direct
+codec_tests --builddir=dist-check
 
 if [[ $mode != validate-* && $replay == false ]]; then
   build_node honest
