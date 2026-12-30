@@ -73,7 +73,7 @@ aee5dad5c7672422a7dda3db91fecbc71f616090354d85c549ca1efc9478d2c8  ../readiness/r
 1f6e174569c3999d6c674b99ac9805b1d1127706e4ba57ff1b491e5cbe2d2803  ../readiness/scheduled_report.py
 b996a8089190f1eaceeba1e116439d2b54a13d26f679a172b7568809c49b2ede  ../readiness/scheduled_validation.py
 bbded33ad3a5cb4ca7aceeeae00a9c9d66327df0a4c6a41cc442aaf7d3285e12  ../readiness/script_workload.py
-713863c3f0210cf3b8d3d88ffa630d1b02ef6e93ad47046d41982a58967b53e3  ../readiness/sites_report.py
+71354b5bc6977322f8351af78a6639a3517940fec26de7d2289433bef4f01ddb  ../readiness/sites_report.py
 54caee02fa046dd531761cdb51ec83e2a7c4db4f3bdfa825f9f74da8057b27e7  ../readiness/sum.uplc
 e8bc8d2c370bad80d76a405f28dcdfdbadbe8617ccace3d1a4a6a180c4a0af77  ../readiness/sync_affinity.py
 24aaae5f485c8b27833cd8a5a77b01c0d0665bd25d38715b46af06afa1963749  ../readiness/sync_diagnostics.py
@@ -99,7 +99,7 @@ c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/t
 f0d73b5ba2a143d5cb2737d016b72525a13076da3e113b1e792c8d3bb076330e  ../readiness/test_relay_calibration.py
 a82bbe5a899d773143f6ed6b37d955ac8f11fc40249115e9dbc60461a22f9bef  ../readiness/test_relay_candidate.py
 b42d16d1a737addcb188fa2ffb395b9214191454be22ff52eaa35e2dc13a5ada  ../readiness/test_relay_comparison.py
-751c7be2d508c6c05cc0ca71b26092a559daa670a262f1d8bf1cba5dbad529e3  ../readiness/test_relay_sites.py
+75f9a1b1a3a3cee54a769352a8c2b7036ca4b9a5ccf03f447911e3ac89993790  ../readiness/test_relay_sites.py
 de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/test_replay_gc.py
 3ea132726df08ef787ec4e101dfc9c59beb85b2008d7b25f6fdf8567a488b670  ../readiness/test_scheduled.py
 4b6985f067e2a7ccb43913e5f703f7b46f1bafb6a3212a18952ac43f899f9c77  ../readiness/test_sync_affinity.py

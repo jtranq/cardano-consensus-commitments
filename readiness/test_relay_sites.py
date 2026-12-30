@@ -9,7 +9,7 @@ from candidate_network import DATA, probes, seed_outputs
 from cluster import read, write
 from long_sync import read_cbor
 from measure import h
-from sites_report import check_rotation, endpoints, no_swap, outage, site
+from sites_report import check_rotation, endpoints, fork_weights, no_swap, outage, site
 
 
 class Sites(unittest.TestCase):
@@ -43,6 +43,9 @@ class Sites(unittest.TestCase):
         active[b] += 1
         with self.assertRaisesRegex(ValueError, "epoch-two pool weights"):
             check_rotation(genesis, chain)
+
+    def test_fork_weights(self):
+        fork_weights(DATA / "candidate/faults")
 
     def test_swap(self):
         counters = dict(swapKiB=0, ticks=1, pswpin=1, pswpout=2)

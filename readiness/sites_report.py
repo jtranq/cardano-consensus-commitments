@@ -276,6 +276,24 @@ def check_negatives(folder, live, control):
     }
 
 
+def fork_weights(folder):
+    data = read_cbor(folder, "fork")
+    genesis = read_cbor(folder, "initial")
+    initial = initial_weights(genesis)
+    if data["initial"] != initial:
+        raise ValueError("unexpected starting fork weights")
+    delegates = genesis["extraConfig"]["stakeCredentials"]["data"]
+    for branch in ("short", "long"):
+        pools = initial.copy()
+        for raw in data[branch]["payments"]:
+            outputs = cbor2.loads(raw)[0][1]
+            for output in outputs:
+                if len(output[0]) == 57:
+                    pools[bytes.fromhex(delegates[output[0][-28:].hex()])] += output[1]
+        if pools != data[branch]["final"]:
+            raise ValueError("fork payments do not match the final distribution")
+
+
 def verify(folder, *, regenerate=False):
     if regenerate:
         check_genesis(folder, paired=True)
@@ -290,6 +308,7 @@ def verify(folder, *, regenerate=False):
         )
     no_swap(read(folder / "faults/faults.json"))
     result["fork"] = verify_fork(folder / "faults", live)
+    fork_weights(folder / "faults")
     return result
 
 
