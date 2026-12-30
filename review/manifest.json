@@ -547,6 +547,17 @@
       "artifact": "results/readiness/qualification/comparison/summary.json",
       "limitation": "Against upstream the median p99 increase was 0.520 ms and the upper bound was 2.203 ms. Peak RSS rose at most 1.245%. Identical controls differed by up to 4.013 ms. One VM, one private epoch and no live peers.",
       "verify": "python3 readiness/qualification.py results/readiness/qualification/comparison report"
+    },
+    "candidate": {
+      "profiles": [
+        "lean",
+        "upstream"
+      ],
+      "claim": "One optimized full node verified transaction and stake commitments, rejected malformed commitments and recovered from an outage and competing forks on private chains",
+      "status": "demonstrated",
+      "artifact": "results/readiness/candidate/summary.json",
+      "limitation": "Functional test on one Mac with swap, simulated links, one synthetic Plutus V2 program and 250,000 initial UTxOs. The 10,734,520-output genesis files were generated only. No performance qualification.",
+      "verify": "python3 readiness/candidate_report.py results/readiness/candidate"
     }
   }
 }
