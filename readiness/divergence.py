@@ -81,7 +81,7 @@ def check_chain(folder, common, txs, first_root, final_root, tip):
     return after
 
 
-def run(binary, cli, work, *, workload=None, heap_mib=128):
+def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02):
     work.mkdir(mode=0o700)
     root = work / "fork"
     seed = work / "seed"
@@ -89,22 +89,25 @@ def run(binary, cli, work, *, workload=None, heap_mib=128):
     split_stake(seed)
     if workload is None:
         ((payment, txid),) = prepare_payments(cli, seed, 1)
-    configure(seed, root, MAGIC, k=K, slot=0.02)
+    configure(seed, root, MAGIC, k=K, slot=slot)
     if workload is not None:
         workload.initialize(root)
     a, b = ports(2)
 
     def launch(*args):
         return node(
-            binary, seed, root, *args, heap_mib=heap_mib, startup_timeout=900 if workload else 30
+            binary, seed, root, *args, heap_mib=heap_mib,
+            startup_timeout=1800 if workload else 30,
+            shutdown_timeout=300 if workload else 20,
         )
 
     def reached(log, slot, height):
         tip = has_tip(cli, log, height)
         return tip if tip and tip["slot"] >= slot else None
 
+    interval = max(0.05, slot)
     with launch("short", a, [], 1) as log:
-        wait_for(lambda: has_tip(cli, log, 1), 40, "common prefix")
+        wait_for(lambda: has_tip(cli, log, 1), max(40, slot * 650), "common prefix", interval=interval)
         initial = snapshot(cli, log)
     common, prefix, *_ = max(blocks(root / "short/db"), key=lambda entry: entry[1][0])
     shutil.copytree(root / "short/db", root / "long/db")
@@ -116,11 +119,16 @@ def run(binary, cli, work, *, workload=None, heap_mib=128):
             else:
                 short_txs, long_txs, expected = workload.submit(cli, seed, short, long)
                 txid = short_txs[0][1]
-            losing = wait_for(lambda: reached(short, 2 * EPOCH, 1), 125, "stake rotation")
+            losing = wait_for(
+                lambda: reached(short, 2 * EPOCH, 1),
+                max(125, slot * 6000),
+                "stake rotation",
+                interval=interval,
+            )
             paid = snapshot(cli, short)
         winning = wait_for(
             lambda: reached(long, 2 * EPOCH, losing["block"] + 4),
-            32,
+            max(32, slot * 600),
             "longer competing branch",
         )
         unpaid = snapshot(cli, long)
@@ -150,7 +158,7 @@ def run(binary, cli, work, *, workload=None, heap_mib=128):
         raise ValueError("no rollbackable fork")
 
     def recovered(log):
-        tip = wait_for(lambda: has_tip(cli, log, winning["block"]), 40, "winning tip")
+        tip = wait_for(lambda: has_tip(cli, log, winning["block"]), 180 if workload else 40, "winning tip")
         if (
             tip["hash"] != winning["hash"]
             or distribution(snapshot(cli, log)) != unpaid_root
@@ -162,7 +170,7 @@ def run(binary, cli, work, *, workload=None, heap_mib=128):
         with launch("short", a, [b]) as short:
             wait_for(
                 lambda: find_event(short, "TraceAddBlockEvent.SwitchedToAFork"),
-                40,
+                180 if workload else 40,
                 "fork switch",
             )
             recovered(short)

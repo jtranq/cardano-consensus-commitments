@@ -39,21 +39,22 @@ def probes(count, weights):
     return [h(dormant(i)).hex() + "#0" for i in (0, n // 2, n - 1)]
 
 
-def check_outputs(cli, logs, count, weights):
+def sample_outputs(cli, log, count, weights):
     keys = probes(count, weights)
     args = [v for key in keys for v in ("--tx-in", key)]
-    result = {}
-    for role in ROLES:
-        outputs = query(cli, logs[role], MAGIC, "utxo", *args, "--output-json")
-        if set(outputs) != set(keys) or any(
-            output["value"] != {"lovelace": 2_000_000} for output in outputs.values()
-        ):
-            raise ValueError(f"missing dormant output on {role}")
-        result[role] = {key: outputs[key]["value"]["lovelace"] for key in keys}
-    return result
+    outputs = query(cli, log, MAGIC, "utxo", *args, "--output-json")
+    if set(outputs) != set(keys) or any(
+        output["value"] != {"lovelace": 2_000_000} for output in outputs.values()
+    ):
+        raise ValueError("missing dormant output")
+    return dict.fromkeys(keys, 2_000_000)
 
 
-def seed_outputs(root, count, *, archive=None):
+def check_outputs(cli, logs, count, weights):
+    return {role: sample_outputs(cli, logs[role], count, weights) for role in ROLES}
+
+
+def seed_outputs(root, count, *, archive=None, stream=False):
     """Add dormant enterprise outputs without changing delegated stake."""
     path = root / "shelley-genesis.json"
     genesis = read(path)
@@ -73,13 +74,23 @@ def seed_outputs(root, count, *, archive=None):
     # Keep the Python driver's memory independent of the extra output count.
     marker = "EXTRA_OUTPUTS"
     funds[marker] = 0
-    left, right = json.dumps(genesis, separators=(",", ":")).split(',"EXTRA_OUTPUTS":0')
-    with path.open("w") as out:
+    payload = root / "funds.json" if stream else path
+    left, right = json.dumps(funds if stream else genesis, separators=(",", ":")).split(
+        ',"EXTRA_OUTPUTS":0'
+    )
+    with payload.open("w") as out:
         out.write(left)
         for i in range(extra):
             address = dormant(i).hex()
             out.write(',"' + address + '":2000000')
         out.write(right)
+    if stream:
+        # The ledger verifies the file hash as it streams the initial funds.
+        # Include that reference in the genesis before hashing the genesis.
+        with payload.open("rb") as f:
+            key = file_digest(f, lambda: blake2b(digest_size=32)).hexdigest()
+        genesis["extraConfig"]["initialFunds"] = dict(file=[payload.name], hash=key)
+        write(path, genesis)
     config = read(root / "config.json")
 
     with path.open("rb") as f:
@@ -141,9 +152,10 @@ def run(binary, cli, output, work, count, heap):
         model = params["costModels"]["PlutusV2"]
         batches, bad = scripted(seed, details, model, DEMAND)
         print("Ready", count, "genesis outputs", flush=True)
-        with producer.open() as stream, closing(
-            Submission(producer.parent / "node.socket", MAGIC)
-        ) as conn:
+        with (
+            producer.open() as stream,
+            closing(Submission(producer.parent / "node.socket", MAGIC)) as conn,
+        ):
             cursor = sent = 0
             while True:
                 adopted = wait_for(

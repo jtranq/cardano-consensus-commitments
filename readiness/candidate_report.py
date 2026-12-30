@@ -232,7 +232,7 @@ def verify_fork(folder, live):
     )
 
 
-def genesis_records(folder, count):
+def genesis_records(folder, count, *, stream=False):
     records = {}
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -246,7 +246,8 @@ def genesis_records(folder, count):
             template = read_cbor(folder, name)
             genesis = root / "shelley-genesis.json"
             write(genesis, template)
-            key = seed_outputs(root, count)
+            key = seed_outputs(root, count, stream=stream)
+            payload = root / "funds.json" if stream else genesis
             # Count the emitted 2 ADA allocations independently of the
             # generator. The archived templates have no such allocations.
             pattern = b'":2000000,'
@@ -254,7 +255,7 @@ def genesis_records(folder, count):
             funds = template["extraConfig"]["initialFunds"]["data"]
             if pattern in encoded or b'":2000000}' in encoded:
                 raise ValueError("template contains the dormant amount")
-            with genesis.open("rb") as f:
+            with payload.open("rb") as f:
                 pending = b""
                 n = 0
                 while block := f.read(1024 * 1024):
@@ -263,7 +264,7 @@ def genesis_records(folder, count):
                     pending = block[1 - len(pattern) :]
             if not n or n + len(funds) != count:
                 raise ValueError("incorrect number of populated outputs")
-            records[name] = dict(hash=key, bytes=genesis.stat().st_size, outputs=count)
+            records[name] = dict(hash=key, bytes=payload.stat().st_size, outputs=count)
     return records
 
 
@@ -276,19 +277,14 @@ def check_genesis(folder):
         "faults/missing": faults["missing"]["genesis"],
         "faults/wrong": faults["wrong"]["genesis"],
     }
-    generated = genesis_records(folder, live["genesisOutputs"])
+    generated = genesis_records(
+        folder, live["genesisOutputs"], stream=live["genesisOutputs"] == MAINNET_OUTPUTS
+    )
     if {k: r["hash"] for k, r in generated.items()} != expected:
         raise ValueError("genesis templates do not match the tested networks")
 
 
-def verify(folder):
-    run = read(folder / "run.json")
-    keys = probes(run["genesisOutputs"], read(DATA / "weights.json"))
-    if read(folder / "probes.json") != {
-        r: dict.fromkeys(keys, 2_000_000) for r in ROLES
-    }:
-        raise ValueError("dormant output probes differ across nodes")
-    data = read_cbor(folder, "chain")
+def verify_chain(run, data):
     txs, scripts, deposits = inspect_payments(data)
     samples, active = data["samples"], data["active"]
     record = run["chain"]
@@ -302,11 +298,35 @@ def verify(folder):
     delta = sum(active[2].values()) - sum(active[0].values())
     if not paid or delta != paid * PAYMENT:
         raise ValueError("stake rotation disagrees with payments")
+    if run["rejection"] != "PlutusV2 evaluation failed":
+        raise ValueError("missing invalid script rejection")
+    return dict(
+        nodes=len(ROLES),
+        blocks=len(samples),
+        epochs=sorted(active),
+        transfers=len(txs),
+        plutusV2Spends=scripts,
+        stakeIncreaseLovelace=delta,
+        genesisOutputs=run["genesisOutputs"],
+        node=run["node"],
+        signedHeaderDigest=record["headerSequenceSha256"],
+        scriptHash=digest(b"\x02" + SCRIPT, 28).hex(),
+        modelDigest=sha256(cbor2.dumps(data["model"])).hexdigest(),
+        tip=record["tip"],
+    )
+
+
+def verify(folder):
+    run = read(folder / "run.json")
+    keys = probes(run["genesisOutputs"], read(DATA / "weights.json"))
+    if read(folder / "probes.json") != {
+        r: dict.fromkeys(keys, 2_000_000) for r in ROLES
+    }:
+        raise ValueError("dormant output probes differ across nodes")
+    data = read_cbor(folder, "chain")
     pause = run["restart"]
     if not (
-        0 < pause["before"] < pause["offlineTip"] < pause["after"]
-        and pause["snapshot"]
-        and run["rejection"] == "PlutusV2 evaluation failed"
+        0 < pause["before"] < pause["offlineTip"] < pause["after"] and pause["snapshot"]
     ):
         raise ValueError("missing script rejection or snapshot recovery")
     for role, rtt, jitter in (("relay", 90.84, 0.17), ("edge", 209.39, 2.53)):
@@ -318,20 +338,7 @@ def verify(folder):
         ) != (rtt, jitter, 100):
             raise ValueError("unused or wrong simulated link")
     return dict(
-        nodes=len(ROLES),
-        blocks=len(samples),
-        epochs=sorted(active),
-        transfers=len(txs),
-        plutusV2Spends=scripts,
-        stakeIncreaseLovelace=delta,
-        genesisOutputs=run["genesisOutputs"],
-        disconnectedBatches=START - STOP,
-        restart=pause,
-        node=run["node"],
-        signedHeaderDigest=record["headerSequenceSha256"],
-        scriptHash=digest(b"\x02" + SCRIPT, 28).hex(),
-        modelDigest=sha256(cbor2.dumps(data["model"])).hexdigest(),
-        tip=record["tip"],
+        verify_chain(run, data), disconnectedBatches=START - STOP, restart=pause
     )
 
 

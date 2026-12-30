@@ -32,12 +32,12 @@ def command(*args, **kwargs):
     return run.stdout.strip()
 
 
-def wait_for(test, timeout, description):
+def wait_for(test, timeout, description, *, interval=0.05):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if result := test():
             return result
-        time.sleep(0.05)
+        time.sleep(interval)
     raise TimeoutError(description)
 
 
@@ -171,6 +171,7 @@ def check_cpus(pid, cpus):
 def node(
     binary, seed, root, name, port, peers, pool=None, *,
     heap_mib=128, usage=None, ipc=False, eventlog=False, cpus=None, startup_timeout=30,
+    shutdown_timeout=20,
 ):
     folder = root / name
     folder.mkdir(exist_ok=True)
@@ -243,7 +244,7 @@ def node(
                     process.send_signal(signal.SIGINT)
                 try:
                     if usage is None:
-                        process.wait(timeout=20)
+                        process.wait(timeout=shutdown_timeout)
                     else:
                         # wait4 attributes the high-water mark to this node
                         # alone. RUSAGE_CHILDREN would include the CLI and peers.
@@ -255,7 +256,7 @@ def node(
                             usage[name] = stats
                             return True
 
-                        wait_for(collect, 20, f"{name} shutdown")
+                        wait_for(collect, shutdown_timeout, f"{name} shutdown")
                 except (subprocess.TimeoutExpired, TimeoutError):
                     process.kill()
                     process.wait()

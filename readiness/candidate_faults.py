@@ -1,13 +1,15 @@
 """Check commitment rejection and rollback of divergent Plutus workloads."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from candidate_network import seed_outputs
+from candidate_network import MAINNET_OUTPUTS, seed_outputs
 from cluster import MAGIC, PAYMENT, generate, query, read, write
 from divergence import run
+from integrated import counters
 from linux_trial import digest
 from long_sync import encode
 from measure import blocks
@@ -27,6 +29,7 @@ class ForkWorkload:
         self.genesis = seed_outputs(
             root,
             self.count,
+            stream=self.count == MAINNET_OUTPUTS,
             archive=(
                 self.output / f"{root.name}.cbor.gz"
                 if root.name != "fork"
@@ -73,35 +76,61 @@ class ForkWorkload:
         encode(self.output / "fork.cbor.gz", self.archive)
 
 
-def exercise(binary, cli, stock, incompatible, output, work, count, heap):
+def exercise(binary, cli, stock, incompatible, output, work, count, heap, slot_ms=20):
     output.mkdir(parents=True)
     seed = work / "seed"
     generate(cli, seed)
     results = dict(
         genesisOutputs=count,
         heapMiB=heap,
+        forkSlotMs=slot_ms,
         node=digest(binary),
         cli=digest(cli),
         stock=digest(stock),
         incompatible=digest(incompatible),
     )
-    workload = ForkWorkload(count, output)
-    for mode, peer in (("missing", stock), ("wrong", incompatible)):
-        results[mode] = rejected(
+
+    def negatives():
+        workload = ForkWorkload(count, output)
+        for mode, peer in (("missing", stock), ("wrong", incompatible)):
+            results[mode] = rejected(
+                binary,
+                cli,
+                peer,
+                seed,
+                work / mode,
+                mode == "missing",
+                # Both cold starts must fit inside epoch zero.
+                k=700 if count == MAINNET_OUTPUTS else 5,
+                prepare=workload.initialize,
+                heap_mib=heap,
+            )
+            results[mode]["genesis"] = workload.genesis
+            write(output / "faults.json", results)
+            print(mode, results[mode]["error"], flush=True)
+
+    def branches():
+        return run(
             binary,
             cli,
-            peer,
-            seed,
-            work / mode,
-            mode == "missing",
-            prepare=workload.initialize,
+            work / "branches",
+            workload=ForkWorkload(count, output),
             heap_mib=heap,
+            slot=slot_ms / 1000,
         )
-        results[mode]["genesis"] = workload.genesis
-        print(mode, results[mode]["error"], flush=True)
-    results["fork"] = run(
-        binary, cli, work / "branches", workload=workload, heap_mib=heap
-    )
+
+    if count == MAINNET_OUTPUTS:
+        # The fork spends two full epochs waiting for stake rotation. The
+        # negative fixtures have separate keys, databases and listening ports.
+        results["before"] = counters()
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            future = executor.submit(branches)
+            negatives()
+            results["fork"] = future.result()
+        results["after"] = counters()
+    else:
+        negatives()
+        results["fork"] = branches()
     write(output / "faults.json", results)
     print("Rolled back", results["fork"]["rollbackBlocks"], "blocks and restarted")
 
@@ -113,6 +142,7 @@ if __name__ == "__main__":
     cli.add_argument("--outputs", type=int, required=True)
     cli.add_argument("--heap-mib", type=int, required=True)
     cli.add_argument("--work", type=Path)
+    cli.add_argument("--fork-slot-ms", type=int, default=20)
     args = cli.parse_args()
     if args.work:
         args.work.mkdir(mode=0o700)
@@ -126,4 +156,5 @@ if __name__ == "__main__":
             (args.work or Path(tmp)).resolve(),
             args.outputs,
             args.heap_mib,
+            args.fork_slot_ms,
         )
