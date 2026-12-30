@@ -40,3 +40,7 @@ jobs:
         run: bash scripts/build.sh "$RUNNER_TEMP/v1" conformance --update-index
       - name: Run the optimized library tests and compare with the same v1 corpus
         run: bash devnet/build.sh "$RUNNER_TEMP/lean" lean-relay --library
+      - name: Compare every three-host commitment with the optimized library
+        run: |
+          python3 readiness/site_latency.py "$RUNNER_TEMP/site-check" \
+            --measure "$RUNNER_TEMP/lean/SiteTiming" > "$RUNNER_TEMP/site-check.json"
