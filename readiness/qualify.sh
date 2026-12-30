@@ -3,7 +3,7 @@
 # creates the partition. Only the unprivileged account touches the results.
 set -euo pipefail
 if (( EUID != 0 || $# < 6 )); then
-  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON relay|replay|calibration|comparison ARGS... or probe relay|replay" >&2
+  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON relay|replay|calibration|comparison|window ARGS... or probe relay|replay" >&2
   exit 2
 fi
 user=$1
@@ -64,6 +64,10 @@ done
   if [[ $1 == probe ]]; then
     exec "${as_user[@]}" taskset -c "$cpus" "$python" "$host" "$cpus" --probe "$out" --workload "$2"
   fi
+  if [[ $1 == window ]]; then
+    shift
+    exec "${as_user[@]}" taskset -c "$cpus" "$python" -u readiness/window_trial.py "$out" --run "$@"
+  fi
   exec "${as_user[@]}" taskset -c "$cpus" "$python" -u readiness/qualification.py "$out" "$@"
 ) &
 worker=$!
@@ -81,6 +85,8 @@ wait "$watcher"
 watcher=
 if [[ $1 == probe ]]; then
   "${as_user[@]}" "$python" "$host" "$cpus" --check-probe "$out" --workload "$2"
+elif [[ $1 == window ]]; then
+  "${as_user[@]}" "$python" readiness/window_trial.py "$out" --export
 else
   "${as_user[@]}" "$python" readiness/qualification.py "$out" report --export
 fi

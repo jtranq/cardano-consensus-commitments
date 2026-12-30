@@ -27,7 +27,9 @@ def payments():
     chain = read_cbor(SOURCE, "chain")
     stream = iter(tx for batch in chain["payments"] for tx in batch)
     plan = []
-    for i, (row, header) in enumerate(zip(chain["samples"], chain["headers"], strict=True)):
+    for i, (row, header) in enumerate(
+        zip(chain["samples"], chain["headers"], strict=True)
+    ):
         batch = list(islice(stream, row["txs"]))
         if row["height"] != i or len(batch) != row["txs"]:
             raise ValueError("changed payment layout")
@@ -36,7 +38,11 @@ def payments():
             raise ValueError("body does not match the original signed header")
         plan.append((i, batch))
     txs = [tx for _, batch in plan for tx in batch]
-    if (len(plan), len(txs), sum(6 in cbor2.loads(tx)[1] for tx in txs)) != (BLOCKS, 8919, 2230):
+    if (len(plan), len(txs), sum(6 in cbor2.loads(tx)[1] for tx in txs)) != (
+        BLOCKS,
+        8919,
+        2230,
+    ):
         raise ValueError("wrong Plutus workload")
     if next(stream, None) is not None:
         raise ValueError("extra transactions")
@@ -53,8 +59,11 @@ def set_limit(root, k):
         else:
             g["securityParam"] = k
         write(path, g)
-        raw = (json.dumps(g, sort_keys=True, separators=(",", ":")).encode()
-               if era == "Byron" else path.read_bytes())
+        raw = (
+            json.dumps(g, sort_keys=True, separators=(",", ":")).encode()
+            if era == "Byron"
+            else path.read_bytes()
+        )
         config[era + "GenesisHash"] = h(raw).hex()
     write(root / "config.json", config)
 
@@ -64,7 +73,10 @@ def normalized(files):
     result = {key: json.loads(raw) for key, raw in files.items()}
     del result["shelley-genesis.json"]["securityParam"]
     del result["byron-genesis.json"]["protocolConsts"]["k"]
-    del result["config.json"]["ByronGenesisHash"], result["config.json"]["ShelleyGenesisHash"]
+    del (
+        result["config.json"]["ByronGenesisHash"],
+        result["config.json"]["ShelleyGenesisHash"],
+    )
     return result
 
 
@@ -104,7 +116,8 @@ def inspect(folder, dest=None):
         files, headers = pair["files"], pair["headers"]
         stake = verify_configs(files, modes=MODES, security_param=k)
         if set(headers) != set(MODES) or any(
-            len(b) - len(a) != 34 for a, b in zip(headers["off"], headers["on"], strict=True)
+            len(b) - len(a) != 34
+            for a, b in zip(headers["off"], headers["on"], strict=True)
         ):
             raise ValueError("unexpected header extension")
         for mode in MODES:
