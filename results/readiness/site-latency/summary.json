@@ -1,0 +1,964 @@
+{
+  "fullDifference": {
+    "producer": {
+      "p99Us": 250,
+      "peakPercent": 0.3937
+    },
+    "relay": {
+      "p99Us": 350,
+      "peakPercent": -0.0378
+    },
+    "edge": {
+      "p99Us": 12446,
+      "peakPercent": 0.0194
+    }
+  },
+  "securityParam": 700,
+  "plannedStop": 830,
+  "windows": [
+    {
+      "first": 0,
+      "last": 1025,
+      "upstream": {
+        "blocks": 1026,
+        "above20ms": 13,
+        "indiaP99Us": 22288,
+        "latviaP99Us": 32181,
+        "emptyBlocks": 184,
+        "emptyIndiaMedianUs": 461.0,
+        "tenOrMoreScripts": {
+          "blocks": 40,
+          "above20ms": 7
+        }
+      },
+      "enabled": {
+        "blocks": 1026,
+        "above20ms": 35,
+        "indiaP99Us": 34734,
+        "latviaP99Us": 32531,
+        "emptyBlocks": 193,
+        "emptyIndiaMedianUs": 1703,
+        "tenOrMoreScripts": {
+          "blocks": 39,
+          "above20ms": 26
+        }
+      },
+      "matched": {
+        "bodies": 568,
+        "transactions": 4221,
+        "india": {
+          "medianDifferenceUs": 2094.5,
+          "medianRatio": 2.247,
+          "slower": 419
+        },
+        "latvia": {
+          "medianDifferenceUs": 20.5,
+          "medianRatio": 1.0109,
+          "slower": 299
+        }
+      },
+      "byScriptCount": [
+        {
+          "minimum": 0,
+          "maximum": 0,
+          "matched": {
+            "bodies": 120,
+            "transactions": 191,
+            "india": {
+              "medianDifferenceUs": 1299.5,
+              "medianRatio": 2.0763,
+              "slower": 86
+            },
+            "latvia": {
+              "medianDifferenceUs": 70.0,
+              "medianRatio": 1.0667,
+              "slower": 75
+            }
+          }
+        },
+        {
+          "minimum": 1,
+          "maximum": 3,
+          "matched": {
+            "bodies": 386,
+            "transactions": 2248,
+            "india": {
+              "medianDifferenceUs": 2755.5,
+              "medianRatio": 2.4241,
+              "slower": 291
+            },
+            "latvia": {
+              "medianDifferenceUs": 15.0,
+              "medianRatio": 1.0057,
+              "slower": 198
+            }
+          }
+        },
+        {
+          "minimum": 4,
+          "maximum": 9,
+          "matched": {
+            "bodies": 51,
+            "transactions": 965,
+            "india": {
+              "medianDifferenceUs": 3484,
+              "medianRatio": 1.6809,
+              "slower": 36
+            },
+            "latvia": {
+              "medianDifferenceUs": -25,
+              "medianRatio": 0.9936,
+              "slower": 24
+            }
+          }
+        },
+        {
+          "minimum": 10,
+          "maximum": null,
+          "matched": {
+            "bodies": 11,
+            "transactions": 817,
+            "india": {
+              "medianDifferenceUs": 10154,
+              "medianRatio": 1.6623,
+              "slower": 6
+            },
+            "latvia": {
+              "medianDifferenceUs": -1601,
+              "medianRatio": 0.9131,
+              "slower": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "first": 0,
+      "last": 699,
+      "upstream": {
+        "blocks": 700,
+        "above20ms": 8,
+        "indiaP99Us": 22612,
+        "latviaP99Us": 26663,
+        "emptyBlocks": 120,
+        "emptyIndiaMedianUs": 522.5,
+        "tenOrMoreScripts": {
+          "blocks": 28,
+          "above20ms": 5
+        }
+      },
+      "enabled": {
+        "blocks": 700,
+        "above20ms": 30,
+        "indiaP99Us": 34734,
+        "latviaP99Us": 26474,
+        "emptyBlocks": 128,
+        "emptyIndiaMedianUs": 1838.0,
+        "tenOrMoreScripts": {
+          "blocks": 28,
+          "above20ms": 24
+        }
+      },
+      "matched": {
+        "bodies": 402,
+        "transactions": 2975,
+        "india": {
+          "medianDifferenceUs": 2977.5,
+          "medianRatio": 3.2087,
+          "slower": 340
+        },
+        "latvia": {
+          "medianDifferenceUs": 39.5,
+          "medianRatio": 1.0195,
+          "slower": 220
+        }
+      },
+      "byScriptCount": [
+        {
+          "minimum": 0,
+          "maximum": 0,
+          "matched": {
+            "bodies": 81,
+            "transactions": 130,
+            "india": {
+              "medianDifferenceUs": 1741,
+              "medianRatio": 3.3576,
+              "slower": 69
+            },
+            "latvia": {
+              "medianDifferenceUs": 61,
+              "medianRatio": 1.0667,
+              "slower": 50
+            }
+          }
+        },
+        {
+          "minimum": 1,
+          "maximum": 3,
+          "matched": {
+            "bodies": 281,
+            "transactions": 1665,
+            "india": {
+              "medianDifferenceUs": 3275,
+              "medianRatio": 3.244,
+              "slower": 239
+            },
+            "latvia": {
+              "medianDifferenceUs": 43,
+              "medianRatio": 1.019,
+              "slower": 153
+            }
+          }
+        },
+        {
+          "minimum": 4,
+          "maximum": 9,
+          "matched": {
+            "bodies": 34,
+            "transactions": 675,
+            "india": {
+              "medianDifferenceUs": 7490.0,
+              "medianRatio": 2.624,
+              "slower": 27
+            },
+            "latvia": {
+              "medianDifferenceUs": -19.0,
+              "medianRatio": 0.9956,
+              "slower": 16
+            }
+          }
+        },
+        {
+          "minimum": 10,
+          "maximum": null,
+          "matched": {
+            "bodies": 6,
+            "transactions": 505,
+            "india": {
+              "medianDifferenceUs": 19290.0,
+              "medianRatio": 3.2976,
+              "slower": 5
+            },
+            "latvia": {
+              "medianDifferenceUs": -1476.5,
+              "medianRatio": 0.9239,
+              "slower": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "first": 700,
+      "last": 829,
+      "upstream": {
+        "blocks": 130,
+        "above20ms": 2,
+        "indiaP99Us": 21535,
+        "latviaP99Us": 49919,
+        "emptyBlocks": 26,
+        "emptyIndiaMedianUs": 438.5,
+        "tenOrMoreScripts": {
+          "blocks": 4,
+          "above20ms": 0
+        }
+      },
+      "enabled": {
+        "blocks": 130,
+        "above20ms": 2,
+        "indiaP99Us": 22076,
+        "latviaP99Us": 73474,
+        "emptyBlocks": 29,
+        "emptyIndiaMedianUs": 515,
+        "tenOrMoreScripts": {
+          "blocks": 3,
+          "above20ms": 1
+        }
+      },
+      "matched": {
+        "bodies": 67,
+        "transactions": 479,
+        "india": {
+          "medianDifferenceUs": 22,
+          "medianRatio": 1.0293,
+          "slower": 35
+        },
+        "latvia": {
+          "medianDifferenceUs": -119,
+          "medianRatio": 0.949,
+          "slower": 24
+        }
+      },
+      "byScriptCount": [
+        {
+          "minimum": 0,
+          "maximum": 0,
+          "matched": {
+            "bodies": 13,
+            "transactions": 21,
+            "india": {
+              "medianDifferenceUs": 31,
+              "medianRatio": 1.0478,
+              "slower": 8
+            },
+            "latvia": {
+              "medianDifferenceUs": 59,
+              "medianRatio": 1.0571,
+              "slower": 8
+            }
+          }
+        },
+        {
+          "minimum": 1,
+          "maximum": 3,
+          "matched": {
+            "bodies": 45,
+            "transactions": 256,
+            "india": {
+              "medianDifferenceUs": 29,
+              "medianRatio": 1.0293,
+              "slower": 23
+            },
+            "latvia": {
+              "medianDifferenceUs": -200,
+              "medianRatio": 0.909,
+              "slower": 13
+            }
+          }
+        },
+        {
+          "minimum": 4,
+          "maximum": 9,
+          "matched": {
+            "bodies": 7,
+            "transactions": 117,
+            "india": {
+              "medianDifferenceUs": 12,
+              "medianRatio": 1.0051,
+              "slower": 4
+            },
+            "latvia": {
+              "medianDifferenceUs": -117,
+              "medianRatio": 0.9855,
+              "slower": 3
+            }
+          }
+        },
+        {
+          "minimum": 10,
+          "maximum": null,
+          "matched": {
+            "bodies": 2,
+            "transactions": 85,
+            "india": {
+              "medianDifferenceUs": -3888.5,
+              "medianRatio": 0.6813,
+              "slower": 0
+            },
+            "latvia": {
+              "medianDifferenceUs": -1373.0,
+              "medianRatio": 0.9279,
+              "slower": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "first": 830,
+      "last": 1025,
+      "upstream": {
+        "blocks": 196,
+        "above20ms": 3,
+        "indiaP99Us": 22288,
+        "latviaP99Us": 51133,
+        "emptyBlocks": 38,
+        "emptyIndiaMedianUs": 359.0,
+        "tenOrMoreScripts": {
+          "blocks": 8,
+          "above20ms": 2
+        }
+      },
+      "enabled": {
+        "blocks": 196,
+        "above20ms": 3,
+        "indiaP99Us": 39680,
+        "latviaP99Us": 57888,
+        "emptyBlocks": 36,
+        "emptyIndiaMedianUs": 380.5,
+        "tenOrMoreScripts": {
+          "blocks": 8,
+          "above20ms": 1
+        }
+      },
+      "matched": {
+        "bodies": 99,
+        "transactions": 767,
+        "india": {
+          "medianDifferenceUs": -33,
+          "medianRatio": 0.962,
+          "slower": 44
+        },
+        "latvia": {
+          "medianDifferenceUs": 35,
+          "medianRatio": 1.0167,
+          "slower": 55
+        }
+      },
+      "byScriptCount": [
+        {
+          "minimum": 0,
+          "maximum": 0,
+          "matched": {
+            "bodies": 26,
+            "transactions": 40,
+            "india": {
+              "medianDifferenceUs": -41.0,
+              "medianRatio": 0.9486,
+              "slower": 9
+            },
+            "latvia": {
+              "medianDifferenceUs": 80.0,
+              "medianRatio": 1.0695,
+              "slower": 17
+            }
+          }
+        },
+        {
+          "minimum": 1,
+          "maximum": 3,
+          "matched": {
+            "bodies": 60,
+            "transactions": 327,
+            "india": {
+              "medianDifferenceUs": -27.0,
+              "medianRatio": 0.9665,
+              "slower": 29
+            },
+            "latvia": {
+              "medianDifferenceUs": 11.5,
+              "medianRatio": 1.0054,
+              "slower": 32
+            }
+          }
+        },
+        {
+          "minimum": 4,
+          "maximum": 9,
+          "matched": {
+            "bodies": 10,
+            "transactions": 173,
+            "india": {
+              "medianDifferenceUs": 5.5,
+              "medianRatio": 0.9996,
+              "slower": 5
+            },
+            "latvia": {
+              "medianDifferenceUs": -136.5,
+              "medianRatio": 0.9795,
+              "slower": 5
+            }
+          }
+        },
+        {
+          "minimum": 10,
+          "maximum": null,
+          "matched": {
+            "bodies": 3,
+            "transactions": 227,
+            "india": {
+              "medianDifferenceUs": -915,
+              "medianRatio": 0.9366,
+              "slower": 1
+            },
+            "latvia": {
+              "medianDifferenceUs": -18395,
+              "medianRatio": 0.5511,
+              "slower": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "first": 700,
+      "last": 1025,
+      "upstream": {
+        "blocks": 326,
+        "above20ms": 5,
+        "indiaP99Us": 21535,
+        "latviaP99Us": 50948,
+        "emptyBlocks": 64,
+        "emptyIndiaMedianUs": 414.5,
+        "tenOrMoreScripts": {
+          "blocks": 12,
+          "above20ms": 2
+        }
+      },
+      "enabled": {
+        "blocks": 326,
+        "above20ms": 5,
+        "indiaP99Us": 26682,
+        "latviaP99Us": 61124,
+        "emptyBlocks": 65,
+        "emptyIndiaMedianUs": 484,
+        "tenOrMoreScripts": {
+          "blocks": 11,
+          "above20ms": 2
+        }
+      },
+      "matched": {
+        "bodies": 166,
+        "transactions": 1246,
+        "india": {
+          "medianDifferenceUs": -23.5,
+          "medianRatio": 0.9732,
+          "slower": 79
+        },
+        "latvia": {
+          "medianDifferenceUs": -16.5,
+          "medianRatio": 0.9884,
+          "slower": 79
+        }
+      },
+      "byScriptCount": [
+        {
+          "minimum": 0,
+          "maximum": 0,
+          "matched": {
+            "bodies": 39,
+            "transactions": 61,
+            "india": {
+              "medianDifferenceUs": -23,
+              "medianRatio": 0.9661,
+              "slower": 17
+            },
+            "latvia": {
+              "medianDifferenceUs": 79,
+              "medianRatio": 1.0667,
+              "slower": 25
+            }
+          }
+        },
+        {
+          "minimum": 1,
+          "maximum": 3,
+          "matched": {
+            "bodies": 105,
+            "transactions": 583,
+            "india": {
+              "medianDifferenceUs": -18,
+              "medianRatio": 0.9818,
+              "slower": 52
+            },
+            "latvia": {
+              "medianDifferenceUs": -95,
+              "medianRatio": 0.9547,
+              "slower": 45
+            }
+          }
+        },
+        {
+          "minimum": 4,
+          "maximum": 9,
+          "matched": {
+            "bodies": 17,
+            "transactions": 290,
+            "india": {
+              "medianDifferenceUs": 12,
+              "medianRatio": 1.0051,
+              "slower": 9
+            },
+            "latvia": {
+              "medianDifferenceUs": -117,
+              "medianRatio": 0.9855,
+              "slower": 8
+            }
+          }
+        },
+        {
+          "minimum": 10,
+          "maximum": null,
+          "matched": {
+            "bodies": 5,
+            "transactions": 312,
+            "india": {
+              "medianDifferenceUs": -3058,
+              "medianRatio": 0.8024,
+              "slower": 1
+            },
+            "latvia": {
+              "medianDifferenceUs": -1601,
+              "medianRatio": 0.9131,
+              "slower": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "upstream": {
+    "epochChanges": [
+      {
+        "height": 353,
+        "indiaUs": 2294
+      },
+      {
+        "height": 651,
+        "indiaUs": 8357
+      },
+      {
+        "height": 891,
+        "indiaUs": 6711
+      }
+    ],
+    "ratioSplit": {
+      "height": 702,
+      "before": 0.9959,
+      "after": 0.5939
+    },
+    "preOutageRatioSplit": {
+      "height": 702,
+      "before": 0.9959,
+      "after": 0.6278
+    },
+    "ratioByHeight": [
+      {
+        "start": 0,
+        "blocks": 50,
+        "median": 0.7358
+      },
+      {
+        "start": 50,
+        "blocks": 50,
+        "median": 0.6938
+      },
+      {
+        "start": 100,
+        "blocks": 50,
+        "median": 0.6839
+      },
+      {
+        "start": 150,
+        "blocks": 50,
+        "median": 0.6752
+      },
+      {
+        "start": 200,
+        "blocks": 50,
+        "median": 0.6969
+      },
+      {
+        "start": 250,
+        "blocks": 50,
+        "median": 2.5165
+      },
+      {
+        "start": 300,
+        "blocks": 50,
+        "median": 1.2039
+      },
+      {
+        "start": 350,
+        "blocks": 50,
+        "median": 0.8423
+      },
+      {
+        "start": 400,
+        "blocks": 50,
+        "median": 0.7408
+      },
+      {
+        "start": 450,
+        "blocks": 50,
+        "median": 0.7058
+      },
+      {
+        "start": 500,
+        "blocks": 50,
+        "median": 0.8036
+      },
+      {
+        "start": 550,
+        "blocks": 50,
+        "median": 0.6912
+      },
+      {
+        "start": 600,
+        "blocks": 50,
+        "median": 0.8245
+      },
+      {
+        "start": 650,
+        "blocks": 50,
+        "median": 2.5752
+      },
+      {
+        "start": 700,
+        "blocks": 50,
+        "median": 0.5942
+      },
+      {
+        "start": 750,
+        "blocks": 50,
+        "median": 0.6302
+      },
+      {
+        "start": 800,
+        "blocks": 50,
+        "median": 0.549
+      },
+      {
+        "start": 850,
+        "blocks": 50,
+        "median": 0.6368
+      },
+      {
+        "start": 900,
+        "blocks": 50,
+        "median": 0.523
+      },
+      {
+        "start": 950,
+        "blocks": 50,
+        "median": 0.4444
+      },
+      {
+        "start": 1000,
+        "blocks": 26,
+        "median": 0.4434
+      }
+    ]
+  },
+  "enabled": {
+    "epochChanges": [
+      {
+        "height": 327,
+        "indiaUs": 9905
+      },
+      {
+        "height": 653,
+        "indiaUs": 11431
+      },
+      {
+        "height": 894,
+        "indiaUs": 2902
+      }
+    ],
+    "ratioSplit": {
+      "height": 702,
+      "before": 2.3526,
+      "after": 0.6299
+    },
+    "preOutageRatioSplit": {
+      "height": 702,
+      "before": 2.3526,
+      "after": 0.7356
+    },
+    "ratioByHeight": [
+      {
+        "start": 0,
+        "blocks": 50,
+        "median": 2.3673
+      },
+      {
+        "start": 50,
+        "blocks": 50,
+        "median": 2.4256
+      },
+      {
+        "start": 100,
+        "blocks": 50,
+        "median": 2.1785
+      },
+      {
+        "start": 150,
+        "blocks": 50,
+        "median": 2.5928
+      },
+      {
+        "start": 200,
+        "blocks": 50,
+        "median": 2.7314
+      },
+      {
+        "start": 250,
+        "blocks": 50,
+        "median": 2.5263
+      },
+      {
+        "start": 300,
+        "blocks": 50,
+        "median": 2.8385
+      },
+      {
+        "start": 350,
+        "blocks": 50,
+        "median": 2.7762
+      },
+      {
+        "start": 400,
+        "blocks": 50,
+        "median": 2.6061
+      },
+      {
+        "start": 450,
+        "blocks": 50,
+        "median": 2.646
+      },
+      {
+        "start": 500,
+        "blocks": 50,
+        "median": 2.5621
+      },
+      {
+        "start": 550,
+        "blocks": 50,
+        "median": 2.6532
+      },
+      {
+        "start": 600,
+        "blocks": 50,
+        "median": 2.5616
+      },
+      {
+        "start": 650,
+        "blocks": 50,
+        "median": 2.7244
+      },
+      {
+        "start": 700,
+        "blocks": 50,
+        "median": 0.6291
+      },
+      {
+        "start": 750,
+        "blocks": 50,
+        "median": 0.6249
+      },
+      {
+        "start": 800,
+        "blocks": 50,
+        "median": 0.5882
+      },
+      {
+        "start": 850,
+        "blocks": 50,
+        "median": 0.5576
+      },
+      {
+        "start": 900,
+        "blocks": 50,
+        "median": 0.4819
+      },
+      {
+        "start": 950,
+        "blocks": 50,
+        "median": 0.4759
+      },
+      {
+        "start": 1000,
+        "blocks": 26,
+        "median": 0.4902
+      }
+    ]
+  },
+  "library": {
+    "inputSha256": "468504cf176746612ca2ad7b1fb89d30f7d433007b8141138950e477328fefff",
+    "binarySha256": "2544a98e90644fb1438dfef6c46f1de7ef0e1547076825657eb2ba0339211ba7",
+    "system": "Darwin",
+    "machine": "arm64",
+    "swapDelta": [
+      0,
+      0
+    ],
+    "passes": 12,
+    "poolBatches": {
+      "callsPerPass": 720,
+      "p99Ns": [
+        24000,
+        21000,
+        24000,
+        16000,
+        15000,
+        17000,
+        16000,
+        15000,
+        16000,
+        16000,
+        16000,
+        16000
+      ],
+      "medianP99Ns": 16000.0,
+      "maximumNs": 784000
+    },
+    "transactionAndParent": {
+      "callsPerPass": 1026,
+      "p99Ns": [
+        60000,
+        51000,
+        51000,
+        50000,
+        50000,
+        51000,
+        51000,
+        51000,
+        53000,
+        51000,
+        50000,
+        51000
+      ],
+      "medianP99Ns": 51000.0,
+      "maximumNs": 107000
+    }
+  },
+  "direct": {
+    "inputSha256": "468504cf176746612ca2ad7b1fb89d30f7d433007b8141138950e477328fefff",
+    "binarySha256": "db8d3eb2bea8b1ece451c3111a2a7ad808b5c1fdedd29e5a6b1356b336b692c3",
+    "system": "Darwin",
+    "machine": "arm64",
+    "swapDelta": [
+      0,
+      0
+    ],
+    "passes": 12,
+    "poolBatches": {
+      "callsPerPass": 720,
+      "p99Ns": [
+        22000,
+        15000,
+        17000,
+        16000,
+        18000,
+        20000,
+        16000,
+        15000,
+        16000,
+        16000,
+        16000,
+        18000
+      ],
+      "medianP99Ns": 16000.0,
+      "maximumNs": 1064000
+    },
+    "transactionAndParent": {
+      "callsPerPass": 1026,
+      "p99Ns": [
+        53000,
+        51000,
+        50000,
+        51000,
+        50000,
+        50000,
+        51000,
+        51000,
+        51000,
+        51000,
+        50000,
+        51000
+      ],
+      "medianP99Ns": 51000.0,
+      "maximumNs": 620000
+    }
+  }
+}

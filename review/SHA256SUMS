@@ -145,6 +145,7 @@ ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/rea
 23c260d965d0bc877667743fdb499cd877dc5640303647a74d0ed6fb0144779f  ../results/readiness/qualification/SHA256SUMS
 30a026d685b234f0a2836a891101e475ca27840384d142cc8869878cffd051c8  ../results/readiness/relay/SHA256SUMS
 9e8adb2d24629713de95affe90da689b476646428f69d142fdc464f4b9863852  ../results/readiness/schedule/SHA256SUMS
+0a61d92fb690becb35d210265f49befdeeb379761ed3915b6f6999b20727894b  ../results/readiness/site-latency/SHA256SUMS
 1dd59e50eb71a667e4497f617ece3c811e6b6bfe2a5c52040d8b2e95a1e510a0  ../results/readiness/sites/SHA256SUMS
 1e292d0b8d9c90e94e5ec0f33fa8e56048e7d68b79431909fd7170dc61d98613  ../results/readiness/validation/SHA256SUMS
 4161cdcfa73a56cd176e93ed62ac6e83a00a4d6dd88b0f3d5c3ef27b2d04f9fb  ../results/readiness/wan-long-sync/SHA256SUMS
