@@ -1,0 +1,171 @@
+"""Recompute the private network commitments and check all three nodes' observations."""
+
+import argparse
+import json
+from pathlib import Path
+from statistics import median
+
+import cbor2
+
+from candidate_network import DATA, DEMAND, MAINNET_OUTPUTS, ROLES, START, STOP, probes
+from candidate_report import check_genesis, verify_chain, verify_fork
+from cluster import MAGIC, read, write
+from long_sync import read_cbor
+from long_sync_report import payment_block
+from measure import h
+from readiness_report import percentile
+from testnet import header_fields
+from workload import EPOCH
+
+
+def no_swap(record):
+    before, after = record["before"], record["after"]
+    if (
+        before["swapKiB"]
+        or after["swapKiB"]
+        or any(before[k] != after[k] for k in ("pswpin", "pswpout"))
+        or after["ticks"] <= before["ticks"]
+    ):
+        raise ValueError("missing swap-free interval")
+
+
+def endpoints(live, chain):
+    headers = chain["headers"]
+    roots = live["chain"]["stakeRoots"]
+    _, empty = payment_block([])
+    points = []
+    for height, raw in enumerate(headers + chain["tail"]):
+        body, sig = cbor2.loads(raw)
+        slot = body[1]
+        if height >= len(headers):
+            stake = bytes.fromhex(roots[str(slot // EPOCH)])
+            if (
+                not sig
+                or body[0] != height
+                or slot <= points[-1]["slot"]
+                or body[2].hex() != points[-1]["hash"]
+                or tuple(body[6:8]) != empty
+                or body[10:] != header_fields(MAGIC, slot, slot // EPOCH, [], stake)
+                or cbor2.dumps([body, sig]) != raw
+            ):
+                raise ValueError("invalid trailing header")
+        points.append(dict(block=height, slot=slot, hash=h(raw).hex()))
+    if (
+        len(headers) < DEMAND + 2
+        or live["anchor"] != points[len(headers) - 1]
+        or set(chain["active"]) != {p["slot"] // EPOCH for p in points}
+    ):
+        raise ValueError("missing epoch or different measured prefix")
+    return points
+
+
+def outage(pause, points, height):
+    start, end = pause["start"]["block"], pause["end"]["block"]
+    if not (
+        STOP <= pause["before"] <= start
+        and end - start >= START - STOP
+        and end <= height == pause["after"] < len(points)
+        and points[start] == pause["start"]
+        and points[end] == pause["end"]
+        and pause["snapshot"] is True
+    ):
+        raise ValueError("missing snapshot recovery or inconsistent outage")
+    return end - start
+
+
+def site(role, item, live, points):
+    no_swap(item)
+    keys = probes(live["genesisOutputs"], read(DATA / "weights.json"))
+    if (
+        item["role"] != role
+        or any(
+            item[k] != live[k]
+            for k in (
+                "node",
+                "cli",
+                "genesisHash",
+                "genesisOutputs",
+                "heapMiB",
+                "anchor",
+            )
+        )
+        or item["markers"] != dict.fromkeys(keys, 2_000_000)
+        or len(item["boots"]) != (2 if role == "edge" else 1)
+        or any(b["socketSeconds"] <= 0 or b["peakKiB"] <= 0 for b in item["boots"])
+    ):
+        raise ValueError("different build, setup or UTxO sample")
+    summary = dict(peakKiB=max(b["peakKiB"] for b in item["boots"]))
+    if role != "producer":
+        chain = live["chain"]
+        height = item["height"]
+        if (
+            item["chain"]
+            != {
+                k: v for k, v in chain.items() if k not in ("stakeRoots", "activeStake")
+            }
+            or not live["anchor"]["block"] <= height < len(points)
+            or points[height]["hash"] != item["tip"]
+            or points[height]["slot"] // EPOCH != item["observedEpoch"]
+            or chain["stakeRoots"][str(item["observedEpoch"])] != item["observedStake"]
+        ):
+            raise ValueError("unmatched relay prefix, tip or active stake")
+        if role == "edge":
+            summary["offlineBlocks"] = outage(item["restart"], points, height)
+        if len(item["probes"]) != len(item["boots"]) + 1 or any(
+            not 0 < p["minRttUs"] <= p["medianRttUs"] for p in item["probes"]
+        ):
+            raise ValueError("invalid private path probe")
+        summary.update(
+            medianProbeRttUs=median(p["medianRttUs"] for p in item["probes"]),
+            finalObservedHeight=height,
+        )
+    times = [v for v in item["latencyUs"] if v is not None]
+    if (
+        not times
+        or min(times) < 0
+        or len(item["latencyUs"]) != live["chain"]["measuredBlocks"]
+    ):
+        raise ValueError("missing or malformed timing observations")
+    summary.update(timedBlocks=len(times), p99Us=percentile(times, 0.99))
+    return summary
+
+
+def verify(folder, *, regenerate=False):
+    root = folder / "live"
+    live = read(root / "run.json")
+    if live["genesisOutputs"] != MAINNET_OUTPUTS:
+        raise ValueError("wrong UTxO count")
+    if regenerate:
+        check_genesis(folder)
+    chain = read_cbor(root, "chain")
+    result = verify_chain(live, chain)
+    points = endpoints(live, chain)
+    result["sites"] = {
+        role: site(
+            role,
+            live if role == "producer" else read(root / f"{role}.json"),
+            live,
+            points,
+        )
+        for role in ROLES
+    }
+    no_swap(read(folder / "faults/faults.json"))
+    result["fork"] = verify_fork(folder / "faults", live)
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--export", action="store_true")
+    parser.add_argument(
+        "--regenerate", action="store_true", help="expand and count every initial UTxO"
+    )
+    args = parser.parse_args()
+    result = verify(args.folder, regenerate=args.regenerate or args.export)
+    path = args.folder / "summary.json"
+    if args.export:
+        write(path, result)
+    if read(path) != result:
+        raise ValueError("site report differs from retained records")
+    print(json.dumps(result, indent=2))
