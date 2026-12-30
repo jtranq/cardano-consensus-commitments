@@ -82,8 +82,11 @@ class RollbackLimit(unittest.TestCase):
         self.assertEqual(db["firstCopy"], 2)
         self.assertEqual(rows[0]["gcNs"], 3)
         self.assertEqual(rows[1]["cpuNs"], 10)
-        self.assertEqual(rows[2]["compareNs"] + rows[2]["prepareNs"], 5)
+        self.assertEqual(rows[2]["combinedNs"], 5)
         self.assertEqual(rows[0]["wholeNs"], 15)
+        stats = trial.describe(rows)
+        self.assertEqual(stats["p99Ms"]["combined"], 0.000005)
+        self.assertEqual(stats["tail"][0]["slot"], 0)
 
     @patch.object(trial, "BLOCKS", 3)
     def test_reject_wrong_arm_and_bad_instrumentation(self):

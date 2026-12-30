@@ -114,6 +114,7 @@ def frames(trace, k, diagnostic, candidate):
                     raise ValueError("misplaced commitment measurement")
                 row[label + "Ns"] = b - a
                 previous = b
+            row["combinedNs"] = row["compareNs"] + row["prepareNs"]
     copies, snapshots = [], []
     for when, kind, slot in db:
         height = bisect_right(submits, when) - 1
@@ -143,10 +144,24 @@ def describe(rows):
     def p99(key):
         return round(percentile([r[key] for r in rows], 0.99) / 1e6, 6)
 
-    fields = ("wholeNs", "submitNs", "gcNs", "cpuNs", "compareNs", "prepareNs")
+    fields = (
+        "wholeNs",
+        "submitNs",
+        "gcNs",
+        "cpuNs",
+        "compareNs",
+        "prepareNs",
+        "combinedNs",
+    )
     return dict(
         p99Ms={key[:-2]: p99(key) for key in fields if key in rows[0]},
         gcBlocks=sum(r["gcNs"] > 0 for r in rows),
+        # Exploratory only. Preserve the actual slow blocks so we can check
+        # whether the commitment probes were slow on those same blocks.
+        tail=[
+            {key: r[key] for key in ("slot", *fields) if key in r}
+            for r in sorted(rows, key=lambda item: -item["wholeNs"])[:11]
+        ],
     )
 
 
@@ -206,6 +221,7 @@ def report(folder):
                             arm: (p99[arm] - p99["upstream"]) / 1e6
                             for arm in PRIMARY[1:]
                         },
+                        enabledVsDisabledMs=(p99["enabled"] - p99["disabled"]) / 1e6,
                         stepPercent=changes,
                         repeatStepPercent=step(data["repeat"], data["upstream"], k),
                     )

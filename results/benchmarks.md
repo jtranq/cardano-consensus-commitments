@@ -91,6 +91,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
 | Three hosts at mainnet UTxO count | `lean`, `upstream` | [All signed commitments matched](#three-host-results). India validation p99 rose 12.446 ms in the only pair. | `sites` |
 | India validation timing | `lean`, `upstream` | [568 identical nonempty bodies](#india-relay-latency) in the same pair. The slowdown was concentrated in the first 700 blocks. The cause remains open. | `site-latency` |
+| Rollback limit | `lean-relay`, `upstream-relay` | [Eight enabled pairs](#rollback-limit-results) stayed below 1 ms added p99. Moving the limit moved immutable copies. The live miss remains unexplained. | `window` |
 | Full node with Plutus | `lean`, `upstream` | [1,026 matching blocks](#combined-node-results), relay restart and a separate 68-block stake rollback. Local functional tests only. | `candidate` |
 | Previous snapshot | `primed`, `integrated` | [Four restart pairs](#recovery-after-preparing-stake) restored the same tip and stake. One snapshot source. | `primed-restore` |
 | Rejection and branch recovery | `primed`, `upstream` | [Both invalid inputs rejected](#recovery-after-preparing-stake). All three small stake-changing forks recovered. | `primed-recovery` |
@@ -3357,13 +3358,61 @@ python3 readiness/site_latency.py .work/site-measurement --measure .work/site-li
 
 #### Rollback limit experiment
 
-We fixed this design before the Linux measurements. Reforge the 1,026 block bodies from the enabled India trial under `k = 400` and `k = 700`. Use slots 0–1,025, one 14,000-slot epoch, the same 2,875 active weights and no dormant outputs. This keeps all 8,919 signed transactions including 2,230 script spends and avoids both reward windows. Changing the limit changes the genesis hash and therefore some signed header fields.
+We [fixed this design](https://github.com/jtranq/cardano-consensus-commitments/commit/ef161946c6be66816d4505c17d95de1067e65b92) before the Linux measurements. Reforge the 1,026 block bodies from the enabled India trial under `k = 400` and `k = 700`. Use slots 0–1,025, one 14,000-slot epoch, the same 2,875 active weights and no dormant outputs. This keeps all 8,919 signed transactions including 2,230 script spends and avoids both reward windows. Changing the limit changes the genesis hash and therefore some signed header fields.
 
 Use a new database per process. Balance upstream twice, disabled and enabled in four orders per limit. Alternate which limit goes first. Repeat the design with diagnostic builds. Retain every block in the primary p99 from the first ledger push through candidate validation. Compare the enabled p99 with upstream, and the repeated upstream p99 with the first. Report signed differences in milliseconds for every pair. Keep the original target of less than 1 ms.
 
 To test for a step at each limit, pair the same heights across limits within each order and arm. Compute the geometric mean of validation time on the chain crossing its limit divided by time on the other chain in each of two 100-block windows immediately before and after height `k`. Report the percentage change in that ratio. Apply the same comparison to repeated upstream versus upstream on a single chain to gauge noise. Show where immutable copies and snapshot events actually occur. Record process CPU time, collection overlap and the elapsed time inside the commitment checks separately. Trace probes can perturb timings.
 
 This is a controlled ChainDB diagnostic. It omits the original WAN, full UTxO count, epoch changes and restart. Even a clean result cannot clear a failed live comparison.
+
+#### Rollback limit results
+
+**The first immutable copy followed the rollback limit. The large change in relay speed did not recur consistently.** In all 16 instrumented runs at each limit, the first copy completed with height 400–403 or 700–703 most recently submitted. The database copied 626 and 326 blocks respectively. No snapshot event was recorded. The original live trial lacked these probes, so we cannot attribute its change at height 702 to a copy or a snapshot.
+
+All eight enabled comparisons stayed below the 1 ms target on this workload. The median change in validation p99 was **+0.308 ms against upstream** and **−0.026 ms against the disabled build**. Running upstream twice produced a median difference of +0.290 ms. Its largest increase exceeded the largest enabled increase. The disabled build exceeded upstream by 1.014 ms in the last pair. These eight pairs on one VM cannot bound production performance.
+
+The first numeric column after the round gives the upstream p99. The other columns give differences between p99s in milliseconds. The [traces and summary](readiness/window/summary.json) retain run order and all 64 processes, including 32 separate diagnostics.
+
+| Limit | Round | Upstream | Repeat − upstream | Disabled − upstream | Enabled − upstream | Enabled − disabled |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 400 | 1 | 24.457 | +0.877 | +0.726 | +0.568 | −0.158 |
+| 400 | 2 | 25.351 | +0.229 | −0.183 | −0.549 | −0.366 |
+| 400 | 3 | 25.190 | +0.863 | +0.171 | +0.305 | +0.133 |
+| 400 | 4 | 25.391 | −0.754 | −0.276 | +0.211 | +0.487 |
+| 700 | 1 | 25.126 | +0.350 | +0.402 | +0.312 | −0.091 |
+| 700 | 2 | 25.257 | −0.312 | +0.201 | +0.532 | +0.331 |
+| 700 | 3 | 25.591 | −0.519 | −0.094 | −0.055 | +0.039 |
+| 700 | 4 | 25.095 | +0.546 | **+1.014** | +0.832 | −0.182 |
+
+The change in the matched time ratio across the limit ranged from −22.0% to +12.6% at 400 and −13.7% to +13.1% at 700 across the four primary arms and four orders. Its median was −4.0% and −3.9% respectively. Even comparing upstream against itself yielded −10.7% to +3.3% and −7.6% to +7.4%. The observations share machines and blocks. Treat the ranges as descriptive.
+
+Across the eight enabled diagnostic runs, the median per-run p99 for comparison plus preparation was 0.075 ms. The maximum p99 was 0.077 ms. We also inspected the slowest 11 blocks per run after measuring them. The two probes together took at most 0.413 ms on those 88 observations. Collection overlap reached 24.362 ms. This does not isolate indirect costs such as changes in allocation or collector scheduling.
+
+The India VM exposed an Intel Core i9-10900X. We pinned two guest CPUs and observed zero guest swap with five stolen ticks in 86,103. Guest isolation cannot establish exclusive physical hardware. The rental lasted about 48 minutes including builds at US$0.441/hour. Estimated cost including traffic was **US$0.36**. Check the published records with `python3 scripts/check_review.py --evidence window`.
+
+#### Reproduce the rollback limit experiment
+
+Use the [Linux setup](#reproduce-the-repeatability-test) through the upstream build and the isolation probe. Retain `base`, `cpus` and `py`. Run from the repository root on a local filesystem. Keep the two ordinary binaries. The `--window` option creates additional binaries for diagnostics only.
+
+```bash
+set -eu
+bash devnet/build.sh "$base/lean-relay" lean-relay
+for mode in upstream-relay lean-relay
+do
+  bash devnet/build.sh "$base/$mode" "$mode" --window
+done
+fixture="$PWD/results/readiness/window"
+"$py" readiness/window_inputs.py "$fixture"
+work=$(mktemp -d "$base/window.XXXXXXXX")
+sudo bash readiness/qualify.sh "$(id -un)" "$cpus" "$work/output" "$py" \
+  window "$fixture" "$base/upstream-relay" "$base/lean-relay"
+"$py" readiness/window_trial.py "$work/output"
+```
+
+To create new signatures, use a new fixture directory and run `"$py" readiness/window_inputs.py "$fixture" --generate "$cli" "$base/lean-relay/relay-meter"` with Cardano CLI 11.7.0.0. The [input checker](../readiness/window_inputs.py) verifies all body hashes against the earlier private chain and reconstructs the expected commitments. ChainDB validates signatures on replay. A record check alone does not rerun the node.
+
+The [meter](../readiness/window-meter.patch) samples process CPU immediately before the push and valid markers. It includes background threads and both runtime capabilities. Garbage collection overlap comes from the union of runtime event intervals. The [ledger probes](../readiness/window-ledger.patch) bracket the comparison of expected and supplied roots and evaluation of the next preparation step. They include probe overhead. Immutable copy timestamps mark completion. The reported height is the most recently submitted block at that point. Snapshot events are separate. A marker cannot establish how long a background task occupied a core.
 
 ### Rejection and recovery at full UTxO count
 

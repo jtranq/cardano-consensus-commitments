@@ -1,0 +1,7095 @@
+{
+  "host": {
+    "system": "Linux",
+    "kernel": "6.8.0-59-generic",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-10900X CPU @ 3.70GHz",
+    "cpus": [
+      2,
+      4
+    ],
+    "siblings": [
+      [
+        2
+      ],
+      [
+        4
+      ]
+    ],
+    "governors": [
+      null,
+      null
+    ],
+    "partition": "isolated",
+    "effective": [
+      2,
+      4
+    ],
+    "cpuMax": "max 100000",
+    "memoryMax": "max",
+    "swapMax": "0",
+    "ticksPerSecond": 100
+  },
+  "environment": {
+    "observations": 431,
+    "minimumAvailableBytes": 102494879744,
+    "cpuPressureUs": 287688192,
+    "cpuTicks": 86103,
+    "stealTicks": 5
+  },
+  "builds": {
+    "relay-meter": {
+      "stock": "a789a2172a2b346e7d203176d8d96231a590e758c6723a8e68a43767292cd063",
+      "candidate": "6c6b7f50dc0fad21cb2a4c53bf9fd41c29aea8e0b308fedf787f189050d4d552"
+    },
+    "window-meter": {
+      "stock": "0f99f9e8b2597b6657dfd6d27a16300bc15af3d3e49c42bb207075961aa5dc0f",
+      "candidate": "ce1f3638c2296f1682183367e2170f3e1457a51e9bc3b7ccfd2fd08a3942b872"
+    }
+  },
+  "blocks": 1026,
+  "comparisons": [
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": 0.876864,
+        "disabled": 0.726335,
+        "enabled": 0.568161
+      },
+      "enabledVsDisabledMs": -0.158174,
+      "stepPercent": {
+        "upstream": -13.382,
+        "repeat": 12.558,
+        "disabled": 1.261,
+        "enabled": -4.495
+      },
+      "repeatStepPercent": -1.294
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": 0.349702,
+        "disabled": 0.402335,
+        "enabled": 0.311757
+      },
+      "enabledVsDisabledMs": -0.090578,
+      "stepPercent": {
+        "upstream": -1.896,
+        "repeat": -8.976,
+        "disabled": -11.107,
+        "enabled": -12.538
+      },
+      "repeatStepPercent": 0.445
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": 0.229243,
+        "disabled": -0.182774,
+        "enabled": -0.54879
+      },
+      "enabledVsDisabledMs": -0.366016,
+      "stepPercent": {
+        "upstream": -7.92,
+        "repeat": -22.042,
+        "disabled": -16.58,
+        "enabled": 0.681
+      },
+      "repeatStepPercent": -10.655
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": -0.312131,
+        "disabled": 0.200521,
+        "enabled": 0.532011
+      },
+      "enabledVsDisabledMs": 0.33149,
+      "stepPercent": {
+        "upstream": -1.806,
+        "repeat": 13.074,
+        "disabled": -1.326,
+        "enabled": -13.716
+      },
+      "repeatStepPercent": 7.399
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": 0.862761,
+        "disabled": 0.171408,
+        "enabled": 0.304616
+      },
+      "enabledVsDisabledMs": 0.133208,
+      "stepPercent": {
+        "upstream": -10.863,
+        "repeat": -15.91,
+        "disabled": 1.299,
+        "enabled": 7.58
+      },
+      "repeatStepPercent": 3.316
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": -0.518647,
+        "disabled": -0.094349,
+        "enabled": -0.054917
+      },
+      "enabledVsDisabledMs": 0.039432,
+      "stepPercent": {
+        "upstream": -5.794,
+        "repeat": -11.659,
+        "disabled": -10.208,
+        "enabled": 6.362
+      },
+      "repeatStepPercent": -7.639
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": -0.753678,
+        "disabled": -0.276301,
+        "enabled": 0.210525
+      },
+      "enabledVsDisabledMs": 0.486826,
+      "stepPercent": {
+        "upstream": 2.612,
+        "repeat": 6.133,
+        "disabled": -3.42,
+        "enabled": -11.677
+      },
+      "repeatStepPercent": 3.275
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": 0.546199,
+        "disabled": 1.013828,
+        "enabled": 0.83216
+      },
+      "enabledVsDisabledMs": -0.181668,
+      "stepPercent": {
+        "upstream": -5.691,
+        "repeat": 5.932,
+        "disabled": 0.818,
+        "enabled": -2.161
+      },
+      "repeatStepPercent": -5.315
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": 0.17906,
+        "disabled": 0.08899,
+        "enabled": 0.403499
+      },
+      "enabledVsDisabledMs": 0.314509,
+      "stepPercent": {
+        "upstream": 3.335,
+        "repeat": -2.162,
+        "disabled": -15.617,
+        "enabled": 2.922
+      },
+      "repeatStepPercent": -9.923
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": -0.334497,
+        "disabled": 1.292525,
+        "enabled": 0.364843
+      },
+      "enabledVsDisabledMs": -0.927682,
+      "stepPercent": {
+        "upstream": -5.057,
+        "repeat": -2.004,
+        "disabled": -4.714,
+        "enabled": 0.161
+      },
+      "repeatStepPercent": -2.503
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": 0.216722,
+        "disabled": 0.170884,
+        "enabled": 0.425944
+      },
+      "enabledVsDisabledMs": 0.25506,
+      "stepPercent": {
+        "upstream": 4.925,
+        "repeat": 1.991,
+        "disabled": -12.654,
+        "enabled": -10.55
+      },
+      "repeatStepPercent": -11.103
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": 0.463588,
+        "disabled": 0.540683,
+        "enabled": 0.84708
+      },
+      "enabledVsDisabledMs": 0.306397,
+      "stepPercent": {
+        "upstream": -4.655,
+        "repeat": 10.735,
+        "disabled": 3.317,
+        "enabled": -4.248
+      },
+      "repeatStepPercent": 19.7
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": 0.461194,
+        "disabled": -0.153393,
+        "enabled": 0.647938
+      },
+      "enabledVsDisabledMs": 0.801331,
+      "stepPercent": {
+        "upstream": -3.333,
+        "repeat": -30.324,
+        "disabled": -2.916,
+        "enabled": -7.063
+      },
+      "repeatStepPercent": -9.518
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": -0.653288,
+        "disabled": 0.334174,
+        "enabled": -0.878518
+      },
+      "enabledVsDisabledMs": -1.212692,
+      "stepPercent": {
+        "upstream": -14.118,
+        "repeat": -0.783,
+        "disabled": -20.02,
+        "enabled": -11.026
+      },
+      "repeatStepPercent": 1.21
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 400,
+      "deltaP99Ms": {
+        "repeat": 0.172433,
+        "disabled": -0.090966,
+        "enabled": 0.138008
+      },
+      "enabledVsDisabledMs": 0.228974,
+      "stepPercent": {
+        "upstream": -3.64,
+        "repeat": -9.647,
+        "disabled": -9.623,
+        "enabled": 3.551
+      },
+      "repeatStepPercent": -10.084
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 700,
+      "deltaP99Ms": {
+        "repeat": -0.464209,
+        "disabled": -0.163016,
+        "enabled": 0.440723
+      },
+      "enabledVsDisabledMs": 0.603739,
+      "stepPercent": {
+        "upstream": -0.147,
+        "repeat": -4.032,
+        "disabled": -5.663,
+        "enabled": -0.237
+      },
+      "repeatStepPercent": -8.611
+    }
+  ],
+  "runs": [
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 24.456704,
+        "submit": 27.92561,
+        "gc": 3.595832,
+        "prepare": 0.0
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 333,
+          "wholeNs": 28851249,
+          "submitNs": 32983708,
+          "gcNs": 1253918,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 27862349,
+          "submitNs": 31952313,
+          "gcNs": 535494,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27851769,
+          "submitNs": 32006178,
+          "gcNs": 675456,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 27833792,
+          "submitNs": 31886614,
+          "gcNs": 626238,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 27128600,
+          "submitNs": 31218101,
+          "gcNs": 3755859,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26337597,
+          "submitNs": 30880345,
+          "gcNs": 1081256,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25168134,
+          "submitNs": 31477928,
+          "gcNs": 1271496,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25161471,
+          "submitNs": 28852595,
+          "gcNs": 1084434,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 24707398,
+          "submitNs": 25308796,
+          "gcNs": 4557391,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 24580396,
+          "submitNs": 28830556,
+          "gcNs": 797536,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 24456704,
+          "submitNs": 29353385,
+          "gcNs": 726605,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.333568,
+        "submit": 28.562563,
+        "gc": 3.04589,
+        "prepare": 0.0
+      },
+      "gcBlocks": 151,
+      "tail": [
+        {
+          "slot": 267,
+          "wholeNs": 28856923,
+          "submitNs": 32871354,
+          "gcNs": 1060322,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28847419,
+          "submitNs": 32878764,
+          "gcNs": 556030,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27806834,
+          "submitNs": 31625704,
+          "gcNs": 1888037,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27375317,
+          "submitNs": 31453872,
+          "gcNs": 835269,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 26106627,
+          "submitNs": 30766606,
+          "gcNs": 802989,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25896688,
+          "submitNs": 29898439,
+          "gcNs": 1203117,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25621361,
+          "submitNs": 29478678,
+          "gcNs": 914040,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25468952,
+          "submitNs": 29661870,
+          "gcNs": 649956,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25461912,
+          "submitNs": 29161191,
+          "gcNs": 3814392,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25382497,
+          "submitNs": 29378196,
+          "gcNs": 1135928,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25333568,
+          "submitNs": 28562563,
+          "gcNs": 1048874,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.024865,
+        "submit": 28.865284,
+        "gc": 2.980362,
+        "prepare": 0.0
+      },
+      "gcBlocks": 146,
+      "tail": [
+        {
+          "slot": 90,
+          "wholeNs": 30715858,
+          "submitNs": 34779305,
+          "gcNs": 776253,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28837702,
+          "submitNs": 33072395,
+          "gcNs": 787333,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28758999,
+          "submitNs": 32965101,
+          "gcNs": 669459,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28107567,
+          "submitNs": 28865284,
+          "gcNs": 1255430,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 27858084,
+          "submitNs": 31500389,
+          "gcNs": 465109,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27832035,
+          "submitNs": 31926258,
+          "gcNs": 474317,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25705274,
+          "submitNs": 29093334,
+          "gcNs": 3856076,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25616495,
+          "submitNs": 28193289,
+          "gcNs": 1147730,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25508097,
+          "submitNs": 30501503,
+          "gcNs": 1189359,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25080812,
+          "submitNs": 30935795,
+          "gcNs": 1438817,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25024865,
+          "submitNs": 28973138,
+          "gcNs": 970703,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.183039,
+        "submit": 29.044868,
+        "gc": 3.19006,
+        "prepare": 0.0
+      },
+      "gcBlocks": 137,
+      "tail": [
+        {
+          "slot": 90,
+          "wholeNs": 29786945,
+          "submitNs": 33744218,
+          "gcNs": 715066,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28868162,
+          "submitNs": 32552940,
+          "gcNs": 975707,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28866275,
+          "submitNs": 32961404,
+          "gcNs": 1087757,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28840332,
+          "submitNs": 32906403,
+          "gcNs": 1000010,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27807837,
+          "submitNs": 31968577,
+          "gcNs": 738840,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26841580,
+          "submitNs": 30732822,
+          "gcNs": 1257420,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26101581,
+          "submitNs": 31365162,
+          "gcNs": 4432608,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 25334082,
+          "submitNs": 28800481,
+          "gcNs": 673714,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25312935,
+          "submitNs": 28735668,
+          "gcNs": 1497828,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25308210,
+          "submitNs": 30813126,
+          "gcNs": 591562,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25183039,
+          "submitNs": 30375155,
+          "gcNs": 1526553,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.126017,
+        "submit": 28.956726,
+        "gc": 3.320491,
+        "prepare": 0.0
+      },
+      "gcBlocks": 149,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 42766928,
+          "submitNs": 49799783,
+          "gcNs": 21421729,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 30834482,
+          "submitNs": 34817023,
+          "gcNs": 4984173,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 29823182,
+          "submitNs": 33936259,
+          "gcNs": 1243813,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28860716,
+          "submitNs": 32343708,
+          "gcNs": 618809,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28797173,
+          "submitNs": 32805885,
+          "gcNs": 910697,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27807918,
+          "submitNs": 31861240,
+          "gcNs": 547067,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 26432271,
+          "submitNs": 29836270,
+          "gcNs": 1357043,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26361620,
+          "submitNs": 30103943,
+          "gcNs": 1249427,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25792727,
+          "submitNs": 29880736,
+          "gcNs": 637731,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25649380,
+          "submitNs": 28893570,
+          "gcNs": 3320491,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25126017,
+          "submitNs": 27936686,
+          "gcNs": 4140839,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.475719,
+        "submit": 28.300089,
+        "gc": 3.190599,
+        "prepare": 0.0
+      },
+      "gcBlocks": 148,
+      "tail": [
+        {
+          "slot": 362,
+          "wholeNs": 30815500,
+          "submitNs": 34672668,
+          "gcNs": 2293625,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29850862,
+          "submitNs": 33889967,
+          "gcNs": 695634,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28820446,
+          "submitNs": 32767675,
+          "gcNs": 665452,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28812847,
+          "submitNs": 33003405,
+          "gcNs": 783273,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28752838,
+          "submitNs": 31092750,
+          "gcNs": 519278,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28081493,
+          "submitNs": 28300089,
+          "gcNs": 2658707,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26559447,
+          "submitNs": 29952092,
+          "gcNs": 2035489,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 26348449,
+          "submitNs": 29668874,
+          "gcNs": 1042755,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25966302,
+          "submitNs": 29025362,
+          "gcNs": 1219727,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25712797,
+          "submitNs": 25903604,
+          "gcNs": 1097333,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25475719,
+          "submitNs": 29597820,
+          "gcNs": 582389,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.437774,
+        "submit": 29.204113,
+        "gc": 3.472166,
+        "prepare": 0.0
+      },
+      "gcBlocks": 143,
+      "tail": [
+        {
+          "slot": 610,
+          "wholeNs": 29838727,
+          "submitNs": 36714259,
+          "gcNs": 1395579,
+          "prepareNs": 0
+        },
+        {
+          "slot": 510,
+          "wholeNs": 29739645,
+          "submitNs": 36340975,
+          "gcNs": 20507962,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29433997,
+          "submitNs": 32851425,
+          "gcNs": 1056988,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28865572,
+          "submitNs": 32999320,
+          "gcNs": 975685,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28836293,
+          "submitNs": 32854407,
+          "gcNs": 911110,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28803570,
+          "submitNs": 32971754,
+          "gcNs": 845327,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28781685,
+          "submitNs": 32827131,
+          "gcNs": 590823,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28643661,
+          "submitNs": 32933404,
+          "gcNs": 1079558,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28452124,
+          "submitNs": 31891163,
+          "gcNs": 696639,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26127350,
+          "submitNs": 30147457,
+          "gcNs": 1776917,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25437774,
+          "submitNs": 27096856,
+          "gcNs": 3822292,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.528352,
+        "submit": 28.894287,
+        "gc": 3.367047,
+        "prepare": 0.0
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 267,
+          "wholeNs": 29090239,
+          "submitNs": 31866838,
+          "gcNs": 1068825,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28891480,
+          "submitNs": 33014193,
+          "gcNs": 1119026,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28735074,
+          "submitNs": 28936260,
+          "gcNs": 4281834,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28543197,
+          "submitNs": 28732363,
+          "gcNs": 2765120,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28030248,
+          "submitNs": 29836600,
+          "gcNs": 552748,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27847708,
+          "submitNs": 31878189,
+          "gcNs": 489329,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 27818973,
+          "submitNs": 27992592,
+          "gcNs": 487459,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26094074,
+          "submitNs": 30081559,
+          "gcNs": 1111639,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25961126,
+          "submitNs": 29536450,
+          "gcNs": 975456,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25692101,
+          "submitNs": 29065414,
+          "gcNs": 1124134,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25528352,
+          "submitNs": 28894287,
+          "gcNs": 3055355,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 24.945354,
+        "submit": 28.993319,
+        "gc": 3.441088,
+        "prepare": 0.0
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 687,
+          "wholeNs": 29819029,
+          "submitNs": 33775136,
+          "gcNs": 1729110,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29623769,
+          "submitNs": 31725446,
+          "gcNs": 1079333,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28886409,
+          "submitNs": 32910015,
+          "gcNs": 1119168,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28785780,
+          "submitNs": 32646411,
+          "gcNs": 596565,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28763040,
+          "submitNs": 28993319,
+          "gcNs": 580542,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27853918,
+          "submitNs": 31765605,
+          "gcNs": 807524,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25878225,
+          "submitNs": 29865516,
+          "gcNs": 791593,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25697614,
+          "submitNs": 29630539,
+          "gcNs": 643216,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25625653,
+          "submitNs": 28993864,
+          "gcNs": 1057340,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25313196,
+          "submitNs": 29212664,
+          "gcNs": 642587,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 24945354,
+          "submitNs": 28213480,
+          "gcNs": 517887,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.458006,
+        "submit": 29.013643,
+        "gc": 3.169033,
+        "prepare": 0.0
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 29831335,
+          "submitNs": 36717198,
+          "gcNs": 902527,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29348074,
+          "submitNs": 29553292,
+          "gcNs": 734635,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28869421,
+          "submitNs": 32920188,
+          "gcNs": 1085428,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28848517,
+          "submitNs": 32801430,
+          "gcNs": 1085208,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28844253,
+          "submitNs": 35912248,
+          "gcNs": 870575,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28704766,
+          "submitNs": 30007549,
+          "gcNs": 1016550,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27672322,
+          "submitNs": 30879146,
+          "gcNs": 539029,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27001096,
+          "submitNs": 31067605,
+          "gcNs": 535610,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26360869,
+          "submitNs": 30065930,
+          "gcNs": 1224292,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26176182,
+          "submitNs": 28042748,
+          "gcNs": 1065196,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25458006,
+          "submitNs": 29222225,
+          "gcNs": 1151638,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.257485,
+        "submit": 28.835779,
+        "gc": 3.426864,
+        "prepare": 0.0
+      },
+      "gcBlocks": 143,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 46735587,
+          "submitNs": 46933182,
+          "gcNs": 20884811,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 29888490,
+          "submitNs": 33972581,
+          "gcNs": 1073825,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28955286,
+          "submitNs": 29170739,
+          "gcNs": 4202720,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28828552,
+          "submitNs": 32939022,
+          "gcNs": 1683568,
+          "prepareNs": 0
+        },
+        {
+          "slot": 973,
+          "wholeNs": 27694088,
+          "submitNs": 28672378,
+          "gcNs": 26230522,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26270519,
+          "submitNs": 30743171,
+          "gcNs": 2210651,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 26012583,
+          "submitNs": 29773406,
+          "gcNs": 945176,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25517516,
+          "submitNs": 29293280,
+          "gcNs": 1012414,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25391236,
+          "submitNs": 28903970,
+          "gcNs": 4247735,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25363536,
+          "submitNs": 32316369,
+          "gcNs": 2417928,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25257485,
+          "submitNs": 25458195,
+          "gcNs": 4291625,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.789496,
+        "submit": 28.982773,
+        "gc": 3.292671,
+        "prepare": 0.0
+      },
+      "gcBlocks": 146,
+      "tail": [
+        {
+          "slot": 965,
+          "wholeNs": 32861989,
+          "submitNs": 33612657,
+          "gcNs": 24783778,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28895516,
+          "submitNs": 32904563,
+          "gcNs": 1599445,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28863104,
+          "submitNs": 32514274,
+          "gcNs": 1056573,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28846046,
+          "submitNs": 32862507,
+          "gcNs": 913870,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28799608,
+          "submitNs": 32786150,
+          "gcNs": 511679,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 27910591,
+          "submitNs": 31526477,
+          "gcNs": 2515049,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 27855361,
+          "submitNs": 31791200,
+          "gcNs": 976498,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26893600,
+          "submitNs": 30971079,
+          "gcNs": 608726,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26681867,
+          "submitNs": 30079353,
+          "gcNs": 830035,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26637415,
+          "submitNs": 28982773,
+          "gcNs": 1353906,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 25789496,
+          "submitNs": 28827726,
+          "gcNs": 875674,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.580465,
+        "submit": 29.24009,
+        "gc": 3.903877,
+        "prepare": 0.0
+      },
+      "gcBlocks": 130,
+      "tail": [
+        {
+          "slot": 687,
+          "wholeNs": 29850887,
+          "submitNs": 33419319,
+          "gcNs": 1082524,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28867739,
+          "submitNs": 32839515,
+          "gcNs": 1210497,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28852427,
+          "submitNs": 32649268,
+          "gcNs": 1102705,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28726643,
+          "submitNs": 31908110,
+          "gcNs": 1004153,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27819840,
+          "submitNs": 31935381,
+          "gcNs": 733766,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 26947329,
+          "submitNs": 31038335,
+          "gcNs": 583592,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26251212,
+          "submitNs": 29327490,
+          "gcNs": 4486104,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 26188605,
+          "submitNs": 30120840,
+          "gcNs": 3903877,
+          "prepareNs": 0
+        },
+        {
+          "slot": 878,
+          "wholeNs": 25957791,
+          "submitNs": 26650287,
+          "gcNs": 20795091,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25801919,
+          "submitNs": 29257690,
+          "gcNs": 692983,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25580465,
+          "submitNs": 28676022,
+          "gcNs": 3953373,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.168448,
+        "submit": 28.530597,
+        "gc": 3.110684,
+        "prepare": 0.0
+      },
+      "gcBlocks": 156,
+      "tail": [
+        {
+          "slot": 343,
+          "wholeNs": 31825441,
+          "submitNs": 35839642,
+          "gcNs": 1271703,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 30215465,
+          "submitNs": 33740979,
+          "gcNs": 1576370,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28860958,
+          "submitNs": 32512235,
+          "gcNs": 732963,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28860604,
+          "submitNs": 32680790,
+          "gcNs": 753488,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28821686,
+          "submitNs": 32237542,
+          "gcNs": 935173,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28340116,
+          "submitNs": 28530597,
+          "gcNs": 492545,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28215192,
+          "submitNs": 31593976,
+          "gcNs": 1107778,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28201342,
+          "submitNs": 29116811,
+          "gcNs": 572913,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27880229,
+          "submitNs": 31298001,
+          "gcNs": 764068,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25643694,
+          "submitNs": 27843664,
+          "gcNs": 1179045,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25168448,
+          "submitNs": 28915416,
+          "gcNs": 1091477,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.351222,
+        "submit": 28.974812,
+        "gc": 3.320826,
+        "prepare": 0.0
+      },
+      "gcBlocks": 143,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 41714742,
+          "submitNs": 49299496,
+          "gcNs": 16838826,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 30868930,
+          "submitNs": 34524098,
+          "gcNs": 527410,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29852446,
+          "submitNs": 33810955,
+          "gcNs": 1245716,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29814716,
+          "submitNs": 33475621,
+          "gcNs": 1065989,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28405636,
+          "submitNs": 30868607,
+          "gcNs": 578490,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27846773,
+          "submitNs": 31453049,
+          "gcNs": 573953,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25982279,
+          "submitNs": 30039208,
+          "gcNs": 4129515,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25723888,
+          "submitNs": 29665778,
+          "gcNs": 613050,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25723412,
+          "submitNs": 27681146,
+          "gcNs": 1166889,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25351594,
+          "submitNs": 28974812,
+          "gcNs": 974748,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25351222,
+          "submitNs": 28782352,
+          "gcNs": 1033880,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 24.802432,
+        "submit": 28.227586,
+        "gc": 3.328546,
+        "prepare": 0.0
+      },
+      "gcBlocks": 142,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 41936480,
+          "submitNs": 46368167,
+          "gcNs": 20306144,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 31841531,
+          "submitNs": 35884981,
+          "gcNs": 529328,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29790155,
+          "submitNs": 33869040,
+          "gcNs": 927649,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28860436,
+          "submitNs": 30034001,
+          "gcNs": 579402,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28840038,
+          "submitNs": 32688035,
+          "gcNs": 717838,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28816623,
+          "submitNs": 32839434,
+          "gcNs": 601635,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28471397,
+          "submitNs": 28648210,
+          "gcNs": 3777085,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27846382,
+          "submitNs": 31139748,
+          "gcNs": 802763,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 26657303,
+          "submitNs": 33312855,
+          "gcNs": 452848,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26002478,
+          "submitNs": 30424400,
+          "gcNs": 1175940,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 24802432,
+          "submitNs": 28227586,
+          "gcNs": 719768,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.361142,
+        "submit": 27.845172,
+        "gc": 3.235109,
+        "prepare": 0.0
+      },
+      "gcBlocks": 143,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 43303454,
+          "submitNs": 43524890,
+          "gcNs": 21598600,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28892603,
+          "submitNs": 29091568,
+          "gcNs": 1690697,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28637144,
+          "submitNs": 30863376,
+          "gcNs": 861827,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28591752,
+          "submitNs": 30843247,
+          "gcNs": 497285,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27875985,
+          "submitNs": 31941318,
+          "gcNs": 747192,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26140015,
+          "submitNs": 30078162,
+          "gcNs": 1263215,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25877153,
+          "submitNs": 27140930,
+          "gcNs": 4499566,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25830047,
+          "submitNs": 27115275,
+          "gcNs": 3911934,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25728748,
+          "submitNs": 29255207,
+          "gcNs": 1076932,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25677180,
+          "submitNs": 30094257,
+          "gcNs": 1073739,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25361142,
+          "submitNs": 29212483,
+          "gcNs": 527673,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.49435,
+        "submit": 28.922371,
+        "gc": 2.891601,
+        "prepare": 0.0
+      },
+      "gcBlocks": 149,
+      "tail": [
+        {
+          "slot": 333,
+          "wholeNs": 29875361,
+          "submitNs": 33902411,
+          "gcNs": 1336972,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 29451748,
+          "submitNs": 29637446,
+          "gcNs": 726495,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 29000524,
+          "submitNs": 30482877,
+          "gcNs": 499683,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28825993,
+          "submitNs": 32839029,
+          "gcNs": 1159457,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27835774,
+          "submitNs": 31846246,
+          "gcNs": 507765,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 26716279,
+          "submitNs": 30052267,
+          "gcNs": 513159,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26546993,
+          "submitNs": 31401913,
+          "gcNs": 1861764,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26162525,
+          "submitNs": 30138082,
+          "gcNs": 4679769,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26007857,
+          "submitNs": 28825896,
+          "gcNs": 1236391,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25742168,
+          "submitNs": 29748419,
+          "gcNs": 893463,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25494350,
+          "submitNs": 29603566,
+          "gcNs": 549925,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 26.052495,
+        "submit": 29.043061,
+        "gc": 3.49799,
+        "prepare": 0.0
+      },
+      "gcBlocks": 143,
+      "tail": [
+        {
+          "slot": 333,
+          "wholeNs": 29886548,
+          "submitNs": 33892216,
+          "gcNs": 1139438,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29773754,
+          "submitNs": 34078595,
+          "gcNs": 653241,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29640873,
+          "submitNs": 31736592,
+          "gcNs": 3741572,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28839125,
+          "submitNs": 32993098,
+          "gcNs": 596163,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28707355,
+          "submitNs": 31516704,
+          "gcNs": 779825,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28706341,
+          "submitNs": 31638051,
+          "gcNs": 1088267,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28647594,
+          "submitNs": 30819374,
+          "gcNs": 616704,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28254945,
+          "submitNs": 28529654,
+          "gcNs": 2713955,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26981005,
+          "submitNs": 29337319,
+          "gcNs": 987695,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 26368963,
+          "submitNs": 29813133,
+          "gcNs": 4100572,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26052495,
+          "submitNs": 30073612,
+          "gcNs": 4586449,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.189734,
+        "submit": 28.878989,
+        "gc": 3.050634,
+        "prepare": 0.0
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 30229166,
+          "submitNs": 31112471,
+          "gcNs": 881733,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 30082651,
+          "submitNs": 33695162,
+          "gcNs": 546521,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29768789,
+          "submitNs": 33714424,
+          "gcNs": 717365,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28951807,
+          "submitNs": 29135523,
+          "gcNs": 2328307,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28693750,
+          "submitNs": 28878989,
+          "gcNs": 3050634,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27809762,
+          "submitNs": 31932773,
+          "gcNs": 1866708,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26937311,
+          "submitNs": 31485546,
+          "gcNs": 1058748,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26172991,
+          "submitNs": 30758686,
+          "gcNs": 709801,
+          "prepareNs": 0
+        },
+        {
+          "slot": 848,
+          "wholeNs": 26155256,
+          "submitNs": 26356594,
+          "gcNs": 542069,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25683648,
+          "submitNs": 30169836,
+          "gcNs": 648870,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25189734,
+          "submitNs": 28783177,
+          "gcNs": 1011311,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.496646,
+        "submit": 29.092412,
+        "gc": 3.472553,
+        "prepare": 0.0
+      },
+      "gcBlocks": 152,
+      "tail": [
+        {
+          "slot": 90,
+          "wholeNs": 29466423,
+          "submitNs": 32849899,
+          "gcNs": 943910,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28871940,
+          "submitNs": 32826403,
+          "gcNs": 1176198,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28856552,
+          "submitNs": 32975654,
+          "gcNs": 1074395,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28806575,
+          "submitNs": 32844446,
+          "gcNs": 620379,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27815969,
+          "submitNs": 31948868,
+          "gcNs": 1674215,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26653612,
+          "submitNs": 30776664,
+          "gcNs": 1234994,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 26338089,
+          "submitNs": 30271700,
+          "gcNs": 3628103,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25879061,
+          "submitNs": 29709505,
+          "gcNs": 1157916,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25654246,
+          "submitNs": 29509374,
+          "gcNs": 777871,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25511461,
+          "submitNs": 29092412,
+          "gcNs": 1037404,
+          "prepareNs": 0
+        },
+        {
+          "slot": 967,
+          "wholeNs": 25496646,
+          "submitNs": 27766068,
+          "gcNs": 23464368,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.536078,
+        "submit": 28.760736,
+        "gc": 3.025099,
+        "prepare": 0.0
+      },
+      "gcBlocks": 135,
+      "tail": [
+        {
+          "slot": 610,
+          "wholeNs": 29848835,
+          "submitNs": 33731093,
+          "gcNs": 758575,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 29400889,
+          "submitNs": 31774501,
+          "gcNs": 548410,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28876517,
+          "submitNs": 36577401,
+          "gcNs": 3154511,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28866680,
+          "submitNs": 32550664,
+          "gcNs": 1040254,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28864254,
+          "submitNs": 32818253,
+          "gcNs": 1198519,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27823096,
+          "submitNs": 31946729,
+          "gcNs": 797052,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26810468,
+          "submitNs": 28083341,
+          "gcNs": 3916941,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 26241151,
+          "submitNs": 32798675,
+          "gcNs": 484657,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 26161518,
+          "submitNs": 29795013,
+          "gcNs": 898659,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25581950,
+          "submitNs": 29785569,
+          "gcNs": 839275,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25536078,
+          "submitNs": 28921847,
+          "gcNs": 917683,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.072348,
+        "submit": 28.891495,
+        "gc": 3.507557,
+        "prepare": 0.0
+      },
+      "gcBlocks": 139,
+      "tail": [
+        {
+          "slot": 610,
+          "wholeNs": 31438719,
+          "submitNs": 34921876,
+          "gcNs": 595495,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28872196,
+          "submitNs": 32951444,
+          "gcNs": 975166,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28862471,
+          "submitNs": 33023681,
+          "gcNs": 1135477,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28782004,
+          "submitNs": 32243920,
+          "gcNs": 625550,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26815983,
+          "submitNs": 30787474,
+          "gcNs": 2076166,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 26407439,
+          "submitNs": 30488932,
+          "gcNs": 602005,
+          "prepareNs": 0
+        },
+        {
+          "slot": 1014,
+          "wholeNs": 26060291,
+          "submitNs": 37696187,
+          "gcNs": 23585848,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25639676,
+          "submitNs": 29007429,
+          "gcNs": 1107437,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25525021,
+          "submitNs": 28978326,
+          "gcNs": 1019791,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25106487,
+          "submitNs": 29148374,
+          "gcNs": 526242,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25072348,
+          "submitNs": 28323293,
+          "gcNs": 3244268,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.590995,
+        "submit": 28.541201,
+        "gc": 3.870154,
+        "prepare": 0.0
+      },
+      "gcBlocks": 149,
+      "tail": [
+        {
+          "slot": 969,
+          "wholeNs": 31073000,
+          "submitNs": 35139156,
+          "gcNs": 20520991,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 29885494,
+          "submitNs": 33868627,
+          "gcNs": 901264,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 29828557,
+          "submitNs": 32421171,
+          "gcNs": 1193392,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28867722,
+          "submitNs": 33015023,
+          "gcNs": 1180590,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28848649,
+          "submitNs": 32845191,
+          "gcNs": 878720,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28227822,
+          "submitNs": 28396796,
+          "gcNs": 3341770,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27939235,
+          "submitNs": 28999211,
+          "gcNs": 735668,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27938285,
+          "submitNs": 31888617,
+          "gcNs": 469304,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26244719,
+          "submitNs": 26464865,
+          "gcNs": 4479852,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25638401,
+          "submitNs": 29754223,
+          "gcNs": 967557,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25590995,
+          "submitNs": 28962748,
+          "gcNs": 4214122,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.9269,
+        "submit": 29.285756,
+        "gc": 3.287808,
+        "prepare": 0.0
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 43427201,
+          "submitNs": 47171019,
+          "gcNs": 21919436,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28856420,
+          "submitNs": 32469013,
+          "gcNs": 844860,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28851018,
+          "submitNs": 32814725,
+          "gcNs": 959269,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28829206,
+          "submitNs": 32922219,
+          "gcNs": 841987,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28508050,
+          "submitNs": 28683853,
+          "gcNs": 614040,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28473514,
+          "submitNs": 29483037,
+          "gcNs": 496800,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28447405,
+          "submitNs": 30852185,
+          "gcNs": 772897,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27845049,
+          "submitNs": 31512173,
+          "gcNs": 484212,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 26377792,
+          "submitNs": 30077930,
+          "gcNs": 1109769,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25980816,
+          "submitNs": 30146350,
+          "gcNs": 5074254,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25926900,
+          "submitNs": 29285756,
+          "gcNs": 1099849,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.09474,
+        "submit": 28.126938,
+        "gc": 3.237789,
+        "prepare": 0.0
+      },
+      "gcBlocks": 148,
+      "tail": [
+        {
+          "slot": 1016,
+          "wholeNs": 36440695,
+          "submitNs": 41218401,
+          "gcNs": 21586435,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29754391,
+          "submitNs": 33639288,
+          "gcNs": 667454,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28852182,
+          "submitNs": 32548950,
+          "gcNs": 527022,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28113401,
+          "submitNs": 30960693,
+          "gcNs": 550499,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26486063,
+          "submitNs": 29771211,
+          "gcNs": 1190986,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25734168,
+          "submitNs": 28126938,
+          "gcNs": 1172882,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25570197,
+          "submitNs": 28960776,
+          "gcNs": 484958,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25514724,
+          "submitNs": 28914105,
+          "gcNs": 1010300,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25252531,
+          "submitNs": 27244420,
+          "gcNs": 1558304,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25144883,
+          "submitNs": 29165840,
+          "gcNs": 544024,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25094740,
+          "submitNs": 25272331,
+          "gcNs": 1033317,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 26.108568,
+        "submit": 28.964164,
+        "gc": 3.296755,
+        "prepare": 0.0
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 946,
+          "wholeNs": 31084640,
+          "submitNs": 35579040,
+          "gcNs": 23136975,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 30020203,
+          "submitNs": 30214421,
+          "gcNs": 3988066,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28882947,
+          "submitNs": 32978725,
+          "gcNs": 1053756,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28865427,
+          "submitNs": 32778268,
+          "gcNs": 2674619,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28861347,
+          "submitNs": 32426489,
+          "gcNs": 568486,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28815701,
+          "submitNs": 32555900,
+          "gcNs": 1062126,
+          "prepareNs": 0
+        },
+        {
+          "slot": 510,
+          "wholeNs": 28650258,
+          "submitNs": 28830618,
+          "gcNs": 18469574,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27847153,
+          "submitNs": 31934089,
+          "gcNs": 739683,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27747953,
+          "submitNs": 30866851,
+          "gcNs": 518541,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 26420567,
+          "submitNs": 28613983,
+          "gcNs": 1073130,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26108568,
+          "submitNs": 29659384,
+          "gcNs": 1216123,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.640939,
+        "submit": 29.076101,
+        "gc": 2.982481,
+        "prepare": 0.0
+      },
+      "gcBlocks": 141,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 42448218,
+          "submitNs": 49873589,
+          "gcNs": 20532538,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29853258,
+          "submitNs": 33230947,
+          "gcNs": 2205670,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 29853040,
+          "submitNs": 32473271,
+          "gcNs": 1159459,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 29338009,
+          "submitNs": 32988071,
+          "gcNs": 1553383,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 29315033,
+          "submitNs": 32552130,
+          "gcNs": 1151503,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28830490,
+          "submitNs": 32835111,
+          "gcNs": 572245,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28829486,
+          "submitNs": 32907138,
+          "gcNs": 871671,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 27388871,
+          "submitNs": 31189946,
+          "gcNs": 708966,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26418903,
+          "submitNs": 26640170,
+          "gcNs": 2215329,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25685319,
+          "submitNs": 29341963,
+          "gcNs": 608236,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25640939,
+          "submitNs": 29214031,
+          "gcNs": 1044372,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.601366,
+        "submit": 29.228371,
+        "gc": 3.923539,
+        "prepare": 0.0
+      },
+      "gcBlocks": 141,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 29877111,
+          "submitNs": 33960674,
+          "gcNs": 1232135,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29059323,
+          "submitNs": 29234964,
+          "gcNs": 543578,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28879261,
+          "submitNs": 32985460,
+          "gcNs": 665956,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28857091,
+          "submitNs": 32551847,
+          "gcNs": 801082,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28853652,
+          "submitNs": 32437301,
+          "gcNs": 3107468,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28851642,
+          "submitNs": 32491091,
+          "gcNs": 1151054,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28835467,
+          "submitNs": 32856141,
+          "gcNs": 803020,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28476296,
+          "submitNs": 29777871,
+          "gcNs": 637424,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28433017,
+          "submitNs": 31865576,
+          "gcNs": 466445,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25700499,
+          "submitNs": 29980640,
+          "gcNs": 5918696,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25601366,
+          "submitNs": 29228371,
+          "gcNs": 566482,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.390841,
+        "submit": 28.820276,
+        "gc": 4.041843,
+        "prepare": 0.0
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 510,
+          "wholeNs": 32661991,
+          "submitNs": 32877462,
+          "gcNs": 20753503,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 29423269,
+          "submitNs": 32472242,
+          "gcNs": 1179223,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28891530,
+          "submitNs": 32960292,
+          "gcNs": 4214689,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28857553,
+          "submitNs": 32995863,
+          "gcNs": 1035236,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28659231,
+          "submitNs": 28872530,
+          "gcNs": 575799,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27860927,
+          "submitNs": 32002315,
+          "gcNs": 699230,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26923338,
+          "submitNs": 29479252,
+          "gcNs": 4404184,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26499188,
+          "submitNs": 28477468,
+          "gcNs": 4041843,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25970044,
+          "submitNs": 30557869,
+          "gcNs": 1130773,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25742006,
+          "submitNs": 29857510,
+          "gcNs": 3266289,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25390841,
+          "submitNs": 28820276,
+          "gcNs": 813145,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.11454,
+        "submit": 28.928856,
+        "gc": 3.305895,
+        "prepare": 0.0
+      },
+      "gcBlocks": 153,
+      "tail": [
+        {
+          "slot": 90,
+          "wholeNs": 31844772,
+          "submitNs": 35832693,
+          "gcNs": 948870,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29865142,
+          "submitNs": 31874700,
+          "gcNs": 627446,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29849979,
+          "submitNs": 33420459,
+          "gcNs": 1100469,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 29694112,
+          "submitNs": 29890456,
+          "gcNs": 3025780,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28876929,
+          "submitNs": 32546764,
+          "gcNs": 832224,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28860173,
+          "submitNs": 31872729,
+          "gcNs": 4086199,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27820299,
+          "submitNs": 31881065,
+          "gcNs": 504904,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 26632655,
+          "submitNs": 31143740,
+          "gcNs": 720556,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26326669,
+          "submitNs": 30614050,
+          "gcNs": 1104661,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25729444,
+          "submitNs": 29808159,
+          "gcNs": 1189451,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25114540,
+          "submitNs": 28928856,
+          "gcNs": 4099924,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "relay-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 24.637163,
+        "submit": 28.52854,
+        "gc": 3.395087,
+        "prepare": 0.0
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 43788723,
+          "submitNs": 44646681,
+          "gcNs": 20389729,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 30874554,
+          "submitNs": 35048372,
+          "gcNs": 646765,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 29196530,
+          "submitNs": 32154896,
+          "gcNs": 560115,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28867841,
+          "submitNs": 32870464,
+          "gcNs": 1215919,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28822417,
+          "submitNs": 32924171,
+          "gcNs": 749160,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28090260,
+          "submitNs": 28293891,
+          "gcNs": 558211,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27840186,
+          "submitNs": 31974923,
+          "gcNs": 683123,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26137591,
+          "submitNs": 30394479,
+          "gcNs": 1224706,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25390641,
+          "submitNs": 36757123,
+          "gcNs": 3890367,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25171900,
+          "submitNs": 28806023,
+          "gcNs": 852492,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 24637163,
+          "submitNs": 28744987,
+          "gcNs": 509761,
+          "prepareNs": 0
+        }
+      ]
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 24.970482,
+        "submit": 28.062063,
+        "gc": 3.642592,
+        "cpu": 24.971826,
+        "prepare": 0.0
+      },
+      "gcBlocks": 150,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 29823462,
+          "submitNs": 33971800,
+          "gcNs": 816758,
+          "cpuNs": 29824664,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28832410,
+          "submitNs": 32856252,
+          "gcNs": 585168,
+          "cpuNs": 28834331,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28804616,
+          "submitNs": 32934281,
+          "gcNs": 877391,
+          "cpuNs": 28806281,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26906124,
+          "submitNs": 27131527,
+          "gcNs": 1332936,
+          "cpuNs": 26907484,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26595663,
+          "submitNs": 31676380,
+          "gcNs": 1308942,
+          "cpuNs": 26596557,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26323092,
+          "submitNs": 29579744,
+          "gcNs": 999929,
+          "cpuNs": 26324017,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25975839,
+          "submitNs": 29986025,
+          "gcNs": 837257,
+          "cpuNs": 25977301,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25709752,
+          "submitNs": 29079892,
+          "gcNs": 1260610,
+          "cpuNs": 25709790,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25569221,
+          "submitNs": 30696568,
+          "gcNs": 698211,
+          "cpuNs": 25570714,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 24990988,
+          "submitNs": 28966095,
+          "gcNs": 4002410,
+          "cpuNs": 24991452,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 24970482,
+          "submitNs": 27713501,
+          "gcNs": 822006,
+          "cpuNs": 24971826,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 401,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.149542,
+        "submit": 28.555906,
+        "gc": 3.63693,
+        "cpu": 25.151283,
+        "prepare": 0.0
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 42278764,
+          "submitNs": 49953478,
+          "gcNs": 20085722,
+          "cpuNs": 42279856,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29763790,
+          "submitNs": 33835630,
+          "gcNs": 745180,
+          "cpuNs": 29766892,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29547491,
+          "submitNs": 30504546,
+          "gcNs": 1043601,
+          "cpuNs": 29549091,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28850408,
+          "submitNs": 32601695,
+          "gcNs": 1087857,
+          "cpuNs": 28852942,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28557504,
+          "submitNs": 28760058,
+          "gcNs": 631328,
+          "cpuNs": 28546329,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28320974,
+          "submitNs": 28567754,
+          "gcNs": 3705444,
+          "cpuNs": 28320658,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27510040,
+          "submitNs": 30922087,
+          "gcNs": 473088,
+          "cpuNs": 27512211,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26499055,
+          "submitNs": 26677499,
+          "gcNs": 2446724,
+          "cpuNs": 26500673,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25848991,
+          "submitNs": 29112842,
+          "gcNs": 1135985,
+          "cpuNs": 25849215,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25198428,
+          "submitNs": 29512813,
+          "gcNs": 604394,
+          "cpuNs": 25199130,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25149542,
+          "submitNs": 28345586,
+          "gcNs": 1040747,
+          "cpuNs": 25151283,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 402,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.373981,
+        "submit": 29.056203,
+        "gc": 3.389698,
+        "cpu": 25.500182,
+        "compare": 0.065945,
+        "prepare": 0.023557,
+        "combined": 0.070256
+      },
+      "gcBlocks": 150,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 45377617,
+          "submitNs": 45591488,
+          "gcNs": 18675376,
+          "cpuNs": 45380037,
+          "compareNs": 68226,
+          "prepareNs": 920,
+          "combinedNs": 69146
+        },
+        {
+          "slot": 362,
+          "wholeNs": 30676774,
+          "submitNs": 30911336,
+          "gcNs": 2890392,
+          "cpuNs": 30678766,
+          "compareNs": 75817,
+          "prepareNs": 762,
+          "combinedNs": 76579
+        },
+        {
+          "slot": 687,
+          "wholeNs": 30195002,
+          "submitNs": 30419983,
+          "gcNs": 980804,
+          "cpuNs": 30197128,
+          "compareNs": 70924,
+          "prepareNs": 789,
+          "combinedNs": 71713
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28892127,
+          "submitNs": 32519175,
+          "gcNs": 472445,
+          "cpuNs": 28900422,
+          "compareNs": 65945,
+          "prepareNs": 18489,
+          "combinedNs": 84434
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28844884,
+          "submitNs": 32839444,
+          "gcNs": 858330,
+          "cpuNs": 28847481,
+          "compareNs": 70749,
+          "prepareNs": 16067,
+          "combinedNs": 86816
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28841215,
+          "submitNs": 29056203,
+          "gcNs": 3389698,
+          "cpuNs": 28844057,
+          "compareNs": 67850,
+          "prepareNs": 1438,
+          "combinedNs": 69288
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28823540,
+          "submitNs": 32617784,
+          "gcNs": 782233,
+          "cpuNs": 28826104,
+          "compareNs": 72033,
+          "prepareNs": 820,
+          "combinedNs": 72853
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28792244,
+          "submitNs": 32858900,
+          "gcNs": 510874,
+          "cpuNs": 28793581,
+          "compareNs": 76408,
+          "prepareNs": 17625,
+          "combinedNs": 94033
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28066700,
+          "submitNs": 31989079,
+          "gcNs": 2163763,
+          "cpuNs": 28068691,
+          "compareNs": 68824,
+          "prepareNs": 788,
+          "combinedNs": 69612
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25845570,
+          "submitNs": 29782888,
+          "gcNs": 2127910,
+          "cpuNs": 25847880,
+          "compareNs": 65905,
+          "prepareNs": 699,
+          "combinedNs": 66604
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25373981,
+          "submitNs": 29171748,
+          "gcNs": 601648,
+          "cpuNs": 25375581,
+          "compareNs": 64697,
+          "prepareNs": 746,
+          "combinedNs": 65443
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 401,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.059472,
+        "submit": 28.917634,
+        "gc": 3.199241,
+        "cpu": 25.060287,
+        "compare": 0.006038,
+        "prepare": 0.007233,
+        "combined": 0.011536
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 45014332,
+          "submitNs": 49325929,
+          "gcNs": 19759387,
+          "cpuNs": 45004938,
+          "compareNs": 4314,
+          "prepareNs": 753,
+          "combinedNs": 5067
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29845608,
+          "submitNs": 36278037,
+          "gcNs": 769256,
+          "cpuNs": 29846467,
+          "compareNs": 4089,
+          "prepareNs": 1086,
+          "combinedNs": 5175
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29800368,
+          "submitNs": 33660712,
+          "gcNs": 1021064,
+          "cpuNs": 29802080,
+          "compareNs": 3132,
+          "prepareNs": 729,
+          "combinedNs": 3861
+        },
+        {
+          "slot": 810,
+          "wholeNs": 29452048,
+          "submitNs": 29673913,
+          "gcNs": 1113631,
+          "cpuNs": 29454447,
+          "compareNs": 3065,
+          "prepareNs": 783,
+          "combinedNs": 3848
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28357217,
+          "submitNs": 28530345,
+          "gcNs": 696428,
+          "cpuNs": 28358154,
+          "compareNs": 2651,
+          "prepareNs": 659,
+          "combinedNs": 3310
+        },
+        {
+          "slot": 687,
+          "wholeNs": 27086616,
+          "submitNs": 29274266,
+          "gcNs": 1035598,
+          "cpuNs": 27086924,
+          "compareNs": 3938,
+          "prepareNs": 780,
+          "combinedNs": 4718
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26250243,
+          "submitNs": 30434415,
+          "gcNs": 3462710,
+          "cpuNs": 26251949,
+          "compareNs": 3088,
+          "prepareNs": 823,
+          "combinedNs": 3911
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25847961,
+          "submitNs": 29256241,
+          "gcNs": 2668812,
+          "cpuNs": 25849098,
+          "compareNs": 2624,
+          "prepareNs": 733,
+          "combinedNs": 3357
+        },
+        {
+          "slot": 268,
+          "wholeNs": 25793713,
+          "submitNs": 29963635,
+          "gcNs": 829512,
+          "cpuNs": 25795552,
+          "compareNs": 3195,
+          "prepareNs": 973,
+          "combinedNs": 4168
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25528337,
+          "submitNs": 29768108,
+          "gcNs": 914836,
+          "cpuNs": 25529623,
+          "compareNs": 3341,
+          "prepareNs": 715,
+          "combinedNs": 4056
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25059472,
+          "submitNs": 28917634,
+          "gcNs": 593434,
+          "cpuNs": 25060287,
+          "compareNs": 4068,
+          "prepareNs": 1559,
+          "combinedNs": 5627
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 401,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.278917,
+        "submit": 28.742723,
+        "gc": 2.793855,
+        "cpu": 25.289832,
+        "prepare": 0.0
+      },
+      "gcBlocks": 143,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 44058978,
+          "submitNs": 51837211,
+          "gcNs": 22858049,
+          "cpuNs": 44059396,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29349877,
+          "submitNs": 29607076,
+          "gcNs": 699395,
+          "cpuNs": 29351792,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28867761,
+          "submitNs": 32992613,
+          "gcNs": 1072332,
+          "cpuNs": 28868653,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28846486,
+          "submitNs": 32934355,
+          "gcNs": 648301,
+          "cpuNs": 28847520,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28817568,
+          "submitNs": 32902009,
+          "gcNs": 765128,
+          "cpuNs": 28818994,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 27889905,
+          "submitNs": 31570854,
+          "gcNs": 453895,
+          "cpuNs": 27890703,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 26790260,
+          "submitNs": 30836916,
+          "gcNs": 490632,
+          "cpuNs": 26792376,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25982031,
+          "submitNs": 28742723,
+          "gcNs": 2312144,
+          "cpuNs": 25982470,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25959401,
+          "submitNs": 29215177,
+          "gcNs": 1537056,
+          "cpuNs": 25960643,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25841050,
+          "submitNs": 26366122,
+          "gcNs": 1124394,
+          "cpuNs": 25853230,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25278917,
+          "submitNs": 28827632,
+          "gcNs": 842722,
+          "cpuNs": 25289832,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 702,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 24.94442,
+        "submit": 28.672207,
+        "gc": 3.009808,
+        "cpu": 24.945184,
+        "prepare": 0.0
+      },
+      "gcBlocks": 148,
+      "tail": [
+        {
+          "slot": 343,
+          "wholeNs": 29765401,
+          "submitNs": 33679186,
+          "gcNs": 1166625,
+          "cpuNs": 29767612,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28939612,
+          "submitNs": 29164896,
+          "gcNs": 1822330,
+          "cpuNs": 28940722,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28843964,
+          "submitNs": 32966819,
+          "gcNs": 1561497,
+          "cpuNs": 28870454,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28816126,
+          "submitNs": 29774543,
+          "gcNs": 1287179,
+          "cpuNs": 28817787,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28802281,
+          "submitNs": 32697750,
+          "gcNs": 860203,
+          "cpuNs": 28804667,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28757517,
+          "submitNs": 30896449,
+          "gcNs": 512086,
+          "cpuNs": 28757736,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 27875118,
+          "submitNs": 31575829,
+          "gcNs": 460068,
+          "cpuNs": 27876169,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27849029,
+          "submitNs": 31994250,
+          "gcNs": 721086,
+          "cpuNs": 27849393,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25694282,
+          "submitNs": 29005623,
+          "gcNs": 3452543,
+          "cpuNs": 25694377,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25615483,
+          "submitNs": 29659059,
+          "gcNs": 756447,
+          "cpuNs": 25608849,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 24944420,
+          "submitNs": 28672207,
+          "gcNs": 4066406,
+          "cpuNs": 24945184,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 702,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.64376,
+        "submit": 28.978148,
+        "gc": 3.678805,
+        "cpu": 25.634968,
+        "compare": 0.069018,
+        "prepare": 0.020349,
+        "combined": 0.075717
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 1016,
+          "wholeNs": 39851028,
+          "submitNs": 40548280,
+          "gcNs": 24361855,
+          "cpuNs": 39852844,
+          "compareNs": 48098,
+          "prepareNs": 1503,
+          "combinedNs": 49601
+        },
+        {
+          "slot": 334,
+          "wholeNs": 29083864,
+          "submitNs": 32814622,
+          "gcNs": 647792,
+          "cpuNs": 29085457,
+          "compareNs": 76734,
+          "prepareNs": 716,
+          "combinedNs": 77450
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28874996,
+          "submitNs": 32176165,
+          "gcNs": 1277105,
+          "cpuNs": 28876948,
+          "compareNs": 75000,
+          "prepareNs": 717,
+          "combinedNs": 75717
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28776308,
+          "submitNs": 32752165,
+          "gcNs": 632681,
+          "cpuNs": 28780056,
+          "compareNs": 75087,
+          "prepareNs": 17400,
+          "combinedNs": 92487
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28640168,
+          "submitNs": 28826319,
+          "gcNs": 1573696,
+          "cpuNs": 28645788,
+          "compareNs": 68327,
+          "prepareNs": 17293,
+          "combinedNs": 85620
+        },
+        {
+          "slot": 267,
+          "wholeNs": 26570915,
+          "submitNs": 30175219,
+          "gcNs": 1145258,
+          "cpuNs": 26570484,
+          "compareNs": 90435,
+          "prepareNs": 1475,
+          "combinedNs": 91910
+        },
+        {
+          "slot": 848,
+          "wholeNs": 26529242,
+          "submitNs": 30324424,
+          "gcNs": 566191,
+          "cpuNs": 26532201,
+          "compareNs": 75698,
+          "prepareNs": 1009,
+          "combinedNs": 76707
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26148730,
+          "submitNs": 30085826,
+          "gcNs": 1125782,
+          "cpuNs": 26148871,
+          "compareNs": 76022,
+          "prepareNs": 775,
+          "combinedNs": 76797
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26119712,
+          "submitNs": 29870406,
+          "gcNs": 2935903,
+          "cpuNs": 26120567,
+          "compareNs": 68671,
+          "prepareNs": 953,
+          "combinedNs": 69624
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26043933,
+          "submitNs": 29925030,
+          "gcNs": 1210225,
+          "cpuNs": 26045000,
+          "compareNs": 75301,
+          "prepareNs": 727,
+          "combinedNs": 76028
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25643760,
+          "submitNs": 28489486,
+          "gcNs": 4211862,
+          "cpuNs": 25634968,
+          "compareNs": 72873,
+          "prepareNs": 836,
+          "combinedNs": 73709
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 703,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 0,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 26.571442,
+        "submit": 29.91328,
+        "gc": 3.17608,
+        "cpu": 26.572688,
+        "compare": 0.009172,
+        "prepare": 0.008769,
+        "combined": 0.013421
+      },
+      "gcBlocks": 144,
+      "tail": [
+        {
+          "slot": 90,
+          "wholeNs": 30777615,
+          "submitNs": 34699233,
+          "gcNs": 1065766,
+          "cpuNs": 30780446,
+          "compareNs": 3609,
+          "prepareNs": 1335,
+          "combinedNs": 4944
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29884012,
+          "submitNs": 31608759,
+          "gcNs": 2980492,
+          "cpuNs": 29886185,
+          "compareNs": 4514,
+          "prepareNs": 977,
+          "combinedNs": 5491
+        },
+        {
+          "slot": 48,
+          "wholeNs": 29793308,
+          "submitNs": 33869144,
+          "gcNs": 608769,
+          "cpuNs": 29795767,
+          "compareNs": 4319,
+          "prepareNs": 939,
+          "combinedNs": 5258
+        },
+        {
+          "slot": 334,
+          "wholeNs": 29792403,
+          "submitNs": 34002067,
+          "gcNs": 602876,
+          "cpuNs": 29795459,
+          "compareNs": 3833,
+          "prepareNs": 799,
+          "combinedNs": 4632
+        },
+        {
+          "slot": 810,
+          "wholeNs": 29079831,
+          "submitNs": 30991093,
+          "gcNs": 507498,
+          "cpuNs": 29081544,
+          "compareNs": 2437,
+          "prepareNs": 769,
+          "combinedNs": 3206
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28905524,
+          "submitNs": 32993846,
+          "gcNs": 1052279,
+          "cpuNs": 28907310,
+          "compareNs": 3211,
+          "prepareNs": 755,
+          "combinedNs": 3966
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28867136,
+          "submitNs": 32137890,
+          "gcNs": 604878,
+          "cpuNs": 28869722,
+          "compareNs": 4607,
+          "prepareNs": 755,
+          "combinedNs": 5362
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28857026,
+          "submitNs": 32802298,
+          "gcNs": 1217498,
+          "cpuNs": 28859874,
+          "compareNs": 3422,
+          "prepareNs": 718,
+          "combinedNs": 4140
+        },
+        {
+          "slot": 268,
+          "wholeNs": 26845717,
+          "submitNs": 30976497,
+          "gcNs": 510022,
+          "cpuNs": 26848247,
+          "compareNs": 2438,
+          "prepareNs": 812,
+          "combinedNs": 3250
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26645118,
+          "submitNs": 27986419,
+          "gcNs": 1163713,
+          "cpuNs": 26645959,
+          "compareNs": 5929,
+          "prepareNs": 686,
+          "combinedNs": 6615
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26571442,
+          "submitNs": 29986895,
+          "gcNs": 2112526,
+          "cpuNs": 26572688,
+          "compareNs": 2823,
+          "prepareNs": 953,
+          "combinedNs": 3776
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 703,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.424692,
+        "submit": 28.951899,
+        "gc": 3.030741,
+        "cpu": 25.427094,
+        "prepare": 0.0
+      },
+      "gcBlocks": 138,
+      "tail": [
+        {
+          "slot": 1016,
+          "wholeNs": 36218399,
+          "submitNs": 43791534,
+          "gcNs": 23497369,
+          "cpuNs": 36220842,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29812060,
+          "submitNs": 33804383,
+          "gcNs": 716534,
+          "cpuNs": 29814072,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29798424,
+          "submitNs": 33602241,
+          "gcNs": 4618882,
+          "cpuNs": 29801622,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28876464,
+          "submitNs": 32940406,
+          "gcNs": 1046133,
+          "cpuNs": 28877617,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28863437,
+          "submitNs": 32293871,
+          "gcNs": 690221,
+          "cpuNs": 28880255,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28850356,
+          "submitNs": 32843265,
+          "gcNs": 830300,
+          "cpuNs": 28852418,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28843043,
+          "submitNs": 32856581,
+          "gcNs": 2908398,
+          "cpuNs": 28844699,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28504233,
+          "submitNs": 31953999,
+          "gcNs": 744969,
+          "cpuNs": 28505759,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28491441,
+          "submitNs": 31910375,
+          "gcNs": 508525,
+          "cpuNs": 28491416,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25777537,
+          "submitNs": 29800363,
+          "gcNs": 1173826,
+          "cpuNs": 25778294,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25424692,
+          "submitNs": 28700915,
+          "gcNs": 641799,
+          "cpuNs": 25427094,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 701,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.501787,
+        "submit": 29.256489,
+        "gc": 3.661743,
+        "cpu": 25.502559,
+        "compare": 0.009403,
+        "prepare": 0.006464,
+        "combined": 0.011701
+      },
+      "gcBlocks": 159,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 47820156,
+          "submitNs": 51759721,
+          "gcNs": 21056795,
+          "cpuNs": 47822714,
+          "compareNs": 3608,
+          "prepareNs": 753,
+          "combinedNs": 4361
+        },
+        {
+          "slot": 969,
+          "wholeNs": 31608782,
+          "submitNs": 32353032,
+          "gcNs": 23191917,
+          "cpuNs": 31609108,
+          "compareNs": 2920,
+          "prepareNs": 782,
+          "combinedNs": 3702
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29880663,
+          "submitNs": 33181789,
+          "gcNs": 1399000,
+          "cpuNs": 29882441,
+          "compareNs": 3308,
+          "prepareNs": 1009,
+          "combinedNs": 4317
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28804500,
+          "submitNs": 32780166,
+          "gcNs": 863283,
+          "cpuNs": 28805855,
+          "compareNs": 4403,
+          "prepareNs": 867,
+          "combinedNs": 5270
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28431071,
+          "submitNs": 31879922,
+          "gcNs": 617658,
+          "cpuNs": 28440271,
+          "compareNs": 2912,
+          "prepareNs": 787,
+          "combinedNs": 3699
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28408331,
+          "submitNs": 31959031,
+          "gcNs": 3513985,
+          "cpuNs": 28409698,
+          "compareNs": 3165,
+          "prepareNs": 1546,
+          "combinedNs": 4711
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26328721,
+          "submitNs": 30200659,
+          "gcNs": 1253724,
+          "cpuNs": 26329817,
+          "compareNs": 3957,
+          "prepareNs": 832,
+          "combinedNs": 4789
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26156523,
+          "submitNs": 29914437,
+          "gcNs": 1136951,
+          "cpuNs": 26157837,
+          "compareNs": 3009,
+          "prepareNs": 805,
+          "combinedNs": 3814
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25964812,
+          "submitNs": 29856904,
+          "gcNs": 4759223,
+          "cpuNs": 25966843,
+          "compareNs": 3779,
+          "prepareNs": 800,
+          "combinedNs": 4579
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25740345,
+          "submitNs": 29434193,
+          "gcNs": 3787578,
+          "cpuNs": 25740968,
+          "compareNs": 3609,
+          "prepareNs": 929,
+          "combinedNs": 4538
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25501787,
+          "submitNs": 29256489,
+          "gcNs": 3661743,
+          "cpuNs": 25502559,
+          "compareNs": 2656,
+          "prepareNs": 1361,
+          "combinedNs": 4017
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 700,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 24.961104,
+        "submit": 28.139201,
+        "gc": 3.132476,
+        "cpu": 24.962299,
+        "prepare": 0.0
+      },
+      "gcBlocks": 135,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 47327155,
+          "submitNs": 50903110,
+          "gcNs": 22892510,
+          "cpuNs": 47327027,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28863955,
+          "submitNs": 32297127,
+          "gcNs": 1303653,
+          "cpuNs": 28866096,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28827973,
+          "submitNs": 31271738,
+          "gcNs": 628767,
+          "cpuNs": 28830423,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28451163,
+          "submitNs": 30802656,
+          "gcNs": 999605,
+          "cpuNs": 28452027,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 27868919,
+          "submitNs": 31087417,
+          "gcNs": 516071,
+          "cpuNs": 27869797,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27864918,
+          "submitNs": 31978133,
+          "gcNs": 433537,
+          "cpuNs": 27865817,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27820699,
+          "submitNs": 31517615,
+          "gcNs": 805508,
+          "cpuNs": 27822577,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25499249,
+          "submitNs": 28837684,
+          "gcNs": 631383,
+          "cpuNs": 25500622,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25183606,
+          "submitNs": 28762800,
+          "gcNs": 950001,
+          "cpuNs": 25183607,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25146603,
+          "submitNs": 28139201,
+          "gcNs": 638502,
+          "cpuNs": 25147098,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 24961104,
+          "submitNs": 28931733,
+          "gcNs": 532753,
+          "cpuNs": 24962299,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 700,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.808184,
+        "submit": 28.625157,
+        "gc": 3.841118,
+        "cpu": 25.809777,
+        "compare": 0.066859,
+        "prepare": 0.023371,
+        "combined": 0.075006
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 810,
+          "wholeNs": 29811711,
+          "submitNs": 33452972,
+          "gcNs": 1126779,
+          "cpuNs": 29814012,
+          "compareNs": 69712,
+          "prepareNs": 12775,
+          "combinedNs": 82487
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28794030,
+          "submitNs": 32857812,
+          "gcNs": 519939,
+          "cpuNs": 28796130,
+          "compareNs": 72645,
+          "prepareNs": 1062,
+          "combinedNs": 73707
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28684324,
+          "submitNs": 28863217,
+          "gcNs": 601416,
+          "cpuNs": 28689195,
+          "compareNs": 75137,
+          "prepareNs": 15824,
+          "combinedNs": 90961
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28251448,
+          "submitNs": 28449031,
+          "gcNs": 3972507,
+          "cpuNs": 28252113,
+          "compareNs": 73294,
+          "prepareNs": 856,
+          "combinedNs": 74150
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27815544,
+          "submitNs": 31942936,
+          "gcNs": 512092,
+          "cpuNs": 27817891,
+          "compareNs": 89153,
+          "prepareNs": 17623,
+          "combinedNs": 106776
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26708940,
+          "submitNs": 30151116,
+          "gcNs": 4391036,
+          "cpuNs": 26709146,
+          "compareNs": 76705,
+          "prepareNs": 1307,
+          "combinedNs": 78012
+        },
+        {
+          "slot": 957,
+          "wholeNs": 26464248,
+          "submitNs": 26733388,
+          "gcNs": 21748223,
+          "cpuNs": 26464868,
+          "compareNs": 25693,
+          "prepareNs": 751,
+          "combinedNs": 26444
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26349068,
+          "submitNs": 30258763,
+          "gcNs": 2810026,
+          "cpuNs": 26354780,
+          "compareNs": 75953,
+          "prepareNs": 1043,
+          "combinedNs": 76996
+        },
+        {
+          "slot": 343,
+          "wholeNs": 26107090,
+          "submitNs": 28978089,
+          "gcNs": 651250,
+          "cpuNs": 26078987,
+          "compareNs": 72944,
+          "prepareNs": 803,
+          "combinedNs": 73747
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25845439,
+          "submitNs": 29116113,
+          "gcNs": 1427196,
+          "cpuNs": 25846489,
+          "compareNs": 68564,
+          "prepareNs": 716,
+          "combinedNs": 69280
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25808184,
+          "submitNs": 29085129,
+          "gcNs": 1148877,
+          "cpuNs": 25809777,
+          "compareNs": 66294,
+          "prepareNs": 740,
+          "combinedNs": 67034
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 700,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.485388,
+        "submit": 29.098895,
+        "gc": 3.549805,
+        "cpu": 25.48648,
+        "prepare": 0.0
+      },
+      "gcBlocks": 148,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 31014046,
+          "submitNs": 31255174,
+          "gcNs": 1395169,
+          "cpuNs": 31015023,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 29880829,
+          "submitNs": 33936217,
+          "gcNs": 1114537,
+          "cpuNs": 29879859,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 29875284,
+          "submitNs": 33902914,
+          "gcNs": 1882003,
+          "cpuNs": 29875989,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29692389,
+          "submitNs": 29886645,
+          "gcNs": 1275703,
+          "cpuNs": 29694266,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29189035,
+          "submitNs": 31848707,
+          "gcNs": 3377602,
+          "cpuNs": 29190516,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28875236,
+          "submitNs": 32876215,
+          "gcNs": 1063818,
+          "cpuNs": 28876184,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28776531,
+          "submitNs": 32789978,
+          "gcNs": 533373,
+          "cpuNs": 28777849,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26270296,
+          "submitNs": 30361906,
+          "gcNs": 1228006,
+          "cpuNs": 26262280,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25769668,
+          "submitNs": 26034074,
+          "gcNs": 897809,
+          "cpuNs": 25770260,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 25527135,
+          "submitNs": 29751741,
+          "gcNs": 860851,
+          "cpuNs": 25527995,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25485388,
+          "submitNs": 28744599,
+          "gcNs": 854165,
+          "cpuNs": 25486480,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.43955,
+        "submit": 28.931499,
+        "gc": 3.505466,
+        "cpu": 25.438477,
+        "compare": 0.007207,
+        "prepare": 0.008551,
+        "combined": 0.011714
+      },
+      "gcBlocks": 150,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 43700980,
+          "submitNs": 48521063,
+          "gcNs": 20068270,
+          "cpuNs": 43701909,
+          "compareNs": 3470,
+          "prepareNs": 976,
+          "combinedNs": 4446
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29848499,
+          "submitNs": 33473417,
+          "gcNs": 1064744,
+          "cpuNs": 29850453,
+          "compareNs": 2772,
+          "prepareNs": 655,
+          "combinedNs": 3427
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28970849,
+          "submitNs": 30870854,
+          "gcNs": 789825,
+          "cpuNs": 28973720,
+          "compareNs": 4365,
+          "prepareNs": 1383,
+          "combinedNs": 5748
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28845427,
+          "submitNs": 32866642,
+          "gcNs": 837113,
+          "cpuNs": 28846690,
+          "compareNs": 2677,
+          "prepareNs": 725,
+          "combinedNs": 3402
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27645838,
+          "submitNs": 31667554,
+          "gcNs": 486309,
+          "cpuNs": 27649298,
+          "compareNs": 3143,
+          "prepareNs": 706,
+          "combinedNs": 3849
+        },
+        {
+          "slot": 810,
+          "wholeNs": 26632702,
+          "submitNs": 29438847,
+          "gcNs": 2213182,
+          "cpuNs": 26632735,
+          "compareNs": 4934,
+          "prepareNs": 748,
+          "combinedNs": 5682
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26387849,
+          "submitNs": 30164824,
+          "gcNs": 1163697,
+          "cpuNs": 26388525,
+          "compareNs": 5103,
+          "prepareNs": 730,
+          "combinedNs": 5833
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26092964,
+          "submitNs": 30110152,
+          "gcNs": 1185522,
+          "cpuNs": 26078291,
+          "compareNs": 2719,
+          "prepareNs": 850,
+          "combinedNs": 3569
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25718710,
+          "submitNs": 28405226,
+          "gcNs": 4002477,
+          "cpuNs": 25719818,
+          "compareNs": 2965,
+          "prepareNs": 1057,
+          "combinedNs": 4022
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25507293,
+          "submitNs": 28929905,
+          "gcNs": 990248,
+          "cpuNs": 25509108,
+          "compareNs": 3470,
+          "prepareNs": 1190,
+          "combinedNs": 4660
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25439550,
+          "submitNs": 28931499,
+          "gcNs": 4327752,
+          "cpuNs": 25438477,
+          "compareNs": 3992,
+          "prepareNs": 1047,
+          "combinedNs": 5039
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.268666,
+        "submit": 28.011738,
+        "gc": 3.334907,
+        "cpu": 25.258961,
+        "prepare": 0.0
+      },
+      "gcBlocks": 148,
+      "tail": [
+        {
+          "slot": 343,
+          "wholeNs": 29650169,
+          "submitNs": 31537078,
+          "gcNs": 580026,
+          "cpuNs": 29651930,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 29244914,
+          "submitNs": 29455266,
+          "gcNs": 1170280,
+          "cpuNs": 29245237,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 29182710,
+          "submitNs": 32928527,
+          "gcNs": 1199948,
+          "cpuNs": 29184647,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28873186,
+          "submitNs": 32934546,
+          "gcNs": 1523561,
+          "cpuNs": 28876061,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28613225,
+          "submitNs": 28843273,
+          "gcNs": 4680881,
+          "cpuNs": 28612902,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27820106,
+          "submitNs": 31954859,
+          "gcNs": 482495,
+          "cpuNs": 27821809,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 27386310,
+          "submitNs": 27590285,
+          "gcNs": 1403858,
+          "cpuNs": 27387868,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26630227,
+          "submitNs": 30366900,
+          "gcNs": 1221613,
+          "cpuNs": 26632303,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26019219,
+          "submitNs": 26223219,
+          "gcNs": 1243633,
+          "cpuNs": 26019445,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25619628,
+          "submitNs": 30075496,
+          "gcNs": 4056819,
+          "cpuNs": 25620750,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25268666,
+          "submitNs": 29424283,
+          "gcNs": 971691,
+          "cpuNs": 25258961,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 1,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.69461,
+        "submit": 28.89355,
+        "gc": 2.943563,
+        "cpu": 25.694316,
+        "compare": 0.070247,
+        "prepare": 0.021768,
+        "combined": 0.072631
+      },
+      "gcBlocks": 148,
+      "tail": [
+        {
+          "slot": 610,
+          "wholeNs": 29846816,
+          "submitNs": 33484458,
+          "gcNs": 4854573,
+          "cpuNs": 29848651,
+          "compareNs": 70247,
+          "prepareNs": 915,
+          "combinedNs": 71162
+        },
+        {
+          "slot": 48,
+          "wholeNs": 29777221,
+          "submitNs": 33772529,
+          "gcNs": 588951,
+          "cpuNs": 29779858,
+          "compareNs": 74320,
+          "prepareNs": 18242,
+          "combinedNs": 92562
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29611594,
+          "submitNs": 31815586,
+          "gcNs": 876180,
+          "cpuNs": 29612401,
+          "compareNs": 87222,
+          "prepareNs": 18880,
+          "combinedNs": 106102
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28903592,
+          "submitNs": 32539653,
+          "gcNs": 499195,
+          "cpuNs": 28906055,
+          "compareNs": 70932,
+          "prepareNs": 18763,
+          "combinedNs": 89695
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28880377,
+          "submitNs": 33003160,
+          "gcNs": 1470563,
+          "cpuNs": 28882319,
+          "compareNs": 66901,
+          "prepareNs": 836,
+          "combinedNs": 67737
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28851136,
+          "submitNs": 32786957,
+          "gcNs": 1018051,
+          "cpuNs": 28853641,
+          "compareNs": 67241,
+          "prepareNs": 762,
+          "combinedNs": 68003
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26226706,
+          "submitNs": 28678530,
+          "gcNs": 678145,
+          "cpuNs": 26228652,
+          "compareNs": 80773,
+          "prepareNs": 968,
+          "combinedNs": 81741
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26137291,
+          "submitNs": 30456712,
+          "gcNs": 981733,
+          "cpuNs": 26139642,
+          "compareNs": 411743,
+          "prepareNs": 841,
+          "combinedNs": 412584
+        },
+        {
+          "slot": 47,
+          "wholeNs": 25971590,
+          "submitNs": 29853209,
+          "gcNs": 842552,
+          "cpuNs": 25972000,
+          "compareNs": 72042,
+          "prepareNs": 18988,
+          "combinedNs": 91030
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25926587,
+          "submitNs": 29409791,
+          "gcNs": 781201,
+          "cpuNs": 25926901,
+          "compareNs": 71925,
+          "prepareNs": 706,
+          "combinedNs": 72631
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25694610,
+          "submitNs": 30763988,
+          "gcNs": 657485,
+          "cpuNs": 25694316,
+          "compareNs": 76539,
+          "prepareNs": 921,
+          "combinedNs": 77460
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.160602,
+        "submit": 28.632201,
+        "gc": 3.409404,
+        "cpu": 25.162102,
+        "compare": 0.004109,
+        "prepare": 0.002083,
+        "combined": 0.011346
+      },
+      "gcBlocks": 141,
+      "tail": [
+        {
+          "slot": 47,
+          "wholeNs": 32767397,
+          "submitNs": 36918382,
+          "gcNs": 780378,
+          "cpuNs": 32770215,
+          "compareNs": 4064,
+          "prepareNs": 1095,
+          "combinedNs": 5159
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29862080,
+          "submitNs": 31918897,
+          "gcNs": 985375,
+          "cpuNs": 29862981,
+          "compareNs": 4086,
+          "prepareNs": 758,
+          "combinedNs": 4844
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27838057,
+          "submitNs": 31921909,
+          "gcNs": 749817,
+          "cpuNs": 27840208,
+          "compareNs": 5536,
+          "prepareNs": 1215,
+          "combinedNs": 6751
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26798189,
+          "submitNs": 30770008,
+          "gcNs": 2984285,
+          "cpuNs": 26800782,
+          "compareNs": 4028,
+          "prepareNs": 800,
+          "combinedNs": 4828
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25787890,
+          "submitNs": 31413054,
+          "gcNs": 706981,
+          "cpuNs": 25778153,
+          "compareNs": 2820,
+          "prepareNs": 778,
+          "combinedNs": 3598
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25684869,
+          "submitNs": 29656741,
+          "gcNs": 4664289,
+          "cpuNs": 25691472,
+          "compareNs": 3138,
+          "prepareNs": 748,
+          "combinedNs": 3886
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25565564,
+          "submitNs": 28758571,
+          "gcNs": 1060396,
+          "cpuNs": 25566995,
+          "compareNs": 2626,
+          "prepareNs": 682,
+          "combinedNs": 3308
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25501421,
+          "submitNs": 28483788,
+          "gcNs": 1218936,
+          "cpuNs": 25503174,
+          "compareNs": 2853,
+          "prepareNs": 1013,
+          "combinedNs": 3866
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25435465,
+          "submitNs": 28697076,
+          "gcNs": 3182022,
+          "cpuNs": 25436273,
+          "compareNs": 2831,
+          "prepareNs": 936,
+          "combinedNs": 3767
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25311576,
+          "submitNs": 28632201,
+          "gcNs": 4050492,
+          "cpuNs": 25311636,
+          "compareNs": 3947,
+          "prepareNs": 1040,
+          "combinedNs": 4987
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25160602,
+          "submitNs": 28870175,
+          "gcNs": 613764,
+          "cpuNs": 25162102,
+          "compareNs": 3757,
+          "prepareNs": 766,
+          "combinedNs": 4523
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 403,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.961933,
+        "submit": 29.469473,
+        "gc": 3.420205,
+        "cpu": 25.964251,
+        "compare": 0.073457,
+        "prepare": 0.020335,
+        "combined": 0.077236
+      },
+      "gcBlocks": 150,
+      "tail": [
+        {
+          "slot": 333,
+          "wholeNs": 32160025,
+          "submitNs": 32349315,
+          "gcNs": 6730389,
+          "cpuNs": 32160231,
+          "compareNs": 74192,
+          "prepareNs": 820,
+          "combinedNs": 75012
+        },
+        {
+          "slot": 90,
+          "wholeNs": 30819775,
+          "submitNs": 34731398,
+          "gcNs": 997894,
+          "cpuNs": 30819523,
+          "compareNs": 75683,
+          "prepareNs": 27617,
+          "combinedNs": 103300
+        },
+        {
+          "slot": 810,
+          "wholeNs": 29852020,
+          "submitNs": 33606716,
+          "gcNs": 1697321,
+          "cpuNs": 29854909,
+          "compareNs": 74424,
+          "prepareNs": 1604,
+          "combinedNs": 76028
+        },
+        {
+          "slot": 526,
+          "wholeNs": 29117628,
+          "submitNs": 31390104,
+          "gcNs": 1097832,
+          "cpuNs": 29119718,
+          "compareNs": 72169,
+          "prepareNs": 999,
+          "combinedNs": 73168
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28833653,
+          "submitNs": 32250019,
+          "gcNs": 758799,
+          "cpuNs": 28834684,
+          "compareNs": 77249,
+          "prepareNs": 19512,
+          "combinedNs": 96761
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28324172,
+          "submitNs": 28511851,
+          "gcNs": 467687,
+          "cpuNs": 28325673,
+          "compareNs": 72287,
+          "prepareNs": 1469,
+          "combinedNs": 73756
+        },
+        {
+          "slot": 610,
+          "wholeNs": 27547234,
+          "submitNs": 32217339,
+          "gcNs": 1465631,
+          "cpuNs": 27547085,
+          "compareNs": 90103,
+          "prepareNs": 749,
+          "combinedNs": 90852
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26907521,
+          "submitNs": 31540312,
+          "gcNs": 1030026,
+          "cpuNs": 26908427,
+          "compareNs": 82870,
+          "prepareNs": 788,
+          "combinedNs": 83658
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26898150,
+          "submitNs": 30209084,
+          "gcNs": 3820364,
+          "cpuNs": 26897218,
+          "compareNs": 74660,
+          "prepareNs": 690,
+          "combinedNs": 75350
+        },
+        {
+          "slot": 48,
+          "wholeNs": 26299043,
+          "submitNs": 29789376,
+          "gcNs": 864826,
+          "cpuNs": 26299356,
+          "compareNs": 73457,
+          "prepareNs": 18072,
+          "combinedNs": 91529
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25961933,
+          "submitNs": 29469473,
+          "gcNs": 936541,
+          "cpuNs": 25964251,
+          "compareNs": 75535,
+          "prepareNs": 829,
+          "combinedNs": 76364
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.775189,
+        "submit": 29.72954,
+        "gc": 3.677186,
+        "cpu": 25.776672,
+        "prepare": 0.0
+      },
+      "gcBlocks": 147,
+      "tail": [
+        {
+          "slot": 510,
+          "wholeNs": 30229495,
+          "submitNs": 30790104,
+          "gcNs": 21064330,
+          "cpuNs": 30230630,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29833035,
+          "submitNs": 33749281,
+          "gcNs": 1053756,
+          "cpuNs": 29836219,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 29560047,
+          "submitNs": 30558692,
+          "gcNs": 1045656,
+          "cpuNs": 29552963,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28850755,
+          "submitNs": 32843708,
+          "gcNs": 1019375,
+          "cpuNs": 28838135,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 28460455,
+          "submitNs": 31897087,
+          "gcNs": 811348,
+          "cpuNs": 28462728,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27493042,
+          "submitNs": 29911728,
+          "gcNs": 511185,
+          "cpuNs": 27494219,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26466620,
+          "submitNs": 30345820,
+          "gcNs": 996907,
+          "cpuNs": 26466728,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26354342,
+          "submitNs": 29764786,
+          "gcNs": 2884104,
+          "cpuNs": 26354705,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 26184759,
+          "submitNs": 29764050,
+          "gcNs": 4208300,
+          "cpuNs": 26170930,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26072315,
+          "submitNs": 30428128,
+          "gcNs": 4412064,
+          "cpuNs": 26073497,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25775189,
+          "submitNs": 29152439,
+          "gcNs": 1070131,
+          "cpuNs": 25776672,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.313995,
+        "submit": 28.435943,
+        "gc": 3.363238,
+        "cpu": 25.3155,
+        "prepare": 0.0
+      },
+      "gcBlocks": 140,
+      "tail": [
+        {
+          "slot": 526,
+          "wholeNs": 46404218,
+          "submitNs": 46630333,
+          "gcNs": 20258716,
+          "cpuNs": 46405930,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 29894352,
+          "submitNs": 33436755,
+          "gcNs": 670842,
+          "cpuNs": 29894470,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29854591,
+          "submitNs": 33717050,
+          "gcNs": 1255563,
+          "cpuNs": 29855300,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 29844866,
+          "submitNs": 33510457,
+          "gcNs": 982081,
+          "cpuNs": 29845718,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29547046,
+          "submitNs": 31863815,
+          "gcNs": 894168,
+          "cpuNs": 29548321,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28860423,
+          "submitNs": 32435397,
+          "gcNs": 505769,
+          "cpuNs": 28862833,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28845266,
+          "submitNs": 32659294,
+          "gcNs": 999138,
+          "cpuNs": 28847557,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 26973560,
+          "submitNs": 31130062,
+          "gcNs": 723182,
+          "cpuNs": 26978816,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 26742542,
+          "submitNs": 29880623,
+          "gcNs": 1242007,
+          "cpuNs": 26743244,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26107564,
+          "submitNs": 28393418,
+          "gcNs": 3948882,
+          "cpuNs": 26109398,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25313995,
+          "submitNs": 28751254,
+          "gcNs": 800702,
+          "cpuNs": 25315500,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 26.138003,
+        "submit": 29.674679,
+        "gc": 3.455639,
+        "cpu": 26.140533,
+        "compare": 0.004919,
+        "prepare": 0.001913,
+        "combined": 0.010131
+      },
+      "gcBlocks": 153,
+      "tail": [
+        {
+          "slot": 923,
+          "wholeNs": 29862943,
+          "submitNs": 34015734,
+          "gcNs": 22731825,
+          "cpuNs": 29863827,
+          "compareNs": 2848,
+          "prepareNs": 734,
+          "combinedNs": 3582
+        },
+        {
+          "slot": 46,
+          "wholeNs": 29858248,
+          "submitNs": 33960049,
+          "gcNs": 1114574,
+          "cpuNs": 29860815,
+          "compareNs": 3155,
+          "prepareNs": 877,
+          "combinedNs": 4032
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29851018,
+          "submitNs": 33770565,
+          "gcNs": 1247445,
+          "cpuNs": 29852511,
+          "compareNs": 2780,
+          "prepareNs": 693,
+          "combinedNs": 3473
+        },
+        {
+          "slot": 90,
+          "wholeNs": 29468121,
+          "submitNs": 32665540,
+          "gcNs": 967698,
+          "cpuNs": 29472111,
+          "compareNs": 3436,
+          "prepareNs": 705,
+          "combinedNs": 4141
+        },
+        {
+          "slot": 510,
+          "wholeNs": 29415577,
+          "submitNs": 29636354,
+          "gcNs": 20549705,
+          "cpuNs": 29416338,
+          "compareNs": 3468,
+          "prepareNs": 711,
+          "combinedNs": 4179
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28891422,
+          "submitNs": 29098186,
+          "gcNs": 967349,
+          "cpuNs": 28893385,
+          "compareNs": 3390,
+          "prepareNs": 773,
+          "combinedNs": 4163
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28853612,
+          "submitNs": 32796861,
+          "gcNs": 1205321,
+          "cpuNs": 28856112,
+          "compareNs": 2547,
+          "prepareNs": 904,
+          "combinedNs": 3451
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28813052,
+          "submitNs": 32858430,
+          "gcNs": 916782,
+          "cpuNs": 28815168,
+          "compareNs": 3105,
+          "prepareNs": 1434,
+          "combinedNs": 4539
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27819666,
+          "submitNs": 31869354,
+          "gcNs": 498389,
+          "cpuNs": 27821835,
+          "compareNs": 3530,
+          "prepareNs": 837,
+          "combinedNs": 4367
+        },
+        {
+          "slot": 848,
+          "wholeNs": 27564223,
+          "submitNs": 30203295,
+          "gcNs": 459294,
+          "cpuNs": 27566202,
+          "compareNs": 2757,
+          "prepareNs": 847,
+          "combinedNs": 3604
+        },
+        {
+          "slot": 834,
+          "wholeNs": 26138003,
+          "submitNs": 29674679,
+          "gcNs": 706778,
+          "cpuNs": 26140533,
+          "compareNs": 2354,
+          "prepareNs": 782,
+          "combinedNs": 3136
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 701,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 24.925311,
+        "submit": 28.925322,
+        "gc": 3.192821,
+        "cpu": 24.931895,
+        "compare": 0.072736,
+        "prepare": 0.025639,
+        "combined": 0.076469
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 90,
+          "wholeNs": 29826270,
+          "submitNs": 33814314,
+          "gcNs": 3086638,
+          "cpuNs": 29827971,
+          "compareNs": 73754,
+          "prepareNs": 18202,
+          "combinedNs": 91956
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29824077,
+          "submitNs": 33732025,
+          "gcNs": 1044346,
+          "cpuNs": 29816848,
+          "compareNs": 80039,
+          "prepareNs": 780,
+          "combinedNs": 80819
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28850391,
+          "submitNs": 32450331,
+          "gcNs": 4588898,
+          "cpuNs": 28836566,
+          "compareNs": 69269,
+          "prepareNs": 760,
+          "combinedNs": 70029
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28704966,
+          "submitNs": 28893884,
+          "gcNs": 2093672,
+          "cpuNs": 28705731,
+          "compareNs": 72736,
+          "prepareNs": 1005,
+          "combinedNs": 73741
+        },
+        {
+          "slot": 334,
+          "wholeNs": 28527432,
+          "submitNs": 29978008,
+          "gcNs": 851549,
+          "cpuNs": 28529338,
+          "compareNs": 74941,
+          "prepareNs": 1580,
+          "combinedNs": 76521
+        },
+        {
+          "slot": 610,
+          "wholeNs": 27273983,
+          "submitNs": 31104183,
+          "gcNs": 1748047,
+          "cpuNs": 27276594,
+          "compareNs": 76728,
+          "prepareNs": 769,
+          "combinedNs": 77497
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26369940,
+          "submitNs": 29832279,
+          "gcNs": 879319,
+          "cpuNs": 26369535,
+          "compareNs": 85223,
+          "prepareNs": 781,
+          "combinedNs": 86004
+        },
+        {
+          "slot": 47,
+          "wholeNs": 26144617,
+          "submitNs": 30285153,
+          "gcNs": 722770,
+          "cpuNs": 26146462,
+          "compareNs": 80852,
+          "prepareNs": 18611,
+          "combinedNs": 99463
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25875151,
+          "submitNs": 29672802,
+          "gcNs": 965440,
+          "cpuNs": 25877455,
+          "compareNs": 73326,
+          "prepareNs": 788,
+          "combinedNs": 74114
+        },
+        {
+          "slot": 333,
+          "wholeNs": 25476733,
+          "submitNs": 29170046,
+          "gcNs": 716493,
+          "cpuNs": 25477983,
+          "compareNs": 78662,
+          "prepareNs": 797,
+          "combinedNs": 79459
+        },
+        {
+          "slot": 526,
+          "wholeNs": 24925311,
+          "submitNs": 28008748,
+          "gcNs": 3240441,
+          "cpuNs": 24931895,
+          "compareNs": 73395,
+          "prepareNs": 868,
+          "combinedNs": 74263
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 701,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.150541,
+        "submit": 28.209696,
+        "gc": 4.046039,
+        "cpu": 25.150873,
+        "prepare": 0.0
+      },
+      "gcBlocks": 145,
+      "tail": [
+        {
+          "slot": 967,
+          "wholeNs": 29893974,
+          "submitNs": 30117188,
+          "gcNs": 22222491,
+          "cpuNs": 29896357,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29871362,
+          "submitNs": 32607714,
+          "gcNs": 1102000,
+          "cpuNs": 29872137,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28847542,
+          "submitNs": 32813028,
+          "gcNs": 567037,
+          "cpuNs": 28849125,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27817892,
+          "submitNs": 31926990,
+          "gcNs": 461727,
+          "cpuNs": 27819657,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27625372,
+          "submitNs": 31658764,
+          "gcNs": 534895,
+          "cpuNs": 27627434,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27399393,
+          "submitNs": 27653187,
+          "gcNs": 3697145,
+          "cpuNs": 27400474,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 26146385,
+          "submitNs": 30117734,
+          "gcNs": 1155870,
+          "cpuNs": 26147605,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25941138,
+          "submitNs": 26149577,
+          "gcNs": 4384896,
+          "cpuNs": 25941461,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25938519,
+          "submitNs": 26150969,
+          "gcNs": 1135758,
+          "cpuNs": 25950075,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25368018,
+          "submitNs": 28943644,
+          "gcNs": 974750,
+          "cpuNs": 25368468,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25150541,
+          "submitNs": 28765323,
+          "gcNs": 4246742,
+          "cpuNs": 25150873,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 700,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 2,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.803829,
+        "submit": 29.173654,
+        "gc": 3.554807,
+        "cpu": 25.80418,
+        "prepare": 0.0
+      },
+      "gcBlocks": 148,
+      "tail": [
+        {
+          "slot": 810,
+          "wholeNs": 29879084,
+          "submitNs": 33532500,
+          "gcNs": 1227937,
+          "cpuNs": 29880032,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 29855020,
+          "submitNs": 33775061,
+          "gcNs": 798607,
+          "cpuNs": 29856109,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 29854937,
+          "submitNs": 32911354,
+          "gcNs": 1395922,
+          "cpuNs": 29856504,
+          "prepareNs": 0
+        },
+        {
+          "slot": 969,
+          "wholeNs": 29064202,
+          "submitNs": 29831635,
+          "gcNs": 23133718,
+          "cpuNs": 29065406,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28866501,
+          "submitNs": 32919510,
+          "gcNs": 1122774,
+          "cpuNs": 28866781,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28839917,
+          "submitNs": 32892946,
+          "gcNs": 615467,
+          "cpuNs": 28842096,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27854969,
+          "submitNs": 31947910,
+          "gcNs": 448113,
+          "cpuNs": 27857107,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27363850,
+          "submitNs": 27619714,
+          "gcNs": 3636893,
+          "cpuNs": 27364942,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27043932,
+          "submitNs": 31092842,
+          "gcNs": 722077,
+          "cpuNs": 27045223,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25950408,
+          "submitNs": 29755980,
+          "gcNs": 1051028,
+          "cpuNs": 25951361,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25803829,
+          "submitNs": 29838813,
+          "gcNs": 2298319,
+          "cpuNs": 25804180,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 703,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.932554,
+        "submit": 29.310832,
+        "gc": 3.117774,
+        "cpu": 25.933039,
+        "compare": 0.070168,
+        "prepare": 0.019998,
+        "combined": 0.075429
+      },
+      "gcBlocks": 141,
+      "tail": [
+        {
+          "slot": 48,
+          "wholeNs": 31796083,
+          "submitNs": 35810177,
+          "gcNs": 601963,
+          "cpuNs": 31798123,
+          "compareNs": 80181,
+          "prepareNs": 17646,
+          "combinedNs": 97827
+        },
+        {
+          "slot": 334,
+          "wholeNs": 30795155,
+          "submitNs": 34770641,
+          "gcNs": 678980,
+          "cpuNs": 30797805,
+          "compareNs": 76740,
+          "prepareNs": 983,
+          "combinedNs": 77723
+        },
+        {
+          "slot": 610,
+          "wholeNs": 29108541,
+          "submitNs": 29310832,
+          "gcNs": 3200142,
+          "cpuNs": 29110519,
+          "compareNs": 65983,
+          "prepareNs": 791,
+          "combinedNs": 66774
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28882912,
+          "submitNs": 32776373,
+          "gcNs": 1698838,
+          "cpuNs": 28887361,
+          "compareNs": 67362,
+          "prepareNs": 16815,
+          "combinedNs": 84177
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28850848,
+          "submitNs": 32497228,
+          "gcNs": 1086483,
+          "cpuNs": 28853733,
+          "compareNs": 70168,
+          "prepareNs": 718,
+          "combinedNs": 70886
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28837784,
+          "submitNs": 32870201,
+          "gcNs": 637800,
+          "cpuNs": 28838034,
+          "compareNs": 90567,
+          "prepareNs": 950,
+          "combinedNs": 91517
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28557592,
+          "submitNs": 31964081,
+          "gcNs": 1032779,
+          "cpuNs": 28559455,
+          "compareNs": 70240,
+          "prepareNs": 744,
+          "combinedNs": 70984
+        },
+        {
+          "slot": 333,
+          "wholeNs": 27184161,
+          "submitNs": 30990766,
+          "gcNs": 1353911,
+          "cpuNs": 27185202,
+          "compareNs": 76563,
+          "prepareNs": 827,
+          "combinedNs": 77390
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26125660,
+          "submitNs": 29823680,
+          "gcNs": 993354,
+          "cpuNs": 26127458,
+          "compareNs": 86800,
+          "prepareNs": 766,
+          "combinedNs": 87566
+        },
+        {
+          "slot": 362,
+          "wholeNs": 26013253,
+          "submitNs": 28076684,
+          "gcNs": 1149878,
+          "cpuNs": 26012895,
+          "compareNs": 69860,
+          "prepareNs": 877,
+          "combinedNs": 70737
+        },
+        {
+          "slot": 47,
+          "wholeNs": 25932554,
+          "submitNs": 29828095,
+          "gcNs": 848081,
+          "cpuNs": 25933039,
+          "compareNs": 76072,
+          "prepareNs": 19938,
+          "combinedNs": 96010
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 701,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.491831,
+        "submit": 28.718333,
+        "gc": 3.637116,
+        "cpu": 25.492541,
+        "prepare": 0.0
+      },
+      "gcBlocks": 144,
+      "tail": [
+        {
+          "slot": 267,
+          "wholeNs": 28878361,
+          "submitNs": 32901477,
+          "gcNs": 1061300,
+          "cpuNs": 28880324,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28851552,
+          "submitNs": 32899838,
+          "gcNs": 597790,
+          "cpuNs": 28853999,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28671920,
+          "submitNs": 32310319,
+          "gcNs": 2887634,
+          "cpuNs": 28673145,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27814623,
+          "submitNs": 31557369,
+          "gcNs": 563381,
+          "cpuNs": 27816332,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27616694,
+          "submitNs": 27846401,
+          "gcNs": 3909622,
+          "cpuNs": 27618098,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 26671338,
+          "submitNs": 30807562,
+          "gcNs": 430124,
+          "cpuNs": 26673849,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 26566862,
+          "submitNs": 33821749,
+          "gcNs": 3688320,
+          "cpuNs": 26568268,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25809416,
+          "submitNs": 27755475,
+          "gcNs": 656303,
+          "cpuNs": 25794227,
+          "prepareNs": 0
+        },
+        {
+          "slot": 967,
+          "wholeNs": 25771065,
+          "submitNs": 34082243,
+          "gcNs": 21635328,
+          "cpuNs": 25772159,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25618398,
+          "submitNs": 28844274,
+          "gcNs": 1153643,
+          "cpuNs": 25618151,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25491831,
+          "submitNs": 29027309,
+          "gcNs": 1100943,
+          "cpuNs": 25492541,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 700,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.328815,
+        "submit": 29.181686,
+        "gc": 3.261296,
+        "cpu": 25.330222,
+        "compare": 0.004447,
+        "prepare": 0.003155,
+        "combined": 0.01032
+      },
+      "gcBlocks": 142,
+      "tail": [
+        {
+          "slot": 343,
+          "wholeNs": 32798069,
+          "submitNs": 36641800,
+          "gcNs": 4440811,
+          "cpuNs": 32801096,
+          "compareNs": 3370,
+          "prepareNs": 744,
+          "combinedNs": 4114
+        },
+        {
+          "slot": 47,
+          "wholeNs": 30476740,
+          "submitNs": 34616467,
+          "gcNs": 898594,
+          "cpuNs": 30478396,
+          "compareNs": 3991,
+          "prepareNs": 1041,
+          "combinedNs": 5032
+        },
+        {
+          "slot": 333,
+          "wholeNs": 29862264,
+          "submitNs": 33839298,
+          "gcNs": 1236796,
+          "cpuNs": 29863671,
+          "compareNs": 3047,
+          "prepareNs": 655,
+          "combinedNs": 3702
+        },
+        {
+          "slot": 610,
+          "wholeNs": 29610502,
+          "submitNs": 29800944,
+          "gcNs": 4825496,
+          "cpuNs": 29612091,
+          "compareNs": 2970,
+          "prepareNs": 1252,
+          "combinedNs": 4222
+        },
+        {
+          "slot": 687,
+          "wholeNs": 28872817,
+          "submitNs": 32519757,
+          "gcNs": 530051,
+          "cpuNs": 28874332,
+          "compareNs": 3495,
+          "prepareNs": 759,
+          "combinedNs": 4254
+        },
+        {
+          "slot": 526,
+          "wholeNs": 28859612,
+          "submitNs": 32767867,
+          "gcNs": 804795,
+          "cpuNs": 28862320,
+          "compareNs": 3237,
+          "prepareNs": 789,
+          "combinedNs": 4026
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28822949,
+          "submitNs": 32827523,
+          "gcNs": 939764,
+          "cpuNs": 28824942,
+          "compareNs": 2615,
+          "prepareNs": 739,
+          "combinedNs": 3354
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25782043,
+          "submitNs": 29181686,
+          "gcNs": 1125727,
+          "cpuNs": 25786548,
+          "compareNs": 3216,
+          "prepareNs": 1457,
+          "combinedNs": 4673
+        },
+        {
+          "slot": 957,
+          "wholeNs": 25691626,
+          "submitNs": 32962181,
+          "gcNs": 23859143,
+          "cpuNs": 25663508,
+          "compareNs": 3504,
+          "prepareNs": 914,
+          "combinedNs": 4418
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25543011,
+          "submitNs": 28873577,
+          "gcNs": 1047276,
+          "cpuNs": 25544717,
+          "compareNs": 3573,
+          "prepareNs": 748,
+          "combinedNs": 4321
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25328815,
+          "submitNs": 29290090,
+          "gcNs": 1870331,
+          "cpuNs": 25330222,
+          "compareNs": 3333,
+          "prepareNs": 699,
+          "combinedNs": 4032
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 701,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 700,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.027622,
+        "submit": 28.776377,
+        "gc": 3.625287,
+        "cpu": 25.027979,
+        "prepare": 0.0
+      },
+      "gcBlocks": 153,
+      "tail": [
+        {
+          "slot": 47,
+          "wholeNs": 31850939,
+          "submitNs": 35956938,
+          "gcNs": 472491,
+          "cpuNs": 31850913,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 29798973,
+          "submitNs": 33712863,
+          "gcNs": 805898,
+          "cpuNs": 29800550,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 28973946,
+          "submitNs": 29172572,
+          "gcNs": 4386458,
+          "cpuNs": 28974434,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 28888814,
+          "submitNs": 36960293,
+          "gcNs": 1017243,
+          "cpuNs": 28889083,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28872340,
+          "submitNs": 32215292,
+          "gcNs": 2656676,
+          "cpuNs": 28874182,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 28262398,
+          "submitNs": 28518332,
+          "gcNs": 3276585,
+          "cpuNs": 28264022,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25762975,
+          "submitNs": 29095697,
+          "gcNs": 1207384,
+          "cpuNs": 25763009,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 25331187,
+          "submitNs": 28825782,
+          "gcNs": 715402,
+          "cpuNs": 25331204,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 25290833,
+          "submitNs": 29181970,
+          "gcNs": 627888,
+          "cpuNs": 25290149,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 25094501,
+          "submitNs": 28776377,
+          "gcNs": 557343,
+          "cpuNs": 25101443,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25027622,
+          "submitNs": 28483841,
+          "gcNs": 1005229,
+          "cpuNs": 25027979,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 326,
+      "firstCopy": 701,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "enabled",
+      "p99Ms": {
+        "whole": 25.353191,
+        "submit": 29.068518,
+        "gc": 3.321535,
+        "cpu": 25.355075,
+        "compare": 0.068411,
+        "prepare": 0.019581,
+        "combined": 0.07269
+      },
+      "gcBlocks": 139,
+      "tail": [
+        {
+          "slot": 362,
+          "wholeNs": 29862548,
+          "submitNs": 33347667,
+          "gcNs": 2366718,
+          "cpuNs": 29862841,
+          "compareNs": 73353,
+          "prepareNs": 770,
+          "combinedNs": 74123
+        },
+        {
+          "slot": 47,
+          "wholeNs": 29778578,
+          "submitNs": 33834104,
+          "gcNs": 899000,
+          "cpuNs": 29781783,
+          "compareNs": 75884,
+          "prepareNs": 19254,
+          "combinedNs": 95138
+        },
+        {
+          "slot": 687,
+          "wholeNs": 29282153,
+          "submitNs": 29491840,
+          "gcNs": 4837612,
+          "cpuNs": 29282826,
+          "compareNs": 71737,
+          "prepareNs": 953,
+          "combinedNs": 72690
+        },
+        {
+          "slot": 526,
+          "wholeNs": 29075877,
+          "submitNs": 32415969,
+          "gcNs": 1181855,
+          "cpuNs": 29078311,
+          "compareNs": 66028,
+          "prepareNs": 781,
+          "combinedNs": 66809
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28848928,
+          "submitNs": 32827524,
+          "gcNs": 977458,
+          "cpuNs": 28850384,
+          "compareNs": 66567,
+          "prepareNs": 1135,
+          "combinedNs": 67702
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28848834,
+          "submitNs": 33022081,
+          "gcNs": 872248,
+          "cpuNs": 28850395,
+          "compareNs": 86540,
+          "prepareNs": 16177,
+          "combinedNs": 102717
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28458268,
+          "submitNs": 28630341,
+          "gcNs": 711966,
+          "cpuNs": 28460231,
+          "compareNs": 68411,
+          "prepareNs": 828,
+          "combinedNs": 69239
+        },
+        {
+          "slot": 923,
+          "wholeNs": 26742069,
+          "submitNs": 31512567,
+          "gcNs": 20101215,
+          "cpuNs": 26744215,
+          "compareNs": 41154,
+          "prepareNs": 1222,
+          "combinedNs": 42376
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25739409,
+          "submitNs": 30125411,
+          "gcNs": 2707279,
+          "cpuNs": 25741566,
+          "compareNs": 67242,
+          "prepareNs": 709,
+          "combinedNs": 67951
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25530561,
+          "submitNs": 29754686,
+          "gcNs": 666096,
+          "cpuNs": 25530392,
+          "compareNs": 82189,
+          "prepareNs": 18329,
+          "combinedNs": 100518
+        },
+        {
+          "slot": 48,
+          "wholeNs": 25353191,
+          "submitNs": 28721529,
+          "gcNs": 585231,
+          "cpuNs": 25355075,
+          "compareNs": 74527,
+          "prepareNs": 18476,
+          "combinedNs": 93003
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "upstream",
+      "p99Ms": {
+        "whole": 25.215183,
+        "submit": 27.899326,
+        "gc": 3.352055,
+        "cpu": 25.216297,
+        "prepare": 0.0
+      },
+      "gcBlocks": 143,
+      "tail": [
+        {
+          "slot": 810,
+          "wholeNs": 29850416,
+          "submitNs": 32599164,
+          "gcNs": 1310948,
+          "cpuNs": 29851648,
+          "prepareNs": 0
+        },
+        {
+          "slot": 333,
+          "wholeNs": 28901440,
+          "submitNs": 33016935,
+          "gcNs": 1114198,
+          "cpuNs": 28903149,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 28852378,
+          "submitNs": 32876093,
+          "gcNs": 802757,
+          "cpuNs": 28855184,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 28846134,
+          "submitNs": 32548379,
+          "gcNs": 704787,
+          "cpuNs": 28847435,
+          "prepareNs": 0
+        },
+        {
+          "slot": 47,
+          "wholeNs": 27831316,
+          "submitNs": 31948022,
+          "gcNs": 802440,
+          "cpuNs": 27833169,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26356429,
+          "submitNs": 31341201,
+          "gcNs": 777969,
+          "cpuNs": 26356925,
+          "prepareNs": 0
+        },
+        {
+          "slot": 687,
+          "wholeNs": 26061077,
+          "submitNs": 30407234,
+          "gcNs": 923347,
+          "cpuNs": 26062035,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25951175,
+          "submitNs": 26172552,
+          "gcNs": 723364,
+          "cpuNs": 25952435,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25393745,
+          "submitNs": 28849253,
+          "gcNs": 1117048,
+          "cpuNs": 25393747,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 25339897,
+          "submitNs": 28956616,
+          "gcNs": 6896851,
+          "cpuNs": 25340881,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 25215183,
+          "submitNs": 28904376,
+          "gcNs": 4777431,
+          "cpuNs": 25216297,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 403,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "disabled",
+      "p99Ms": {
+        "whole": 25.124217,
+        "submit": 28.119446,
+        "gc": 3.746051,
+        "cpu": 25.125154,
+        "compare": 0.008178,
+        "prepare": 0.00169,
+        "combined": 0.011474
+      },
+      "gcBlocks": 154,
+      "tail": [
+        {
+          "slot": 687,
+          "wholeNs": 29534807,
+          "submitNs": 30531764,
+          "gcNs": 1022136,
+          "cpuNs": 29535649,
+          "compareNs": 4631,
+          "prepareNs": 17284,
+          "combinedNs": 21915
+        },
+        {
+          "slot": 333,
+          "wholeNs": 29159208,
+          "submitNs": 29358112,
+          "gcNs": 3421090,
+          "cpuNs": 29159560,
+          "compareNs": 4732,
+          "prepareNs": 801,
+          "combinedNs": 5533
+        },
+        {
+          "slot": 810,
+          "wholeNs": 28854188,
+          "submitNs": 29068332,
+          "gcNs": 1009414,
+          "cpuNs": 28857022,
+          "compareNs": 3024,
+          "prepareNs": 690,
+          "combinedNs": 3714
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28186219,
+          "submitNs": 32281214,
+          "gcNs": 1048888,
+          "cpuNs": 28195313,
+          "compareNs": 4268,
+          "prepareNs": 1242,
+          "combinedNs": 5510
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27833110,
+          "submitNs": 31911167,
+          "gcNs": 479532,
+          "cpuNs": 27835506,
+          "compareNs": 3241,
+          "prepareNs": 1331,
+          "combinedNs": 4572
+        },
+        {
+          "slot": 526,
+          "wholeNs": 27179148,
+          "submitNs": 30746254,
+          "gcNs": 830452,
+          "cpuNs": 27180778,
+          "compareNs": 2942,
+          "prepareNs": 773,
+          "combinedNs": 3715
+        },
+        {
+          "slot": 610,
+          "wholeNs": 27138189,
+          "submitNs": 30556877,
+          "gcNs": 4334894,
+          "cpuNs": 27137221,
+          "compareNs": 3719,
+          "prepareNs": 1008,
+          "combinedNs": 4727
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25809554,
+          "submitNs": 28119446,
+          "gcNs": 1106559,
+          "cpuNs": 25810195,
+          "compareNs": 2292,
+          "prepareNs": 1233,
+          "combinedNs": 3525
+        },
+        {
+          "slot": 334,
+          "wholeNs": 25476717,
+          "submitNs": 29363176,
+          "gcNs": 2923744,
+          "cpuNs": 25479883,
+          "compareNs": 4525,
+          "prepareNs": 765,
+          "combinedNs": 5290
+        },
+        {
+          "slot": 343,
+          "wholeNs": 25467980,
+          "submitNs": 25889050,
+          "gcNs": 3349620,
+          "cpuNs": 25469497,
+          "compareNs": 3541,
+          "prepareNs": 720,
+          "combinedNs": 4261
+        },
+        {
+          "slot": 90,
+          "wholeNs": 25124217,
+          "submitNs": 28812852,
+          "gcNs": 776149,
+          "cpuNs": 25125154,
+          "compareNs": 2900,
+          "prepareNs": 703,
+          "combinedNs": 3603
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    },
+    {
+      "meter": "window-meter",
+      "repeat": 3,
+      "k": 400,
+      "arm": "repeat",
+      "p99Ms": {
+        "whole": 25.387616,
+        "submit": 28.651697,
+        "gc": 3.530845,
+        "cpu": 25.387116,
+        "prepare": 0.0
+      },
+      "gcBlocks": 141,
+      "tail": [
+        {
+          "slot": 687,
+          "wholeNs": 30544549,
+          "submitNs": 30768710,
+          "gcNs": 3510632,
+          "cpuNs": 30546732,
+          "prepareNs": 0
+        },
+        {
+          "slot": 90,
+          "wholeNs": 30116812,
+          "submitNs": 30411699,
+          "gcNs": 2370714,
+          "cpuNs": 30120547,
+          "prepareNs": 0
+        },
+        {
+          "slot": 267,
+          "wholeNs": 30098801,
+          "submitNs": 34227742,
+          "gcNs": 659257,
+          "cpuNs": 30100620,
+          "prepareNs": 0
+        },
+        {
+          "slot": 46,
+          "wholeNs": 28896511,
+          "submitNs": 32976026,
+          "gcNs": 1126810,
+          "cpuNs": 28897431,
+          "prepareNs": 0
+        },
+        {
+          "slot": 343,
+          "wholeNs": 28660540,
+          "submitNs": 31890183,
+          "gcNs": 982396,
+          "cpuNs": 28647411,
+          "prepareNs": 0
+        },
+        {
+          "slot": 810,
+          "wholeNs": 27862374,
+          "submitNs": 31259640,
+          "gcNs": 476287,
+          "cpuNs": 27864409,
+          "prepareNs": 0
+        },
+        {
+          "slot": 48,
+          "wholeNs": 27612729,
+          "submitNs": 29930964,
+          "gcNs": 472090,
+          "cpuNs": 27614675,
+          "prepareNs": 0
+        },
+        {
+          "slot": 334,
+          "wholeNs": 27068389,
+          "submitNs": 31203890,
+          "gcNs": 772342,
+          "cpuNs": 27070682,
+          "prepareNs": 0
+        },
+        {
+          "slot": 526,
+          "wholeNs": 26310989,
+          "submitNs": 28852090,
+          "gcNs": 1105428,
+          "cpuNs": 26312097,
+          "prepareNs": 0
+        },
+        {
+          "slot": 610,
+          "wholeNs": 25454089,
+          "submitNs": 28651697,
+          "gcNs": 1144662,
+          "cpuNs": 25462505,
+          "prepareNs": 0
+        },
+        {
+          "slot": 362,
+          "wholeNs": 25387616,
+          "submitNs": 28763611,
+          "gcNs": 650742,
+          "cpuNs": 25387116,
+          "prepareNs": 0
+        }
+      ],
+      "copyCount": 626,
+      "firstCopy": 400,
+      "snapshots": []
+    }
+  ]
+}

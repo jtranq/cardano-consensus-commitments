@@ -81,3 +81,5 @@ The [two swap-free Linux trials](../results/benchmarks.md#cost-of-both-linux-tri
 The [long relay comparison](../results/benchmarks.md#reproduce-the-optimized-relay-comparison) cost about US$0.13 on one VM. Run `python3 scripts/check_review.py --evidence comparison` to check the 32 retained runs with Python and the review dependencies. The checker reconstructs the paired chains from the archived transfers and headers. It does not need the node binaries or any signing keys.
 
 The [three-host Plutus trial](../results/benchmarks.md#reproduce-the-three-host-trial) compared the optimized node and upstream with 10,734,520 initial UTxOs per site. Run `python3 scripts/check_review.py --evidence sites` to recheck the retained data or add the full allocation check using `python3 readiness/sites_report.py results/readiness/sites --regenerate`.
+
+The [rollback limit experiment](../results/benchmarks.md#reproduce-the-rollback-limit-experiment) cost about US$0.36 including both builds and the diagnostic probes. Run `python3 scripts/check_review.py --evidence window` to verify the retained inputs, traces and summary without building a node.

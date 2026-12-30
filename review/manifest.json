@@ -589,6 +589,17 @@
       "artifact": "results/readiness/site-latency/summary.json",
       "limitation": "Exploratory analysis of the same three-host pair. The local hash measurements omit the ledger and cannot attribute the 12.446 ms difference on another machine.",
       "verify": "python3 readiness/site_latency.py results/readiness/site-latency"
+    },
+    "window": {
+      "profiles": [
+        "lean-relay",
+        "upstream-relay"
+      ],
+      "claim": "Eight primary ChainDB comparisons and eight diagnostic comparisons of the signed Plutus workload at two rollback limits.",
+      "status": "demonstrated",
+      "artifact": "results/readiness/window/summary.json",
+      "limitation": "A smaller ledger on one VM. Immutable copies followed the limit but the timing shift was inconsistent. The live validation miss remains unresolved.",
+      "verify": "python3 readiness/window_trial.py results/readiness/window"
     }
   }
 }
