@@ -246,6 +246,15 @@
         "replayConsensus": "8fcd4f7715ef88dd921a7947e12b74096c64152d"
       },
       "build": "bash scripts/build.sh \"$PWD/.work/review-build/lean-replay\" lean-replay"
+    },
+    "lean": {
+      "purpose": "Full private node with stake preparation, direct pool folding, reused transaction IDs and optimized trie hashing",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "1ea0023867f39cb065daa8c77038aefff576539d",
+        "privateConsensus": "66f6aaac24f1a6429d021df9703d3cccef602ae2"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/lean\" lean"
     }
   },
   "toolchain": {

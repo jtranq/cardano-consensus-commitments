@@ -167,10 +167,16 @@ def check_manifest(m, covered):
             if private
             else {"library", "replayConsensus"}
         )
-        if name in ("upstream", "integrated", "primed"):
+        if name in ("upstream", "integrated", "primed", "lean"):
             required = {"node", "codec", "privateConsensus"}
         if name == "upstream-replay":
             required = {"replayConsensus"}
+        if name == "lean":
+            measured = m["profiles"]["lean-relay"]["revisions"]
+            require(
+                revs == {k: v for k, v in measured.items() if k != "relayMeter"},
+                "full node and optimized relay use different sources",
+            )
         if name == "lean-replay":
             require(revs["library"] == m["profiles"]["lean-relay"]["revisions"]["codec"],
                     "historical replay uses a different library")

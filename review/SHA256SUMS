@@ -135,12 +135,12 @@ ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/rea
 4161cdcfa73a56cd176e93ed62ac6e83a00a4d6dd88b0f3d5c3ef27b2d04f9fb  ../results/readiness/wan-long-sync/SHA256SUMS
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
-f9e35a0263c098fd7ea170e523dc7f70de3e3c49ed2a1d64bda176d7f012e0e1  ../review/manifest.json
+e707563bf9a396e97a607d226e025c02c46aca2ce10e1d0384b62cfb0bc5d0fa  ../review/manifest.json
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 a9c061d5890eb7e6c0c63b6cc9ac4a3ccdb95dc0dc3757ec379b1029b523e165  ../scripts/Conformance.hs
 83b2474069c585f9d375956ddafe82772238ee6c2c7ab7c68fdad22dc9554f2a  ../scripts/buckets.py
 ca483744fdb4cb785b1ca5becfb08fb9ea25647faa27bfe682344cfbe2436a11  ../scripts/build.sh
-bd3fdb8b17ea8b29e11306825edd25e89cd40ea0cdc68548337457763181ffc0  ../scripts/check_review.py
+ed64f56d6d7cabac7ba29b3d869d374a5df9671347199b9b06ea5f5456b0831e  ../scripts/check_review.py
 dbb6a6b7f1b27a2fc7c3fb966e9725c746c944be0c9e93b729d9618b674253f8  ../scripts/check_roots.py
 9914dda6620c274794c0e75fb9b55744675884dbfa627a6ecfbf9e67408b53e7  ../scripts/fixtures.sh
 70d81fd7dbbd09157802293d5262748571be7e38d6b5fb6fb054ebe82ed9f0b7  ../scripts/pair_bench.py
