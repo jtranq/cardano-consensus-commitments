@@ -2,6 +2,8 @@
 
 A producer must sign the root that a validator will derive from the same block and ledger state. The [v1 specification](../specification/v1.md) defines the bytes. The [private network tests](../results/benchmarks.md#signed-headers-on-a-private-network) exercise the new header and validation rule. Historical mainnet replay measures the cost of computing roots on blocks that lack this field.
 
+The [full candidate check](reproduction.md#test-the-full-candidate) follows the active stake cache from genesis through block validation, rollback and restart. A node can compute the correct root even if it always discards the cache. The test therefore checks for a prepared successor after apply and reapply. It also tries a partial 20-pool preparation, a skipped epoch and a Babbage to Conway translation. It deliberately supplies the other branch's cache in the same epoch to check that the comparison detects stale stake.
+
 ## Source revisions
 
 The [private node build](../devnet/build.sh) combines a [stock node revision](https://github.com/IntersectMBO/cardano-node/commit/206291115de9cc2c6661827e60748468062f421b), a ledger checkout for the header codec, a separate ledger checkout for the commitment library and a consensus fork. The [offline analyser](../scripts/build.sh) uses a different consensus release. Each range starts at the upstream baseline. Use the focused change to review the relevant code in isolation.

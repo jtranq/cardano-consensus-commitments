@@ -10,7 +10,7 @@ Run `python3 scripts/check_review.py` to check the current checkout. It verifies
 | --- | --- |
 | [Snapshot](../README.md#start-reviewing), `recovery`, `integrated-recovery`, `primed-recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
 | `--archives` or individual report checks | [Install the pinned Python packages](../results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. Reprocesses retained evidence. |
-| `--evidence vectors` | [Native prerequisites](../specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. This is the only check that builds Haskell. On a fresh machine, follow the linked instructions to fetch both package indexes first. |
+| `--evidence vectors` | [Native prerequisites](../specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. This is the only archive command that builds Haskell. On a fresh machine, follow the linked instructions to fetch both package indexes first. |
 | [Fresh experiments](../results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
 
 Use a check name from the [evidence table](../results/benchmarks.md#evidence-by-build) in `python3 scripts/check_review.py --evidence NAME`. For example, `python3 scripts/check_review.py --evidence replay` rechecks the retained replay results. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](manifest.json) lists the exact revisions and commands.
@@ -37,6 +37,22 @@ python3 scripts/verify_v1.py specification/vectors/pool.json \
 Changing a slot or amount invalidates the proof. The [v1 vectors](../specification/v1.md#conformance-vectors) include multi-pool paths. The older `scripts/verify.py` checks the three-child format.
 
 [Check two private headers across an epoch boundary](../results/benchmarks.md#check-two-headers-without-running-a-node) with Python. The example reconstructs both roots from complete inputs. Its fixed header hash is a test anchor. It cannot establish chain selection or settlement.
+
+## Test the full candidate
+
+The [candidate workflow](../.github/workflows/candidate.yml) runs on pushes to `main`, pull requests and manual dispatch. It builds the pinned `lean` node from source. A successful library check alone cannot establish that the node uses the right cache after a fork.
+
+Use GHC 9.6.7, Cabal 3.12.1.0, the [native dependencies](../results/benchmarks.md#reproduce-the-pilot) and the packages in [requirements.txt](../requirements.txt). Set `stock` and `cli` to the unmodified node and CLI from the Cardano node 11.2.4 release. The workflow checks the Linux archive's SHA-256 before extracting it.
+
+```sh
+work="$PWD/.work/candidate"
+bash devnet/build.sh "$work" lean --negative
+python3 readiness/lifecycle.py "$work" "$cli" "$stock"
+```
+
+The build runs the codec and commitment tests before compiling the faulty producer. The [cluster](../readiness/lifecycle.py) checks rejection of missing and wrong commitments, recovery from an on-disk snapshot and adoption of a competing chain after stake changes. It generates temporary keys and deletes the databases after the run. Both branches are captured before the switch. The [Haskell checker](../devnet/lifecycle/Main.hs) then applies and reapplies the blocks and compares cached roots with full derivation from ledger state. The check also restores the serialized ledger with its corresponding in-memory UTxO tables. It relies on the live node test for recovery of the tables from disk.
+
+This job tests correctness on a short local network. It does not measure performance or change the [acceptance criteria](../results/benchmarks.md#acceptance-criteria).
 
 ## Rerun the experiments
 
