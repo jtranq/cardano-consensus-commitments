@@ -58,6 +58,10 @@ In the [v2 trial](results/benchmarks.md#forecasting-the-next-issuer) a relay res
 
 The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one candidate to add less than 1% synchronization time, 1 ms each to forging and validation p99, and 2% peak memory under sustained load.
 
+## Continuous header verification
+
+The [Praos checkpoint analysis](review/praos.md) separates state a client can advance from signed headers from ledger inputs it must authenticate separately. A v2 header by itself cannot initialize the nonce and certificate state. The analysis preserves the 34-byte extension and describes the limits of a single checkpoint.
+
 ## Open questions
 
 The [relationship to CIP-0178](specification/v1.md#relationship-to-cip-0178), activation era and authentication of the remaining Praos inputs need review. V2 still needs a full replay and production-scale network trials.

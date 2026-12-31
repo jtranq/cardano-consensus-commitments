@@ -181,6 +181,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
 8c7cc45381bda82e5f0c9d79b59c15f8355c7e198c34651a352947c74464e4b3  ../review/manifest.json
+1070a4e8d8d66a5114481c2a85e62027d6f3f4ae7cb14139252901535cdebbbe  ../review/praos.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs
