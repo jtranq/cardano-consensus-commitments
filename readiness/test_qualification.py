@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import aggregate_replay
 import replay_burst
 from integrated import DATA
 from long_sync import read_cbor
@@ -33,6 +34,26 @@ from replay_memory import (
     process_summary,
     verify_heap,
 )
+
+
+class AggregateReplay(unittest.TestCase):
+    def test_missing_duplicate_truncated_and_wrong_arm(self):
+        a = aggregate_replay
+        good = f"aggregate_blocks={a.BLOCKS} digest={a.EXPECTED['E']}\n"
+        a.receipt(good, "E")
+        for bad in ("", good + good, good[:-3], good.replace(str(a.BLOCKS), "12")):
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                a.receipt(bad, "E")
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            a.receipt(good, "D")
+
+    def test_schedule(self):
+        rows = list(aggregate_replay.schedule())
+        self.assertEqual(len(set(n for n, _, _ in rows)), 8)
+        self.assertEqual([m for _, m, _ in rows].count("quiet"), 6)
+        for i in range(0, len(rows), 2):
+            self.assertEqual(rows[i][1], rows[i + 1][1])
+            self.assertEqual({s[2] for s in rows[i : i + 2]}, {"D", "E"})
 
 
 class MemoryTrace(unittest.TestCase):

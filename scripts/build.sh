@@ -17,6 +17,10 @@ case "$profile" in
     ledger=
     consensus=c85b71d7e98c32fa95b4011a892ab910ffb4bb93
     ;;
+  aggregate-replay)
+    ledger=3dda9d90611784ff3db012c375a184f548c2d898
+    consensus=4ab42fe05ef280dbdba01415d42d92fb2ff5c68f
+    ;;
   lean-replay)
     ledger=1ea0023867f39cb065daa8c77038aefff576539d
     consensus=8fcd4f7715ef88dd921a7947e12b74096c64152d
@@ -58,7 +62,7 @@ case "$profile" in
       consensus=b37109df4831b4841c149f1fedf0a296e5cc2faa
     fi
     ;;
-  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud, cloud-encoder, upstream-replay, lean-replay, gc-trace, conformance, root-only, encoding-base or encoding-new" >&2; exit 1 ;;
+  *) echo "Expected original, updates, storage, pair, pair-check, readiness, cloud, cloud-encoder, upstream-replay, lean-replay, aggregate-replay, gc-trace, conformance, root-only, encoding-base or encoding-new" >&2; exit 1 ;;
 esac
 
 checkout() {
@@ -110,7 +114,7 @@ opts=(--project-file=cabal.project.commitments --disable-benchmarks --disable-do
 if [[ -n ${VRF_ARCHIVE:-} ]]; then
   opts+=("--ghc-option=-optl$VRF_ARCHIVE")
 fi
-if [[ $profile == upstream-replay || $profile == lean-replay ]]; then
+if [[ $profile == upstream-replay || $profile == lean-replay || $profile == aggregate-replay ]]; then
   if [[ $profile == upstream-replay ]]; then
     sed '/^packages:/,$d' cabal.project.commitments >cabal.project.stock
     printf 'package ouroboros-consensus\n  tests: False\n' >>cabal.project.stock
@@ -121,7 +125,7 @@ if [[ $profile == upstream-replay || $profile == lean-replay ]]; then
   fi
   cabal build -j"${JOBS:-4}" "${opts[@]}" exe:db-analyser
   ln -sf "$(cabal list-bin "${opts[@]}" exe:db-analyser)" "$work/db-analyser"
-  if [[ $profile == lean-replay ]]; then
+  if [[ $profile == lean-replay || $profile == aggregate-replay ]]; then
     cabal test -j"${JOBS:-4}" "${opts[@]}" cardano-commitment-poc:commitment-tests
   fi
   exit 0

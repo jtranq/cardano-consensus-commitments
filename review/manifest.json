@@ -264,6 +264,14 @@
         "privateConsensus": "f92b616a34b2836c4b1fb121663a68400754fd48"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/zero\" zero"
+    },
+    "aggregate-replay": {
+      "purpose": "Full historical validation with a running audit digest and optional per-block exports",
+      "revisions": {
+        "library": "3dda9d90611784ff3db012c375a184f548c2d898",
+        "replayConsensus": "4ab42fe05ef280dbdba01415d42d92fb2ff5c68f"
+      },
+      "build": "bash scripts/build.sh \"$PWD/.work/review-build/aggregate-replay\" aggregate-replay"
     }
   },
   "toolchain": {

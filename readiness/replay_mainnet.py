@@ -29,6 +29,7 @@ def replay(
     trace=False,
     upstream=False,
     memory_factor=None,
+    aggregate=False,
 ):
     snapshot = work / "full/db/ledger" / str(start_slot)
     for filename in ("state", "tables", "meta"):
@@ -41,6 +42,10 @@ def replay(
         mode = "readiness-root" if root_only else "readiness-on"
         if encoder:
             mode = "readiness-encoder"
+    if aggregate:
+        if upstream or trace or root_only or (enabled and not encoder):
+            raise ValueError("aggregate replay requires the encoder or its disabled control")
+        mode = "aggregate-encoder" if enabled else "aggregate-off"
     if upstream:
         if enabled or trace:
             raise ValueError("upstream has no commitment instrumentation")
@@ -92,7 +97,11 @@ def replay(
         )
         elapsed = time.monotonic() - start
         print(f"process_seconds={elapsed:.6f}", file=log)
-    if result.returncode or (not upstream and prefix.with_suffix(".samples").stat().st_size != 120 * count):
+    if aggregate and any(prefix.with_suffix(s).exists() for s in (".samples", ".pools", ".csv")):
+        raise ValueError("unexpected per-block export")
+    if result.returncode or (
+        not upstream and not aggregate and prefix.with_suffix(".samples").stat().st_size != 120 * count
+    ):
         raise RuntimeError(f"incomplete ledger replay, inspect {prefix.name}.log")
     print(f"Finished {prefix.name} in {elapsed:.2f} s", flush=True)
 

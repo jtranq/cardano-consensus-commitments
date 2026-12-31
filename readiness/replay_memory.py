@@ -176,7 +176,10 @@ def process_summary(samples, row, metrics, starts):
     ):
         raise ValueError("process sampling gap")
     slots = [r["slot"] for r in samples if r["slot"] is not None]
-    if (
+    if starts is None:
+        if slots:
+            raise ValueError("unexpected progress without a ledger CSV")
+    elif (
         not slots
         or slots != sorted(slots)
         or slots[0] < starts[0]
