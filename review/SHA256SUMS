@@ -1,14 +1,14 @@
-dcf8ee7140ce3ab8dbe8aa2452c9752f5e37e65541da8eeb546e1a9626d1f0af  ../.github/workflows/candidate.yml
+5ea2e734f1315b26191d83fa4437c09a3219b3bc50986dc01a06235a9fc6bcbb  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 48539274ece0dd76d56521cfa00d61e96de3ae13840263e554f32a2bc71b6f19  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
-f8522727eaf2aac73dcb65fb8b01248a5f01190496d9ee0eacc11fb6df50cc91  ../devnet/build.sh
+796873d696dcdb72a9215bcac4d53624c5ec20971a44d45008d6647c40d765ff  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
 fbed66c7010a91da8b68a1bd8e4f989f3eb79a8486094633c48ddcb44dba4d70  ../devnet/cluster.py
-86546fb10b35cdc424f7513355b7aea80ecd5bf8a9e375aa8a07f1fa10810c06  ../devnet/lifecycle/Main.hs
+ede27fb72c3a562030a5fff920702bfd8bc138bf69011488d7417892d053ac07  ../devnet/lifecycle/Main.hs
 217958fdec2756dc532785e1a9a11f17916d74f89860439b9fcba91add8baf8e  ../devnet/lifecycle/ZeroStake.hs
-a10654d045887ed3a064159f8f9c1ce31ba09cc4e80b8cd2398c5d7544aa1f2f  ../devnet/lifecycle/candidate-lifecycle.cabal
+1a8fdbe9aa2760f75e4e7a58fcd327b1e87faec981037345e6e10889194ef0ec  ../devnet/lifecycle/candidate-lifecycle.cabal
 9ef8f8dad8729f7030e1ec19cc2ae9e449fc20e9fc07a4a249a472bb2ec74215  ../devnet/measure.py
 51a422f7ad659197eb586effff9a51f4663ca0e3b7ba02280ee4f705cc235cfc  ../devnet/replay.py
 9a21b3db90619223a6056b3a4e61adf13ec49409827e222a7bc3ab57601d648e  ../devnet/scenarios.py
@@ -18,7 +18,7 @@ e50fa8be8c964b4c833d943e038e8063f2e22eea08bb417e9226db15ce3d143e  ../readiness/a
 5b910f71d9ed9209c0ef47ea190abf2f8d9bf8190031307b052e159bb432b12c  ../readiness/allocation.py
 f9fcd326a877d0fe707bffb926564d066d4092ee5ebaf7c901f824cbe35d5d80  ../readiness/allocation_mainnet.py
 65a1df11ac88111b707bc6dfafef3e5bacd4e50644654016486207703ca650ea  ../readiness/allocation_report.py
-630202a0f94319019b69392f71da43cf90ad5ac996aab16dec843e4cca478187  ../readiness/archive.py
+6b24524c4e6e8e5b47c6d3bb7ba172a1af35fd7b69b3387f2ce8d20556c66964  ../readiness/archive.py
 9e0911b16be793cd09c87596a4c619bec5728aecf0326d1ed4d9a1241559854f  ../readiness/audit_network.py
 a3686970b8f65011a295891ea57bebe8c7be4dedd6dec441de7f54687af01362  ../readiness/candidate_boot.py
 9c83f819dd2620e4a9c7ff14005091c646b0affe6e301c717bbd1fd813b374f7  ../readiness/candidate_faults.py
@@ -28,6 +28,7 @@ d6488df80040d05271c030b15907d21a46da1bd2aec8b7296f6c2e60da64c9cb  ../readiness/c
 ffd60f04a6d4d17217aeabf6786e706a1c2466ed67dec5e68cab73749594db3c  ../readiness/catchup.py
 516f7520f10339d215ba0c3fc255ec56157d27931672bc9e1f5b6546684d5fbe  ../readiness/divergence.py
 e34d4680e2c77690c2fcd920a116622a1c31153a38def7337659b79048c149a4  ../readiness/election_snapshot.py
+76cc73d019237717de1c2d694f5980d9395c884dd09df4d5f565e8588897b823  ../readiness/election_trial.py
 06f52ac96afe85a141bb21d2cb5e90c0814b157a787433b8e46347c40fc2c2b0  ../readiness/encoding.py
 e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/fetch_driver.py
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py

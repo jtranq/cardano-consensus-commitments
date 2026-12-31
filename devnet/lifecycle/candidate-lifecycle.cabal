@@ -8,6 +8,11 @@ flag zero-stake
   default: False
   manual: True
 
+flag elections
+  description: Check current and forecast distributions on the v2 private network.
+  default: False
+  manual: True
+
 flag resume
   description: Check partial stake preparation and the successor era.
   default: False
@@ -30,6 +35,8 @@ executable check-lifecycle
     mtl,
     strict-sop-core,
     ouroboros-consensus:{ouroboros-consensus, cardano, unstable-cardano-tools}
+  if flag(elections)
+    cpp-options: -DELECTIONS
   if flag(resume)
     cpp-options: -DRESUME
   if flag(zero-stake)

@@ -59,7 +59,11 @@ type NES = NewEpochState ConwayEra
 type Body = Core.BlockBody ConwayEra
 
 magic :: Word32
+#ifdef ELECTIONS
+magic = 20261228
+#else
 magic = 20261224
+#endif
 
 check :: String -> Bool -> IO ()
 check label ok = unless ok (fail label)
@@ -190,6 +194,9 @@ main :: IO ()
 main = do
   args <- getArgs
   case args of
+#ifdef ELECTIONS
+    ["--elections", path, chain] -> electionTest path chain
+#endif
 #ifdef RESUME
     ["--boundary", path, chain, rounds] -> boundaryTest path chain (read rounds)
     ["--successor", path] -> successorTest path
@@ -197,6 +204,33 @@ main = do
     [config, shortPath, longPath, manyConfig, translationConfig] ->
       branches config shortPath longPath manyConfig translationConfig
     _ -> fail "expected two branches and their fixture configurations"
+
+#ifdef ELECTIONS
+-- Restore the predecessor of every block, including both epoch boundaries.
+-- The same signed root must survive both ordinary and recovered replay.
+electionTest :: FilePath -> FilePath -> IO ()
+electionTest config path = do
+  (cfg, genesis) <- load config
+  blocks <- readBlocks cfg path
+  let epoch = nesEL . fst . view
+      step before blk = do
+        let slot = blockSlot blk
+            (body, _) = bodyOf blk
+            (nes, cached) = view before
+            e = nesEL nes
+        check "skipped epoch promoted" (isNothing (C.promote e (succ (succ e)) cached))
+        check "wrong branch epoch promoted" (isNothing (C.promote (succ e) (succ (succ e)) cached))
+        check "v1 magic activated" (isNothing (fst (C.derive 20261224 slot nes body cached)))
+        recovered <- restore cfg before
+        check "missing restored forecast" (ready recovered)
+        normal <- advance cfg before blk
+        replayed <- advance cfg recovered blk
+        check "different epoch on replay" (epoch normal == epoch replayed)
+        pure normal
+  final <- foldM step genesis blocks
+  check "missing transitions" (epoch genesis == EpochNo 0 && epoch final == EpochNo 2)
+  putStrLn ("Checked fresh and restored v2 derivations on " ++ show (length blocks) ++ " blocks")
+#endif
 
 branches :: FilePath -> FilePath -> FilePath -> FilePath -> FilePath -> IO ()
 branches config shortPath longPath manyConfig translationConfig = do

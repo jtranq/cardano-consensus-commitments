@@ -181,7 +181,9 @@ build_lifecycle() {
   [[ lifecycle -ef "$here/lifecycle" ]] || exit 1
   cp cabal.project cabal.candidate
   printf '\npackages: lifecycle\n' >>cabal.candidate
-  if [[ $mode == resume ]]; then
+  if [[ $mode == v2 ]]; then
+    printf 'package candidate-lifecycle\n  flags: +elections\n' >>cabal.candidate
+  elif [[ $mode == resume ]]; then
     printf 'package candidate-lifecycle\n  flags: +zero-stake +resume\n' >>cabal.candidate
   elif [[ $mode == zero ]]; then
     printf 'package candidate-lifecycle\n  flags: +zero-stake\n' >>cabal.candidate
@@ -252,6 +254,7 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
     cp "$here/v2/Commitment.hs" "consensus/$module"
     build_node honest
     codec_tests
+    build_lifecycle
     if [[ $inspect == --negative ]]; then
       # Sign the correct transaction and current roots but a false forecast.
       sed 's/"\\x01", future]/"\\x01", C.hashBytes future]/' "$here/v2/Commitment.hs" > "consensus/$module"

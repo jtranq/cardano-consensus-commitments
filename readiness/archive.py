@@ -44,13 +44,13 @@ def unpack(path, number):
     return files
 
 
-def decode(data, offset, skip, length, end):
+def decode(data, offset, skip, length, end, *, fields=10):
     if skip != 3 or data[offset : offset + skip] != b"\x82\x07\x85":
         raise ValueError("expected a Conway block")
     pos = offset + skip + length
     raw = data[offset + skip : pos]
     header, _ = cbor2.loads(raw)
-    if len(header) != 10 or header[6] != end - pos:
+    if len(header) != fields or header[6] != end - pos:
         raise ValueError("invalid header or body size")
     body = data[pos:end]
     # The Praos body digest binds four separately encoded CBOR terms.

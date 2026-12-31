@@ -17,8 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [lean, zero, resume]
-    name: Full node, codecs and private forks (${{ matrix.profile }})
+        profile: [lean, zero, resume, v2]
+    name: Full node, codecs and private network (${{ matrix.profile }})
     env:
       PROFILE: ${{ matrix.profile }}
     runs-on: ubuntu-24.04
@@ -64,9 +64,14 @@ jobs:
           tar xzf tools.tgz -C tools
           tools/bin/cardano-cli --version
           tools/bin/cardano-node --version
-      - name: Reject invalid headers, switch forks, restart and compare cached and fresh roots
+      - name: Reject invalid headers, restart and compare cached and fresh roots
         timeout-minutes: 10
         run: |
+          if [[ $PROFILE == v2 ]]; then
+            python3 readiness/election_trial.py "$RUNNER_TEMP/elections" --run \
+              "$RUNNER_TEMP/$PROFILE" "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"
+            exit 0
+          fi
           flags=()
           if [[ $PROFILE == resume ]]; then
             flags+=(--successor)
