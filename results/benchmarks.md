@@ -3573,3 +3573,19 @@ python3 -u readiness/candidate_faults.py "$base/lean/honest" "$cli" \
   --outputs 10734520 --heap-mib 32768 --fork-slot-ms 600
 python3 readiness/sites_report.py "$out" --export
 ```
+
+## Removing per-block replay exports
+
+### Comparison fixed before replay
+
+Per-block timings, CSV output and pool exports add work to the historical analyser. To measure how much of the difference remains without them, run eight processes in one guest on the same mainnet input. Use epochs 640 through 669 and the [Linux replay environment](#reproduce-the-linux-comparisons). Fix the runtime at `-N1 -A64m -xn -F2`. Keep heap events and external process sampling in both modes.
+
+Use one `aggregate-replay` executable. D disables commitments and E enables them. Run D/E without exports, E/D with the original records, E/D without exports and D/E without exports. Report enabled relative to disabled within each pair for peak RSS, cumulative allocation, maximum residency and replay time. Keep the records pair separate. A single pair with records cannot establish the effect of instrumentation on peak RSS.
+
+With exports off, start with 32 zero bytes and update a running BLAKE2b-256 digest with the preceding digest, the big-endian 64-bit slot and the root on each block. Substitute 32 zero bytes in D. Check both counts and final digests against the Python reconstruction of all 638,103 slots and roots. With exports on, use the existing per-epoch comparisons. Keep every result including interruptions and threshold misses.
+
+This tests the historical adapter. Both arms pay for the final audit digest in the runs without exports. The comparison cannot measure validation p99 without per-block timing, live synchronization or the full cost against upstream.
+
+### Frozen node comparison
+
+If time permits after replay, repeat the [three-arm comparison](#comparison-fixed-before-measurement) with the [pinned candidate](../review/manifest.json) named `resume` and the same upstream source. Keep the six permutations for each workload, the original measurement windows and thresholds. Report enabled versus upstream first. Show disabled controls and incomplete rounds separately. This uses signed blocks and a private network with simulated delays on one guest. It does not exercise a full mainnet UTxO set or geographical links.
