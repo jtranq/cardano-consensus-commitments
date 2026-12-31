@@ -71,6 +71,7 @@ c9ba5a355515eb49b3db6e3cdc4d2df85ab49b04d8517a24ecd87c788e5a9db5  ../readiness/r
 413763b378cda9af021b406bf72dfb421049dba6a148206b6ad4b02de20b370d  ../readiness/relay_pair.py
 7dd7fb5a4e4076e7425beac37aa286c46af3dbcd1b0c08dda2e5b76a5daf5041  ../readiness/relay_replay.py
 c6937b00c8c5ac8c72a8d30a228a644be71bf7d49be4e43682324648ef726d46  ../readiness/relay_report.py
+e2817235a6100f3c639ca625e28606bb4502634db515fabcf07e8552aa06424a  ../readiness/replay_burst.py
 8065b70c5844c76153db70afaae9f03eea9593cc6dc2225e01e37a6e634a9c88  ../readiness/replay_gc.py
 e064e47ce71eb13f22227c7267acff06d9eacef0810e7c3daf529c377ead9ee7  ../readiness/replay_mainnet.py
 fbd2d4c34f6b0d3215827459357205370ca0beca82f81ec8392636fc6962b235  ../readiness/replay_memory.py
@@ -102,7 +103,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-50f06617d1b7469abad852db1c92d107c8b618a8504c6d3422f78318533ebc50  ../readiness/test_qualification.py
+2cd989c46e8d38a21de032c74a967cc7edd1c23718c1775aabd14db96bafdd6c  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
 f0d73b5ba2a143d5cb2737d016b72525a13076da3e113b1e792c8d3bb076330e  ../readiness/test_relay_calibration.py
@@ -154,7 +155,7 @@ d7ba6f12be8406bb3f2b28f3e24f3680fb79bc4c08ef1968ea612c1323d750b1  ../results/rea
 3603719dbf1a5751ef5d801f207706df9ddce1b4a7ee665ab2a5fcc4c419af7d  ../results/readiness/linux-trace/SHA256SUMS
 99536161854f81ca5989259f2cd71a8e1e7e038a3d6da55f510304be152cd19f  ../results/readiness/linux/SHA256SUMS
 6768924cba376fa3f8f889f8bbadd7ce2af311c8e80515389e2a4d8c1f01b766  ../results/readiness/long-sync/SHA256SUMS
-2c53f26834f555b81a52bbefc0eef7ab42dbe613973dd3ac4d6d26e4a15168c2  ../results/readiness/memory/SHA256SUMS
+629d9196d3ddd496a10002db65307cdcf248d23201af36458c33d4e4b34c93e7  ../results/readiness/memory/SHA256SUMS
 ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/readiness/primed/SHA256SUMS
 23c260d965d0bc877667743fdb499cd877dc5640303647a74d0ed6fb0144779f  ../results/readiness/qualification/SHA256SUMS
 30a026d685b234f0a2836a891101e475ca27840384d142cc8869878cffd051c8  ../results/readiness/relay/SHA256SUMS
@@ -166,7 +167,7 @@ ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/rea
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
-0a2de8b7c3ddd9d7d87b2852fd54e509604bcabee2de6c637313d92a3d66b81e  ../review/manifest.json
+d01238e4df1969ea3bdf45b542dba534c32df1e7903628b868a3cb1005b92567  ../review/manifest.json
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs

@@ -87,6 +87,8 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Swap-free relay | `lean-relay`, `upstream-relay` | [Median +0.235 ms across layouts](#swap-free-relay-results). Upper bound +2.451 ms. Identical controls also missed. | `linux-relay` |
 | Swap-free mainnet replay | `lean-replay`, `upstream-replay` | [Median +0.498% replay time](#swap-free-mainnet-replay-results). Validation p99 rose at most 0.933 ms against upstream. Peak memory rose up to 8.431%. | `linux-replay` |
 | Mainnet memory review | `lean-replay`, `upstream-replay` | [18 original processes](#investigating-the-memory-misses). Upstream alone varied by 9.316% across six passes. | `original-memory` |
+| Heap growth | `lean-replay`, `upstream-replay` | [Six fresh processes](#memory-diagnostic-results). At lower heap growth, peak RSS rose 6.37% against equally tuned upstream. | `memory-trace` |
+| Ledger allocation | `lean-replay`, `upstream-replay` | [Epoch 659](#where-memory-rose). A burst in all 24 processes. The original peak times are unknown. | `memory-burst` |
 | Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
 | Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
@@ -3139,6 +3141,43 @@ sudo bash readiness/qualify.sh "$account" "$cpus" /dev/shm/tune "$py" memory \
 ```
 
 The comparison checks executable hashes, build plans, CPU placement, input order and pool inputs. Monitoring covers each window separately. To run all six processes under one monitor instead, append `--tuned` to the first command and skip the second. The launcher skips the extra pair when less than 2.4 times the longest observed process duration plus two minutes remains. Check a single directory by omitting `--compare` and its argument.
+
+### Memory diagnostic results
+
+**The fresh replay did not reproduce the 8.43% increase.** At `-F2`, enabling commitments changed peak RSS by −0.207% against the first upstream run and +0.503% against the repeat. The disabled adapter had the highest peak of the four, 4.036% above the first upstream run. In the same binary the enabled run allocated 0.088% more cumulatively and peaked 4.079% lower. These single observations cannot establish a saving or exclude a regression.
+
+| Process in run order | Heap growth | Peak RSS (MiB) | GHC peak heap (MiB) | Major collections | Replay (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Upstream | 2 | 15,493.4 | 17,050 | 38 | 2,855.5 |
+| Enabled | 2 | 15,461.3 | 17,099 | 38 | 2,896.0 |
+| Disabled | 2 | 16,118.8 | 17,780 | 37 | 2,931.5 |
+| Upstream repeat | 2 | 15,384.0 | 17,003 | 39 | 2,939.8 |
+| Enabled | 1.5 | 12,896.4 | 14,230 | 87 | 3,047.2 |
+| Upstream | 1.5 | 12,124.5 | 13,377 | 92 | 2,982.2 |
+
+**Lowering the growth factor reduced absolute memory use but missed the relative target.** Against its own standard run, the enabled process used 16.59% less peak RSS and replay took 5.22% longer. Upstream's peak fell by 21.19–21.74% against its two baselines. At [the same lower setting](readiness/memory/lower/summary.json), the enabled process used **6.37% more peak RSS** and took **2.18% longer** than upstream. We keep the existing runtime settings. None of these comparisons establishes a production bound.
+
+At the standard setting, replay time with commitments rose 1.42% against the first upstream run and fell 1.49% against the repeat. The two upstream times differed by 2.95%. Both enabled runs reproduced all 638,103 reference roots. These are offline ledger replays with the historical adapter. The original memory misses still count.
+
+Run `python3 scripts/check_review.py --evidence memory-trace` to recheck all six processes. The standard and lower settings ran in separate windows on one Vast.ai VM reporting an AMD Ryzen 9 7950X. In 11,725 and 6,095 host observations respectively, we recorded no guest swap, CPU throttling or memory pressure stalls in the partition. At least 29.4 GiB remained available. Guest isolation cannot guarantee exclusive use of the physical host.
+
+Setup, six replays and export took about 5 hours 22 minutes. We estimate **US$3.19** before tax at US$0.59333 per hour including disk and US$0.00078125 per GB for 5.28 GB of guest traffic. We verified the exports before deleting the VM.
+
+#### Where memory rose
+
+In all four [standard traces](readiness/memory/standard/summary.json), RSS first reached 99% of its eventual peak during reported progress through epoch 659. The largest late jump appeared around slot `199633000` even in both upstream processes. The largest live sample preceded the largest heap sample by several minutes in all four runs. The later RSS high water mark alone cannot identify live objects.
+
+We selected three adjacent 3,000-slot windows after inspecting these traces. The middle window covers slots `199632000` through `199634999`. We extracted the same rows from all 18 original replay logs and checked their ledger timings against the published per-block clocks.
+
+| Window | Blocks | Transactions | Spending inputs | Redeemers | Original runs, allocation during ledger operations (GiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before | 134 | 855 | 1,944 | 533 | 1.01–1.26 |
+| Middle | 153 | 1,418 | 13,211 | 11,270 | 10.24–10.81 |
+| After | 146 | 1,735 | 4,127 | 1,425 | 2.22–2.47 |
+
+In round two the middle window accounted for 10.43 GiB of cumulative allocation with commitments enabled and 10.56 GiB upstream. These counters cover ledger operations and exclude the separate commitment hook. The allocation burst appeared in all three configurations. The data cannot attribute the original difference to a specific transaction, the collector or the commitment code. The original runs lack RSS timestamps. With lower heap growth the enabled process reached 99% of peak RSS as early as epoch 644. Upstream at that setting first did so in epoch 659.
+
+Run `python3 scripts/check_review.py --evidence memory-burst` to verify the [retained rows](readiness/memory/burst.cbor.gz) against ledger clocks and the archived slot and transaction count digest. To recount inputs and redeemers from the actual blocks, run `python3 readiness/replay_burst.py results/readiness/memory --immutable "$data/full/db/immutable"`. The archived counts alone do not verify those fields. To regenerate the slices add `--extract` with a directory containing the original and diagnostic analyser CSVs named after each process.
 
 ### Cost of both Linux trials
 

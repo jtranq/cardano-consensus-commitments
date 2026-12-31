@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import replay_burst
 from integrated import DATA
 from long_sync import read_cbor
 from qualification import check_plans, LAYOUTS, LIB
@@ -35,6 +36,24 @@ from replay_memory import (
 
 
 class MemoryTrace(unittest.TestCase):
+    def test_burst_rejects_an_incomplete_or_misaligned_sample(self):
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            replay_burst.window([], b"")
+        rows = [[replay_burst.START, 23, 0, 99, 0]]
+        with patch.multiple(replay_burst, OFFSET=0, SIZE=1):
+            with self.assertRaisesRegex(ValueError, "ledger sample"):
+                replay_burst.window(rows, CLOCK.pack(22, 0))
+            with self.assertRaisesRegex(ValueError, "different slot"):
+                replay_burst.window(rows, CLOCK.pack(23, 0))
+
+    def test_window_checks_workload_totals_and_input_order(self):
+        counts = [[replay_burst.START, 1, 2, 3]]
+        with self.assertRaisesRegex(ValueError, "unexpected workload"):
+            replay_burst.workload(counts)
+        counts[0][-1] = -1
+        with self.assertRaisesRegex(ValueError, "bad block counts"):
+            replay_burst.workload(counts)
+
     def test_counter_units_and_duplicate_fields(self):
         self.assertEqual(
             fields("VmRSS: 2 kB\nName: analyser", {"VmRSS"}), {"VmRSS": 2048}

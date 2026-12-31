@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Across 30 mainnet epochs offline replay slowed 0.50% at the median. Peak memory missed its target. In a [three-host trial](results/benchmarks.md#three-host-results) with 10.7 million initial UTxOs, all nodes agreed on 1,026 blocks. Against upstream, 99th-percentile (p99) validation time rose 0.350 ms in Latvia and [12.446 ms in India](results/benchmarks.md#india-relay-latency). A [controlled replay](results/benchmarks.md#rollback-limit-results) stayed below the 1 ms target but could not explain the live miss. **Mainnet readiness remains unproven.**
+We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Across 30 mainnet epochs offline replay slowed 0.50% at the median. Peak memory [missed the 2% target](results/benchmarks.md#memory-diagnostic-results). In a [three-host trial](results/benchmarks.md#three-host-results) with 10.7 million initial UTxOs, all nodes agreed on 1,026 blocks. Against upstream, 99th-percentile (p99) validation time rose 0.350 ms in Latvia and [12.446 ms in India](results/benchmarks.md#india-relay-latency). A [controlled replay](results/benchmarks.md#rollback-limit-results) stayed below the 1 ms target but could not explain the live miss. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -58,7 +58,7 @@ Only the three-host trial used live intercontinental links.
 | [Swap-free Linux relay](results/benchmarks.md#swap-free-relay-results) | Validation p99 rose 0.235 ms at the median. 42/96 pairs and 38/96 identical controls missed. |
 | [Optimized relay, 10,000 blocks](results/benchmarks.md#optimized-relay-results) | Within one binary, p99 rose 0.312 ms at the median and at most 1.078 ms. Against upstream, 3/8 rounds exceeded 1 ms. Identical controls differed by up to 4.013 ms. |
 | [30 consecutive mainnet epochs](results/benchmarks.md#swap-free-mainnet-replay-results) | Six enabled passes matched all 638,103 reference roots. Both implementations used ledger-supplied pool weights. |
-| [Offline replay](results/readiness/qualification/replay/summary.json) | Validation p99 rose at most 0.933 ms against upstream and 1.704 ms against the disabled adapter. Peak memory rose up to 8.43% against upstream. |
+| [Offline replay](results/readiness/qualification/replay/summary.json) | Validation p99 rose at most 0.933 ms against upstream and 1.704 ms against the disabled adapter. Peak memory rose [up to 8.43%](results/benchmarks.md#investigating-the-memory-misses). |
 | [Three-host Plutus trial](results/benchmarks.md#three-host-results) | Both runs included 8,919 identical transactions with 2,230 script spends. Forging p99 rose 0.250 ms. Peak memory rose at most 0.394%. |
 | [Full-size recovery tests](results/benchmarks.md#rejection-and-recovery-at-full-utxo-count) | The India relay recovered from a snapshot. Separately, the same build rejected both invalid headers and recovered the winning stake after a 57-block rollback and restart. |
 

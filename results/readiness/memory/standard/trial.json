@@ -1,0 +1,7 @@
+{
+  "workload": "replay",
+  "binaries": {
+    "stock": "70b1200f1cc77edc1f6968347da3f7571064ca73d1dd83b2811122d3e8aeacfb",
+    "candidate": "947f9f08ae81e899c644b8a54706149310d60f12607386656008ad7d7b559f76"
+  }
+}

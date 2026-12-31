@@ -611,6 +611,28 @@
       "artifact": "results/readiness/memory/original.json",
       "limitation": "Two paired increases reached 2%. Lifetime maxima do not identify the cause or timing.",
       "verify": "python3 readiness/replay_memory.py results/readiness/memory --original"
+    },
+    "memory-trace": {
+      "profiles": [
+        "lean-replay",
+        "upstream-replay"
+      ],
+      "claim": "Six 30-epoch processes comparing peak RSS and heap growth on the same VM.",
+      "status": "threshold missed",
+      "artifact": "results/readiness/memory/standard/summary.json",
+      "limitation": "Only one enabled observation per setting. Peak RSS rose 6.37% against upstream at the lower setting. The original two misses remain.",
+      "verify": "python3 readiness/replay_memory.py results/readiness/memory/standard --compare results/readiness/memory/lower"
+    },
+    "memory-burst": {
+      "profiles": [
+        "lean-replay",
+        "upstream-replay"
+      ],
+      "claim": "A burst of ledger allocation in 153 blocks of epoch 659 across 24 replays.",
+      "status": "demonstrated",
+      "artifact": "results/readiness/memory/burst.cbor.gz",
+      "limitation": "Selected after tracing the workload. The original logs contain no RSS time series. Recounting inputs and redeemers requires immutable blocks.",
+      "verify": "python3 readiness/replay_burst.py results/readiness/memory"
     }
   }
 }
