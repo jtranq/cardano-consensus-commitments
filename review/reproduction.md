@@ -68,6 +68,8 @@ For the [frozen candidate](implementation.md#frozen-private-candidate), run the 
 work="$PWD/.work/review-build/resume"
 bash devnet/build.sh "$work" resume --negative
 python3 readiness/lifecycle.py "$work" "$cli" "$stock" --successor
+mkdir -p "$PWD/.work/review-build/depths"
+cp results/readiness/preparation/boundary.cbor.gz "$PWD/.work/review-build/depths/"
 python3 readiness/recovery_boundary.py "$PWD/.work/review-build/depths" --build "$work"
 ```
 
