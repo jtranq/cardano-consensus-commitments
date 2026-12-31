@@ -6,7 +6,9 @@
 
 ## Abstract
 
-To check the first block of an epoch, a light client needs evidence of the issuer’s stake and registered VRF key before it can trust that block. This repository implements [Native Transaction and Leader Election State Commitments for Cardano](https://github.com/jtranq/CIPs/tree/cip-consensus-commitments/CIP-consensus-commitments). Each extended signed header commits to transaction IDs and the current and next epochs’ pool distributions. In a private trial, two implementations agreed on 130 headers across two epoch transitions. A forecast reconstructed from mainnet epoch 639 matched issuer keys in all 21,444 headers of epoch 640. **V2 is experimental.** Mainnet did not sign that forecast. A [standalone verifier](review/praos.md#standalone-replay) now checks consecutive Praos headers from a supplied checkpoint. Trustless acquisition of future ledger views and production costs remain open.
+This is the experimental full-node reference implementation of [Native Transaction and Leader Election State Commitments for Cardano](https://github.com/jtranq/CIPs/tree/cip-consensus-commitments/CIP-consensus-commitments). Before signing or accepting a block, a node commits to its transaction IDs and the current and next epochs’ pool distributions. A verifier can then check an issuer’s stake and registered VRF key against a settled header from the preceding epoch.
+
+Two implementations agreed on 130 signed private headers across two epoch transitions. A forecast reconstructed from mainnet epoch 639 matched issuer keys in all 21,444 headers of epoch 640. Mainnet did not sign that forecast. The [standalone verifier](review/praos.md#standalone-replay) demonstrates one use of the commitments. Authenticating future ledger views and qualifying production costs remain open.
 
 ## Problem statement
 
@@ -45,7 +47,7 @@ This checks source revisions, checksums, links, recovery records and figures. [V
 
 ## Release qualification
 
-**Experimental.** The [v2 qualification report](review/qualification.md) tracks one source candidate against the CIP. An independent implementation recomputed both distributions from 2,636,389 credential records and matched 5,748 historical pool proofs. The [fork test](review/qualification.md#competing-forecasts) checks branch-specific forecasts, Plutus spends and recovery. The [30-epoch full-ledger replay](review/qualification.md#full-validation-replay), sustained multi-node fault trials and production performance bounds remain open for this candidate. Earlier v1 results cannot qualify it.
+**Experimental.** The [v2 qualification report](review/qualification.md) tracks one source candidate against the CIP. An independent implementation matched 62,223 historical pool openings across 11 ledger states. All eight [adjacent snapshot comparisons](review/qualification.md#historical-promotions) confirmed promotion, including two real VRF key rotations. The [fork test](review/qualification.md#competing-forecasts) checks branch-specific forecasts, Plutus spends and recovery. The [30-epoch full-ledger replay](review/qualification.md#full-validation-replay), sustained multi-node fault trials and [production performance bounds](review/statistics.md) remain open for this candidate. Earlier v1 results cannot qualify it.
 
 ## Current evidence
 

@@ -1,0 +1,338 @@
+[
+  {
+    "epoch": 647,
+    "point": "194572778.6d52064d81374dcf21f24c79e60a2a013b018e773c49f53118952e030e84c2d0",
+    "stateSha256": "b3d5085f6f72986e3d55bdd8d03798ab34a0423937c08f34664d2a836d5459cc",
+    "current": {
+      "credentialRows": 1316373,
+      "registrations": 2912,
+      "outsidePoolMap": 0,
+      "total": 21428560878223742,
+      "eligibleEntries": 2844,
+      "zeroBalances": 148
+    },
+    "forecast": {
+      "credentialRows": 1316510,
+      "registrations": 2912,
+      "outsidePoolMap": 0,
+      "total": 21457054346007020,
+      "eligibleEntries": 2843,
+      "zeroBalances": 150
+    },
+    "proofs": {
+      "roots": [
+        "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917",
+        "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d"
+      ],
+      "valid": 5687,
+      "rejected": 39809,
+      "transcript": "6955d824883f1544969a5a88dc07992d5f103b34b7b66278329670a334296abf"
+    },
+    "rotations": [
+      {
+        "pool": "b5dccc08f2117bcb5236d14e47207aeee0af5c6253d93700ca6d4c84",
+        "before": "7b5662ed411b6c80438dd780064d44c4fecfeb6c7a680d9de5e0f9495d418e7d",
+        "after": "c350b0c0811ba9b36bb711c09078a913d849452f108089429df6ced6e9fd672e",
+        "forecastAmount": 1252857177449,
+        "opening": "010000000000000b1b004c3b13c63851ec00000000000007ee4bc2e236925f746c0d953e792c8ecd0e97665f8086395f7d8a40ab31df93ae7bd67f1f299aa399a9a33ba422a5a0aebcf13d821b6a3d1a8a135414fbf80c1459d52b27495a08a785d150013b434d9313a3584e10e7cc58556a9a2a51c2ecb2ff7b383f7c3cd63f543b0ec1fb24fb5d23387ed13d5bac44d0d95814677196df6f3e6e001df3213675a09dce2850cfdae7924431900b39bb0c6af173c00674b5060beb9c85ba8b52165e23e99e821b4b114cf9e1a4ab4e13bacbc5521d499bb6334549549d1494cca137491212eeb088c5ee587b73e2393daae6af6a48857ed6542da85f0acc070d274a93d230fc28832c68a9ee4d11a7e5e40e8820feedcb994fefa52420bd204542a046f80356e4ee0c450fedc98a8603167d34e3bbf95db51a137085ee4c6ed207f9d208d895db67b7eb59a49fd15de566fae4247298afae7a75be4baa1608edb83e1525a0985e2ac9125b4bac363a88f01f44678743585b197b92408e94ac756e9963a9407ab18bd7af66cbee6350881d030d7a7a009834b2"
+      }
+    ],
+    "syntheticRoot": "f62f4a5cb8c5928146401763f23fae970b10a73a666316c2bf175bc7ca56da3e"
+  },
+  {
+    "epoch": 648,
+    "point": "195004781.786868fc343bc5d196e8cb03ead374365e368ce90d536d015772eb1d6788a7cb",
+    "stateSha256": "25c9e87d970a1c46aa4354f5b80e20d8f00791e3dd17173f421684a5603c20e8",
+    "current": {
+      "credentialRows": 1316510,
+      "registrations": 2912,
+      "outsidePoolMap": 0,
+      "total": 21457054346007020,
+      "eligibleEntries": 2843,
+      "zeroBalances": 150
+    },
+    "forecast": {
+      "credentialRows": 1316691,
+      "registrations": 2912,
+      "outsidePoolMap": 0,
+      "total": 21524581596934898,
+      "eligibleEntries": 2843,
+      "zeroBalances": 150
+    },
+    "proofs": {
+      "roots": [
+        "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d",
+        "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df"
+      ],
+      "valid": 5686,
+      "rejected": 39802,
+      "transcript": "9d6e2744cfc4e55e5de78a474d3c2c4d34a2170968e5f89e34c5ac92e45112c6"
+    },
+    "rotations": [],
+    "syntheticRoot": "a58d147d0c8482e93090bc1b038921e24e7a416374c710a7bc06ab621862dff1"
+  },
+  {
+    "epoch": 649,
+    "point": "195436790.7ea0fe8109eef4c2b93263d5387b860ce5dcfa954c345470dec6c5648c58f7d6",
+    "stateSha256": "8bb764ed02965d4ae9a362414afc47a8175689b9bd83aa4c62ae6d84b734ab0f",
+    "current": {
+      "credentialRows": 1316691,
+      "registrations": 2912,
+      "outsidePoolMap": 0,
+      "total": 21524581596934898,
+      "eligibleEntries": 2843,
+      "zeroBalances": 150
+    },
+    "forecast": {
+      "credentialRows": 1316719,
+      "registrations": 2899,
+      "outsidePoolMap": 0,
+      "total": 21511857227960853,
+      "eligibleEntries": 2830,
+      "zeroBalances": 150
+    },
+    "proofs": {
+      "roots": [
+        "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df",
+        "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124"
+      ],
+      "valid": 5673,
+      "rejected": 39711,
+      "transcript": "9c10d0102a656b4a5f9c2b3a4f24692b6d6ed031c162d92f82acb5650c1f7d40"
+    },
+    "rotations": [],
+    "syntheticRoot": "abc4dce81e85ef99e754dfd552d095baf758810bf8935d2bd4143aa8f4aeb514"
+  },
+  {
+    "epoch": 664,
+    "point": "201916794.69bdf82718df550d6667f680ff7d2df7b02d24b5126146a78ccbe91afbe73e83",
+    "stateSha256": "b8ed602ae9e5d9bc2fb0432595d5e5a7274197d5abd59b3b9521a6247553420a",
+    "current": {
+      "credentialRows": 1302627,
+      "registrations": 2888,
+      "outsidePoolMap": 0,
+      "total": 21505325462034222,
+      "eligibleEntries": 2818,
+      "zeroBalances": 150
+    },
+    "forecast": {
+      "credentialRows": 1302001,
+      "registrations": 2886,
+      "outsidePoolMap": 0,
+      "total": 21540456674380057,
+      "eligibleEntries": 2818,
+      "zeroBalances": 149
+    },
+    "proofs": {
+      "roots": [
+        "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f",
+        "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14"
+      ],
+      "valid": 5636,
+      "rejected": 39452,
+      "transcript": "5615c2e2c548264ee97c30182c3c61fa4ba3ef04288596338900b5a76320da10"
+    },
+    "rotations": [],
+    "syntheticRoot": "318323b2f843c92a402d63329dae3e32f4224bd0f2f48c4518c3db271813d07d"
+  },
+  {
+    "epoch": 665,
+    "point": "202348794.7c1a6b8d4f43ff46cf71332cdd2967f3e7943bbb85686269be20f91cbe633438",
+    "stateSha256": "877f500ecf00b5444e4d4295e59e0b76716dc31bad3974e54cfbf41faee286f3",
+    "current": {
+      "credentialRows": 1302001,
+      "registrations": 2886,
+      "outsidePoolMap": 0,
+      "total": 21540456674380057,
+      "eligibleEntries": 2818,
+      "zeroBalances": 149
+    },
+    "forecast": {
+      "credentialRows": 1301591,
+      "registrations": 2886,
+      "outsidePoolMap": 0,
+      "total": 21327334991838362,
+      "eligibleEntries": 2818,
+      "zeroBalances": 149
+    },
+    "proofs": {
+      "roots": [
+        "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14",
+        "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be"
+      ],
+      "valid": 5636,
+      "rejected": 39452,
+      "transcript": "8bfbf4c87c4675b4a938ee08826db2fc0da11c278568da4b993483dde231a1a1"
+    },
+    "rotations": [],
+    "syntheticRoot": "16d0778b35906144dacdbc33efcc860504b87d9a94b39c08c1a2ee147f190d2a"
+  },
+  {
+    "epoch": 666,
+    "point": "202780792.cb4bb446e8ae3e21d81a1951330c5c98eff308d79b87e874c0f244729bf08f0d",
+    "stateSha256": "b02d971707c2192c0559b3ceb084be7ff2f50405b8629a3df7338a20d8656ac3",
+    "current": {
+      "credentialRows": 1301591,
+      "registrations": 2886,
+      "outsidePoolMap": 0,
+      "total": 21327334991838362,
+      "eligibleEntries": 2818,
+      "zeroBalances": 149
+    },
+    "forecast": {
+      "credentialRows": 1295675,
+      "registrations": 2885,
+      "outsidePoolMap": 0,
+      "total": 21513866539443887,
+      "eligibleEntries": 2817,
+      "zeroBalances": 149
+    },
+    "proofs": {
+      "roots": [
+        "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be",
+        "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f"
+      ],
+      "valid": 5635,
+      "rejected": 39445,
+      "transcript": "5f2081e471c00b15aeb2a941c0e0c70ebab380ce36ac4d178de9c1d7ae58bd3a"
+    },
+    "rotations": [],
+    "syntheticRoot": "e90f7910d69257315656881b48932228c7fdda3df76e2c0926e573aa767d5871"
+  },
+  {
+    "epoch": 667,
+    "point": "203212779.878ba6b1738ceccfd322405cf44e6468c7925b4471922ff5a9ef734e28c157fc",
+    "stateSha256": "e75874493b6a7d5ebf4699a3cc34b42f36e12f84f1a408018f638ce9980551f7",
+    "current": {
+      "credentialRows": 1295675,
+      "registrations": 2885,
+      "outsidePoolMap": 0,
+      "total": 21513866539443887,
+      "eligibleEntries": 2817,
+      "zeroBalances": 149
+    },
+    "forecast": {
+      "credentialRows": 1294480,
+      "registrations": 2884,
+      "outsidePoolMap": 0,
+      "total": 21493865594180608,
+      "eligibleEntries": 2816,
+      "zeroBalances": 150
+    },
+    "proofs": {
+      "roots": [
+        "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f",
+        "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3"
+      ],
+      "valid": 5633,
+      "rejected": 39431,
+      "transcript": "9e5e04453f2d8174b9b31dc191732175e86b7b1c7a1ba7fdc968223059e877e9"
+    },
+    "rotations": [],
+    "syntheticRoot": "74b01fb0656709007f79abc72fd33b11dce19344e4692c4b726ce5aea210b0ba"
+  },
+  {
+    "epoch": 668,
+    "point": "203644787.98f494e0b51f65335e23160205a96e946ee3f4aa3ae9f4276638f9b09d54cf1b",
+    "stateSha256": "103be73d30fbdd86f44d6c86995e544642abea5c143c8ededb7ed60bef063ae9",
+    "current": {
+      "credentialRows": 1294480,
+      "registrations": 2884,
+      "outsidePoolMap": 0,
+      "total": 21493865594180608,
+      "eligibleEntries": 2816,
+      "zeroBalances": 150
+    },
+    "forecast": {
+      "credentialRows": 1294717,
+      "registrations": 2883,
+      "outsidePoolMap": 0,
+      "total": 21495937909689689,
+      "eligibleEntries": 2815,
+      "zeroBalances": 149
+    },
+    "proofs": {
+      "roots": [
+        "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3",
+        "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a"
+      ],
+      "valid": 5631,
+      "rejected": 39417,
+      "transcript": "f412b459826797596c06d793db0a1011460713e628d424a31730bce36f94729e"
+    },
+    "rotations": [],
+    "syntheticRoot": "4bb3561e4430af4c9f54f2237e8db98a4b21eaa1bd32500ef90daa36e3c8057a"
+  },
+  {
+    "epoch": 669,
+    "point": "204076791.005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e",
+    "stateSha256": "ab9ccefd2fdbcdc7fb1e185633b061fd099cb941bc824bc02de78d3e3bbb8f73",
+    "current": {
+      "credentialRows": 1294717,
+      "registrations": 2883,
+      "outsidePoolMap": 0,
+      "total": 21495937909689689,
+      "eligibleEntries": 2815,
+      "zeroBalances": 149
+    },
+    "forecast": {
+      "credentialRows": 1294054,
+      "registrations": 2883,
+      "outsidePoolMap": 0,
+      "total": 21521508322956582,
+      "eligibleEntries": 2815,
+      "zeroBalances": 150
+    },
+    "proofs": {
+      "roots": [
+        "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a",
+        "cbaf458c506a007531e625bf85b7843182a25d3c295826dd763b2d194a3ecd4f"
+      ],
+      "valid": 5630,
+      "rejected": 39410,
+      "transcript": "f56e85b723ed9bb924e1971681332d9e47254caebb09ef45ddf46dd8146eb05a"
+    },
+    "rotations": [
+      {
+        "pool": "30b950b3afb549a467966978c67e2b8c0e03f7e2776e9a7a84a265ac",
+        "before": "a5726d71bf3617bf446360953f03e1a33a826411591fbfe171bd1cb742c63f30",
+        "after": "a0d7b2b715c60315d69a52a836e4df451f9557a52f89315823fcaa153dfddc4d",
+        "forecastAmount": 3909342013474,
+        "opening": "010000000000000aff004c75b2a29ed52600000000000002309c75068028871c9e48fd9cb9600bcf3c820b02cb485f4637a0520192a91e0fe2cec0f3bb1bff7d61126c59bc72cc05116db9ff89a604e3c72b9cc55a7e16f8a38d1d87110cb5156b10c937af06881ceebe4dc23103b8047f79ff0dc4143a39fd728c2e9ec6b2a3f14c589a6a4753895250314e74ce1f1e8287d4fd440f88aefef49d36a62d31fd9dbb41d5e413b10fda0d817c218f2666996b8f08147d9762258977cd1117a60e24386f5e8c40efe43cf1e8a13a445ce544ed410bdb554b352fd63af4256ce69ab8b30848bc0c2828f5127323843d331b77a70c3af2085b6c1e2993d5dcb81bace10b8397a7df52a4172cf1aa4dbec5d08b749d933ba30867c89c7baf9df414d263184d891fc5fb27f1ab998a632395e25f905f84a1d8a09aa91d0238810f4f55bb4aea76fbdb3fb80a2cef831087ba617453a248389ff1f8ca4646bdeaa03031d7f6305995d7bb70a5740c80dae99952956e87070ef78b0c74c6a69bcc8e4f25637c93ba3c95f416db86f0f25e9b8cb24b4ed1c91bc94089c4"
+      }
+    ],
+    "syntheticRoot": "6f45d957e9de0fc7dd0befa23cdc1459ff6cf70bb4c3433d269f41182707b276"
+  },
+  {
+    "epoch": 670,
+    "point": "204508788.5f30fd5537e85d908a2358710a167d65b201dbdb47030a515e7f542626b584d5",
+    "stateSha256": "3db54323547c6b51544d895e3c098348ff9f36386101d61e0a1d1f510737e2bc",
+    "current": {
+      "credentialRows": 1294054,
+      "registrations": 2883,
+      "outsidePoolMap": 0,
+      "total": 21521508322956582,
+      "eligibleEntries": 2815,
+      "zeroBalances": 150
+    },
+    "forecast": {
+      "credentialRows": 1293777,
+      "registrations": 2881,
+      "outsidePoolMap": 0,
+      "total": 21541719607401033,
+      "eligibleEntries": 2813,
+      "zeroBalances": 150
+    },
+    "proofs": {
+      "roots": [
+        "cbaf458c506a007531e625bf85b7843182a25d3c295826dd763b2d194a3ecd4f",
+        "00bf78b44e2bc1ecc1d6ba6abd6c8fef7df01aa3124a921710fcd12315b6c48a"
+      ],
+      "valid": 5628,
+      "rejected": 39396,
+      "transcript": "319d4932b9caecdce46006e8ba28826bd45c83f906c9fe2046999a3cf3d90273"
+    },
+    "rotations": [],
+    "syntheticRoot": "0e7264098deace18c58c3335f5dac0d8be576fb58b5cd6b49e4c1445717ccd04"
+  }
+]

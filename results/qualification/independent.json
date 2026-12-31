@@ -103,5 +103,26 @@
         "rejected": 1290
       }
     ]
+  },
+  "wire": {
+    "epoch640": {
+      "headers": 21444,
+      "originalBytes": 18429135,
+      "originalWidths": {
+        "857": 1772,
+        "858": 1222,
+        "859": 9874,
+        "860": 6398,
+        "861": 681,
+        "862": 337,
+        "863": 1113,
+        "865": 47
+      },
+      "extraBytes": 729096
+    },
+    "projected640to669": {
+      "originalBlockBytes": 5637384934,
+      "extraBytes": 21695502
+    }
   }
 }

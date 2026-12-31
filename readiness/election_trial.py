@@ -127,6 +127,17 @@ def run(build, cli, stock):
         seed = work / "seed"
         generate(cli, seed, pools=3, magic=MAGIC)
         binary = build / "honest"
+        # Both fixtures use the 2,400-slot epoch expected by the translation probes.
+        paths = []
+        for era, major in (("Conway", 8), ("Dijkstra", 10)):
+            root = work / era
+            configure(seed, root, MAGIC, k=120, major=major)
+            path = root / "config.json"
+            config = read(path)
+            config["Test" + era + "HardForkAtEpoch"] = 1
+            write(path, config)
+            paths.append(path)
+        subprocess.run([build / "check-lifecycle", "--activation", *paths], check=True, timeout=90)
         trial = live(binary, cli, seed, work / "accepted")
         chain = work / "chain.cbor"
         chain.write_bytes(cbor2.dumps(trial["chain"]))
@@ -380,3 +391,4 @@ if __name__ == "__main__":
         print(outputs["summary"])
         if not args.publish and folder.resolve() == (ROOT / "results/readiness/v2").resolve():
             subprocess.run([sys.executable, ROOT / "scripts/check_independent.py"], check=True)
+            subprocess.run([sys.executable, ROOT / "scripts/audit_handoffs.py"], check=True)

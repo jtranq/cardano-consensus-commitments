@@ -505,3 +505,74 @@ class V2Replay(unittest.TestCase):
             broken[offset] ^= 1
             with self.assertRaises(ValueError):
                 compare(broken)
+
+
+class V2Bounds(unittest.TestCase):
+    def test_nearest_rank_and_exact_upper(self):
+        from fractions import Fraction
+        import v2_bounds as v
+
+        self.assertEqual([v.design(Fraction(p, 10))["pairs"] for p in (7, 8, 9)], [72, 28, 16])
+        self.assertEqual(v.p99([999] + [1] * 99, 100), 1)
+        self.assertEqual(v.p99([999, 998] + [1] * 98, 100), 998)
+        for bad in ([1], [1, True], [1, 0], [1, 1.1]):
+            with self.assertRaises(ValueError):
+                v.p99(bad, 2)
+        control = dict(syncNs=10**20, rssBytes=10**20, forgeNs=123, validationNs=234)
+        on = dict(syncNs=101 * 10**18, rssBytes=102 * 10**18,
+                  forgeNs=1_000_123, validationNs=1_000_234)
+        equal = v.effects(control, on)
+        self.assertEqual(equal, v.LIMITS)
+        below = v.effects(control, {k: x - 1 for k, x in on.items()})
+        self.assertEqual(below["syncPercent"], Fraction(10**18 - 1, 10**18))
+        for result in v.bounds([below] * 7 + [equal]).values():
+            self.assertEqual(result["rank"], 7)
+            self.assertEqual(result["coverage"], 247 / 256)
+            self.assertEqual(result["observedMisses"], 1)
+            self.assertTrue(result["belowLimit"])
+        for result in v.bounds([below] * 6 + [equal] * 2).values():
+            self.assertFalse(result["belowLimit"])
+        for result in v.bounds([below] * 4).values():
+            self.assertIsNone(result["upper"])
+            self.assertFalse(result["belowLimit"])
+
+    def test_full_schedule_and_no_pooling(self):
+        import v2_bounds as v
+
+        # Shift genuine host probes in time to exercise the collector format.
+        # Durations and pair outcomes here are completely synthetic.
+        sample = read_cbor(DATA / "qualification", "probes")[-1]
+        a, b = sample["bounds"]
+        meta = {k: a["config"][k] for k in ("arch", "cpu", "kernel", "governors")}
+        work = dict(forged=100, validated=100, pairsPerHost={"test": 4})
+        plan = dict(source=v.PIN, seed="0" * 64, pilot="1" * 64,
+                    hardware=dict(test=dict(hosts=["a", "b"], **meta)),
+                    workloads=dict(steady=dict(input="2" * 64, **work),
+                                   burst=dict(input="3" * 64, **work)),
+                    builds=dict(stock=dict(binary="4" * 64, plan="5" * 64),
+                                candidate=dict(binary="6" * 64, plan="7" * 64)))
+        rows = []
+        for i, key in enumerate(v.schedule(plan)):
+            group, name, host, index, arm = key
+            shift = 10**11 * i
+            before, after = [dict(s, ns=s["ns"] + shift) for s in (a, b)]
+            start = before["ns"]
+            slow = name == "burst" and arm == "candidate"
+            rows.append(dict(key=list(key), status="ok", build=plan["builds"][arm],
+                             input=plan["workloads"][name]["input"], receipt=f"{i:064x}",
+                             before=before, after=after,
+                             monitor=[dict(s, ns=s["ns"] + shift) for s in sample["monitor"]],
+                             sync=[start, start + 1_000_000], peakRssBytes=123456,
+                             forgeNs=[1_000_001 if slow else 1] * 100, validationNs=[1] * 100))
+        result = v.evaluate(plan, rows)
+        self.assertFalse(result["allBoundsBelowLimits"])
+        self.assertEqual([s["belowLimits"] for s in result["strata"]], [True, False])
+        for modification in (dict(status="timeout"), dict(input="9" * 64), dict(build={}),
+                             dict(receipt=rows[0]["receipt"]), dict(monitor=[]),
+                             dict(forgeNs=[1]), dict(key=rows[0]["key"])):
+            changed = rows[:-1] + [{**rows[-1], **modification}]
+            with self.assertRaises(ValueError):
+                v.evaluate(plan, changed)
+        for bad in (rows[:-1], rows + rows[:1], rows[::-1]):
+            with self.assertRaises(ValueError):
+                v.evaluate(plan, bad)

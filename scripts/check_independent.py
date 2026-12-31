@@ -1,6 +1,8 @@
 """Cross-check the independent CIP implementation against the pinned release corpus."""
 
 import argparse
+from collections import Counter
+import csv
 import gzip
 from hashlib import sha256
 from io import BytesIO
@@ -160,6 +162,73 @@ def audit(mainnet, trial, summary, ledger=None):
     return dict(historical=historical, private=signed(trial), transactionCases=cases), stats
 
 
+def rehashed_controls():
+    """Give malformed proofs their *own* correctly recomputed anchor."""
+    key = h(b"CIP transaction")
+    elections = h(b"CIP proof syntax")
+    path = second.digits(24)
+    leaf = cbor2.dumps([2, path, key])
+    child = cbor2.dumps([2, path[1:], key])
+    siblings = [None] * 16
+    siblings[1] = h(child)
+    branch = cbor2.dumps([0, siblings])
+    siblings[2] = h(b"sibling")
+    good_branch = cbor2.dumps([0, siblings])
+    extension = cbor2.dumps([1, path[:1], h(child)])
+    tail = cbor2.dumps([2, path[2:], key])
+    inner = cbor2.dumps([1, path[1:2], h(tail)])
+    cases = {
+        "empty trie": [b"\x80"],
+        "nonminimal array length": [b"\x98\x03" + leaf[1:]],
+        "indefinite array": [b"\x9f" + leaf[1:] + b"\xff"],
+        "nonminimal tag": [b"\x83\x18\x02" + leaf[2:]],
+        "nonminimal byte string": [b"\x83\x02\x58\x04" + leaf[3:]],
+        "trailing byte": [leaf + b"\x00"],
+        "short ID": [cbor2.dumps([2, path, key[:-1]])],
+        "nonnibble": [cbor2.dumps([2, b"\x10" + path[1:], key])],
+        "unary branch": [branch, child],
+        "short branch": [cbor2.dumps([0, siblings[:-1]]), child],
+        "short sibling": [cbor2.dumps([0, siblings[:2] + [b""] + siblings[3:]]), child],
+        "extension to leaf": [extension, child],
+        "successive extensions": [cbor2.dumps([1, path[:1], h(inner)]), inner, tail],
+        "empty extension": [cbor2.dumps([1, b"", h(good_branch)]), good_branch, child],
+    }
+
+    def trial(index, nodes, valid, label):
+        root = combine(20261228, 1, 0, h(nodes[0]), elections)
+        context = (20261228, 1, 0, root)
+        anchor = Anchor(*context[:3], root.hex())
+        proof = dict(nodes=[n.hex() for n in nodes], elections=elections.hex())
+        require(rejected(verify_tx, anchor, index, key.hex(), proof) != valid
+                and rejected(second.verify_tx, context, index, key, nodes, elections) != valid,
+                label)
+
+    for i in (0, 23, 24, 255, 256, 65535, 65536, 2**32 - 1, 2**32, 2**64 - 1):
+        trial(i, [cbor2.dumps([2, second.digits(i), key])], True, "index encoding")
+    trial(24, [good_branch, child], True, "branch")
+    for label, nodes in cases.items():
+        trial(24, nodes, False, label)
+    for i in (-1, 2**64, True):
+        trial(i, [leaf], False, "invalid index")
+    return len(cases)
+
+
+def wire_cost(headers, rows):
+    sizes = Counter()
+    for raw in headers:
+        body, signature = cbor2.loads(raw)
+        require(len(body) == 10 and cbor2.dumps([body, signature]) == raw,
+                "changed original header on re-encoding")
+        # A fixed-width stand-in changes the length without claiming a signature.
+        extended = cbor2.dumps([body + [bytes(32)], signature])
+        require(len(extended) == len(raw) + 34, "unexpected extension size")
+        sizes[str(len(raw))] += 1
+    return dict(epoch640=dict(headers=len(headers), originalBytes=sum(map(len, headers)),
+                              originalWidths=dict(sorted(sizes.items())), extraBytes=len(headers)*34),
+                projected640to669=dict(originalBlockBytes=sum(int(r["blockBytes"]) for r in rows),
+                                       extraBytes=sum(int(r["blocks"]) for r in rows)*34))
+
+
 def read(name):
     data = (CORPUS / (name + ".cbor.gz")).read_bytes()
     hashes = dict(reversed(line.split()) for line in (CORPUS / "SHA256SUMS").read_text().splitlines())
@@ -171,8 +240,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--state", type=Path, help="exact 639 state file, also verify raw derivation")
     args = cli.parse_args()
+    print("Rejected rehashed malformed transaction proofs:", rehashed_controls())
     recorded = json.loads(RESULT.read_text())
-    check, stats = audit(read("mainnet"), read("network"),
+    mainnet = read("mainnet")
+    with (CORPUS.parent / "0-on.csv").open() as f:
+        require(wire_cost(mainnet["headers"], list(csv.DictReader(f))) == recorded["wire"],
+                "wire cost mismatch")
+    check, stats = audit(mainnet, read("network"),
                          json.loads((CORPUS / "summary.json").read_text()),
                          args.state.read_bytes() if args.state else None)
     require(check == recorded["comparisons"], "changed conformance results")

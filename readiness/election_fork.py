@@ -1,6 +1,8 @@
 """Roll back divergent v2 elections and dependent Plutus spends on loopback."""
 
 import argparse
+import json
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -118,11 +120,15 @@ def exercise(build, cli, output, *, outputs=1000, batches=8, slot_ms=20, heap=51
                             root / (branch + ".cbor")], check=True, timeout=180)
         from v2_replay import private
 
-        private(build / "v2-analyser", root, output / "replay", workload.archive["long"]["chain"],
-                workload.magic, workload.epoch_length)
+        report["immutableBlocks"] = private(
+            build / "v2-analyser", root, output / "replay", workload.archive["long"]["chain"],
+            workload.magic, workload.epoch_length,
+        )
     report.update(branches=workload.forks, genesisOutputs=outputs, invalidScriptsRejected=2)
     write(output / "summary.json", report)
     print("Checked v2 rollback", report, flush=True)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print("::notice title=V2 competing branches::" + json.dumps(report, separators=(",", ":")))
 
 
 if __name__ == "__main__":

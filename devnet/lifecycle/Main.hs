@@ -200,6 +200,9 @@ main = do
 #ifdef ELECTIONS
     ["--praos"] -> checkPraos
     ["--elections", path, chain] -> electionTest path chain
+    ["--activation", path, successor] -> do
+      translationTest Core.mkBasicBlockBody path
+      successorTest successor
 #endif
 #ifdef RESUME
     ["--boundary", path, chain, rounds] -> boundaryTest path chain (read rounds)
@@ -283,6 +286,11 @@ branches config shortPath longPath manyConfig translationConfig = do
 #ifdef ZERO_STAKE
   checkZeroStake magic (fst (view many))
 #endif
+  translationTest probe translationConfig
+  putStrLn ("Verified cache lifecycle on branches of " ++ show (length short, length long) ++ " blocks")
+
+translationTest :: Body -> FilePath -> IO ()
+translationTest probe translationConfig = do
   (beforeCfg, before) <- load translationConfig
   case before of
     LedgerStateBabbage st -> check "Babbage cache" (isNothing (S.shelleyStakeRoot (S.shelleyLedgerTransition st)))
@@ -296,7 +304,12 @@ branches config shortPath longPath manyConfig translationConfig = do
   _ <- primed "Babbage to Conway" boundary probe extended
   _ <- equivalent "first Conway tick" boundary probe translated
   check "translation epoch" (nesEL (fst translated) == EpochNo 1)
-  putStrLn ("Verified cache lifecycle on branches of " ++ show (length short, length long) ++ " blocks")
+#ifdef ELECTIONS
+  let (nes, cached) = translated
+      inactive network = isNothing (fst (C.derive network boundary nes probe cached))
+  check "wrong network activation" (inactive 764824073 && inactive 20261224)
+  check "post-translation forecast" (isJust (C.prime magic nes))
+#endif
 
 #ifdef RESUME
 -- Keep the opaque call inside the timer. The caller alternates the order of
@@ -372,6 +385,9 @@ boundaryTest path chain rounds = do
       check "boundary root differs from signed root" (a == b && Just a == signed)
       when (i > 0) $ putStrLn $ unwords ["sample", show i, show n, show count, show x, show y]
 
+#endif
+
+#if defined(RESUME) || defined(ELECTIONS)
 successorTest :: FilePath -> IO ()
 successorTest path = do
   (cfg, genesis) <- load path

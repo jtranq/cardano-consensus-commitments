@@ -118,9 +118,21 @@ def check_mainnet(report):
     require([r["epoch"] for r in rows] == list(range(640, 670))
             and sum(r["blocks"] for r in rows) == COUNT and rows[-1]["tip"] == FINAL,
             "incomplete historical window")
+    require(all(a["forecast"] == b["current"] for a, b in zip(rows, rows[1:])),
+            "disconnected report")
     data = json.loads((RESULTS / "v2/summary.json").read_text())
     require(rows[0]["current"] == data["mainnet"]["distributions"]["640"]["root"],
             "first distribution differs from credential audit")
+    handoffs = json.loads((RESULTS.parent / "qualification/handoffs.json").read_text())
+    for sample in handoffs:
+        epoch = sample["epoch"]
+        expected = sample["proofs"]["roots"]
+        if epoch == END:
+            require(rows[-1]["forecast"] == expected[0], "final forecast failed to promote")
+        else:
+            actual = rows[epoch - FIRST]
+            require([actual["current"], actual["forecast"]] == expected,
+                    "credential audit disagrees with ledger replay")
     with (RESULTS / "0-on.csv").open() as f:
         for row, reference in zip(rows, csv.DictReader(f), strict=True):
             for field in ("epoch", "firstSlot", "lastSlot", "tip", "blocks", "transactions",
@@ -173,6 +185,7 @@ def private(binary, root, out, chain, magic, length):
         record = compare(f, entries, magic, signed=True)
     (out / "private.json").write_text(json.dumps(dict(run=run, result=record), indent=2) + "\n")
     print("Full private ledger replay", len(entries), "signed blocks through epoch 1", flush=True)
+    return len(entries)
 
 
 def run_mainnet(build, db, config, output):
