@@ -13,7 +13,7 @@ a10654d045887ed3a064159f8f9c1ce31ba09cc4e80b8cd2398c5d7544aa1f2f  ../devnet/life
 51a422f7ad659197eb586effff9a51f4663ca0e3b7ba02280ee4f705cc235cfc  ../devnet/replay.py
 9a21b3db90619223a6056b3a4e61adf13ec49409827e222a7bc3ab57601d648e  ../devnet/scenarios.py
 3c0323d137f7d4ea457a8096deb95b424ee26492c6c80619ab2dfa54be119623  ../devnet/test_measure.py
-6f482a4b925c35dbdd44e56be628a6fcc5094877ad138a6037e0c6d7b1982804  ../devnet/v2/Commitment.hs
+f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad  ../devnet/v2/Commitment.hs
 e50fa8be8c964b4c833d943e038e8063f2e22eea08bb417e9226db15ce3d143e  ../readiness/aggregate_replay.py
 5b910f71d9ed9209c0ef47ea190abf2f8d9bf8190031307b052e159bb432b12c  ../readiness/allocation.py
 f9fcd326a877d0fe707bffb926564d066d4092ee5ebaf7c901f824cbe35d5d80  ../readiness/allocation_mainnet.py
@@ -213,7 +213,7 @@ fb3e8ea6844817fc3cfaf2e1413b7e683bce789f5e10cd2f7c050fa90df9729d  ../scripts/ver
 161e0acad8837626ed31e3bfc18d1e913eff32182541b2a5783876cb17e3aed6  ../scripts/verify_v2.py
 79452be20b8a4e227285b4d7adc2677f6e7880b1bad9490e7ecb684f636b281e  ../specification/commitment.cddl
 df3f01ac94aeb42d19475819b2afbbb6024376cfc8798d3a5b0734bbd1c03e00  ../specification/v1.md
-fa61c1d6a132d79960ef2d1448154476c7709b7267be54d1f0f289b2012f8782  ../specification/v2.md
+016eb02c5ec642354a8c36e16644385c2c690029f268cfeda053f8fbcf247cd6  ../specification/v2.md
 d319a0d8ff16b119e050acb21461b657808c2ff2c0c61379cc874ad2f28b22f1  ../specification/vectors/contexts.json
 cdcb39732252ab8f982041cf55a7112ade6fabfe1ee01dfbfdfbbff6cac5a733  ../specification/vectors/invalid.json
 e0359780ceee0cdae77d8949b1b00545465fceaf620be403516e5ef6f19e0a34  ../specification/vectors/pool.json

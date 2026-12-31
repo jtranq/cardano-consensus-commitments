@@ -45,7 +45,7 @@ data Cache = Complete !EpochNo !C.Digest !C.Digest | Promoted !EpochNo !C.Digest
 
 enabled :: forall era. ShelleyBasedEra era => Word32 -> Proxy era -> Bool
 enabled magic era =
-  magic == 20261226 &&
+  magic == 20261228 &&
   (typeRep era == typeRep (Proxy @ConwayEra) || typeRep era == typeRep (Proxy @DijkstraEra))
 
 distribution :: PoolDistr -> C.Digest
@@ -101,7 +101,7 @@ derive ::
   Maybe Cache -> (Maybe Root, Maybe Cache)
 derive magic (SlotNo slot) state body cached
   | not (enabled magic (Proxy @era)) = (Nothing, Nothing)
-  | otherwise = (Just root, Just cache)
+  | otherwise = (Just root, Just $! cache)
  where
   (active, future) = roots state cached
   cache = Complete (nesEL state) active future
