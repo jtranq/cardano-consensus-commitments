@@ -92,7 +92,9 @@ def verify_pool(anchor, target, pool, vrf, amount, total, proof):
 
 
 def issuer_weight(anchor, target, cold_key, vrf_key, amount, total, proof):
-    """Bind the presented header keys to a prior stake record. No VRF or KES check."""
+    """Bind the next epoch's issuer keys to a forecast. No VRF or KES check."""
+    u64(anchor.epoch)
+    require(target == anchor.epoch + 1)
     require(
         type(cold_key) is bytes and type(vrf_key) is bytes and len(cold_key) == len(vrf_key) == 32
     )

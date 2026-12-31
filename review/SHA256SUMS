@@ -1,6 +1,6 @@
 dcf8ee7140ce3ab8dbe8aa2452c9752f5e37e65541da8eeb546e1a9626d1f0af  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
-d3ea9bbac9ca3d4211dc227631908e92bb9aa41b39a8bf4d13cadb50cbb1c5ca  ../.github/workflows/review.yml
+48539274ece0dd76d56521cfa00d61e96de3ae13840263e554f32a2bc71b6f19  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
 f8522727eaf2aac73dcb65fb8b01248a5f01190496d9ee0eacc11fb6df50cc91  ../devnet/build.sh
@@ -204,14 +204,14 @@ ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/sto
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py
 c98aebba4804b11ca741e2cfd5a71f4faf96aa58d67e4d83d0c9b379f6ee5e1b  ../scripts/test_updates.py
 d9e361e4dc663eafbde5083a18e68268cd8d3a8f78e029e38917750be6368bed  ../scripts/test_v1.py
-fd6dfe9690c496e887d1553f216aadf52b19ccc0275de265b36b0c6f969d5d12  ../scripts/test_v2.py
+02fc7b442beeaa7c1983d1f9c543e51350f2aaa49c028cfdcff32f04965a7778  ../scripts/test_v2.py
 8dc5fbfdaaee78dc0a803dfaee6ab48acc3260ebee0bf777ded379496ae7aa07  ../scripts/test_verify.py
 e0ef7ebfb7e500d571b882bae7dc46dbcb7b6f31381904cffed64272ca50bd04  ../scripts/transactions.py
 caf94b173b209262732bf002b2e5d1293cdd83f071d628d654f8fbeec6d085f2  ../scripts/updates.py
 923b4634305567c9900388f64ee726999c133b1fa91088f2cad7f90f3011e380  ../scripts/vectors.py
 6db9826b9721e4d30bb70edf162b597a51cdd3aa04187dd88d2fe41473e83a85  ../scripts/verify.py
 fb3e8ea6844817fc3cfaf2e1413b7e683bce789f5e10cd2f7c050fa90df9729d  ../scripts/verify_v1.py
-161e0acad8837626ed31e3bfc18d1e913eff32182541b2a5783876cb17e3aed6  ../scripts/verify_v2.py
+5cc3ac13a85ed3195a87c4ac54cd9a37fb03bbe1d0a39c1fd3a8fa11024eaf6b  ../scripts/verify_v2.py
 79452be20b8a4e227285b4d7adc2677f6e7880b1bad9490e7ecb684f636b281e  ../specification/commitment.cddl
 df3f01ac94aeb42d19475819b2afbbb6024376cfc8798d3a5b0734bbd1c03e00  ../specification/v1.md
 016eb02c5ec642354a8c36e16644385c2c690029f268cfeda053f8fbcf247cd6  ../specification/v2.md

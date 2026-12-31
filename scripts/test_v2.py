@@ -61,6 +61,13 @@ class Elections(unittest.TestCase):
         rotated = Distribution([(POOL, 3, h(b"new key")), *self.entries[1:]])
         self.assertNotEqual(rotated.root, self.next.root)
 
+    def test_current_opening_cannot_bootstrap_its_own_epoch(self):
+        anchor, _ = commit(10, self.next, self.next)
+        current = pool_proof(TX, self.next, self.next, POOL, 0)
+        verify_pool(anchor, 10, POOL.hex(), h(VRF).hex(), 3, 5, current)
+        with self.assertRaises(ValueError):
+            issuer_weight(anchor, 10, COLD, VRF, 3, 5, current)
+
     def test_proof_and_claim_mutations(self):
         valid = [self.anchor, 10, POOL.hex(), h(VRF).hex(), 3, 5, self.proof]
         for name in ("network", "slot", "epoch", "root"):
