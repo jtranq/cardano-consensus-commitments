@@ -64,6 +64,44 @@ class AggregateReplay(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "process counters"):
             aggregate_replay.interrupted(observed)
 
+    def test_publish_only_completed_files_and_monitor_lines(self):
+        a = aggregate_replay
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = root / "monitor.jsonl"
+            log.write_text('{"ns":1}\n{"ns":5}\n{"ns":')
+            (root / "process.jsonl").write_text('{"name":"0-quiet-D"}\n')
+            (root / "trial.json").write_text("{}")
+            a.encode(root / "plans.cbor.gz", {})
+            a.encode(root / "0-quiet-D.cbor.gz", {"name": "0-quiet-D"})
+            a.checkpoint(root, 1, 4)
+            first = root / "checkpoints/1"
+            self.assertEqual(a.check_snapshot(first), 1)
+            self.assertEqual(read_cbor(first, "monitor"), [{"ns": 1}, {"ns": 5}])
+            log.write_text('{"ns":1}\n{"ns":5}\n{"ns":9}\n')
+            a.encode(root / "0-quiet-E.cbor.gz", {})
+            a.checkpoint(root, 2, 9)
+            self.assertEqual(a.check_snapshot(first), 1)
+            second = root / "checkpoints/2"
+            self.assertEqual(a.check_snapshot(second), 2)
+            (second / "monitor.cbor.gz").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                a.check_snapshot(second)
+            (first / "process.cbor.gz").unlink()
+            with self.assertRaisesRegex(ValueError, "missing"):
+                a.check_snapshot(first)
+
+    def test_monitor_must_cover_last_completed_pass(self):
+        a = aggregate_replay
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for f in ["plans.cbor.gz", "trial.json", "0-quiet-D.cbor.gz", "monitor.jsonl"]:
+                (root / f).touch()
+            with patch.object(a.time, "monotonic", side_effect=[0, 7]):
+                with self.assertRaisesRegex(RuntimeError, "no host observation"):
+                    a.checkpoint(root, 1, 5)
+            self.assertFalse((root / "checkpoints/1").exists())
+
     def test_schedule(self):
         rows = list(aggregate_replay.schedule())
         self.assertEqual(len(set(n for n, _, _ in rows)), 8)

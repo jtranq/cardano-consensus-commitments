@@ -91,7 +91,7 @@ def collect(folder, upstream, candidate, work, deadline):
     initial = snapshot(work / "full/db/ledger" / str(START) / "state", FIRST - 1)[FIRST]
     raw = folder / "raw"
     raw.mkdir()
-    for name, mode, arm in schedule():
+    for count, (name, mode, arm) in enumerate(schedule(), 1):
         verify_binaries(folder, bins)
         prefix = raw / name
         before = boundary()
@@ -138,9 +138,70 @@ def collect(folder, upstream, candidate, work, deadline):
             collect_pass(row, prefix, work, epochs, arm, initial)
         row["log"] = text
         encode(folder / (name + ".cbor.gz"), row)
+        checkpoint(folder, count, after["ns"])
         print(name, row["metrics"], flush=True)
         verify([before, after])
         verify_binaries(folder, bins)
+
+
+def complete_lines(path):
+    # The monitor writes concurrently. Ignore only the last unfinished line.
+    with path.open("rb") as stream:
+        return [json.loads(line) for line in stream if line.endswith(b"\n")]
+
+
+def checkpoint(folder, count, stop_ns):
+    """Publish the completed prefix for retrieval before a disposable VM expires."""
+    root = folder / "checkpoints"
+    root.mkdir(exist_ok=True)
+    staged = root / f".{count}"
+    staged.mkdir()
+    for filename in ["plans.cbor.gz", "trial.json"] + [
+        name + ".cbor.gz" for name, _, _ in list(schedule())[:count]
+    ]:
+        (staged / filename).hardlink_to(folder / filename)
+    # Measurement has stopped. Include the first host sample after this pass.
+    deadline = time.monotonic() + 6
+    while True:
+        monitor = complete_lines(folder / "monitor.jsonl")
+        if monitor and monitor[-1]["ns"] >= stop_ns:
+            break
+        if time.monotonic() >= deadline:
+            raise RuntimeError("no host observation after the completed replay")
+        time.sleep(0.25)
+    encode(staged / "monitor.cbor.gz", monitor)
+    encode(staged / "process.cbor.gz", complete_lines(folder / "process.jsonl"))
+    (staged / "count").write_text(str(count) + "\n")
+    (staged / "SHA256SUMS").write_text(
+        "".join(
+            f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
+            for p in sorted(staged.iterdir())
+        )
+    )
+    staged.rename(root / str(count))
+
+
+def check_snapshot(folder):
+    count = int((folder / "count").read_text())
+    if not 1 <= count <= len(list(schedule())):
+        raise ValueError("invalid checkpoint length")
+    names = [
+        "count",
+        "plans.cbor.gz",
+        "trial.json",
+        "monitor.cbor.gz",
+        "process.cbor.gz",
+    ]
+    names.extend(name + ".cbor.gz" for name, _, _ in list(schedule())[:count])
+    if {p.name for p in folder.iterdir()} != {*names, "SHA256SUMS"}:
+        raise ValueError("missing or unexpected checkpoint file")
+    actual = "".join(
+        f"{sha256((folder / name).read_bytes()).hexdigest()}  {name}\n"
+        for name in sorted(names)
+    )
+    if actual != (folder / "SHA256SUMS").read_text():
+        raise ValueError("checkpoint checksum mismatch")
+    return count
 
 
 def compare(a, b):
@@ -179,7 +240,8 @@ def interrupted(record):
     )
 
 
-def report(folder, export=False):
+def report(folder, export=False, *, count=None):
+    scheduled = list(schedule())[:count]
     check_plans(read_cbor(folder, "plans"), True)
     trial = json.loads((folder / "trial.json").read_text())
     hashes = trial["binaries"]
@@ -202,13 +264,13 @@ def report(folder, export=False):
     samples = read_cbor(folder, "process")
     monitor = read_cbor(folder, "monitor")
     if [k for k, _ in groupby(samples, key=lambda r: r["name"])] != [
-        n for n, _, _ in schedule()
+        n for n, _, _ in scheduled
     ]:
         raise ValueError("wrong process order")
     ref = reference()
     starts = [int(x["firstSlot"]) for x in ref]
     pools, runs, bounds = set(), {}, []
-    for name, mode, arm in schedule():
+    for name, mode, arm in scheduled:
         r = read_cbor(folder, name)
         if (r["name"], r["mode"], r["arm"]) != (name, mode, arm):
             raise ValueError("incorrect mode")
@@ -235,11 +297,11 @@ def report(folder, export=False):
         )
         bounds.append((r["before"], r["after"]))
         runs[name] = dict(**metrics, **stats, **mem)
-    if len(pools) != 1:
+    if len(pools) != int(any(m == "records" for _, m, _ in scheduled)):
         raise ValueError("different pool inputs")
     pairs = [
         compare(runs[f"{i}-{m}-E"], runs[f"{i}-{m}-D"])
-        for i, (m, _) in enumerate(PAIRS)
+        for i, (m, _) in enumerate(PAIRS[: len(scheduled) // 2])
     ]
     return dict(
         host=monitor[0]["config"],
@@ -258,6 +320,11 @@ if __name__ == "__main__":
     )
     modes.add_argument("--export", action="store_true")
     modes.add_argument(
+        "--checkpoint",
+        action="store_true",
+        help="verify an incremental archive separately from the final report",
+    )
+    modes.add_argument(
         "--observations",
         action="store_true",
         help="arithmetic only for the interrupted pilot",
@@ -265,7 +332,17 @@ if __name__ == "__main__":
     modes.add_argument("--reference", type=Path, metavar="DATA")
     cli.add_argument("--deadline", type=int)
     args = cli.parse_args()
-    if args.observations:
+    if args.checkpoint:
+        count = check_snapshot(args.folder)
+        result = report(args.folder, count=count)
+        print(
+            "Checkpoint only.",
+            count,
+            "passes,",
+            len(result["pairs"]),
+            "complete pairs.",
+        )
+    elif args.observations:
         result = interrupted(
             json.loads((args.folder / "observations.json").read_text())
         )
