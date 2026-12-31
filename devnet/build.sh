@@ -155,6 +155,9 @@ fi
 build_node() {
   cabal build -j"${JOBS:-4}" exe:cardano-node "${opts[@]}"
   cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" "$1"
+  # Codec tests and the lifecycle checker use different Cabal projects
+  # that overwrite the shared plan after the node has been linked.
+  cp dist-newstyle/cache/plan.json "$1.plan.json"
   "./$1" --version
 }
 

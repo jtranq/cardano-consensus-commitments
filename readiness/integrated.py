@@ -58,6 +58,12 @@ def counters():
     )
 
 
+def node_plan(build):
+    linked = build / "honest.plan.json"
+    # Earlier pilot builds left only the node plan in Cabal's cache.
+    return read(linked if linked.exists() else build / "dist-newstyle/cache/plan.json")
+
+
 def components(plan):
     # Ignore local paths and unit IDs that include the changed dependency graph.
     return sorted(
@@ -283,12 +289,7 @@ def run(args):
     output = args.output.resolve()
     args.work.mkdir(parents=True, exist_ok=True)
     output.mkdir(parents=True)
-    plans = match_plans(
-        *(
-            read(path / "dist-newstyle/cache/plan.json")
-            for path in (args.upstream, args.candidate)
-        )
-    )
+    plans = match_plans(node_plan(args.upstream), node_plan(args.candidate))
     binaries = dict(
         upstream=(args.upstream / "honest").resolve(),
         disabled=(args.candidate / "honest").resolve(),
@@ -298,10 +299,7 @@ def run(args):
     if args.previous:
         if args.workload != "live":
             raise ValueError("the four-arm comparison requires live forging")
-        previous = match_plans(
-            read(args.upstream / "dist-newstyle/cache/plan.json"),
-            read(args.previous / "dist-newstyle/cache/plan.json"),
-        )
+        previous = match_plans(node_plan(args.upstream), node_plan(args.previous))
         if plans != previous:
             raise ValueError("previous build used different dependencies")
         binaries["previous"] = (args.previous / "honest").resolve()

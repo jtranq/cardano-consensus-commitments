@@ -2,6 +2,8 @@
 
 from collections import Counter
 from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import cbor2
@@ -14,6 +16,7 @@ from integrated import (
     SIGNED,
     check_genesis,
     match_plans,
+    node_plan,
     read_cbor,
 )
 from integrated_report import (
@@ -31,6 +34,18 @@ from integrated_report import (
 
 
 class IntegratedTest(unittest.TestCase):
+    def test_use_linked_plan_after_codec_and_lifecycle_tests(self):
+        with TemporaryDirectory() as folder:
+            build = Path(folder)
+            cache = build / "dist-newstyle/cache/plan.json"
+            cache.parent.mkdir(parents=True)
+            cache.write_text('{"component": "original"}')
+            self.assertEqual(node_plan(build)["component"], "original")
+            (build / "honest.plan.json").write_text(cache.read_text())
+            cache.write_text('{"component": "lifecycle"}')
+            (build / "incompatible.plan.json").write_text('{"component": "fixture"}')
+            self.assertEqual(node_plan(build)["component"], "original")
+
     def test_build_plans(self):
         def plan(*rows):
             return {
