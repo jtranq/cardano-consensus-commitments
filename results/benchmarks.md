@@ -89,6 +89,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Mainnet memory review | `lean-replay`, `upstream-replay` | [18 original processes](#investigating-the-memory-misses). Upstream alone varied by 9.316% across six passes. | `original-memory` |
 | Heap growth | `lean-replay`, `upstream-replay` | [Six fresh processes](#memory-diagnostic-results). At lower heap growth, peak RSS rose 6.37% against equally tuned upstream. | `memory-trace` |
 | Ledger allocation | `lean-replay`, `upstream-replay` | [Epoch 659](#where-memory-rose). A burst in all 24 processes. The original peak times are unknown. | `memory-burst` |
+| Recent snapshot recovery | `resume` | [Five restore points](#recovering-partial-stake-preparation). At 179 blocks, median root derivation fell from 2.325 ms to 0.012 ms. | `preparation` |
 | Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
 | Optimized relay, 10,000 blocks | `lean-relay`, `upstream-relay` | [Median added p99 +0.520 ms](#optimized-relay-results). Upper bound +2.203 ms. Peak RSS bound +0.843%. | `comparison` |
@@ -3102,6 +3103,31 @@ As a diagnostic we also timed the calculation alone. Across six enabled passes t
 The [retry](readiness/qualification/replay) ran for 29 hours 13 minutes including warm-ups and audits. The monitor collected 104,820 observations with a maximum gap of 1.009 s. Available memory remained above 30.5 GiB. We recorded zero guest swap, zero memory pressure stalls in the partition, no throttling and 486 stolen ticks out of 21,037,074. These checks apply to the guest. We could not verify physical isolation.
 
 Run `python3 scripts/check_review.py --evidence linux-replay` to recheck the plans, run order, monitor coverage, clocks, process counters and recorded root digests. The repository retains the per-block timing pairs and epoch digests. Recomputing roots from the blocks requires the [original inputs](#reproduce-the-linux-comparisons). To match the retry, replace the replay output path in the launcher with a fresh path under `/dev/shm`. Allow at least 3 GiB there for the records. Use the same output filesystem for every arm.
+
+### Recovering partial stake preparation
+
+**With 179 blocks of preparation the candidate reused 2,864 of 2,875 leaves.** The private producer signed 460 blocks in epoch zero. Slot 500 was empty. The first block of epoch one arrived at slot 501. We serialized the ledger state at five earlier points, decoded it, reattached the corresponding ledger tables and replayed the intervening signed blocks. At each step we checked the cached root against fresh derivation and the signed header through application and reapplication. After applying the crossing block we returned to the pre-boundary state and ticked it again. The separate cluster test covers an actual competing fork.
+
+| Blocks replayed before crossing | Leaves left to hash | Fresh median (ms) | Candidate median (ms) | Candidate p99 (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 2,875 | 2.318 | 2.323 | 2.675 |
+| 1 | 2,859 | 2.319 | 2.312 | 2.596 |
+| 90 | 1,435 | 2.325 | 1.163 | 1.288 |
+| 179 | 11 | 2.325 | 0.012 | 0.020 |
+| 180 | 0 | 2.325 | 0.001 | 0.004 |
+
+We timed the [root calculation](../devnet/lifecycle/Main.hs) on macOS arm64 with GHC 9.6.7. Each depth uses 200 alternating cold and candidate pairs after one warm-up. All pairs reuse the same boundary state and empty block. These timings exclude snapshot I/O, ledger ticking, transaction processing and networking. The fresh path folds the whole active map even when a prepared root exists. The local machine used swap. At 180 blocks, 59 measurements were below the clock resolution. These observations cannot qualify end-to-end latency.
+
+The signer held half the stake to produce a dense chain. Other weights came from the [existing workload](readiness/weights.json). A first attempt started outside the ledger forecast horizon and produced no sample. Allowing 25 seconds for startup let the producer begin at genesis. The [retained chain](readiness/preparation/boundary.cbor.gz) includes public genesis files and 471 signed blocks. The [checker](../readiness/recovery_boundary.py) reconstructs both distributions from the unchanged genesis stake and checks all commitments. Haskell additionally applies the historical prefix and the first crossing block.
+
+Run `python3 scripts/check_review.py --evidence preparation` to recheck the archive. To repeat the timings in a scratch directory after [building the candidate](../review/reproduction.md#test-the-full-candidate), run the following commands. Add `--smoke` for two rounds without writing measurements.
+
+```bash
+mkdir -p "$base/recovery"
+cp results/readiness/preparation/boundary.cbor.gz "$base/recovery/"
+python3 readiness/recovery_boundary.py "$base/recovery" --build "$base/resume"
+python3 readiness/recovery_boundary.py "$base/fresh" --build "$base/resume" --generate "$cli"
+```
 
 ### Investigating the memory misses
 

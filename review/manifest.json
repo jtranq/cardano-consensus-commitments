@@ -650,6 +650,16 @@
       "artifact": "results/readiness/memory/burst.cbor.gz",
       "limitation": "Selected after tracing the workload. The original logs contain no RSS time series. Recounting inputs and redeemers requires immutable blocks.",
       "verify": "python3 readiness/replay_burst.py results/readiness/memory"
+    },
+    "preparation": {
+      "profiles": [
+        "resume"
+      ],
+      "claim": "Restored stake preparation across five distances from a signed private epoch boundary.",
+      "status": "demonstrated",
+      "artifact": "results/readiness/preparation/summary.json",
+      "limitation": "One 2,875-pool fixture with empty blocks. Timings cover root derivation only. The first block after a restore with no preparation still needs a full fold.",
+      "verify": "python3 readiness/recovery_boundary.py results/readiness/preparation"
     }
   }
 }

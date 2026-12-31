@@ -1,0 +1,69 @@
+{
+  "pools": 2875,
+  "blocks": 471,
+  "crossingHeight": 460,
+  "slot": 501,
+  "stake": "f858020128da96b4f189cf2ffd87c486c89cd3a25d33ea0453d4202915a60a35",
+  "timings": {
+    "0": {
+      "cold": {
+        "medianNs": 2318000.0,
+        "p99Ns": 2661000,
+        "zeroTicks": 0
+      },
+      "candidate": {
+        "medianNs": 2323000.0,
+        "p99Ns": 2675000,
+        "zeroTicks": 0
+      }
+    },
+    "1": {
+      "cold": {
+        "medianNs": 2319000.0,
+        "p99Ns": 2676000,
+        "zeroTicks": 0
+      },
+      "candidate": {
+        "medianNs": 2312000.0,
+        "p99Ns": 2596000,
+        "zeroTicks": 0
+      }
+    },
+    "90": {
+      "cold": {
+        "medianNs": 2324500.0,
+        "p99Ns": 2652000,
+        "zeroTicks": 0
+      },
+      "candidate": {
+        "medianNs": 1163000.0,
+        "p99Ns": 1288000,
+        "zeroTicks": 0
+      }
+    },
+    "179": {
+      "cold": {
+        "medianNs": 2325000.0,
+        "p99Ns": 2645000,
+        "zeroTicks": 0
+      },
+      "candidate": {
+        "medianNs": 12000.0,
+        "p99Ns": 20000,
+        "zeroTicks": 0
+      }
+    },
+    "180": {
+      "cold": {
+        "medianNs": 2325000.0,
+        "p99Ns": 2662000,
+        "zeroTicks": 0
+      },
+      "candidate": {
+        "medianNs": 1000.0,
+        "p99Ns": 4000,
+        "zeroTicks": 59
+      }
+    }
+  }
+}
