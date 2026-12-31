@@ -66,4 +66,4 @@ The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require sus
 
 ## Open questions
 
-We recommend a shared parent if [CIP-0178](https://cips.cardano.org/cip/CIP-0178) activates at the same time. If its transaction field ships first, preserve it. The [trie encoding](specification/v1.md#relationship-to-cip-0178) and [activation era](specification/v1.md#version-selection-and-compatibility) still need agreement. A separate [zero stake candidate](specification/v1.md#zero-active-stake) handles an empty pool map and zero balances. Earlier revisions supplied the measurements.
+We recommend a shared parent if [CIP-0178](https://cips.cardano.org/cip/CIP-0178) activates at the same time. If its transaction field ships first, preserve it. The [trie encoding](specification/v1.md#relationship-to-cip-0178) and [activation era](specification/v1.md#version-selection-and-compatibility) still need agreement. The [current private candidate](review/implementation.md#frozen-private-candidate) handles zero stake, resumes partial preparation and keeps v1 through Dijkstra. The table covers earlier builds.

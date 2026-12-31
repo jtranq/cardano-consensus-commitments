@@ -40,7 +40,7 @@ Changing a slot or amount invalidates the proof. The [v1 vectors](../specificati
 
 ## Test the full candidate
 
-The [candidate workflow](../.github/workflows/candidate.yml) runs on pushes to `main`, pull requests and manual dispatch. It builds the pinned `lean` and `zero` nodes in separate jobs. A successful library check alone cannot establish that the node uses the right cache after a fork.
+The [candidate workflow](../.github/workflows/candidate.yml) runs on pushes to `main`, pull requests and manual dispatch. It builds the pinned `lean`, `zero` and `resume` nodes in separate jobs. A successful library check alone cannot establish that the node uses the right cache after a fork.
 
 Use GHC 9.6.7, Cabal 3.12.1.0, the [native dependencies](../results/benchmarks.md#reproduce-the-pilot) and the packages in [requirements.txt](../requirements.txt). Set `stock` and `cli` to the unmodified node and CLI from the Cardano node 11.2.4 release. The workflow checks the Linux archive's SHA-256 before extracting it.
 
@@ -60,6 +60,15 @@ For the [zero active stake candidate](../specification/v1.md#zero-active-stake) 
 work="$PWD/.work/review-build/zero"
 bash devnet/build.sh "$work" zero --negative
 python3 readiness/lifecycle.py "$work" "$cli" "$stock"
+```
+
+For the [frozen candidate](implementation.md#frozen-private-candidate), run the successor translation and the signed recovery workload. The last command measures derivation with five different amounts of replay. CI uses `--smoke` to check agreement with fresh derivation in two rounds per depth.
+
+```sh
+work="$PWD/.work/review-build/resume"
+bash devnet/build.sh "$work" resume --negative
+python3 readiness/lifecycle.py "$work" "$cli" "$stock" --successor
+python3 readiness/recovery_boundary.py "$PWD/.work/review-build/depths" --build "$work"
 ```
 
 ## Rerun the experiments
@@ -85,3 +94,14 @@ The [long relay comparison](../results/benchmarks.md#reproduce-the-optimized-rel
 The [three-host Plutus trial](../results/benchmarks.md#reproduce-the-three-host-trial) compared the optimized node and upstream with 10,734,520 initial UTxOs per site. Run `python3 scripts/check_review.py --evidence sites` to recheck the retained data or add the full allocation check using `python3 readiness/sites_report.py results/readiness/sites --regenerate`.
 
 The [rollback limit experiment](../results/benchmarks.md#reproduce-the-rollback-limit-experiment) cost about US$0.36 including both builds and the diagnostic probes. Run `python3 scripts/check_review.py --evidence window` to verify the retained inputs, traces and summary without building a node.
+
+To [compare replay with and without per-block exports](../results/benchmarks.md#removing-per-block-replay-exports), prepare the [Linux inputs](../results/benchmarks.md#reproduce-the-linux-comparisons) and reserve time for eight full replays. Use an empty output directory on a memory filesystem and set `REPLAY_STOP_AT` to a Unix timestamp. The upstream binary provides a build comparison only. All timed runs use the historical adapter.
+
+```bash
+bash scripts/build.sh "$base/aggregate-replay" aggregate-replay
+sudo bash readiness/qualify.sh "$account" "$cpus" /dev/shm/aggregate "$py" aggregate \
+  "$base/upstream-replay" "$base/aggregate-replay" "$data" --deadline "${REPLAY_STOP_AT:?}"
+"$py" readiness/aggregate_replay.py /dev/shm/aggregate --reference "$data"
+```
+
+For the [frozen node comparison](../results/benchmarks.md#frozen-node-comparison) repeat the [integrated pilot commands](../results/benchmarks.md#reproduce-the-integrated-pilot) with a new output directory. Build with `bash devnet/build.sh "$base/resume" resume` and supply `"$base/resume"` as the candidate for both workloads. Keep the original genesis input.
