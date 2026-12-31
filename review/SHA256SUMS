@@ -203,7 +203,7 @@ caf94b173b209262732bf002b2e5d1293cdd83f071d628d654f8fbeec6d085f2  ../scripts/upd
 6db9826b9721e4d30bb70edf162b597a51cdd3aa04187dd88d2fe41473e83a85  ../scripts/verify.py
 fb3e8ea6844817fc3cfaf2e1413b7e683bce789f5e10cd2f7c050fa90df9729d  ../scripts/verify_v1.py
 79452be20b8a4e227285b4d7adc2677f6e7880b1bad9490e7ecb684f636b281e  ../specification/commitment.cddl
-020f256cd3bd00eff0c85a1edf5f0274bb8e90e2fa3934db74e296f458d2ba88  ../specification/v1.md
+df3f01ac94aeb42d19475819b2afbbb6024376cfc8798d3a5b0734bbd1c03e00  ../specification/v1.md
 d319a0d8ff16b119e050acb21461b657808c2ff2c0c61379cc874ad2f28b22f1  ../specification/vectors/contexts.json
 cdcb39732252ab8f982041cf55a7112ade6fabfe1ee01dfbfdfbbff6cac5a733  ../specification/vectors/invalid.json
 e0359780ceee0cdae77d8949b1b00545465fceaf620be403516e5ef6f19e0a34  ../specification/vectors/pool.json
