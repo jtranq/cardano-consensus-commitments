@@ -50,6 +50,7 @@ e19a0a6aeecd33a93e9a7209aec5a0f432906e838031cc5feb5513bbb5d22c63  ../readiness/l
 f94dba4faabe937edc6f01d5a45732426f936c0cdee3b5a22f4c089121d5cf63  ../readiness/linux_report.py
 e4a0769241e6f2c5e0ab7944da5c3679099c7cf55ac5f8e239091a745b043139  ../readiness/linux_tail.py
 00fce6e02c4918dabbafceee88a3b6d81a35080b2cc87969a965880edb07002c  ../readiness/linux_trial.py
+a8ac43d2fb3171a3b8b7001cad194b37501a4b391b90f2a05dd03b5f5f1c0138  ../readiness/local_sites.py
 2edfbffdee0c3155b00940ea853e37095d7b5ffa537a7fe6ac410bc83f3b13cc  ../readiness/long_sync.py
 e2ad26b71bda504e231f0d681313ba0236a6712ed8aa30619e12c26daf03ebfa  ../readiness/long_sync_report.py
 155e982d1d1cbe646cda2e431437a24d74d51766e4eb4256b622ad55b4163885  ../readiness/memory_samples.py
@@ -101,6 +102,7 @@ fa7783a658cf305df6775e73ee3260c29a79ff7474bee532652ffd230fcef9b6  ../readiness/t
 3df25658e721c0376d5aee07cdd2504f23d2b6eaf536d6df3f6ba8398a56d9da  ../readiness/test_integrated.py
 382b05d0b05fbb3daf47c7a0a4ed5d0b7834bfaa535c2ef2e8c71e1e69d5b652  ../readiness/test_isolation.py
 4c53263eafbdc2765b351557de56a217e8fa865707c5a3868eb58cda38edf8e6  ../readiness/test_linux.py
+2ac40d17ad8149b4987d491665266e3fa65bfc04f61ea2a6024200c76ea5275e  ../readiness/test_local_sites.py
 af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/test_long_sync.py
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py

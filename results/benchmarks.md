@@ -3589,3 +3589,11 @@ This tests the historical adapter. Both arms pay for the final audit digest in t
 ### Frozen node comparison
 
 If time permits after replay, repeat the [three-arm comparison](#comparison-fixed-before-measurement) with the [pinned candidate](../review/manifest.json) named `resume` and the same upstream source. Keep the six permutations for each workload, the original measurement windows and thresholds. Report enabled versus upstream first. Show disabled controls and incomplete rounds separately. This uses signed blocks and a private network with simulated delays on one guest. It does not exercise a full mainnet UTxO set or geographical links.
+
+### Full-size test on one guest
+
+After the small comparison, reuse the two binaries for one private Plutus pair if the time budget permits. Use a separate database for each node and the same hashed file of 10,734,520 initial outputs within each arm. Run `resume` first and upstream second. Reuse the signing keys locally to offer identical transaction bytes and discard them after the runs. Start each chain with a 450-second lead. Limit each node to a 12 GiB heap and pin it to two guest CPUs. Use separate 100 Mbit/s proxies with target round trips of 90.84 and 209.39 ms. Probe a separate connection with the same delay settings.
+
+Use the [three-host workload](#three-host-plutus-trial) and comparison rules. Measure the first 1,026 blocks or through the second stake rotation if later. Stop the distant relay after it reaches block 830. Wait for at least 64 more blocks after shutdown before restarting it. Verify the signed chain, active pool weights, valid transfers, invalid script rejection, snapshot use and recovery. Compare process peak RSS and p99 by role. Show how many blocks were timed for each relay. This test shares guest resources and most of the outputs never move. One pair cannot establish confidence bounds.
+
+If time remains, repeat the separate [250,000-output live and competing fork checks](#reproduce-the-combined-node-trial) with the same binaries and a producer that signs a wrong root. This smaller fixture can check invalid headers and rollback under script traffic. It cannot establish rejection and fork recovery at the larger scale.
