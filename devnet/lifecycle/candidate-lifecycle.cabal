@@ -37,6 +37,11 @@ executable check-lifecycle
     ouroboros-consensus:{ouroboros-consensus, cardano, unstable-cardano-tools}
   if flag(elections)
     cpp-options: -DELECTIONS
+    other-modules: PraosOracle
+    build-depends:
+      cardano-crypto-class,
+      cardano-ledger-binary,
+      ouroboros-consensus:protocol
   if flag(resume)
     cpp-options: -DRESUME
   if flag(zero-stake)

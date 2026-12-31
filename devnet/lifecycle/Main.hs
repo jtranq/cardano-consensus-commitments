@@ -42,6 +42,9 @@ import qualified Ouroboros.Consensus.Shelley.Ledger.Ledger as S
 import Ouroboros.Consensus.Shelley.Ledger.SupportsProtocol ()
 import Ouroboros.Consensus.Storage.Serialisation (decodeDisk, encodeDisk)
 import System.Environment (getArgs)
+#ifdef ELECTIONS
+import PraosOracle (checkPraos)
+#endif
 #ifdef ZERO_STAKE
 import ZeroStake (checkZeroStake)
 #endif
@@ -195,6 +198,7 @@ main = do
   args <- getArgs
   case args of
 #ifdef ELECTIONS
+    ["--praos"] -> checkPraos
     ["--elections", path, chain] -> electionTest path chain
 #endif
 #ifdef RESUME

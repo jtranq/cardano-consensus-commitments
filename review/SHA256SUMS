@@ -6,9 +6,10 @@ af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boun
 796873d696dcdb72a9215bcac4d53624c5ec20971a44d45008d6647c40d765ff  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
 fbed66c7010a91da8b68a1bd8e4f989f3eb79a8486094633c48ddcb44dba4d70  ../devnet/cluster.py
-ede27fb72c3a562030a5fff920702bfd8bc138bf69011488d7417892d053ac07  ../devnet/lifecycle/Main.hs
+778f42e8f83eb73118d0a2575e1e44baa4d3cb8830ff0c584d7b380b4760ebef  ../devnet/lifecycle/Main.hs
+b8d4f1323c884038248d5dab6c9a7e1cb4d383358b349f37b9e930ed941ffc79  ../devnet/lifecycle/PraosOracle.hs
 217958fdec2756dc532785e1a9a11f17916d74f89860439b9fcba91add8baf8e  ../devnet/lifecycle/ZeroStake.hs
-1a8fdbe9aa2760f75e4e7a58fcd327b1e87faec981037345e6e10889194ef0ec  ../devnet/lifecycle/candidate-lifecycle.cabal
+800a08291cc62803ff8ea4ab83d7808c265b2dbcbdd72c798d6fcfa8d63e4245  ../devnet/lifecycle/candidate-lifecycle.cabal
 9ef8f8dad8729f7030e1ec19cc2ae9e449fc20e9fc07a4a249a472bb2ec74215  ../devnet/measure.py
 51a422f7ad659197eb586effff9a51f4663ca0e3b7ba02280ee4f705cc235cfc  ../devnet/replay.py
 9a21b3db90619223a6056b3a4e61adf13ec49409827e222a7bc3ab57601d648e  ../devnet/scenarios.py
@@ -28,7 +29,7 @@ d6488df80040d05271c030b15907d21a46da1bd2aec8b7296f6c2e60da64c9cb  ../readiness/c
 ffd60f04a6d4d17217aeabf6786e706a1c2466ed67dec5e68cab73749594db3c  ../readiness/catchup.py
 516f7520f10339d215ba0c3fc255ec56157d27931672bc9e1f5b6546684d5fbe  ../readiness/divergence.py
 e34d4680e2c77690c2fcd920a116622a1c31153a38def7337659b79048c149a4  ../readiness/election_snapshot.py
-76cc73d019237717de1c2d694f5980d9395c884dd09df4d5f565e8588897b823  ../readiness/election_trial.py
+718ce8151d2c5309e4e83cd61c6f3bb00f06bed51a8a28274624c0e502ccfa80  ../readiness/election_trial.py
 06f52ac96afe85a141bb21d2cb5e90c0814b157a787433b8e46347c40fc2c2b0  ../readiness/encoding.py
 e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/fetch_driver.py
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py
@@ -181,7 +182,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
 8c7cc45381bda82e5f0c9d79b59c15f8355c7e198c34651a352947c74464e4b3  ../review/manifest.json
-d5598f89db2f7a78e7f78f23d2107ca0043819b144ece2c41b4b9bd3f0ae5688  ../review/praos.md
+b51b9c1dc120bea31db874347a5d9868df7a4bc04ed8e113c508ef847390c990  ../review/praos.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs

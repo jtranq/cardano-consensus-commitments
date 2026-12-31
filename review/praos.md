@@ -55,3 +55,12 @@ Each frame is a big-endian u32 length followed by [exact header bytes, stake, bi
 The private producer reconstructs the Shelley genesis digest from the original JSON serialization, checks the first header and exports the post-block checkpoint. The network fixture's go, set and mark snapshots provide openings. The separate [ledger trial](../readiness/election_trial.py) checks the payment and rotation. The 1,196-byte checkpoint plus 129 successor frames reach the recorded tip, crossing at slots 307 and 614.
 
 The historical path checks the [archived epoch](../results/readiness/v2/summary.json) against the synthetic epoch 639 root. It uses [Koios epoch 640 parameters](https://api.koios.rest/api/v1/epoch_params?_epoch_no=640&select=epoch_no,nonce,protocol_major,protocol_minor,max_bh_size,max_block_size) as a pinned diagnostic input. The nonce is d4d63c8e6d044f2cafceeab6f0908020abf0284fc96fa97ee099a3a0d1d20ac1. It verifies all 21,444 original ten-field headers, including VRF and KES. Mainnet never signed the synthetic root. There is no pre-epoch counter map in this archive. The first observation for each of 964 issuers seeds its counter. Only the remaining 20,480 transitions check continuity. We observed 47 counter changes and 40 hot-key changes. Neutral initial accumulators exercise relative updates only. They cannot derive the historical next nonce. The diagnostic stops before epoch 641.
+
+## Pinned differential test
+
+```sh
+bash devnet/build.sh "$PWD/.work/praos-node" v2 --negative
+python3 scripts/praos_replay.py --oracle .work/praos-node/check-lifecycle
+```
+
+Use the native dependencies in the [build guide](reproduction.md). The v2 Candidate lifecycle job also runs this comparison on a freshly generated three-pool network including a payment and relay restart. The [oracle](../devnet/lifecycle/PraosOracle.hs) decodes exact header bytes and calls the pinned tickChainDepState and updateChainDepState for every row. Both implementations start with the same seed and issuer views. The oracle independently carries its counter table and nonces. It checks the issuer counter and five nonce fields after every step, with stale-counter and wrong-nonce controls. It receives only the relevant pool row for each lookup. This compares the Praos kernel separately from validation of ledger-derived inputs, CBOR envelope checks and branch selection.

@@ -340,6 +340,13 @@ if __name__ == "__main__":
     if args.run:
         trial = run(*(p.resolve() for p in args.run))
         report, proofs = check_network(trial)
+        from praos_replay import network
+
+        oracle = args.run[0].resolve() / "check-lifecycle"
+        print(network(trial, oracle))
+        subprocess.run(
+            [sys.executable, ROOT / "scripts/praos_replay.py", "--oracle", oracle], check=True
+        )
         folder.mkdir(parents=True, exist_ok=True)
         with archive.open("xb") as f:
             f.write(gzip.compress(cbor2.dumps(trial), mtime=0))
