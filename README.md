@@ -6,7 +6,7 @@
 
 ## Abstract
 
-To check the first block of an epoch, a light client needs evidence of the issuer’s stake and registered VRF key before it can trust that block. We propose one Merkle root in each signed Cardano header covering transaction IDs and the current and next epochs’ pool distributions. In a private trial, two implementations agreed on 130 headers across two epoch transitions. A forecast reconstructed from mainnet epoch 639 matched issuer keys in all 21,444 headers of epoch 640. **V2 is experimental.** Mainnet did not sign that forecast. Production costs and end-to-end light client verification remain open.
+To check the first block of an epoch, a light client needs evidence of the issuer’s stake and registered VRF key before it can trust that block. We propose one Merkle root in each signed Cardano header covering transaction IDs and the current and next epochs’ pool distributions. In a private trial, two implementations agreed on 130 headers across two epoch transitions. A forecast reconstructed from mainnet epoch 639 matched issuer keys in all 21,444 headers of epoch 640. **V2 is experimental.** Mainnet did not sign that forecast. A [standalone verifier](review/praos.md#standalone-replay) now checks consecutive Praos headers from a supplied checkpoint. Trustless acquisition of future ledger views and production costs remain open.
 
 ## Problem statement
 
@@ -60,7 +60,7 @@ The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one
 
 ## Continuous header verification
 
-The [Praos checkpoint analysis](review/praos.md) separates state a client can advance from signed headers from ledger inputs it must authenticate separately. A v2 header by itself cannot initialize the nonce and certificate state. The analysis preserves the 34-byte extension and describes the limits of a single checkpoint.
+The [Praos checkpoint analysis](review/praos.md) separates state a client can advance from signed headers from ledger inputs it must authenticate separately. A v2 header by itself cannot initialize the nonce and certificate state. The [reference client](scripts/praos.py) checks 129 private successors, including two epoch transitions, with no change to the 34-byte extension. A separate [mainnet diagnostic](review/praos.md#scope-of-the-two-archives) verifies VRF and KES on 21,444 original headers. It uses an external epoch nonce, synthetic stake proofs and unchecked initial counters.
 
 ## Open questions
 

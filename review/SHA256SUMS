@@ -181,7 +181,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
 8c7cc45381bda82e5f0c9d79b59c15f8355c7e198c34651a352947c74464e4b3  ../review/manifest.json
-1070a4e8d8d66a5114481c2a85e62027d6f3f4ae7cb14139252901535cdebbbe  ../review/praos.md
+d5598f89db2f7a78e7f78f23d2107ca0043819b144ece2c41b4b9bd3f0ae5688  ../review/praos.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs
@@ -194,6 +194,9 @@ dbb6a6b7f1b27a2fc7c3fb966e9725c746c944be0c9e93b729d9618b674253f8  ../scripts/che
 70d81fd7dbbd09157802293d5262748571be7e38d6b5fb6fb054ebe82ed9f0b7  ../scripts/pair_bench.py
 a040704218ec50d7a065a23b7db96995a9bdb6cea671d04b2b6e13a02e02b25a  ../scripts/pair_input.py
 f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pair_report.py
+e81e4733a46cf8bd2f1b34f7feb8e78520268cd4665ebcf339b16ddc15fddc81  ../scripts/praos.py
+a0df6f163f0109099c5c9340839fe768488ddb2bb9318af99061d40562f63bb1  ../scripts/praos_crypto.py
+95b2a0c865cbb43f06fae614c2c9efe6e8a1ac97c2448fa407ebac4cd78de746  ../scripts/praos_replay.py
 4f6608478f72e09672e7ed7c994638b6f8fd202c9236e7e96f3483b35eb1d52c  ../scripts/proof_cost.py
 726ac67cef4a31a24e6f17e911776d15e5b2d96e0bc3f1497bd39fb62846fee2  ../scripts/replay.py
 3c4bca242023d2d973967661bd29e0caca52a33a5342a88d37ad0827e2f3101d  ../scripts/report.py
