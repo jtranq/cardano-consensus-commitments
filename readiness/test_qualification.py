@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from itertools import permutations
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -46,6 +47,22 @@ class AggregateReplay(unittest.TestCase):
                 a.receipt(bad, "E")
         with self.assertRaisesRegex(ValueError, "checksum"):
             a.receipt(good, "D")
+
+    def test_incomplete_pilot_never_supplies_a_fourth_pair(self):
+        folder = DATA / "interrupted-aggregate"
+        observed = json.loads((folder / "observations.json").read_text())
+        result = aggregate_replay.interrupted(observed)
+        self.assertEqual(list(result["pairsPct"]), ["0-quiet", "1-records", "2-quiet"])
+        self.assertEqual(result["unpaired"], "3-quiet-D")
+        self.assertAlmostEqual(result["quietControlPeakSpreadPct"], 14.1106, places=4)
+        self.assertEqual(result["status"], "incomplete")
+        with self.assertRaisesRegex(ValueError, "order or digest"):
+            aggregate_replay.interrupted(dict(observed, observedDigests={}))
+        with self.assertRaisesRegex(ValueError, "order or digest"):
+            aggregate_replay.interrupted(dict(observed, processes=observed["processes"][:-1]))
+        observed["processes"][-1]["peakRss"] = -1
+        with self.assertRaisesRegex(ValueError, "process counters"):
+            aggregate_replay.interrupted(observed)
 
     def test_schedule(self):
         rows = list(aggregate_replay.schedule())

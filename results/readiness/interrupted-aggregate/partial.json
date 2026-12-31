@@ -1,0 +1,25 @@
+{
+  "status": "incomplete",
+  "pairsPct": {
+    "0-quiet": {
+      "peakRss": 7.650808653077461,
+      "allocatedBytes": 0.7274658588610469,
+      "replayNs": 0.3604504839081712,
+      "maximumResidency": 9.078984336611612
+    },
+    "1-records": {
+      "peakRss": -1.515504190383529,
+      "allocatedBytes": 0.08819183503695234,
+      "replayNs": -2.118674781202468,
+      "maximumResidency": -1.8338286407106212
+    },
+    "2-quiet": {
+      "peakRss": 0.7369397944870781,
+      "allocatedBytes": 0.7274566960438893,
+      "replayNs": 7.389512475795499,
+      "maximumResidency": 5.230919022237596
+    }
+  },
+  "unpaired": "3-quiet-D",
+  "quietControlPeakSpreadPct": 14.11060239174338
+}

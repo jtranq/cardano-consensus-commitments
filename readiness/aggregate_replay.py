@@ -150,6 +150,35 @@ def compare(a, b):
     }
 
 
+def interrupted(record):
+    """Recalculate the surviving observations without certifying a complete pass."""
+    rows = record["processes"]
+    names = [n for n, _, _ in schedule()]
+    if (
+        [r["name"] for r in rows] != names[:-1]
+        or record["interruptedAfterStart"] != names[-1]
+        or record["observedDigests"] != {f"0-quiet-{k}": v for k, v in EXPECTED.items()}
+    ):
+        raise ValueError("changed partial run order or digest")
+    for row in rows:
+        if not 0 < row["replayNs"] < row["processSeconds"] * 1e9 or not (
+            0 < row["peakRss"] < row["allocatedBytes"]
+            and 0 < row["maximumResidency"] < row["allocatedBytes"]
+        ):
+            raise ValueError("inconsistent process counters")
+    observed = {r["name"]: r for r in rows}
+    controls = [v["peakRss"] for k, v in observed.items() if k.endswith("quiet-D")]
+    return dict(
+        status="incomplete",
+        pairsPct={
+            f"{i}-{mode}": compare(observed[f"{i}-{mode}-E"], observed[f"{i}-{mode}-D"])
+            for i, (mode, _) in enumerate(PAIRS[:-1])
+        },
+        unpaired=names[-2],
+        quietControlPeakSpreadPct=change(max(controls), min(controls)),
+    )
+
+
 def report(folder, export=False):
     check_plans(read_cbor(folder, "plans"), True)
     trial = json.loads((folder / "trial.json").read_text())
@@ -228,10 +257,24 @@ if __name__ == "__main__":
         "--run", nargs=3, type=Path, metavar=("UPSTREAM", "CANDIDATE", "DATA")
     )
     modes.add_argument("--export", action="store_true")
+    modes.add_argument(
+        "--observations",
+        action="store_true",
+        help="arithmetic only for the interrupted pilot",
+    )
     modes.add_argument("--reference", type=Path, metavar="DATA")
     cli.add_argument("--deadline", type=int)
     args = cli.parse_args()
-    if args.run:
+    if args.observations:
+        result = interrupted(
+            json.loads((args.folder / "observations.json").read_text())
+        )
+        if result != json.loads((args.folder / "partial.json").read_text()):
+            raise ValueError("changed arithmetic in the interrupted pilot")
+        print(
+            "Recomputed three pairs and one unpaired control from transcribed counters. Raw traces unavailable."
+        )
+    elif args.run:
         if not args.deadline:
             cli.error("set a Unix timestamp for the deadline")
         collect(args.folder.resolve(), *(p.resolve() for p in args.run), args.deadline)

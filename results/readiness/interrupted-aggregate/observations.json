@@ -1,0 +1,67 @@
+{
+  "source": "Transcribed from the seven completed process summaries printed during monitoring. Raw archives and continuous telemetry unavailable after the VM expired.",
+  "interruptedAfterStart": "3-quiet-E",
+  "chargeUsd": 5.663,
+  "observedDigests": {
+    "0-quiet-D": "7cae545159aa886b01c4d6645c5f0d752753fffde5e30a3061e81fa291ec0b4d",
+    "0-quiet-E": "4e09081950ca96269059b8e43add922d84e4dabd7e359295d0cd5e28bc78d6bb"
+  },
+  "processes": [
+    {
+      "name": "0-quiet-D",
+      "replayNs": 2926447174000,
+      "processSeconds": 2970.043822,
+      "allocatedBytes": 7295087612096,
+      "maximumResidency": 15904711920,
+      "peakRss": 15939465216
+    },
+    {
+      "name": "0-quiet-E",
+      "replayNs": 2936995567000,
+      "processSeconds": 2985.424229,
+      "allocatedBytes": 7348156883848,
+      "maximumResidency": 17348698224,
+      "peakRss": 17158963200
+    },
+    {
+      "name": "1-records-E",
+      "replayNs": 2841143761000,
+      "processSeconds": 2885.864776,
+      "allocatedBytes": 7422250121072,
+      "maximumResidency": 16081079864,
+      "peakRss": 16758509568
+    },
+    {
+      "name": "1-records-D",
+      "replayNs": 2902641290000,
+      "processSeconds": 2947.852339,
+      "allocatedBytes": 7415710070280,
+      "maximumResidency": 16381488288,
+      "peakRss": 17016393728
+    },
+    {
+      "name": "2-quiet-E",
+      "replayNs": 2964098119000,
+      "processSeconds": 3008.974351,
+      "allocatedBytes": 7348156178240,
+      "maximumResidency": 17245252960,
+      "peakRss": 17335312384
+    },
+    {
+      "name": "2-quiet-D",
+      "replayNs": 2760137420000,
+      "processSeconds": 2805.072082,
+      "allocatedBytes": 7295087575192,
+      "maximumResidency": 16388009456,
+      "peakRss": 17208496128
+    },
+    {
+      "name": "3-quiet-D",
+      "replayNs": 2843772138000,
+      "processSeconds": 2888.613617,
+      "allocatedBytes": 7295085018480,
+      "maximumResidency": 17444929080,
+      "peakRss": 18188619776
+    }
+  ]
+}
