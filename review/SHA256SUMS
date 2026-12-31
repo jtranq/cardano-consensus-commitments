@@ -185,6 +185,7 @@ b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Con
 f4cf4b67b2de0fe0eb823e8636d45f5b1966369c5698568041aac183b18c79d3  ../scripts/build.sh
 d56ac9859fd54689d8070298142de28ef32143c5e1137ff78735bc018f569dec  ../scripts/check_review.py
 dbb6a6b7f1b27a2fc7c3fb966e9725c746c944be0c9e93b729d9618b674253f8  ../scripts/check_roots.py
+327d6249ffa9edaa99727486f2a2f403b236f5653cbdad47acc2e65b47e54611  ../scripts/election.py
 9914dda6620c274794c0e75fb9b55744675884dbfa627a6ecfbf9e67408b53e7  ../scripts/fixtures.sh
 70d81fd7dbbd09157802293d5262748571be7e38d6b5fb6fb054ebe82ed9f0b7  ../scripts/pair_bench.py
 a040704218ec50d7a065a23b7db96995a9bdb6cea671d04b2b6e13a02e02b25a  ../scripts/pair_input.py
@@ -202,12 +203,14 @@ ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/sto
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py
 c98aebba4804b11ca741e2cfd5a71f4faf96aa58d67e4d83d0c9b379f6ee5e1b  ../scripts/test_updates.py
 d9e361e4dc663eafbde5083a18e68268cd8d3a8f78e029e38917750be6368bed  ../scripts/test_v1.py
+fd6dfe9690c496e887d1553f216aadf52b19ccc0275de265b36b0c6f969d5d12  ../scripts/test_v2.py
 8dc5fbfdaaee78dc0a803dfaee6ab48acc3260ebee0bf777ded379496ae7aa07  ../scripts/test_verify.py
 e0ef7ebfb7e500d571b882bae7dc46dbcb7b6f31381904cffed64272ca50bd04  ../scripts/transactions.py
 caf94b173b209262732bf002b2e5d1293cdd83f071d628d654f8fbeec6d085f2  ../scripts/updates.py
 923b4634305567c9900388f64ee726999c133b1fa91088f2cad7f90f3011e380  ../scripts/vectors.py
 6db9826b9721e4d30bb70edf162b597a51cdd3aa04187dd88d2fe41473e83a85  ../scripts/verify.py
 fb3e8ea6844817fc3cfaf2e1413b7e683bce789f5e10cd2f7c050fa90df9729d  ../scripts/verify_v1.py
+161e0acad8837626ed31e3bfc18d1e913eff32182541b2a5783876cb17e3aed6  ../scripts/verify_v2.py
 79452be20b8a4e227285b4d7adc2677f6e7880b1bad9490e7ecb684f636b281e  ../specification/commitment.cddl
 df3f01ac94aeb42d19475819b2afbbb6024376cfc8798d3a5b0734bbd1c03e00  ../specification/v1.md
 fa61c1d6a132d79960ef2d1448154476c7709b7267be54d1f0f289b2012f8782  ../specification/v2.md
