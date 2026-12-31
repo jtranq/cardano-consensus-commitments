@@ -691,6 +691,16 @@
       "artifact": "results/readiness/resume-recovery/summary.json",
       "limitation": "One Mac with 250,000 initial UTxOs per node. Script traffic, header rejection and competing forks used separate networks. No Linux timings or performance qualification.",
       "verify": "python3 readiness/sites_report.py results/readiness/resume-recovery --recovery"
+    },
+    "v2-election": {
+      "profiles": [
+        "v2"
+      ],
+      "claim": "A prior private header commits to the next issuer’s weight and registered VRF hash. A reconstructed mainnet forecast matched one epoch of issuer keys.",
+      "status": "demonstrated",
+      "artifact": "results/readiness/v2/summary.json",
+      "limitation": "Two private transitions on one host. Historical headers have no v2 commitments. No independent Praos, chain selection or performance result.",
+      "verify": "python3 readiness/election_trial.py results/readiness/v2"
     }
   },
   "v2": {

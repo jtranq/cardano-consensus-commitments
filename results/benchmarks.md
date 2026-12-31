@@ -2,13 +2,13 @@
 
 See the [project README](../README.md) for the proposal and the [reproduction guide](../review/reproduction.md) for prerequisites. This record preserves the inputs, measurements, failed runs and methods for each version. Each trial describes the code and limitations at the time it ran. Run commands from the repository root unless a command changes directories. Use separate working directories for different builds.
 
-The first format includes UTxOs. The [transaction and stake format](#research-encoding-v1) underlies the private network trials. The [two-header example](#check-two-headers-without-running-a-node) verifies an epoch change without downloading a ledger snapshot.
+The first format includes UTxOs. The [transaction and stake format](#research-encoding-v1) underlies the v1 trials. The [v2 trial](#forecasting-the-next-issuer) adds the next distribution and both snapshots’ VRF hashes. The [two-header example](#check-two-headers-without-running-a-node) verifies an epoch change without downloading a ledger snapshot.
 
 [Acceptance criteria](#acceptance-criteria) · [Incomplete trials](#limits-of-the-review-evidence) · [Evidence by build](#evidence-by-build) · [Figures](#performance-and-coverage-figures) · [Research history](#research-history) · [Experiment index](#experiment-index)
 
 ## Acceptance criteria
 
-A check mark records a result on the linked workload. The results span several prototypes. Before activation, one integrated candidate must meet all of these proposed criteria. The performance targets below apply separately to each workload and hardware class.
+The check marks below record results on the linked v1 workloads. No v1 performance result qualifies v2. The results span several prototypes. Before activation, one integrated candidate must meet all of these proposed criteria. The performance targets below apply separately to each workload and hardware class.
 
 ### Correctness, recovery and storage
 
@@ -68,6 +68,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 
 | Claim and workload | Build profile | Finding and limitation | Check |
 | --- | --- | --- | --- |
+| Next issuer and stake | `v2` | [Two private transitions](#forecasting-the-next-issuer) and 21,444 historical issuer checks. Historical roots are hypothetical. | `v2-election` |
 | Compact proofs | `conformance` | Demonstrated on [v1 vectors](../specification/v1.md#cross-language-check). Both languages agreed on 76 requests. | `vectors` |
 | Private epoch boundary | `original` | [Both headers](#check-two-headers-without-running-a-node) matched the test anchors. This check does not verify KES signatures or settlement. | `boundary` |
 | Roots across 30 mainnet epochs | `cloud-encoder` | [Seven complete pairs](#encoder-replay-results) matched. Median validation p99 rose 0.266 ms. Replay excludes sync and forging. | `replay` |
@@ -105,6 +106,22 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Cold sync over two routes | `encoding-new` | [Threshold missed](#results-by-receiver) in three of six UK pairs. Japan completed two of six. | `receivers` |
 
 The three-host comparison used a single synthetic script. No result above establishes all the required bounds on one implementation under sustained production conditions.
+
+## Forecasting the next issuer
+
+The [v2 node](../devnet/v2/Commitment.hs) and [Python implementation](../scripts/election.py) agreed on all 130 signed headers in a [private Conway trial](readiness/v2/summary.json). One producer and a validating relay ran on one Mac with three registered pools. With 300 slots per epoch and 80 ms slots this checks correctness only. Every header added 34 bytes.
+
+A transfer of 100 ADA at slot 16 increased the stake of a delegated account. The header at slot 307 still committed to the original active weight. Its forecast authenticated the new weight and VRF key hash for the issuer of the first block in epoch 2 at slot 614. The issuer’s share changed from `7/20` to `2520001/7200001`. The relay restored a snapshot between the anchors. A separate validator rejected both a stock header and a signed block whose producer changed only the forecast digest. Neither chain was adopted.
+
+The [checker](../readiness/election_trial.py) reconstructs the first two distributions from public genesis balances and the transfer. It checks them against the restored relay’s go and set snapshots. The new mark also includes rewards. The checker takes that later forecast from the relay’s snapshot. An initial development run timed out before forging. Another run exposed an incorrect assumption in the checker that the transfer determined the entire later mark. The published run uses a distinct network magic and the corrected checker.
+
+### Historical issuer check
+
+The [snapshot reader](../readiness/election_snapshot.py) used the final ledger state of mainnet epoch 639 at slot `191116786`. The set snapshot matched all 2,873 active weights, fractions and VRF key hashes. The mark contained 2,875 pools. Its weights reproduced the [epoch 640 replay’s v1 root](readiness/0-on.csv). Both distributions included 152 pools with zero stake.
+
+Using the preceding block’s transaction IDs and these two distributions, we calculated a **hypothetical v2 root**. All 21,444 headers in epoch 640 linked to the previous hash through the recorded tip. For all 964 distinct issuers, every header’s cold key and VRF key matched a forecast entry with positive weight. All 5,748 current and forecast pool openings verified. Binary proofs used 281–473 bytes for current stake and 313–473 bytes for forecast stake, including the opposite distribution and transaction digests. These sizes exclude the claim, authenticated header and JSON encoding.
+
+Mainnet never signed this root. The archive includes the original headers and extracted pool records. Extracting again from the original checkpoint checks the source hash and snapshot fields. Checking the archive alone assumes those records. No pool present in both snapshots changed VRF hash. Key rotation has only synthetic test coverage. This check does not verify VRF proofs, KES, operational certificates, settlement or the validity of ledger transitions. [Reproduction instructions](../review/reproduction.md#verify-v2) cover both checks.
 
 ## Performance and coverage figures
 

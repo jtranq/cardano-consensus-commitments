@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Run these commands from the repository root. To try a proof without installing dependencies, go directly to the [two examples](#verify-the-example-proofs).
+Run these commands from the repository root. To try a proof without installing dependencies, see the [v2 openings](#verify-v2) or [v1 examples](#verify-the-example-proofs).
 
 ## Choose a check
 
@@ -16,6 +16,45 @@ Run `python3 scripts/check_review.py` to check the current checkout. It verifies
 Use a check name from the [evidence table](../results/benchmarks.md#evidence-by-build) in `python3 scripts/check_review.py --evidence NAME`. For example, `python3 scripts/check_review.py --evidence replay` rechecks the retained replay results. For all retained reports run `python3 scripts/check_review.py --archives`. The [manifest](manifest.json) lists the exact revisions and commands.
 
 To reproduce the [original review snapshot](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0), first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
+
+## Verify v2
+
+Use `main` for the [v2 experiment](../specification/v2.md). To reproduce the frozen v1 node, use `git switch --detach v1-frozen` in a separate checkout. The tag points to [`4fcfcb6`](https://github.com/jtranq/cardano-consensus-commitments/tree/4fcfcb69af146360c1b6c598138d836640c0a5ec).
+
+These examples use only Python 3.11+ and the standard library. Treat the listed roots as trusted test inputs. A real client must obtain them independently. The first command checks an epoch 2 issuer’s stake and registered VRF hash against an epoch 1 header. It should return `2520001/7200001`. The second checks transaction inclusion.
+
+```sh
+python3 scripts/verify_v2.py results/readiness/v2/pool.json \
+  --network 20261228 --slot 307 --epoch 1 \
+  --root f1fe5c0ee98306df91907dbff5d87f679e1a4671f435c5279c5e078914cf7706 \
+  pool --target-epoch 2 --amount 252000100000000 --total 720000100000000 \
+  --pool-id f399311099d8a677659011076534b67d50397bf3a566ee8d309f0894 \
+  --vrf-hash 4b942ff1aeb229308057f5165c06d8ddcb9727f758e1ec80c5373cf85d29f0e2
+
+python3 scripts/verify_v2.py results/readiness/v2/transaction.json \
+  --network 20261228 --slot 16 --epoch 0 \
+  --root ad100f69a789e23bde872fa4d5d6d8a6ce176a43291769908b2cd1ab2f4c8fd0 \
+  transaction --index 0 --tx-id 625c7e584329d78c0c6211f574a31fc167f1b33b89876731559cfb63ae13b3a6
+```
+
+Install `requirements.txt` and run `python3 scripts/check_review.py --evidence v2-election` to reconstruct the examples, compare the signed private headers and check the archived mainnet issuer keys. The [results](../results/benchmarks.md#forecasting-the-next-issuer) separate the private signatures from the hypothetical mainnet root.
+
+For a fresh private run use the native prerequisites below and the stock tools from the [candidate workflow](../.github/workflows/candidate.yml). Put `cardano-cli` and `cardano-node` from the 11.2.4 distribution on your path. Use a fresh output directory. The cluster generates temporary credentials and a new chain each time.
+
+```sh
+work="$PWD/.work/review-build/v2"
+bash devnet/build.sh "$work" v2 --negative
+python3 readiness/election_trial.py .work/v2-output --run "$work" \
+  "$(command -v cardano-cli)" "$(command -v cardano-node)"
+```
+
+To repeat the historical extraction, supply the [replay database](../results/benchmarks.md#thirty-mainnet-epochs-and-local-relays) with `ledger/191116786/state` and immutable chunks 08847 through 08867. Set `DB` to that database directory. The extractor checks the pinned state SHA-256. Only use the trusted replay fixture. With both runs available, generate a new set of examples and then check them.
+
+```sh
+python3 readiness/election_snapshot.py .work/v2-output --db "$DB"
+python3 readiness/election_trial.py .work/v2-output --publish
+python3 readiness/election_trial.py .work/v2-output
+```
 
 ## Verify the example proofs
 
@@ -40,7 +79,7 @@ Changing a slot or amount invalidates the proof. The [v1 vectors](../specificati
 
 ## Test the full candidate
 
-The [candidate workflow](../.github/workflows/candidate.yml) runs on pushes to `main`, pull requests and manual dispatch. It builds the pinned `lean`, `zero` and `resume` nodes in separate jobs. A successful library check alone cannot establish that the node uses the right cache after a fork.
+The [candidate workflow](../.github/workflows/candidate.yml) runs on pushes to `main`, pull requests and manual dispatch. It builds the pinned `lean`, `zero`, `resume` and `v2` nodes in separate jobs. The v1 jobs exercise competing branches. The v2 job checks the two epoch transitions above. A successful library check alone cannot establish that the node uses the right cache after a fork.
 
 Use GHC 9.6.7, Cabal 3.12.1.0, the [native dependencies](../results/benchmarks.md#reproduce-the-pilot) and the packages in [requirements.txt](../requirements.txt). Set `stock` and `cli` to the unmodified node and CLI from the Cardano node 11.2.4 release. The workflow checks the Linux archive's SHA-256 before extracting it.
 

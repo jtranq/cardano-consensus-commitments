@@ -1,0 +1,13 @@
+{
+  "anchor": {
+    "network": 20261228,
+    "slot": 307,
+    "epoch": 1,
+    "root": "f1fe5c0ee98306df91907dbff5d87f679e1a4671f435c5279c5e078914cf7706"
+  },
+  "targetEpoch": 2,
+  "poolId": "f399311099d8a677659011076534b67d50397bf3a566ee8d309f0894",
+  "vrfHash": "4b942ff1aeb229308057f5165c06d8ddcb9727f758e1ec80c5373cf85d29f0e2",
+  "amount": 252000100000000,
+  "total": 720000100000000
+}
