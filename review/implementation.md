@@ -1,5 +1,13 @@
 # Implementation
 
+## V2 election commitments
+
+The [v2 build](../devnet/build.sh) uses the [frozen v1 candidate](#frozen-private-candidate) and replaces [one consensus module](../devnet/v2/Commitment.hs) in a dedicated checkout. The build restores that file on exit. The codec and signed field are unchanged. The parent hash domain, activation magic and distribution roots change. The two formats cannot share a private chain.
+
+The ticked ledger supplies the current pool map and mark. Both include registered VRF hashes. The node caches two digests per branch and promotes the forecast only at a direct transition. Computing a new mark on the first block replaces v1’s incremental preparation. The [Python implementation](../scripts/election.py) constructs the same trees. The [standalone verifier](../scripts/verify_v2.py) checks a forecast against an earlier anchor. See the [trial](../results/benchmarks.md#forecasting-the-next-issuer) for coverage and limitations.
+
+## V1 transaction and active stake commitments
+
 A producer must sign the root that a validator will derive from the same block and ledger state. The [v1 specification](../specification/v1.md) defines the bytes. The [private network tests](../results/benchmarks.md#signed-headers-on-a-private-network) exercise the new header and validation rule. Historical mainnet replay measures the cost of computing roots on blocks that lack this field.
 
 The [full candidate check](reproduction.md#test-the-full-candidate) follows the active stake cache from genesis through block validation, rollback and restart. A node can compute the correct root even if it always discards the cache. The test therefore checks for a prepared successor after apply and reapply. It also tries a partial 20-pool preparation, a skipped epoch and a Babbage to Conway translation. It deliberately supplies the other branch's cache in the same epoch to check that the comparison detects stale stake.

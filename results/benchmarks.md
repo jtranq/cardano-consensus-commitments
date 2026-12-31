@@ -109,7 +109,7 @@ The three-host comparison used a single synthetic script. No result above establ
 
 ## Forecasting the next issuer
 
-The [v2 node](../devnet/v2/Commitment.hs) and [Python implementation](../scripts/election.py) agreed on all 130 signed headers in a [private Conway trial](readiness/v2/summary.json). One producer and a validating relay ran on one Mac with three registered pools. With 300 slots per epoch and 80 ms slots this checks correctness only. Every header added 34 bytes.
+The [v2 node](../devnet/v2/Commitment.hs) and [Python implementation](../scripts/election.py) agreed on all 130 signed headers in a [private Conway trial](readiness/v2/summary.json). One producer and a validating relay ran on one Mac with three registered pools. With 300 slots per epoch and 80 ms slots this checks correctness only. Every header added 34 bytes. The [native checker](../devnet/lifecycle/Main.hs) restored each predecessor from serialized ledger state with its UTxO tables reattached. Both application and reapplication matched fresh derivation for all 130 blocks before and after restoration.
 
 A transfer of 100 ADA at slot 16 increased the stake of a delegated account. The header at slot 307 still committed to the original active weight. Its forecast authenticated the new weight and VRF key hash for the issuer of the first block in epoch 2 at slot 614. The issuer’s share changed from `7/20` to `2520001/7200001`. The relay restored a snapshot between the anchors. A separate validator rejected both a stock header and a signed block whose producer changed only the forecast digest. Neither chain was adopted.
 

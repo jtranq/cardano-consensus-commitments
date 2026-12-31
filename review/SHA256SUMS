@@ -216,7 +216,7 @@ fb3e8ea6844817fc3cfaf2e1413b7e683bce789f5e10cd2f7c050fa90df9729d  ../scripts/ver
 5cc3ac13a85ed3195a87c4ac54cd9a37fb03bbe1d0a39c1fd3a8fa11024eaf6b  ../scripts/verify_v2.py
 79452be20b8a4e227285b4d7adc2677f6e7880b1bad9490e7ecb684f636b281e  ../specification/commitment.cddl
 df3f01ac94aeb42d19475819b2afbbb6024376cfc8798d3a5b0734bbd1c03e00  ../specification/v1.md
-016eb02c5ec642354a8c36e16644385c2c690029f268cfeda053f8fbcf247cd6  ../specification/v2.md
+27ee530b7e6bb7d306e20829b74e8616a0181d5d7fe0787fbc0a850083c0c6a9  ../specification/v2.md
 d319a0d8ff16b119e050acb21461b657808c2ff2c0c61379cc874ad2f28b22f1  ../specification/vectors/contexts.json
 cdcb39732252ab8f982041cf55a7112ade6fabfe1ee01dfbfdfbbff6cac5a733  ../specification/vectors/invalid.json
 e0359780ceee0cdae77d8949b1b00545465fceaf620be403516e5ef6f19e0a34  ../specification/vectors/pool.json
