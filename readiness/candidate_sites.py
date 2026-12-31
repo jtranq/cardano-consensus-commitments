@@ -282,6 +282,7 @@ def run(
             port,
             [] if producing else [peer],
             1 if producing else None,
+            ipc=shared_genesis is not None,
             cpus=cpus,
             usage=usage,
             heap_mib=heap,
