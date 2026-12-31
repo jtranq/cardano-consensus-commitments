@@ -91,6 +91,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Heap growth | `lean-replay`, `upstream-replay` | [Six fresh processes](#memory-diagnostic-results). At lower heap growth, peak RSS rose 6.37% against equally tuned upstream. | `memory-trace` |
 | Ledger allocation | `lean-replay`, `upstream-replay` | [Epoch 659](#where-memory-rose). A burst in all 24 processes. The original peak times are unknown. | `memory-burst` |
 | Replay without per-block exports | `aggregate-replay` | [Incomplete pilot](#interrupted-export-comparison). Two observed pairs changed peak RSS by +7.65% and +0.74%. Arithmetic only. | `interrupted-aggregate` |
+| Frozen node recovery | `resume`, `upstream` | [250,000 outputs](#frozen-node-recovery). Both invalid headers rejected. Snapshot catch-up and a 69-block rollback survived restart. | `resume-recovery` |
 | Recent snapshot recovery | `resume` | [Five restore points](#recovering-partial-stake-preparation). At 179 blocks, median root derivation fell from 2.325 ms to 0.012 ms. | `preparation` |
 | Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
@@ -3616,3 +3617,17 @@ After the small comparison, reuse the two binaries for one private Plutus pair i
 Use the [three-host workload](#three-host-plutus-trial) and comparison rules. Measure the first 1,026 blocks or through the second stake rotation if later. Stop the distant relay after it reaches block 830. Wait for at least 64 more blocks after shutdown before restarting it. Verify the signed chain, active pool weights, valid transfers, invalid script rejection, snapshot use and recovery. Compare process peak RSS and p99 by role. Show how many blocks were timed for each relay. This test shares guest resources and most of the outputs never move. One pair cannot establish confidence bounds.
 
 If time remains, repeat the separate [250,000-output live and competing fork checks](#reproduce-the-combined-node-trial) with the same binaries and a producer that signs a wrong root. This smaller fixture can check invalid headers and rollback under script traffic. It cannot establish rejection and fork recovery at the larger scale.
+
+### Frozen node recovery
+
+**The same candidate executable passed live stake rotation, snapshot recovery, invalid header rejection and a competing fork test.** Each node started with 250,000 UTxOs on a single macOS arm64 machine. The [signed inputs and results](readiness/resume-recovery) cover three distinct scenarios. The Mac used swap. We draw no performance conclusions from this run.
+
+The three live nodes agreed on 1,026 blocks spanning epochs zero through two. The network processed 8,919 transactions including 2,230 Plutus V2 spends. It rejected the signed spend with an incorrect redeemer. Active stake increased by 30,300 ADA in epoch two. The distant relay stopped at block 828. The producer reached 894 before the relay restarted. The relay replayed its snapshot and caught up to block 1,025.
+
+In separate tests, the validator rejected the first block from the unmodified producer and a producer that signed a root for the wrong network. Each competing branch included 222 transactions and 56 script spends. Only the losing branch moved 2,700 ADA into delegated stake. Two common blocks preceded the split. After two epoch changes the node rolled back 69 of 71 blocks, adopted the 668-block chain and retained its tip and active stake after a restart.
+
+The [checker](../readiness/sites_report.py) regenerates the initial allocations, checks payment signatures, recomputes block and commitment hashes and reconstructs pool weights from genesis and payments. It matches each rejected header to the validator's recorded error. The nodes perform KES verification and script evaluation. The test uses one script and delayed loopback connections.
+
+The first live attempt timed out while stopping the relay at batch 830. A separate short cluster had also timed out during shutdown. The successful live repeat used the node's shutdown pipe on macOS. An earlier 18,000-output rehearsal of the larger network driver reached the target height but failed while reading unavailable Linux counters on macOS. A local check without Linux measurements then completed. Neither rehearsal contributes to the figures above.
+
+To repeat this run, follow the [combined node commands](#reproduce-the-combined-node-trial) through `candidate_faults.py` with `resume` in place of `lean`. Use the unmodified 11.2.4 release as `stock`. Generate the report with `python3 readiness/sites_report.py "$out" --recovery --export`. To check the published evidence without starting nodes, run `python3 scripts/check_review.py --evidence resume-recovery`.

@@ -49,7 +49,7 @@ We estimate **US$20–30** to [rerun the benchmark suite](review/reproduction.md
 
 ## Current evidence
 
-Only the three-host trial used live intercontinental links.
+The [current candidate](review/implementation.md#frozen-private-candidate) passed [snapshot recovery and a 69-block rollback](results/benchmarks.md#frozen-node-recovery) with 250,000 initial UTxOs. The following results cover earlier builds. Only the three-host trial used intercontinental links.
 
 | Workload | Result |
 | --- | --- |
@@ -62,8 +62,8 @@ Only the three-host trial used live intercontinental links.
 | [Three-host Plutus trial](results/benchmarks.md#three-host-results) | Both runs included 8,919 identical transactions with 2,230 script spends. Forging p99 rose 0.250 ms. Peak memory rose at most 0.394%. |
 | [Full-size recovery tests](results/benchmarks.md#rejection-and-recovery-at-full-utxo-count) | The India relay recovered from a snapshot. Separately, the same build rejected both invalid headers and recovered the winning stake after a 57-block rollback and restart. |
 
-The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require sustained representative traffic and repeated measurements on one candidate. The live trial used one pair and mostly dormant UTxOs.
+The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require sustained traffic and repeated measurements on one candidate. Most live UTxOs were dormant.
 
 ## Open questions
 
-We recommend a shared parent if [CIP-0178](https://cips.cardano.org/cip/CIP-0178) activates at the same time. If its transaction field ships first, preserve it. The [trie encoding](specification/v1.md#relationship-to-cip-0178) and [activation era](specification/v1.md#version-selection-and-compatibility) still need agreement. The [new candidate](review/implementation.md#frozen-private-candidate) resumes partial preparation and keeps v1 through Dijkstra. The table covers earlier builds.
+We recommend a shared parent if [CIP-0178](https://cips.cardano.org/cip/CIP-0178) activates at the same time. If its transaction field ships first, preserve it. The [trie encoding](specification/v1.md#relationship-to-cip-0178) and [activation era](specification/v1.md#version-selection-and-compatibility) still need agreement.

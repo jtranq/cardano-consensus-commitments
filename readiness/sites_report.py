@@ -9,6 +9,7 @@ import cbor2
 
 from candidate_network import DATA, DEMAND, MAINNET_OUTPUTS, ROLES, START, STOP, probes
 from candidate_report import check_genesis, check_rejection, verify_chain, verify_fork
+from candidate_report import verify as verify_network
 from cluster import MAGIC, PAYMENT, read, write
 from long_sync import read_cbor
 from long_sync_report import payment_block
@@ -294,6 +295,21 @@ def fork_weights(folder):
             raise ValueError("fork payments do not match the final distribution")
 
 
+def verify_recovery(folder):
+    """Check a single candidate with the smaller embedded genesis and no timing arm."""
+    live, faults = folder / "live", folder / "faults"
+    check_genesis(folder)
+    result = verify_network(live)
+    check_rotation(read_cbor(live, "genesis"), read_cbor(live, "chain"))
+    result["fork"] = verify_fork(faults, read(live / "run.json"))
+    fork_weights(faults)
+    record = read(faults / "faults.json")
+    result["rejected"] = {
+        mode: rejection(faults, mode, record[mode]) for mode in ("missing", "wrong")
+    }
+    return result
+
+
 def verify(folder, *, regenerate=False):
     if regenerate:
         check_genesis(folder, paired=True)
@@ -317,10 +333,16 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--export", action="store_true")
     parser.add_argument(
+        "--recovery", action="store_true", help="single candidate with embedded initial funds"
+    )
+    parser.add_argument(
         "--regenerate", action="store_true", help="expand and count every initial UTxO"
     )
     args = parser.parse_args()
-    result = verify(args.folder, regenerate=args.regenerate or args.export)
+    if args.recovery:
+        result = verify_recovery(args.folder)
+    else:
+        result = verify(args.folder, regenerate=args.regenerate or args.export)
     path = args.folder / "summary.json"
     if args.export:
         write(path, result)

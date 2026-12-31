@@ -670,6 +670,17 @@
       "artifact": "results/readiness/interrupted-aggregate/partial.json",
       "limitation": "Only the console summaries survived. No raw traces, continuous host checks or final enabled result. The checker tests the arithmetic only.",
       "verify": "python3 readiness/aggregate_replay.py results/readiness/interrupted-aggregate --observations"
+    },
+    "resume-recovery": {
+      "profiles": [
+        "resume",
+        "upstream"
+      ],
+      "claim": "The frozen node validated signed payments, rejected missing and incorrect commitments and recovered after a relay outage and a 69-block rollback.",
+      "status": "demonstrated",
+      "artifact": "results/readiness/resume-recovery/summary.json",
+      "limitation": "One Mac with 250,000 initial UTxOs per node. Script traffic, header rejection and competing forks used separate networks. No Linux timings or performance qualification.",
+      "verify": "python3 readiness/sites_report.py results/readiness/resume-recovery --recovery"
     }
   }
 }

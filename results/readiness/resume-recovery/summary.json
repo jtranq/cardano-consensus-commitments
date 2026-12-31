@@ -1,0 +1,48 @@
+{
+  "nodes": 3,
+  "blocks": 1026,
+  "epochs": [
+    0,
+    1,
+    2
+  ],
+  "transfers": 8919,
+  "plutusV2Spends": 2230,
+  "stakeIncreaseLovelace": 30300000000,
+  "genesisOutputs": 250000,
+  "node": "264bccacc157b94db228ec8c8b7374485ba2bb949a6abad12f654c199d55080f",
+  "signedHeaderDigest": "9623fd3152ff3b4570ba148d6544b3b7792462351ea8198ae08e80eea0c07d59",
+  "scriptHash": "1893d89cc784a2825f37921d412cf0a58c7c531ace844bbe82772187",
+  "modelDigest": "e2f68ce3ac876b54e6e344cc09ee2749e1a0b1e12ac35d053e09ffd3547f87b7",
+  "tip": "f04be60fb9bd07c7e1d7944eb4391e88b377146afb0a87c59716e62beeefce74",
+  "disconnectedBatches": 64,
+  "restart": {
+    "before": 828,
+    "offlineTip": 894,
+    "after": 1025,
+    "snapshot": true
+  },
+  "fork": {
+    "branches": {
+      "short": {
+        "blocks": 71,
+        "transactions": 222,
+        "plutusV2Spends": 56,
+        "stakePayments": 27
+      },
+      "long": {
+        "blocks": 668,
+        "transactions": 222,
+        "plutusV2Spends": 56,
+        "stakePayments": 0
+      }
+    },
+    "rollbackBlocks": 69,
+    "stakeChangeLovelace": 2700000000,
+    "tip": "271d283840f76a1196e85d2e311bafd5f9d90f56d47bccb0ed727708016c56d0"
+  },
+  "rejected": {
+    "missing": "e882a3586013c5483001768f109f0721fa22ec0c83a61efebcef6aaa4a7184bd",
+    "wrong": "56ca73d8e5685f97b6090723badae318b42584db57503502d975e765bb6fbff1"
+  }
+}

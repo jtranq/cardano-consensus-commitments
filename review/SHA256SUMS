@@ -87,7 +87,7 @@ b996a8089190f1eaceeba1e116439d2b54a13d26f679a172b7568809c49b2ede  ../readiness/s
 bbded33ad3a5cb4ca7aceeeae00a9c9d66327df0a4c6a41cc442aaf7d3285e12  ../readiness/script_workload.py
 c44e77eb993f6daf07c8548f0cea604a9fa0dade8b6548cc67a441297855cf46  ../readiness/site_latency.py
 a7e717f6d07cc549c4cb6429fc4ac2d85f08ba5f6a590d4dc08bcbf055f1c71e  ../readiness/site_timing.py
-71354b5bc6977322f8351af78a6639a3517940fec26de7d2289433bef4f01ddb  ../readiness/sites_report.py
+a6920842935773cc4f8a862b156bca242594efc47fa2e0f96f7fc0cfc07b6bf8  ../readiness/sites_report.py
 54caee02fa046dd531761cdb51ec83e2a7c4db4f3bdfa825f9f74da8057b27e7  ../readiness/sum.uplc
 e8bc8d2c370bad80d76a405f28dcdfdbadbe8617ccace3d1a4a6a180c4a0af77  ../readiness/sync_affinity.py
 24aaae5f485c8b27833cd8a5a77b01c0d0665bd25d38715b46af06afa1963749  ../readiness/sync_diagnostics.py
@@ -167,6 +167,7 @@ cd74cb37d6a1305dc0e329a800ec0f225f55e72f573f9968d585575fde68f080  ../results/rea
 ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/readiness/primed/SHA256SUMS
 23c260d965d0bc877667743fdb499cd877dc5640303647a74d0ed6fb0144779f  ../results/readiness/qualification/SHA256SUMS
 30a026d685b234f0a2836a891101e475ca27840384d142cc8869878cffd051c8  ../results/readiness/relay/SHA256SUMS
+176d39d817a5376eefca68135c5e292d6b4682c9ba0f50985be3b6b61d3eba8d  ../results/readiness/resume-recovery/SHA256SUMS
 9e8adb2d24629713de95affe90da689b476646428f69d142fdc464f4b9863852  ../results/readiness/schedule/SHA256SUMS
 0a61d92fb690becb35d210265f49befdeeb379761ed3915b6f6999b20727894b  ../results/readiness/site-latency/SHA256SUMS
 1dd59e50eb71a667e4497f617ece3c811e6b6bfe2a5c52040d8b2e95a1e510a0  ../results/readiness/sites/SHA256SUMS
@@ -175,7 +176,7 @@ ed0491e92e71e0dd2da3b3a22dec877286378095c3fe7bdd89e1bf60441a12af  ../results/rea
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
-6bd5b0ff088a4abaa9b5f5c8dab98276b94df820bd19de62ff6ded55151ff510  ../review/manifest.json
+86b96a0ef9819fbaf18f78eb0aca42e97aac3945e7b6e3044c02351dddc82217  ../review/manifest.json
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs
