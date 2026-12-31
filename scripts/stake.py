@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+from fractions import Fraction
 import json
 import mmap
 from pathlib import Path
@@ -51,16 +52,21 @@ def expect(data, encoded):
         raise ValueError(f"unexpected snapshot structure near {data.tell()}")
 
 
-def distribution(data, fields=11):
+def distribution(data, fields=11, *, with_vrf=False):
     expect(data, b"\x82")
     skip(data)  # Individual delegators
     pools = cbor2.load(data)
     if any(len(k) != 28 or len(v) != fields for k, v in pools.items()):
         raise ValueError("unexpected pool record")
-    return {k: v[0] for k, v in pools.items() if v[fields-2] > 0}
+    return {
+        k: (v[0], v[4]) if with_vrf else v[0]
+        for k, v in pools.items() if v[fields-2] > 0
+    }
 
 
-def snapshot(path, epoch):
+def snapshot(path, epoch, *, with_vrf=False):
+    if with_vrf and epoch != 639:
+        raise ValueError("unverified VRF field layout")
     if epoch not in (639, 672, 674):
         raise ValueError("unsupported snapshot")
     with path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as data:
@@ -80,8 +86,8 @@ def snapshot(path, epoch):
         skip(data)  # LedgerState
         expect(data, b"\x84")  # SnapShots
         if epoch in (639, 672):
-            mark = distribution(data, 10)
-            active = distribution(data, 10)
+            mark = distribution(data, 10, with_vrf=with_vrf)
+            active = distribution(data, 10, with_vrf=with_vrf)
         else:
             expect(data, b"\x83")  # MarkSnapShot
             mark = distribution(data)
@@ -92,7 +98,10 @@ def snapshot(path, epoch):
         for _ in range(4 if epoch in (639, 672) else 5):  # Newer snapshots include the committee
             skip(data)
         current, total = cbor2.load(data)
-        if {k: v[1] for k, v in current.items()} != active or sum(active.values()) != total:
+        expected = {k: (v[1], v[2]) if with_vrf else v[1] for k, v in current.items()}
+        if with_vrf and any(v[0] != Fraction(v[1], total) for v in current.values()):
+            raise ValueError("active stake fraction mismatch")
+        if expected != active or sum(v[1] for v in current.values()) != total:
             raise ValueError("set snapshot disagrees with active distribution")
     return {epoch: active, epoch+1: mark}
 
