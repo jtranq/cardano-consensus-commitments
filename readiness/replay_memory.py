@@ -219,7 +219,7 @@ def process_summary(samples, row, metrics, starts):
         nearPeakSlot=near["slot"] if near else None,
         maxLazyFree=max((r["LazyFree"] for r in scans), default=None),
         scans=len(scans),
-        rssByProgress=epochs,
+        rssByProgress=epochs if starts is not None else None,
     )
 
 

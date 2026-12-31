@@ -77,7 +77,7 @@ c6937b00c8c5ac8c72a8d30a228a644be71bf7d49be4e43682324648ef726d46  ../readiness/r
 e2817235a6100f3c639ca625e28606bb4502634db515fabcf07e8552aa06424a  ../readiness/replay_burst.py
 8065b70c5844c76153db70afaae9f03eea9593cc6dc2225e01e37a6e634a9c88  ../readiness/replay_gc.py
 c17d9ae81359aa42153504739dead8191562f26cafd5f3bd183129d3b8734cd1  ../readiness/replay_mainnet.py
-5eb174012c1d37422f87616c522b11d5ce44ad18e7b2f2452d024d02b4f88c42  ../readiness/replay_memory.py
+64c41771778603a3fafad8ce75910aede025d4b2d9bf27bd8fe1e5d253cd4127  ../readiness/replay_memory.py
 40f4116b59ebedd247cb9d66cefcfa23600a2f15b90592e961e083aad2b3e52b  ../readiness/root_cost.py
 08123f6c133ae29f3647c4968794bb7436aecde24419593276891ee0788398c0  ../readiness/scheduled.py
 7597a7828c49b2f4a9535f836363f1033d3837712fede66188df8cd5898ea339  ../readiness/scheduled_memory.py
@@ -107,7 +107,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-f8d3b7d020ac44f66336954a83974f928a446fad69a526049e6fdc19b065cd11  ../readiness/test_qualification.py
+8330b2789fa7b2e5e5c7cbf4348936fda2294acfbc5331760e67d81bde26f523  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py

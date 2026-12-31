@@ -224,6 +224,12 @@ class MemoryTrace(unittest.TestCase):
             summary(samples)["rssByProgress"], {"startup": 100, "640": 100, "641": 100}
         )
         self.assertIsNone(summary(samples)["nearPeakAfterNs"])
+        quiet = [dict(sample, slot=None) for sample in samples]
+        self.assertIsNone(
+            process_summary(quiet, row, dict(peakRss=110), None)["rssByProgress"]
+        )
+        with self.assertRaisesRegex(ValueError, "unexpected progress"):
+            process_summary(samples, row, dict(peakRss=110), None)
         caught = summary([*samples[:2], dict(samples[-1], VmRSS=109, RssAnon=99)])
         self.assertEqual(caught["nearPeakAfterNs"], 8 * SECOND)
         self.assertEqual(caught["nearPeakSlot"], 21)
