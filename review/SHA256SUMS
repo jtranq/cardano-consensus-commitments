@@ -155,6 +155,7 @@ fbfe9fb46be4ce2364b45e5f3e8d562fdf664c89c8945dd3043773eaea996183  ../results/fig
 103e1bde0009365968f9e6c4bb136d64054c546a6fc8e9891dbbde46bacecd6b  ../results/praos/replay.json
 a4916bceb71523ec5ee662c295d62d52785c3aa894fa37707ff5f262da87d4c2  ../results/qualification/handoffs.json
 1088e7f14218f3a782debadda2649dd486dbdbc977290de55870d76d401c28ed  ../results/qualification/independent.json
+65fa2f4c0310cb51bbe9abf0932aea5cf1aebf89674300d2c4f08bbad2f2f7df  ../results/qualification/private.json
 0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044  ../results/readiness/0-on.csv
 c30b712f6336f0e64e5a5e37ffb00f5e3dc0d5622b6599911a4ea5a14016bdde  ../results/readiness/allocation/SHA256SUMS
 97d01659cd182943d6a4eee6e6e5b49c245d719aaf6099b8124ff1eb22e10d88  ../results/readiness/candidate/SHA256SUMS
@@ -193,7 +194,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 e816f910e6714c01a27db01b30711dab7445276790d69973dd66aae5043ec99c  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-b2391cbde671145f3376e30f5ff66b6e985e9aa4027935eaceccacdca575a578  ../review/qualification.md
+218f80673cbe5ba72a77ded58b1456ddeaef7bd2f1da7d6b4f982e1af8d86cb3  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 6a9c142d8a24c013e2215ee2c7b5ebbeb03514bb360443f1d97289cfe46bb443  ../review/statistics.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs

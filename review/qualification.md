@@ -75,6 +75,38 @@ The results support the CIP's snapshot-specific key rule. Add these two rotation
 
 The [comparison script](../scripts/check_independent.py) also gives each of 14 malformed transaction paths its own correctly rehashed anchor. This prevents a root mismatch from hiding a parser error. Both verifiers reject nonminimal and indefinite CBOR, surplus bytes, bad widths and nibbles, unary or malformed branches, empty extensions and extensions leading to leaves or other extensions. Positive syntax controls cover all unsigned CBOR width changes through the maximum 64-bit index. These are isolated path tests, with no claim that a block contains that many transactions.
 
+## Integrated private result
+
+The tested revision is [9c2aca1](https://github.com/jtranq/cardano-consensus-commitments/commit/9c2aca1c64dda6e5bb0adc613e6fb6123131295a). [Python review](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644392), [Haskell conformance](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644467) and [all four lifecycle jobs](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644422) passed together. The [retained v2 result](../results/qualification/private.json) copies the machine-readable notice from [job 164235799314](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644422/job/164235799314). The probe used the same honest binary for both branches. It checks state recovery after chain selection and makes no claim about settlement.
+
+| Observation | Value |
+| --- | ---: |
+| Genesis outputs | 1,000 |
+| Shared ancestor slot | 277 |
+| Discarded branch, blocks including the prefix | 58 |
+| Winning branch, blocks including the prefix | 701 |
+| Rolled back blocks | 56 |
+| Epoch boundaries crossed on rollback | 2 |
+| Transactions and successful script spends per branch | 60 and 15 |
+| Wrong script answers rejected | 2 |
+| Stake difference in lovelace | 700,000,000 |
+| Fresh immutable blocks validated through the first boundary | 323 |
+
+The restored tip and full pool snapshot matched the winning branch. The analyser also rebuilt a native checkpoint at the last epoch-zero block. Its resumed digest and both distributions matched the fresh run byte for byte. Babbage to Conway and Conway to Dijkstra translation checks passed on the same build. The notice retains both sets of roots, tip hashes and the removed transaction ID. It does not contain the ephemeral chains, optimized build plans or hardware observations needed for production qualification. To retain those chains, run the [fork trial](#competing-forecasts) locally. New test keys change the exact slots, hashes and depth.
+
+The build emitted a redundant-import warning and two non-exhaustive-pattern warnings. GitHub's check annotations identify only `.github` for the latter two. Their source and reachability remain unconfirmed. Resolve these warnings from full compiler logs before release. The cache action also emitted a Node.js runtime deprecation notice.
+
+To compare the archived result with the original notice while GitHub retains it, run the following from the repository root with GitHub CLI and Python.
+
+```sh
+gh api repos/jtranq/cardano-consensus-commitments/check-runs/164235799314/annotations \
+  --jq '.[] | select(.title == "V2 competing branches") | .message' \
+  | python3 -c 'import json,sys
+with open("results/qualification/private.json") as f:
+    if json.load(f)["report"] != json.load(sys.stdin):
+        raise SystemExit("different private trial")'
+```
+
 ## Encoded header cost
 
 The [wire measurements](../results/qualification/independent.json) re-encode all 21,444 epoch 640 headers byte for byte, then append a fixed-size placeholder digest to each original header body. Original lengths range from 857 to 865 bytes. Every extended encoding adds 34 bytes. Over the epoch that adds 729,096 bytes to 18,429,135 bytes of raw headers, or 3.96%. The signatures on the original headers would not authenticate the altered bytes.

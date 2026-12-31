@@ -1,0 +1,54 @@
+{
+  "source": "9c2aca1c64dda6e5bb0adc613e6fb6123131295a",
+  "profile": "v2",
+  "workflowRun": 53039644422,
+  "job": 164235799314,
+  "annotation": "V2 competing branches",
+  "report": {
+    "commonSlot": 277,
+    "epochLength": 2400,
+    "rollbackBlocks": 56,
+    "removedPayment": "6f85d594b63487e34aaac09a2692b1cbdde00482b78d299d1972c7900bece04e",
+    "activeStakeDifference": 700000000,
+    "discardedStakeRoot": "479e1d52f454f8ca76f0744d693859d85c59487837d003cf074c36747135b1da",
+    "recoveredStakeRoot": "c36aa649332a253a961db9a32eeee97c17c0c745dc0a2b477b4bddb99287fa38",
+    "discarded": {
+      "hash": "619a5e3ee28e93f445693c3272b219b49589158506d0c3ac9c80f647778f7b6d",
+      "block": 57,
+      "slot": 4877
+    },
+    "recovered": {
+      "hash": "d1b8b716e82da9f3aeb00df3873de8376c9a25f7011c84b72311717057c8b5e5",
+      "block": 700,
+      "slot": 4872
+    },
+    "matchedAfterRestart": true,
+    "immutableBlocks": 323,
+    "branches": {
+      "short": {
+        "blocks": 58,
+        "transactions": 60,
+        "scripts": 15,
+        "roots": [
+          "c36aa649332a253a961db9a32eeee97c17c0c745dc0a2b477b4bddb99287fa38",
+          "c36aa649332a253a961db9a32eeee97c17c0c745dc0a2b477b4bddb99287fa38",
+          "479e1d52f454f8ca76f0744d693859d85c59487837d003cf074c36747135b1da",
+          "c20265d59087d75745464fbf323808ba4d9bd3509c9630a92abb278c06a9abc2"
+        ]
+      },
+      "long": {
+        "blocks": 701,
+        "transactions": 60,
+        "scripts": 15,
+        "roots": [
+          "c36aa649332a253a961db9a32eeee97c17c0c745dc0a2b477b4bddb99287fa38",
+          "c36aa649332a253a961db9a32eeee97c17c0c745dc0a2b477b4bddb99287fa38",
+          "c36aa649332a253a961db9a32eeee97c17c0c745dc0a2b477b4bddb99287fa38",
+          "65a1573c47b0ab3d1eb18b0d3d271e9daa2dc641aa13b47c01ec380bc3d5e3ee"
+        ]
+      }
+    },
+    "genesisOutputs": 1000,
+    "invalidScriptsRejected": 2
+  }
+}

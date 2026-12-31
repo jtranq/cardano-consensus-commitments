@@ -47,7 +47,7 @@ This checks source revisions, checksums, links, recovery records and figures. [V
 
 ## Release qualification
 
-**Experimental.** The [v2 qualification report](review/qualification.md) tracks one source candidate against the CIP. An independent implementation matched 62,223 historical pool openings across 11 ledger states. All eight [adjacent snapshot comparisons](review/qualification.md#historical-promotions) confirmed promotion, including two real VRF key rotations. The [fork test](review/qualification.md#competing-forecasts) checks branch-specific forecasts, Plutus spends and recovery. The [30-epoch full-ledger replay](review/qualification.md#full-validation-replay), sustained multi-node fault trials and [production performance bounds](review/statistics.md) remain open for this candidate. Earlier v1 results cannot qualify it.
+**Experimental.** The [v2 qualification report](review/qualification.md) tracks one source candidate against the CIP. An independent implementation matched 62,223 historical pool openings across 11 ledger states. All eight [adjacent snapshot comparisons](review/qualification.md#historical-promotions) confirmed promotion, including two real VRF key rotations. The [integrated private trial](review/qualification.md#integrated-private-result) rolled back 56 blocks across two epoch boundaries and recovered the winning stake state after restart. The [30-epoch full-ledger replay](review/qualification.md#full-validation-replay), sustained multi-node fault trials and [production performance bounds](review/statistics.md) remain open for this candidate. Earlier v1 results cannot qualify it.
 
 ## Current evidence
 
