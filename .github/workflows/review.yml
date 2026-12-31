@@ -38,6 +38,8 @@ jobs:
       - name: Test the integrated pilot and matched forging and validation measurements
         run: |
           python3 -m unittest discover -s readiness -p test_integrated.py -v
+          python3 -m unittest discover -s readiness -p test_local_sites.py -v
+          python3 -m unittest discover -s readiness -p test_recovery_boundary.py -v
           python3 -m unittest discover -s readiness -p test_primed.py -v
           python3 -m unittest discover -s readiness -p test_forge.py -v
           python3 -m unittest discover -s readiness -p "test_relay*.py" -v
