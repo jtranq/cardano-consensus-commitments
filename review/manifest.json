@@ -682,5 +682,12 @@
       "limitation": "One Mac with 250,000 initial UTxOs per node. Script traffic, header rejection and competing forks used separate networks. No Linux timings or performance qualification.",
       "verify": "python3 readiness/sites_report.py results/readiness/resume-recovery --recovery"
     }
+  },
+  "v2": {
+    "baseline": "4fcfcb69af146360c1b6c598138d836640c0a5ec",
+    "tag": "v1-frozen",
+    "format": "cardano-commitments/v2",
+    "specification": "specification/v2.md",
+    "status": "experimental"
   }
 }
