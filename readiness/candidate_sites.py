@@ -45,7 +45,10 @@ def publisher(progress):
         def handle(self):
             self.request.sendall(json.dumps(progress).encode())
 
-    with socketserver.TCPServer(("127.0.0.1", STATUS), Handler) as listener:
+    class Listener(socketserver.TCPServer):
+        allow_reuse_address = True
+
+    with Listener(("127.0.0.1", STATUS), Handler) as listener:
         thread = Thread(target=listener.serve_forever, daemon=True)
         thread.start()
         try:
@@ -94,7 +97,10 @@ def drive(cli, log, work, progress):
     ):
         sent = 0
         for i in range(100000):
-            event = wait_for(lambda: next_adoption(stream), 180, "producer stopped")
+            # A fast restore can open the socket well before system start.
+            event = wait_for(
+                lambda: next_adoption(stream), 600 if i == 0 else 180, "producer stopped"
+            )
             epoch = event["slot"] // EPOCH
             if epoch not in snapshots:
                 snapshots[epoch] = snapshot(cli, log, MAGIC)
@@ -134,12 +140,12 @@ def wait_tip(cli, log, height):
     return wait_for(check, 2400, "receiver behind producer")
 
 
-def receive(cli, launch, role, count):
+def receive(cli, launch, role, count, clock_index=1):
     outage = {}
     rtts = []
     if role == "edge":
         with launch() as log:
-            rtts.append(probe(1))
+            rtts.append(probe(clock_index))
             sample_outputs(cli, log, count, read(DATA / "weights.json"))
             tip = wait_tip(cli, log, STOP)
             outage["before"] = tip["block"]
@@ -158,7 +164,7 @@ def receive(cli, launch, role, count):
         print("Restarting after", last["block"], flush=True)
 
     with launch() as log:
-        rtts.append(probe(1))
+        rtts.append(probe(clock_index))
         markers = sample_outputs(cli, log, count, read(DATA / "weights.json"))
 
         def target():
@@ -175,7 +181,7 @@ def receive(cli, launch, role, count):
                 break
         else:
             raise ValueError("no stable stake observation")
-        rtts.append(probe(1))
+        rtts.append(probe(clock_index))
     if role == "edge":
         outage.update(
             snapshot=bool(find_event(log, "ReplayFromSnapshot")), after=tip["block"]
@@ -243,16 +249,24 @@ def trace(root, role, anchor, final):
     return record, samples, headers, latency, tail
 
 
-def run(binary, cli, work, output, role, heap, count):
-    output.mkdir(parents=True)
+def run(
+    binary, cli, work, output, role, heap, count, *,
+    port=PORT, peer=PORT + 1, clock_index=1, cpus=None, shared_genesis=None,
+):
     root = work / "network"
     producing = role == "producer"
-    key = seed_outputs(
-        root,
-        count,
-        archive=output / "genesis.cbor.gz" if producing else None,
-        stream=True,
-    )
+    if shared_genesis is None:
+        output.mkdir(parents=True)
+        key = seed_outputs(
+            root,
+            count,
+            archive=output / "genesis.cbor.gz" if producing else None,
+            stream=True,
+        )
+    else:
+        key = read(root / "config.json")["ShelleyGenesisHash"]
+        if key != shared_genesis:
+            raise ValueError("changed shared genesis")
     before = counters()
     boots = []
 
@@ -265,9 +279,10 @@ def run(binary, cli, work, output, role, heap, count):
             work / "seed",
             root,
             role,
-            PORT,
-            [] if producing else [PORT + 1],
+            port,
+            [] if producing else [peer],
             1 if producing else None,
+            cpus=cpus,
             usage=usage,
             heap_mib=heap,
             startup_timeout=1800,
@@ -285,7 +300,7 @@ def run(binary, cli, work, output, role, heap, count):
             anchor, snapshots, rejection, archive = drive(cli, log, work, progress)
         result = dict(markers=markers, anchor=anchor, rejection=rejection)
     else:
-        result = receive(cli, launch, role, count)
+        result = receive(cli, launch, role, count, clock_index)
     after = counters()
     if any(before[k] != after[k] for k in ("pswpin", "pswpout")):
         raise ValueError("guest swapped")

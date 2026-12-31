@@ -232,7 +232,7 @@ def verify_fork(folder, live):
     )
 
 
-def genesis_records(folder, count, *, stream=False, paired=False):
+def genesis_records(folder, count, *, stream=False, paired=False, faults=True):
     records = {}
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -240,9 +240,7 @@ def genesis_records(folder, count, *, stream=False, paired=False):
         for name in (
             "live/genesis",
             *(["control/genesis"] if paired else []),
-            "faults/initial",
-            "faults/missing",
-            "faults/wrong",
+            *(["faults/initial", "faults/missing", "faults/wrong"] if faults else []),
         ):
             template = read_cbor(folder, name)
             genesis = root / "shelley-genesis.json"
