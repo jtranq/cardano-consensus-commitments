@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications #-}
@@ -108,7 +109,11 @@ transition magic genesis current future = do
              fmap Crypto.hashToBytes root == Just (reference magic slot (nesEL state) (nesPd state))
   check "cold prime" (isJust prime)
   check "promotion without preparation" (isNothing (promote prime))
+#ifdef RESUME
+  check "first preparation" (isJust (promote first))
+#else
   check "first preparation" (isJust (promote first) == (Map.size (unPoolDistr future) <= 16))
+#endif
   check "completed promotion" (isJust (promote complete))
   forM_ [Nothing, prime, first, complete] (verify (SlotNo 0) before)
   forM_ [Nothing, complete, promote first, promote complete, C.prime magic after] (verify (SlotNo 2400) after)

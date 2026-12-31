@@ -45,6 +45,12 @@ import System.Environment (getArgs)
 #ifdef ZERO_STAKE
 import ZeroStake (checkZeroStake)
 #endif
+#ifdef RESUME
+import Control.Exception (evaluate)
+import Control.Monad (forM_, when)
+import Data.Word (Word64)
+import GHC.Clock (getMonotonicTimeNSec)
+#endif
 
 type Block = CardanoBlock StandardCrypto
 type State = LedgerState Block ValuesMK
@@ -160,7 +166,11 @@ preparation body st = do
       skipped = nes {nesEL = succ (succ epoch)}
   check "expected 20 mark pools" (Map.size (unPoolDistr mark) == 20)
   check "genesis injection did not prime" (isJust initial)
+#ifdef RESUME
+  check "missing partial prefix" (fmap C.resumedPools (promote partial) == Just 16)
+#else
   check "partial prefix promoted" (isNothing (promote partial))
+#endif
   check "complete prefix discarded" (isJust (promote complete))
   check "skipped epoch promoted" (isNothing (C.promote epoch (succ (succ epoch)) complete))
   check "different source epoch promoted" (isNothing (C.promote (succ epoch) (succ (succ epoch)) complete))
@@ -178,7 +188,18 @@ preparation body st = do
 
 main :: IO ()
 main = do
-  [config, shortPath, longPath, manyConfig, translationConfig] <- getArgs
+  args <- getArgs
+  case args of
+#ifdef RESUME
+    ["--boundary", path, chain, rounds] -> boundaryTest path chain (read rounds)
+    ["--successor", path] -> successorTest path
+#endif
+    [config, shortPath, longPath, manyConfig, translationConfig] ->
+      branches config shortPath longPath manyConfig translationConfig
+    _ -> fail "expected two branches and their fixture configurations"
+
+branches :: FilePath -> FilePath -> FilePath -> FilePath -> FilePath -> IO ()
+branches config shortPath longPath manyConfig translationConfig = do
   (cfg, genesis) <- load config
   short <- readBlocks cfg shortPath
   long <- readBlocks cfg longPath
@@ -238,3 +259,102 @@ main = do
   _ <- equivalent "first Conway tick" boundary probe translated
   check "translation epoch" (nesEL (fst translated) == EpochNo 1)
   putStrLn ("Verified cache lifecycle on branches of " ++ show (length short, length long) ++ " blocks")
+
+#ifdef RESUME
+-- Keep the opaque call inside the timer. The caller alternates the order of
+-- cold and warm work and varies the slot to avoid sharing a pure derivation.
+{-# NOINLINE measured #-}
+measured :: SlotNo -> NES -> Body -> Maybe C.Cache -> IO (C.Root, Word64)
+measured slot state body cache = do
+  begin <- getMonotonicTimeNSec
+  root <- case fst (C.derive magic slot state body cache) of
+    Nothing -> fail "missing private commitment"
+    Just value -> evaluate value
+  end <- getMonotonicTimeNSec
+  pure (root, end - begin)
+
+-- Decode the ledger at the actual ancestor, reattach its tables and replay
+-- signed blocks. Only the commitment calculation is inside the timer.
+boundaryTest :: FilePath -> FilePath -> Int -> IO ()
+boundaryTest path chain rounds = do
+  (cfg, genesis) <- load path
+  blocks <- readBlocks cfg chain
+  let (outgoing, successors) = span ((< SlotNo 500) . blockSlot) blocks
+      history = length outgoing
+      ledger = configLedger cfg
+      apply st blk = do
+        let slot = blockSlot blk
+            (body, signed) = bodyOf blk
+        root <- equivalent "snapshot replay" slot body (ticked cfg slot st)
+        check "invalid signed root" (root == signed)
+        a <- either (fail . show) (pure . applyDiffs st) $
+          runExcept (tickThenApply OmitLedgerEvents ledger blk st)
+        let b = applyDiffs st (tickThenReapply OmitLedgerEvents ledger blk st)
+        ra <- primed "snapshot apply" slot body a
+        rb <- primed "snapshot reapply" slot body b
+        check "reapply changed signed root" (ra == root && rb == root)
+        pure a
+  check "insufficient history" (history > 180 && not (null successors))
+  let crossing = head successors
+      slot = blockSlot crossing
+      (body, signed) = bodyOf crossing
+  -- Keep a ledger version for each possible restore point without assuming
+  -- that two states with the same epoch can share a cache.
+  states <- foldM (\xs blk -> (:xs) <$> apply (head xs) blk) [genesis] outgoing
+  let resume n = do
+        restored <- restore cfg (states !! n)
+        let (previous, initial) = view restored
+            epoch = nesEL previous
+        check "snapshot not primed" (isJust initial && isNothing (C.promote epoch (succ epoch) initial))
+        ancestor <- foldM apply restored (drop (history - n) outgoing)
+        let (before, cache) = view ancestor
+            (after, carried) = ticked cfg slot ancestor
+            count = maybe 0 C.resumedPools carried
+            partial = n > 0 && n < 180
+        check "wrong epoch boundary" (nesEL after == succ epoch && Map.size (unPoolDistr (nesPd after)) == 2875)
+        check "wrong rotation" (nesPd after == ssStakeMarkPoolDistr (esSnapshots (nesEs before)))
+        check "incorrect prefix length" (count == if partial then fromIntegral (n * 16) else 0)
+        check "incorrect promotion" (isJust carried == (n > 0))
+        check "skipped epoch resumed" (isNothing (C.promote epoch (succ (succ epoch)) cache))
+        check "wrong epoch resumed" (isNothing (C.promote (succ epoch) (succ (succ epoch)) cache))
+        check "carried an unfinished prefix twice" (isNothing (C.promote (succ epoch) (succ (succ epoch)) carried))
+        adopted <- apply ancestor crossing
+        _ <- restore cfg adopted >>= primed "successor restore" slot body
+        -- Return to the pre-boundary state after adoption and tick again.
+        let (again, resumed) = ticked cfg slot ancestor
+        check "rollback lost prefix" (fmap C.resumedPools resumed == fmap C.resumedPools carried)
+        _ <- equivalent "rollback across boundary" slot body (again, resumed)
+        pure (n, count, after, carried)
+  cases <- mapM resume [0,1,90,179,180]
+  forM_ [0 .. rounds] $ \i -> do
+    forM_ (if even i then cases else reverse cases) $ \(n, count, after, carried) -> do
+      let cold = measured slot after body Nothing
+          warm = measured slot after body carried
+      ((a, x), (b, y)) <- if even i then (,) <$> cold <*> warm else flip (,) <$> warm <*> cold
+      check "boundary root differs from signed root" (a == b && Just a == signed)
+      when (i > 0) $ putStrLn $ unwords ["sample", show i, show n, show count, show x, show y]
+
+successorTest :: FilePath -> IO ()
+successorTest path = do
+  (cfg, genesis) <- load path
+  let slot = SlotNo 2400
+      ledger = configLedger cfg
+      state = forgetLedgerTables genesis
+      translated = HF.HardForkLedgerState $
+        HF.extendToSlot ledger slot (HF.hardForkLedgerStatePerEra state)
+  case translated of
+    LedgerStateDijkstra st -> check "translation did not prime Dijkstra" $
+      isJust (S.shelleyStakeRoot (S.shelleyLedgerTransition st))
+    _ -> fail "expected Conway to Dijkstra translation"
+  case HF.tip (HF.tickedHardForkLedgerStatePerEra (applyChainTick OmitLedgerEvents ledger slot state)) of
+    S (S (S (S (S (S (S (Z (HF.FlipTickedLedgerState t)))))))) -> do
+      let nes = S.tickedShelleyLedgerState t
+          cache = S.shelleyStakeRoot (S.tickedShelleyLedgerTransition t)
+          derive network = C.derive network slot nes Core.mkBasicBlockBody
+          (fresh, installed) = derive magic Nothing
+      check "first Dijkstra root" (isJust fresh && fst (derive magic cache) == fresh)
+      check "disabled successor" (isNothing (fst (derive 20261225 installed)))
+      check "Dijkstra restart" (fst (derive magic (C.prime magic nes)) == fresh)
+      putStrLn "Verified private Conway to Dijkstra activation"
+    _ -> fail "expected first Dijkstra tick"
+#endif

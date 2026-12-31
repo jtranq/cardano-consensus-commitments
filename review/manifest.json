@@ -272,6 +272,15 @@
         "replayConsensus": "4ab42fe05ef280dbdba01415d42d92fb2ff5c68f"
       },
       "build": "bash scripts/build.sh \"$PWD/.work/review-build/aggregate-replay\" aggregate-replay"
+    },
+    "resume": {
+      "purpose": "Frozen private v1 candidate with partial stake preparation, zero stake and Dijkstra continuity",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "3dda9d90611784ff3db012c375a184f548c2d898",
+        "privateConsensus": "0321b5ae88ea871e315998efb657fd3ceed42585"
+      },
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/resume\" resume"
     }
   },
   "toolchain": {

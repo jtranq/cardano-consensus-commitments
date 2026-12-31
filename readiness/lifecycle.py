@@ -49,7 +49,7 @@ def replay(build, work):
     )
 
 
-def exercise(build, cli, stock, work):
+def exercise(build, cli, stock, work, *, successor=False):
     seed = work / "seed"
     generate(cli, seed)
     candidate = build / "honest"
@@ -61,12 +61,19 @@ def exercise(build, cli, stock, work):
     print("Rolled back", result["rollbackBlocks"], "blocks and restarted", flush=True)
     fixtures(cli, work)
     replay(build, work)
+    if successor:
+        path = work / "conway/config.json"
+        config = read(path)
+        config["TestDijkstraHardForkAtEpoch"] = 1
+        write(path, config)
+        subprocess.run([build / "check-lifecycle", "--successor", path], check=True, timeout=90)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("build", "cli", "stock"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--successor", action="store_true", help="also check the private Dijkstra transition")
     args = parser.parse_args()
     with TemporaryDirectory() as folder:
-        exercise(args.build.resolve(), args.cli.resolve(), args.stock.resolve(), Path(folder))
+        exercise(args.build.resolve(), args.cli.resolve(), args.stock.resolve(), Path(folder), successor=args.successor)
