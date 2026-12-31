@@ -3,7 +3,7 @@
 # creates the partition. Only the unprivileged account touches the results.
 set -euo pipefail
 if (( EUID != 0 || $# < 6 )); then
-  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON relay|replay|calibration|comparison|window|memory|aggregate ARGS... or probe relay|replay" >&2
+  echo "usage: sudo bash readiness/qualify.sh USER CPU,CPU OUTPUT PYTHON relay|replay|calibration|comparison|window|memory|aggregate|v2 ARGS... or probe relay|replay" >&2
   exit 2
 fi
 user=$1
@@ -68,6 +68,10 @@ done
   if [[ $1 == probe ]]; then
     exec "${as_user[@]}" taskset -c "$cpus" "$python" "$host" "$cpus" --probe "$out" --workload "$2"
   fi
+  if [[ $1 == v2 ]]; then
+    [[ $# == 4 ]]
+    exec "${as_user[@]}" taskset -c "$cpus" "$python" -u readiness/v2_replay.py "$out" "$2" --run "$3" "$4"
+  fi
   if [[ $1 == aggregate ]]; then
     shift
     exec "${as_user[@]}" taskset -c "$cpus" "$python" -u readiness/aggregate_replay.py "$out" --run "$@"
@@ -97,6 +101,8 @@ wait "$watcher"
 watcher=
 if [[ $1 == probe ]]; then
   "${as_user[@]}" "$python" "$host" "$cpus" --check-probe "$out" --workload "$2"
+elif [[ $1 == v2 ]]; then
+  "${as_user[@]}" "$python" readiness/v2_replay.py "$out" "$2"
 elif [[ $1 == aggregate ]]; then
   "${as_user[@]}" "$python" readiness/aggregate_replay.py "$out" --export
 elif [[ $1 == memory ]]; then

@@ -64,3 +64,23 @@ python3 readiness/election_fork.py "$BUILD" "$CLI" "$OUT"
 ```
 
 Keep `initial.cbor.gz`, `fork.cbor.gz` and `summary.json` together. The first two files preserve genesis inputs, payments, snapshots and both chains. CI logs the outcome and discards the temporary files. A failed run cannot establish any production criterion.
+
+## Full validation replay
+
+[The replay driver](../readiness/v2_replay.py) uses the pinned DB Analyser with a [diagnostic observer](../readiness/v2-replay.patch). The build links the honest node before applying the diagnostic patch. It restores the consensus checkout on exit. Only the separate analyser writes the transcript. Its observer runs after successful header and ledger application and receives the original block and its ticked pre-application ledger view. The analyser refuses reapplication mode. The ordinary activation predicate still rejects extra fields on mainnet. The observer computes a hypothetical digest in the supplied network domain without feeding it to chain selection.
+
+Each binary record starts with the big-endian 64-bit slot and epoch and 32-byte digest. The first record of each epoch additionally carries current then forecast, each encoded as a 64-bit count and denominator followed by sorted 28-byte pool IDs, 64-bit amounts and 32-byte VRF hashes. At a boundary, recompute from cold state and compare with the promoted cache. Independently reconstruct transaction IDs from original body bytes, rebuild both trees, require forecast continuity and match every digest. The historical check also pins the predecessor, all 30 epoch tips, slot and transaction-count transcript, total block counts and the independently reconstructed epoch 640 root. A final epoch 670 forecast cannot be checked for promotion without extending the window.
+
+### Run on an admitted replay host
+
+Use a disposable copy of the full mainnet ChainDB with immutable chunks covering the predecessor and epochs 640–669, the exact snapshot at slot 191116786 including tables and meta, and matching mainnet configuration and genesis files. The analyser can update database files. Build in a fresh directory on the same pinned toolchain. Use the repository's [dedicated Linux runner](../readiness/qualify.sh) with absolute paths, the unprivileged account and an unused pair of physical cores. The runner checks swap, CPU isolation, available memory and monitoring continuity.
+
+```sh
+bash devnet/build.sh "$BUILD" v2 --negative
+sudo bash readiness/qualify.sh "$USER" "$CPUS" "$OUT" "$PYTHON" v2 "$DB" "$BUILD" "$CONFIG"
+"$PYTHON" readiness/v2_replay.py "$OUT" "$DB"
+```
+
+The final command independently rechecks an existing run. Keep the build plans, binaries, run receipt, host observations, ledger CSV, log, observer trace and summary. The observer adds exports and duplicate work. Its timings are unsuitable for measuring production overhead. Do not substitute an older replay if the pinned analyser fails to load the snapshot. Rebuild an equivalent starting state with the pinned ledger and reconcile its identity before changing the state pin.
+
+**Status**. The transcript reader matched a reconstruction from all 130 archived private headers and rejected truncation, extra data, a skipped record, a bad denominator, a changed pool ID and a changed digest. The live test uses a fresh private database containing only the immutable prefix of the longer fork through the first epoch transition. The 30-epoch mainnet run remains outstanding. The available workspace has 16 GiB total memory against the replay protocol's 40 GiB available-memory minimum. Snapshot compatibility and performance on production hardware remain unverified.

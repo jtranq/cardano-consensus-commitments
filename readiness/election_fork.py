@@ -116,6 +116,10 @@ def exercise(build, cli, output, *, outputs=1000, batches=8, slot_ms=20, heap=51
         for branch in ("short", "long"):
             subprocess.run([build / "check-lifecycle", "--elections", root / "config.json",
                             root / (branch + ".cbor")], check=True, timeout=180)
+        from v2_replay import private
+
+        private(build / "v2-analyser", root, output / "replay", workload.archive["long"]["chain"],
+                workload.magic, workload.epoch_length)
     report.update(branches=workload.forks, genesisOutputs=outputs, invalidScriptsRejected=2)
     write(output / "summary.json", report)
     print("Checked v2 rollback", report, flush=True)

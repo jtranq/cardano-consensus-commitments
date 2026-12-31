@@ -461,3 +461,47 @@ process_seconds=5
         self.assertEqual(hook_diagnostics(clocks), (1750, 850, 900))
         with self.assertRaisesRegex(ValueError, "incomplete"):
             hook_diagnostics(clocks[CLOCK.size :])
+
+
+class V2Replay(unittest.TestCase):
+    def test_signed_archive_and_broken_transcripts(self):
+        from io import BytesIO
+        from check_independent import read
+        from election_trial import decode_block
+        import v2_replay as v
+
+        trial = read("network")
+        genesis = trial["genesis"]
+        keys = genesis["extraConfig"]["stakePools"]["data"]
+
+        def table(field):
+            entries = sorted((bytes.fromhex(p), val[field], bytes.fromhex(keys[p]["vrf"]))
+                             for p, val in trial["snapshot"]["pools"].items())
+            header = v.TABLE.pack(len(entries), sum(n for _, n, _ in entries))
+            return header + b"".join(v.ROW.pack(*entry) for entry in entries)
+
+        tables = [table(f) for f in ("stakeGo", "stakeGo", "stakeSet", "stakeMark")]
+        stream = bytearray()
+        chain = []
+        previous = None
+        for block in trial["chain"]:
+            header, key, ids = decode_block(block)
+            epoch = header[1] // genesis["epochLength"]
+            stream += v.BLOCK.pack(header[1], epoch, header[10])
+            if epoch != previous:
+                stream += tables[epoch] + tables[epoch + 1]
+            previous = epoch
+            chain.append((epoch, header, key, ids, len(block)))
+
+        def compare(data):
+            return v.compare(BytesIO(data), chain, genesis["networkMagic"], signed=True)
+
+        self.assertEqual([r["epoch"] for r in compare(stream)["epochs"]], [0, 1, 2])
+        for bad in (stream[:-1], stream + b"?", stream[v.BLOCK.size:]):
+            with self.assertRaises(ValueError):
+                compare(bad)
+        for offset in (7, 15, 27, 63, 68):
+            broken = stream.copy()
+            broken[offset] ^= 1
+            with self.assertRaises(ValueError):
+                compare(broken)

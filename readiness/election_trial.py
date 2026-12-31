@@ -356,7 +356,15 @@ if __name__ == "__main__":
         print(report, flush=True)
         from election_fork import exercise
 
-        exercise(args.run[0].resolve(), args.run[1].resolve(), folder / "fork")
+        try:
+            exercise(args.run[0].resolve(), args.run[1].resolve(), folder / "fork")
+        except Exception as error:
+            import os
+
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                message = str(error).replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")
+                print("::error title=Private v2 fork and replay::" + message, flush=True)
+            raise
     else:
         from election_snapshot import verify
 

@@ -264,6 +264,23 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
       fi
       build_node incompatible
     fi
+    if [[ $inspect == --negative || $inspect == --observer ]]; then
+      # Instrument a separate analyser only after linking both node binaries.
+      # Keep the on-chain activation rule and full validation path intact.
+      tools=ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser
+      files=("$module" "$tools"/{Analysis,HasAnalysis,Block/Cardano}.hs)
+      trap 'git -C consensus restore -- "${files[@]}"' EXIT
+      cp "$here/v2/Commitment.hs" "consensus/$module"
+      git -C consensus apply "$here/../readiness/v2-replay.patch"
+      if ! cabal build -j"${JOBS:-4}" exe:db-analyser "${opts[@]}" 2>&1 | tee observer-build.log; then
+        if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+          printf '::error title=Replay analyser build::%s\n' "$(tail -n 50 observer-build.log | tr '\n' ' ')"
+        fi
+        exit 1
+      fi
+      cp "$(cabal list-bin exe:db-analyser "${opts[@]}")" v2-analyser
+      cp dist-newstyle/cache/plan.json v2-analyser.plan.json
+    fi
     exit 0
   fi
   build_node honest
