@@ -1,0 +1,178 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "machine": "x86_64",
+    "backend": "libsodium-ed25519-core",
+    "sodium": "1.0.18-1+deb13u1",
+    "cbor2": "5.6.5 pure Python",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "Intel Xeon Platinum 8573C"
+  },
+  "private": [
+    {
+      "checkpoint": "a0fea3f3f75bd007e696582d82db6bfb56367df06a12b80ada499f933597c957",
+      "checkpoint_bytes": 1196,
+      "transitions": [
+        [
+          307,
+          "cf48967261bcfd8c2ce47af052110682426bb5810d4c2080920fe6484d042404"
+        ],
+        [
+          614,
+          "ee69a50d3c74c2558a67a440be08fb433bfb836972416f44e373f1742392e868"
+        ]
+      ],
+      "python_bytes": {
+        "live": 1158,
+        "peak": 11109,
+        "tip": "d21a066cd0c86aadf40dea4b010fd5adcd83aa97a18c36e8b96a7ee42730a5cb"
+      },
+      "steps": 129,
+      "seconds": 0.118209,
+      "p50_us": 792.79,
+      "p95_us": 1490.47,
+      "header_bytes": 113955,
+      "proof_min": 97,
+      "proof_max": 129,
+      "proof_bytes": 12577,
+      "wire_bytes": 128340,
+      "mean_bytes_per_second": 2612.785
+    },
+    {
+      "checkpoint": "a0fea3f3f75bd007e696582d82db6bfb56367df06a12b80ada499f933597c957",
+      "checkpoint_bytes": 1196,
+      "transitions": [
+        [
+          307,
+          "cf48967261bcfd8c2ce47af052110682426bb5810d4c2080920fe6484d042404"
+        ],
+        [
+          614,
+          "ee69a50d3c74c2558a67a440be08fb433bfb836972416f44e373f1742392e868"
+        ]
+      ],
+      "python_bytes": {
+        "live": 1014,
+        "peak": 10941,
+        "tip": "d21a066cd0c86aadf40dea4b010fd5adcd83aa97a18c36e8b96a7ee42730a5cb"
+      },
+      "steps": 129,
+      "seconds": 0.177668,
+      "p50_us": 810.71,
+      "p95_us": 4175.87,
+      "header_bytes": 113955,
+      "proof_min": 97,
+      "proof_max": 129,
+      "proof_bytes": 12577,
+      "wire_bytes": 128340,
+      "mean_bytes_per_second": 2612.785
+    },
+    {
+      "checkpoint": "a0fea3f3f75bd007e696582d82db6bfb56367df06a12b80ada499f933597c957",
+      "checkpoint_bytes": 1196,
+      "transitions": [
+        [
+          307,
+          "cf48967261bcfd8c2ce47af052110682426bb5810d4c2080920fe6484d042404"
+        ],
+        [
+          614,
+          "ee69a50d3c74c2558a67a440be08fb433bfb836972416f44e373f1742392e868"
+        ]
+      ],
+      "python_bytes": {
+        "live": 1014,
+        "peak": 10909,
+        "tip": "d21a066cd0c86aadf40dea4b010fd5adcd83aa97a18c36e8b96a7ee42730a5cb"
+      },
+      "steps": 129,
+      "seconds": 0.105025,
+      "p50_us": 746.9,
+      "p95_us": 1277.05,
+      "header_bytes": 113955,
+      "proof_min": 97,
+      "proof_max": 129,
+      "proof_bytes": 12577,
+      "wire_bytes": 128340,
+      "mean_bytes_per_second": 2612.785
+    }
+  ],
+  "historical": [
+    {
+      "tip": "db0ea0c3a66fbe8ca68bc6dcbe28c431b5c08ce06bdacd2bc32ea85e83a78b0d",
+      "issuers": 964,
+      "epoch_641_nonce": "6147d6eb5afd4a425cfb37272d29560556834971e65f919671d2486e66984c18",
+      "python_bytes": null,
+      "checkpoint_bytes": 106422,
+      "starting_counters": 3391,
+      "final_counters": 3391,
+      "initial_absences": 0,
+      "projected_v2_bytes": 28870872,
+      "counter_checks": 21444,
+      "within_epoch_counter_changes": 47,
+      "hot_key_changes": 40,
+      "steps": 21444,
+      "seconds": 16.864379,
+      "p50_us": 722.89,
+      "p95_us": 1061.65,
+      "header_bytes": 18429135,
+      "proof_min": 321,
+      "proof_max": 417,
+      "proof_bytes": 8704740,
+      "wire_bytes": 27391203,
+      "mean_bytes_per_second": 63.406
+    },
+    {
+      "tip": "db0ea0c3a66fbe8ca68bc6dcbe28c431b5c08ce06bdacd2bc32ea85e83a78b0d",
+      "issuers": 964,
+      "epoch_641_nonce": "6147d6eb5afd4a425cfb37272d29560556834971e65f919671d2486e66984c18",
+      "python_bytes": null,
+      "checkpoint_bytes": 106422,
+      "starting_counters": 3391,
+      "final_counters": 3391,
+      "initial_absences": 0,
+      "projected_v2_bytes": 28870872,
+      "counter_checks": 21444,
+      "within_epoch_counter_changes": 47,
+      "hot_key_changes": 40,
+      "steps": 21444,
+      "seconds": 17.139955,
+      "p50_us": 713.12,
+      "p95_us": 1114.72,
+      "header_bytes": 18429135,
+      "proof_min": 321,
+      "proof_max": 417,
+      "proof_bytes": 8704740,
+      "wire_bytes": 27391203,
+      "mean_bytes_per_second": 63.406
+    },
+    {
+      "tip": "db0ea0c3a66fbe8ca68bc6dcbe28c431b5c08ce06bdacd2bc32ea85e83a78b0d",
+      "issuers": 964,
+      "epoch_641_nonce": "6147d6eb5afd4a425cfb37272d29560556834971e65f919671d2486e66984c18",
+      "python_bytes": {
+        "live": 356861,
+        "peak": 609538,
+        "tip": "db0ea0c3a66fbe8ca68bc6dcbe28c431b5c08ce06bdacd2bc32ea85e83a78b0d"
+      },
+      "checkpoint_bytes": 106422,
+      "starting_counters": 3391,
+      "final_counters": 3391,
+      "initial_absences": 0,
+      "projected_v2_bytes": 28870872,
+      "counter_checks": 21444,
+      "within_epoch_counter_changes": 47,
+      "hot_key_changes": 40,
+      "steps": 21444,
+      "seconds": 17.055493,
+      "p50_us": 711.94,
+      "p95_us": 1110.04,
+      "header_bytes": 18429135,
+      "proof_min": 321,
+      "proof_max": 417,
+      "proof_bytes": 8704740,
+      "wire_bytes": 27391203,
+      "mean_bytes_per_second": 63.406
+    }
+  ]
+}

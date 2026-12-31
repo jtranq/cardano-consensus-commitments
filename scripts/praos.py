@@ -166,14 +166,17 @@ class State:
     tx: bytes
     active: bytes
     forecast: bytes
+    checkpoint_epoch: int
 
-    def step(self, packet):
+    def step(self, packet, *, assume_valid_forecasts=False):
         """No mutation. Save this object to roll back or to try another child."""
         require(len(packet) <= MAX_FRAME, "frame size")
         raw, amount, path, tx, future = array(decode(packet), 5)
         b, sig, epoch = header(raw, self.rules)
         role = epoch - self.chain.epoch
         require(role in (0, 1), "epoch gap")
+        require(epoch <= self.checkpoint_epoch + 1 or assume_valid_forecasts is True,
+                "issuer distribution beyond checkpoint coverage")
         require(type(path) is bytes and 25 <= len(path) <= 2073 and path[0] == role, "pool role")
         opposite = self.active if role else self.forecast
         proof = dict(txRoot=self.tx.hex(), otherRoot=opposite.hex(), opening=path.hex())
@@ -186,16 +189,16 @@ class State:
         else:
             require(future is None, "unexpected forecast")
             future = self.forecast
-        child = bind(self.rules, self.chain, b, epoch, tx, active, future)
+        anchor = authenticate(self.rules, b, epoch, tx, active, future)
         chain = extend(self.chain, self.rules, raw, b, sig, epoch, weight)
-        return replace(child, chain=chain)
+        return State(self.rules, chain, anchor, tx, active, future, self.checkpoint_epoch)
 
 
-def bind(rules, chain, b, epoch, tx, active, forecast):
+def authenticate(rules, b, epoch, tx, active, forecast):
     anchor = Anchor(rules.magic, b[1], epoch, b[10].hex())
     open_roots(anchor, dict(txRoot=fixed(tx).hex(), current=fixed(active).hex(),
                             next=fixed(forecast).hex()))
-    return State(rules, chain, anchor, tx, active, forecast)
+    return anchor
 
 
 def bootstrap(encoded, expected):
@@ -224,14 +227,15 @@ def bootstrap(encoded, expected):
         counters[key] = uint(n)
     chain = Chain(b[0], b[1], h(raw), current, eta, evolving, candidate,
                   b[2] or b"", previous_lab, MappingProxyType(counters))
-    return bind(rules, chain, b, current, tx, active, forecast)
+    anchor = authenticate(rules, b, current, tx, active, forecast)
+    return State(rules, chain, anchor, tx, active, forecast, current)
 
 
-def stream(state, source):
+def stream(state, source, *, assume_valid_forecasts=False):
     while prefix := source.read(4):
         n = int.from_bytes(fixed(prefix, 4), "big")
         require(0 < n <= MAX_FRAME, "frame length")
-        state = state.step(fixed(source.read(n), n))
+        state = state.step(fixed(source.read(n), n), assume_valid_forecasts=assume_valid_forecasts)
     return state
 
 
@@ -240,11 +244,15 @@ if __name__ == "__main__":
     cli.add_argument("checkpoint", type=Path)
     cli.add_argument("frames", type=Path)
     cli.add_argument("--digest", required=True, help="independently authenticated checkpoint digest")
+    cli.add_argument("--assume-valid-forecasts", action="store_true",
+                     help="allow issuer distributions derived from post-checkpoint headers")
     args = cli.parse_args()
     try:
         state = bootstrap(args.checkpoint.read_bytes(), bytes.fromhex(args.digest))
         with args.frames.open("rb") as source:
-            tip = stream(state, source).chain
-        print(f"Header-valid under supplied views: {tip.height} {tip.slot} {tip.tip.hex()}")
+            tip = stream(state, source, assume_valid_forecasts=args.assume_valid_forecasts).chain
+        scope = ("conditional on later forecasts" if tip.epoch > state.checkpoint_epoch + 1
+                 else "using checkpoint issuer roots")
+        print(f"Header-valid {scope}: {tip.height} {tip.slot} {tip.tip.hex()}")
     except (ValueError, TypeError, OSError, RecursionError, cbor2.CBORDecodeError) as exc:
         cli.exit(1, f"Rejected stream: {exc}\n")

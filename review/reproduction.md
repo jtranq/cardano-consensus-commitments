@@ -9,7 +9,7 @@ Run `python3 scripts/check_review.py` to check the current checkout. It verifies
 | Operation | Prerequisites and scope |
 | --- | --- |
 | [Snapshot](../README.md#start-reviewing), `recovery`, `integrated-recovery`, `primed-recovery` or `rejection` | Bash and Python 3.11+. Reads local records. |
-| `--archives` or individual report checks | [Install the pinned Python packages](../results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. Reprocesses retained evidence. |
+| `--archives` or individual report checks | [Install the pinned Python packages](../results/benchmarks.md#reproduce-the-replay) with `python3 -m pip install -r requirements.txt`. For `--archives` and `--evidence v2-praos`, install system libsodium (Debian or Ubuntu `libsodium23`) as well. Reprocesses retained evidence. |
 | `--evidence vectors` | [Native prerequisites](../specification/v1.md#cross-language-check), GHC 9.6.7, Cabal 3.12.1.0 and Python with `cbor2`. This is the only archive command that builds Haskell. On a fresh machine, follow the linked instructions to fetch both package indexes first. |
 | [Fresh experiments](../results/benchmarks.md#experiment-index) | Separate build environment, original inputs and hardware suited to the workload. |
 
@@ -18,6 +18,8 @@ Use a check name from the [evidence table](../results/benchmarks.md#evidence-by-
 To reproduce the [original review snapshot](https://github.com/jtranq/cardano-consensus-commitments/tree/review-v0.1.0), first run `git switch --detach review-v0.1.0` in a clean clone. Use `main` for the current instructions and CI checks.
 
 ## Verify v2
+
+For continuous verification, see the [checkpoint export and standalone client](praos.md#standalone-replay), [historical state extraction](praos.md#recovering-the-historical-starting-state) and [pinned Praos differential test](praos.md#pinned-differential-test). Install libsodium for those checks and for `--archives`.
 
 Use `main` for the [v2 experiment](../specification/v2.md). To reproduce the frozen v1 node, use `git switch --detach v1-frozen` in a separate checkout. The tag points to [`4fcfcb6`](https://github.com/jtranq/cardano-consensus-commitments/tree/4fcfcb69af146360c1b6c598138d836640c0a5ec).
 

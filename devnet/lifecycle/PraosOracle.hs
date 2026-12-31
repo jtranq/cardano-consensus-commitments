@@ -13,7 +13,7 @@ import Cardano.Ledger.BaseTypes
 import Cardano.Ledger.Binary (decCBOR, decodeFullAnnotator)
 import Cardano.Ledger.Coin (Coin (..), CompactForm (CompactCoin))
 import Cardano.Ledger.Hashes (VRFVerKeyHash (..))
-import Cardano.Ledger.Keys (coerceKeyRole, hashKey)
+import Cardano.Ledger.Keys (KeyHash (..), coerceKeyRole, hashKey)
 import Cardano.Ledger.State (IndividualPoolStake (..), PoolDistr (..))
 import Cardano.Protocol.Crypto (StandardCrypto)
 import qualified Cardano.Protocol.Praos.BlockHeader as H
@@ -40,15 +40,20 @@ import Ouroboros.Consensus.Protocol.Praos.Views (HeaderView (..), PraosLedgerVie
 
 data Row = Row B.ByteString Word64 Word64 B.ByteString [B.ByteString]
 
-input :: Decoder s (Bool, B.ByteString, [Row])
+type Start = ([B.ByteString], [(B.ByteString, Word64)])
+
+input :: Decoder s (Bool, Start, [Row])
 input = do
-  arity 3
+  arity 4
   historical <- decodeBool
-  seed <- decodeBytes
+  arity 5
+  nonces <- replicateM 5 decodeBytes
+  counters <- decodeListLen >>= flip replicateM counter
   rows <- decodeListLen >>= flip replicateM row
-  pure (historical, seed, rows)
+  pure (historical, (nonces, counters), rows)
  where
   arity n = decodeListLen >>= \m -> unless (n == m) (fail "oracle row length")
+  counter = arity 2 >> ((,) <$> decodeBytes <*> decodeWord64)
   row = do
     arity 9
     Row <$> decodeBytes <*> decodeWord64 <*> decodeWord64 <*> decodeBytes
@@ -72,8 +77,8 @@ config historical = PraosConfig params info
   base = fixedEpochInfo (EpochSize (choose 432000 300)) (slotLengthFromSec 1)
   info
     | historical = base
-        { epochInfoEpoch_ = \(SlotNo s) -> pure (EpochNo (640 + (s - 191116800) `div` 432000))
-        , epochInfoFirst_ = \(EpochNo e) -> pure (SlotNo (191116800 + (e - 640) * 432000))
+        { epochInfoEpoch_ = \(SlotNo s) -> pure (EpochNo (639 + (s - 190684800) `div` 432000))
+        , epochInfoFirst_ = \(EpochNo e) -> pure (SlotNo (190684800 + (e - 639) * 432000))
         }
     | otherwise = base
 
@@ -100,11 +105,7 @@ step historical before (Row raw amount total vrf expected) = do
       pd = PoolDistr (Map.singleton (coerceKeyRole issuer) stake) denom
       lv = PraosLedgerView pd 1100 (if historical then 90112 else 65536)
              (ProtVer (natVersion @10) 0)
-      old = praosStateOCertCounters before
-      -- The epoch archive lacks pre-640 counters. Seed only unseen issuers.
-      state = if historical && Map.notMember issuer old
-              then before {praosStateOCertCounters = Map.insert issuer issue old}
-              else before
+      state = before
       cfg = config historical
       apply st = runExcept (updateChainDepState cfg view slot (tickChainDepState cfg lv slot st))
   after <- either (fail . show) pure (apply state)
@@ -113,21 +114,33 @@ step historical before (Row raw amount total vrf expected) = do
         , praosStateLabNonce, praosStateLastEpochBlockNonce ]
   unless (actual == expected && Map.lookup issuer (praosStateOCertCounters after) == Just issue)
     (fail ("Praos state divergence at " ++ show slot))
-  when (Map.null old) $ do
+  when (praosStateLastSlot state == startSlot historical) $ do
     let stale = state {praosStateOCertCounters = Map.singleton issuer (issue + 1)}
-        wrongNonce = state {praosStateEpochNonce = NeutralNonce}
+        wrongNonce = state { praosStateEpochNonce = NeutralNonce
+                           , praosStateCandidateNonce = NeutralNonce }
     unless (isLeft (apply stale) && isLeft (apply wrongNonce))
       (fail "negative consensus control accepted")
   pure after
 
+startSlot :: Bool -> WithOrigin SlotNo
+startSlot historical = if historical then At (SlotNo 191116786) else Origin
+
+decodeNonce :: B.ByteString -> IO Nonce
+decodeNonce raw
+  | B.null raw = pure NeutralNonce
+  | otherwise = maybe (fail "nonce width") (pure . Nonce) (Hash.hashFromBytes raw)
+
 checkPraos :: IO ()
 checkPraos = do
   payload <- L.getContents
-  (rest, (historical, seed, rows)) <- either (fail . show) pure (deserialiseFromBytes input payload)
+  (rest, (historical, (nonces, counters), rows)) <-
+    either (fail . show) pure (deserialiseFromBytes input payload)
   unless (L.null rest && not (null rows)) (fail "incomplete oracle input")
-  eta <- maybe (fail "seed width") (pure . Nonce) (Hash.hashFromBytes seed)
-  let start = if historical then At (SlotNo 191116800) else Origin
-      initial = if historical then NeutralNonce else eta
-      state = PraosState start Map.empty initial initial eta eta NeutralNonce NeutralNonce
+  [eta, evolving, candidate, lab, previous] <- mapM decodeNonce nonces
+  let entry (key, n) = do
+        digest <- maybe (fail "issuer width") pure (Hash.hashFromBytes key)
+        pure (KeyHash digest, n)
+  table <- Map.fromList <$> mapM entry counters
+  let state = PraosState (startSlot historical) table evolving candidate eta eta lab previous
   _ <- foldM (step historical) state rows
   putStrLn ("Praos tick/update, counter and five nonces matched for " ++ show (length rows) ++ " headers")

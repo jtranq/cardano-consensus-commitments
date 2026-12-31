@@ -23,6 +23,7 @@ from praos import (
     issuer, require, stream, verify_pool,
 )
 from praos_crypto import BACKEND
+from praos_checkpoint import FILE, historical_checkpoint
 from transactions import transactions
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "results/readiness/v2"
@@ -125,9 +126,10 @@ def memory(run):
         tracemalloc.stop()
 
 
-def compare(binary, historical, nonce, rows):
+def compare(binary, initial, rows):
     if binary:
-        payload = cbor2.dumps([historical, nonce, rows])
+        nonces = [initial.eta, initial.evolving, initial.candidate, initial.lab, initial.previous_lab]
+        payload = cbor2.dumps([initial.epoch == 639, nonces, list(initial.counters.items()), rows])
         subprocess.run([str(binary.resolve()), "--praos"], input=payload, check=True)
 
 
@@ -142,7 +144,7 @@ def network(trial, binary=None, export=None):
     for packet in frames:
         previous = state.chain.epoch
         start = perf_counter_ns()
-        state = state.step(packet)
+        state = state.step(packet, assume_valid_forecasts=True)
         times.append(perf_counter_ns() - start)
         raw, _, proof, _, future = cbor2.loads(packet)
         size += len(raw)
@@ -154,10 +156,11 @@ def network(trial, binary=None, export=None):
             boundaries.append([state.chain.slot, state.chain.eta.hex()])
     tip = state.chain
     require(len(boundaries) == 2 and tip.tip.hex() == trial["tip"], "private tip")
-    compare(binary, False, state.rules.genesis, rows)
+    seed = state.rules.genesis
+    compare(binary, Chain(-1, -1, None, 0, seed, seed, seed, b"", b"", MappingProxyType({})), rows)
     encoded = b"".join(map(framed, frames))
     source = BytesIO(encoded)
-    mem = memory(lambda: stream(bootstrap(cp, digest), source).chain)
+    mem = memory(lambda: stream(bootstrap(cp, digest), source, assume_valid_forecasts=True).chain)
     require(mem["tip"] == trial["tip"], "stream mismatch")
     if export:
         export.mkdir(parents=True, exist_ok=False)
@@ -168,7 +171,7 @@ def network(trial, binary=None, export=None):
                                            trial["genesis"]["slotLength"]))
 
 
-def history(data, summary, binary=None):
+def history(data, summary, binary=None, *, trace_memory=True):
     """Historical diagnostic only. Never admit ten-field headers to State.step."""
     before, tx = split(data["last"])
     previous = cbor2.loads(before)[0]
@@ -180,13 +183,12 @@ def history(data, summary, binary=None):
     require(root.hex() == summary["syntheticRoot"] and h(before).hex() == summary["predecessor"],
             "historical anchor")
     anchor = Anchor(MAGIC, previous[1], 639, root.hex())
-    rules = Rules(MAGIC, b"", 640, 191116800, 432000, 2160, Fraction(1, 20),
-                  129600, 62, (("Conway", 10, 1100, 90112),))
-    # Epoch nonce supplied directly. Missing historical accumulators start neutral
-    # for a differential trace only. No extrapolation to epoch 641 is allowed.
-    state = Chain(previous[0], previous[1], h(before), 640, NONCE_640, b"", b"",
-                  previous[2], b"", MappingProxyType({}))
-    seen = {}
+    rules = Rules(MAGIC, b"", 639, 190684800, 432000, 2160, Fraction(1, 20),
+                  129600, 62, (("Conway", 10, 1100, 90112),) * 2)
+    checkpoint = FILE.read_bytes()
+    initial = state = historical_checkpoint(checkpoint, before)
+    require(initial.tick(640).eta == NONCE_640, "epoch 640 nonce")
+    packets, seen = [], {}
     times, proofs, rows = [], [], []
     sizes = wire = increments = rotations = 0
     for raw in data["headers"]:
@@ -195,12 +197,10 @@ def history(data, summary, binary=None):
         amount, _ = future.entries[key]
         path = bytes.fromhex(future.opening(key, 1))
         packet = cbor2.dumps([raw, amount, path])
+        if not binary and trace_memory:
+            packets.append(packet)
         hot, n, _, _ = preview[8]
-        if key not in seen:
-            # The first observed issue is an explicit unvalidated seed.
-            from dataclasses import replace
-            state = replace(state, counters=MappingProxyType({**state.counters, key: n}))
-        else:
+        if key in seen:
             rotations += hot != seen[key][0]
             increments += n != seen[key][1]
         seen[key] = (hot, n)
@@ -214,9 +214,29 @@ def history(data, summary, binary=None):
         wire += 4 + len(packet)
     require(state.tip.hex() == summary["tip"] and len(times) == summary["headers"]
             and len(seen) == summary["issuers"], "historical endpoints")
-    compare(binary, True, NONCE_640, rows)
-    return dict(tip=state.tip.hex(), first_observations=len(seen),
-                counter_checks=len(times)-len(seen), counter_changes=increments,
+    compare(binary, initial, rows)
+    next_nonce = state.tick(641).eta.hex()
+    require(next_nonce == "6147d6eb5afd4a425cfb37272d29560556834971e65f919671d2486e66984c18",
+            "epoch 641 nonce")
+
+    def replay():
+        branch = historical_checkpoint(checkpoint, before)
+        for packet in packets:
+            branch = historical_step(branch, packet, rules, anchor, tx, current.root)
+        return branch
+
+    # Keep the slow allocation pass out of the Haskell differential job.
+    mem = None if binary or not trace_memory else memory(replay)
+    require(mem is None or mem["tip"] == summary["tip"], "historical memory pass")
+    # Counterfactual extended headers, 32-byte tx roots and a one-byte null
+    # except for the first frame's 32-byte next root. No CBOR length-class changes.
+    projected = wire + (34 + 34 + 1) * len(times) + 33
+    return dict(tip=state.tip.hex(), issuers=len(seen), epoch_641_nonce=next_nonce,
+                python_bytes=mem, checkpoint_bytes=len(checkpoint),
+                starting_counters=len(initial.counters), final_counters=len(state.counters),
+                initial_absences=len(seen.keys() - initial.counters.keys()),
+                projected_v2_bytes=projected,
+                counter_checks=len(times), within_epoch_counter_changes=increments,
                 hot_key_changes=rotations, **measure(times, sizes, proofs, wire, 432000, 1))
 
 

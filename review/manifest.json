@@ -701,6 +701,16 @@
       "artifact": "results/readiness/v2/summary.json",
       "limitation": "Two private transitions on one host. Historical headers have no v2 commitments. No independent Praos, chain selection or performance result.",
       "verify": "python3 readiness/election_trial.py results/readiness/v2"
+    },
+    "v2-praos": {
+      "profiles": [
+        "v2"
+      ],
+      "claim": "Sequential Praos checks from a private checkpoint and the epoch 639 state, including all epoch 640 issuers.",
+      "status": "demonstrated",
+      "artifact": "results/praos/replay.json",
+      "limitation": "Historical stake roots are synthetic. The second private transition assumes ledger-valid forecasts. Header validity does not establish settlement.",
+      "verify": "python3 scripts/test_praos.py"
     }
   },
   "v2": {

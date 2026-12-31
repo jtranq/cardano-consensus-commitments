@@ -69,6 +69,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Claim and workload | Build profile | Finding and limitation | Check |
 | --- | --- | --- | --- |
 | Next issuer and stake | `v2` | [Two private transitions](#forecasting-the-next-issuer) and 21,444 historical issuer checks. Historical roots are hypothetical. | `v2-election` |
+| Praos header checks | `v2` | [Continuous verification](#continuous-praos-verification) across two private boundaries and from the epoch 639 checkpoint. Later forecasts remain conditional. | `v2-praos` |
 | Compact proofs | `conformance` | Demonstrated on [v1 vectors](../specification/v1.md#cross-language-check). Both languages agreed on 76 requests. | `vectors` |
 | Private epoch boundary | `original` | [Both headers](#check-two-headers-without-running-a-node) matched the test anchors. This check does not verify KES signatures or settlement. | `boundary` |
 | Roots across 30 mainnet epochs | `cloud-encoder` | [Seven complete pairs](#encoder-replay-results) matched. Median validation p99 rose 0.266 ms. Replay excludes sync and forging. | `replay` |
@@ -122,6 +123,12 @@ The [snapshot reader](../readiness/election_snapshot.py) used the final ledger s
 Using the preceding block’s transaction IDs and these two distributions, we calculated a **hypothetical v2 root**. All 21,444 headers in epoch 640 linked to the previous hash through the recorded tip. For all 964 distinct issuers, every header’s cold key and VRF key matched a forecast entry with positive weight. All 5,748 current and forecast pool openings verified. Binary proofs used 281–473 bytes for current stake and 313–473 bytes for forecast stake, including the opposite distribution and transaction digests. These sizes exclude the claim, authenticated header and JSON encoding.
 
 Mainnet never signed this root. The archive includes the original headers and extracted pool records. Extracting again from the original checkpoint checks the source hash and snapshot fields. Checking the archive alone assumes those records. No pool present in both snapshots changed VRF hash. Key rotation has only synthetic test coverage. This check does not verify VRF proofs, KES, operational certificates, settlement or the validity of ledger transitions. [Reproduction instructions](../review/reproduction.md#verify-v2) cover both checks.
+
+## Continuous Praos verification
+
+The [standalone client](../scripts/praos.py) checks 129 successors to a private checkpoint across two epoch transitions. The second transition depends on ledger-valid forecasts. The [historical replay](../review/praos.md#recovering-the-historical-starting-state) recovers 3,391 starting counters and computes the epoch 640 and 641 nonces. All 21,444 original headers passed Praos checks against the reconstructed stake view. Mainnet did not sign that view.
+
+The [three-pass measurements](../review/praos.md#measurements) give median historical p50 of 713 µs and p95 of 1,110 µs. Peak traced Python allocation was 609,538 bytes. The projected v2 payload is 28,870,872 bytes per epoch at this header count. These are client measurements, separate from full-node performance. [Signed sibling tests](../review/praos.md#rejection-and-fork-tests) establish why eligibility checks alone cannot settle a chain.
 
 ## Performance and coverage figures
 

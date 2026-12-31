@@ -60,7 +60,9 @@ The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require one
 
 ## Continuous header verification
 
-The [Praos checkpoint analysis](review/praos.md) separates state a client can advance from signed headers from ledger inputs it must authenticate separately. A v2 header by itself cannot initialize the nonce and certificate state. The [reference client](scripts/praos.py) checks 129 private successors, including two epoch transitions, with no change to the 34-byte extension. A separate [mainnet diagnostic](review/praos.md#scope-of-the-two-archives) verifies VRF and KES on 21,444 original headers. It uses an external epoch nonce, synthetic stake proofs and unchecked initial counters.
+The [Praos checkpoint analysis](review/praos.md) separates state a client can advance from signed headers from ledger inputs it must authenticate separately. A v2 header by itself cannot initialize the nonce and certificate state. The [reference client](scripts/praos.py) checks 129 private successors, including two epoch transitions, with no change to the 34-byte extension. The second transition assumes ledger-valid forecasts. By default the client stops before using a distribution outside the checkpoint. A separate [mainnet diagnostic](review/praos.md#scope-of-the-two-archives) verifies VRF and KES on 21,444 original headers. The [recovered epoch 639 state](review/praos.md#recovering-the-historical-starting-state) supplies all starting counters and independently yields the published epoch 640 and 641 nonces. Mainnet stake proofs remain synthetic.
+
+[Three replay passes](review/praos.md#measurements) measured a median 0.713 ms per mainnet header with all 21,444 counter checks. The full v2 stream at that production rate is projected at 66.8 bytes/s before transport overhead. [Signed fork tests](review/praos.md#rejection-and-fork-tests) show why the header predicate cannot select a settled chain.
 
 ## Open questions
 

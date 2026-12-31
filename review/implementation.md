@@ -4,7 +4,7 @@
 
 The [v2 build](../devnet/build.sh) uses the [frozen v1 candidate](#frozen-private-candidate) and replaces [one consensus module](../devnet/v2/Commitment.hs) in a dedicated checkout. The build restores that file on exit. The codec and signed field are unchanged. The parent hash domain, activation magic and distribution roots change. The two formats cannot share a private chain.
 
-The ticked ledger supplies the current pool map and mark. Both include registered VRF hashes. The node caches two digests per branch and promotes the forecast only at a direct transition. Computing a new mark on the first block replaces v1’s incremental preparation. The [Python implementation](../scripts/election.py) constructs the same trees. The [standalone verifier](../scripts/verify_v2.py) checks a forecast against an earlier anchor. See the [trial](../results/benchmarks.md#forecasting-the-next-issuer) for coverage and limitations.
+The ticked ledger supplies the current pool map and mark. Both include registered VRF hashes. The node caches two digests per branch and promotes the forecast only at a direct transition. Computing a new mark on the first block replaces v1’s incremental preparation. The [Python implementation](../scripts/election.py) constructs the same trees. The [standalone verifier](../scripts/verify_v2.py) checks a forecast against an earlier anchor. See the [trial](../results/benchmarks.md#forecasting-the-next-issuer) for coverage and limitations. The [streaming verifier](../scripts/praos.py) adds branch-local Praos validation. Its [checkpoint analysis](praos.md) separates header-derived and ledger-derived state.
 
 ## V1 transaction and active stake commitments
 

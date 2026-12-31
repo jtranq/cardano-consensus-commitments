@@ -7,7 +7,7 @@ af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boun
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
 fbed66c7010a91da8b68a1bd8e4f989f3eb79a8486094633c48ddcb44dba4d70  ../devnet/cluster.py
 778f42e8f83eb73118d0a2575e1e44baa4d3cb8830ff0c584d7b380b4760ebef  ../devnet/lifecycle/Main.hs
-b8d4f1323c884038248d5dab6c9a7e1cb4d383358b349f37b9e930ed941ffc79  ../devnet/lifecycle/PraosOracle.hs
+8fa347985afdf6ecc472bd65a8fd7421d296058ab83f799daeccf5a3423522ec  ../devnet/lifecycle/PraosOracle.hs
 217958fdec2756dc532785e1a9a11f17916d74f89860439b9fcba91add8baf8e  ../devnet/lifecycle/ZeroStake.hs
 800a08291cc62803ff8ea4ab83d7808c265b2dbcbdd72c798d6fcfa8d63e4245  ../devnet/lifecycle/candidate-lifecycle.cabal
 9ef8f8dad8729f7030e1ec19cc2ae9e449fc20e9fc07a4a249a472bb2ec74215  ../devnet/measure.py
@@ -141,11 +141,14 @@ b34d19ca40d8f9b82cadf6a6e941bad830d281c84cb9223c8892de69afc6f38e  ../readiness/w
 c298ca9087cef4d28a6352233c466d82bd14e9666790ba0c990e2bdaf64e70f2  ../readiness/window_trial.py
 673a0f0cc0d5737640e5993c10542cdbd06d3779e25421ac56dd259400ce30ac  ../readiness/workload.py
 4cd9b33355ed6a938c5097375ecc8efbaeeb59f2e52c6b75c551eac4ef6b19d2  ../requirements.txt
+b476c6a3909a8ef2afb0abe95cba6d29b52e6f4f91345bd95693fa9d31d2aff5  ../results/benchmarks.md
 3e9d3dd1a021386eccff9d07720b24d34addc2256b89d71938a48716da82f7fe  ../results/devnet/boundary.json
 fbfe9fb46be4ce2364b45e5f3e8d562fdf664c89c8945dd3043773eaea996183  ../results/figures/coverage.svg
 6ad801a94ff80eca345d7ff9c9268dd2a06c359cdd4c698b37ea1db53ce1db0d  ../results/figures/performance.svg
 3408764025c920f981b34a686b41f4df0b48a8329310f8434d907a3678926053  ../results/figures/relay.svg
 4dbfbe415d833c7e06016776deb25a9fe48a39ad61bdb3165ea70f6d525331f9  ../results/figures/sites.svg
+70af3e5df272b48c86ac0699d1e24f34de7ad77f6b75bde48441655bb134b12b  ../results/praos/epoch639.cbor
+103e1bde0009365968f9e6c4bb136d64054c546a6fc8e9891dbbde46bacecd6b  ../results/praos/replay.json
 0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044  ../results/readiness/0-on.csv
 c30b712f6336f0e64e5a5e37ffb00f5e3dc0d5622b6599911a4ea5a14016bdde  ../results/readiness/allocation/SHA256SUMS
 97d01659cd182943d6a4eee6e6e5b49c245d719aaf6099b8124ff1eb22e10d88  ../results/readiness/candidate/SHA256SUMS
@@ -181,8 +184,10 @@ bfe24e2a5f94650c4e2d5f1ae51569df42c48eb190fd56c4d0b05d77536a6b88  ../results/rea
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
-8c7cc45381bda82e5f0c9d79b59c15f8355c7e198c34651a352947c74464e4b3  ../review/manifest.json
-b51b9c1dc120bea31db874347a5d9868df7a4bc04ed8e113c508ef847390c990  ../review/praos.md
+26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
+e816f910e6714c01a27db01b30711dab7445276790d69973dd66aae5043ec99c  ../review/manifest.json
+bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
+55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs
@@ -195,9 +200,10 @@ dbb6a6b7f1b27a2fc7c3fb966e9725c746c944be0c9e93b729d9618b674253f8  ../scripts/che
 70d81fd7dbbd09157802293d5262748571be7e38d6b5fb6fb054ebe82ed9f0b7  ../scripts/pair_bench.py
 a040704218ec50d7a065a23b7db96995a9bdb6cea671d04b2b6e13a02e02b25a  ../scripts/pair_input.py
 f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pair_report.py
-e81e4733a46cf8bd2f1b34f7feb8e78520268cd4665ebcf339b16ddc15fddc81  ../scripts/praos.py
+99f6fe77426bfd0d47db38155d35bc06637feee69516edfab5fd3ca8b9ac3af9  ../scripts/praos.py
+8ef347ca0aee4586d83a885ae91f3e06c49e27911067ab8ba40f05a02e43ef1f  ../scripts/praos_checkpoint.py
 a0df6f163f0109099c5c9340839fe768488ddb2bb9318af99061d40562f63bb1  ../scripts/praos_crypto.py
-95b2a0c865cbb43f06fae614c2c9efe6e8a1ac97c2448fa407ebac4cd78de746  ../scripts/praos_replay.py
+ec030b91f93f1416a01ac410fc96b880466f2cee7f620d8e7b433c80a8373758  ../scripts/praos_replay.py
 4f6608478f72e09672e7ed7c994638b6f8fd202c9236e7e96f3483b35eb1d52c  ../scripts/proof_cost.py
 726ac67cef4a31a24e6f17e911776d15e5b2d96e0bc3f1497bd39fb62846fee2  ../scripts/replay.py
 3c4bca242023d2d973967661bd29e0caca52a33a5342a88d37ad0827e2f3101d  ../scripts/report.py
@@ -207,6 +213,7 @@ d73dc85e3cea87e2245cedcad9edb0ae955a7ff674ff5dc29cda0b6d0b9778ef  ../scripts/sta
 ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/storage.py
 4be16a954edc4945f8b31a542e0de397f7b4bfe8fb8a9e91f3d8acb80aac4abd  ../scripts/test_examples.py
 65df178459e34519fb4c40ea140c7b589a26ff889397f1be2fd2e4e8e1cf662b  ../scripts/test_pair.py
+30cc3e45bbcb1ae9a15bd569609125ffcec5d37af21d229e049bf8e9775c10f5  ../scripts/test_praos.py
 36129e13884dee44dbdbc7e74be85e209ab911b8db3f729f157ad1520b3a4362  ../scripts/test_review.py
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py
 c98aebba4804b11ca741e2cfd5a71f4faf96aa58d67e4d83d0c9b379f6ee5e1b  ../scripts/test_updates.py
@@ -221,7 +228,7 @@ fb3e8ea6844817fc3cfaf2e1413b7e683bce789f5e10cd2f7c050fa90df9729d  ../scripts/ver
 5cc3ac13a85ed3195a87c4ac54cd9a37fb03bbe1d0a39c1fd3a8fa11024eaf6b  ../scripts/verify_v2.py
 79452be20b8a4e227285b4d7adc2677f6e7880b1bad9490e7ecb684f636b281e  ../specification/commitment.cddl
 df3f01ac94aeb42d19475819b2afbbb6024376cfc8798d3a5b0734bbd1c03e00  ../specification/v1.md
-27ee530b7e6bb7d306e20829b74e8616a0181d5d7fe0787fbc0a850083c0c6a9  ../specification/v2.md
+e2567b41f992ca55e79f24daab1bb4f0c546b65efb38a34169296bc37fb867f1  ../specification/v2.md
 d319a0d8ff16b119e050acb21461b657808c2ff2c0c61379cc874ad2f28b22f1  ../specification/vectors/contexts.json
 cdcb39732252ab8f982041cf55a7112ade6fabfe1ee01dfbfdfbbff6cac5a733  ../specification/vectors/invalid.json
 e0359780ceee0cdae77d8949b1b00545465fceaf620be403516e5ef6f19e0a34  ../specification/vectors/pool.json
