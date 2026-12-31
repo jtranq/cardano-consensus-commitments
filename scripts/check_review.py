@@ -168,7 +168,7 @@ def check_manifest(m, covered):
             if private
             else {"library", "replayConsensus"}
         )
-        if name in ("upstream", "integrated", "primed", "lean", "zero", "resume"):
+        if name in ("upstream", "integrated", "primed", "lean", "zero", "resume", "v2"):
             required = {"node", "codec", "privateConsensus"}
         if name == "upstream-replay":
             required = {"replayConsensus"}
@@ -177,6 +177,17 @@ def check_manifest(m, covered):
             require(
                 revs == {k: v for k, v in measured.items() if k != "relayMeter"},
                 "full node and optimized relay use different sources",
+            )
+        if name == "v2":
+            require(
+                revs == m["profiles"]["resume"]["revisions"]
+                and profile["overlay"] == "devnet/v2/Commitment.hs"
+                and local(profile["overlay"]) in covered
+                and m["v2"]["format"] == "cardano-commitments/v2"
+                and m["v2"]["tag"] == "v1-frozen"
+                and m["v2"]["baseline"] == "4fcfcb69af146360c1b6c598138d836640c0a5ec"
+                and local(m["v2"]["specification"]) in covered,
+                "wrong election sources or frozen baseline",
             )
         if name == "resume":
             zero = m["profiles"]["zero"]["revisions"]
@@ -332,7 +343,7 @@ def main():
         if index.name == "SHA256SUMS":
             covered.update(checksums(index))
     check_manifest(m, covered)
-    for doc in ("README.md", "specification/v1.md", "results/benchmarks.md"):
+    for doc in ("README.md", "specification/v1.md", m["v2"]["specification"], "results/benchmarks.md"):
         links(local(doc))
     for guide in sorted((ROOT / "review").glob("*.md")):
         links(guide)

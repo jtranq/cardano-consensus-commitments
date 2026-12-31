@@ -281,6 +281,16 @@
         "privateConsensus": "0321b5ae88ea871e315998efb657fd3ceed42585"
       },
       "build": "bash devnet/build.sh \"$PWD/.work/review-build/resume\" resume"
+    },
+    "v2": {
+      "purpose": "Private election commitments for the current epoch and its successor.",
+      "revisions": {
+        "node": "206291115de9cc2c6661827e60748468062f421b",
+        "codec": "3dda9d90611784ff3db012c375a184f548c2d898",
+        "privateConsensus": "0321b5ae88ea871e315998efb657fd3ceed42585"
+      },
+      "overlay": "devnet/v2/Commitment.hs",
+      "build": "bash devnet/build.sh \"$PWD/.work/review-build/v2\" v2"
     }
   },
   "toolchain": {
