@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [lean, zero]
+        profile: [lean, zero, resume]
     name: Full node, codecs and private forks (${{ matrix.profile }})
     env:
       PROFILE: ${{ matrix.profile }}
@@ -67,5 +67,12 @@ jobs:
       - name: Reject invalid headers, switch forks, restart and compare cached and fresh roots
         timeout-minutes: 10
         run: |
+          flags=()
+          if [[ $PROFILE == resume ]]; then
+            flags+=(--successor)
+          fi
           python3 readiness/lifecycle.py "$RUNNER_TEMP/$PROFILE" \
-            "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"
+            "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node" "${flags[@]}"
+          if [[ $PROFILE == resume ]]; then
+            python3 readiness/recovery_boundary.py results/readiness/preparation --build "$RUNNER_TEMP/$PROFILE" --smoke
+          fi
