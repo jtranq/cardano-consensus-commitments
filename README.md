@@ -6,7 +6,7 @@
 
 ## Abstract
 
-To check the first block of an epoch, a light client needs evidence of the issuer’s stake and registered VRF key before it can trust that block. We propose one Merkle root in each signed Cardano header covering transaction IDs and the current and next epochs’ pool distributions. In a private trial, two implementations agreed on 130 headers across two epoch transitions. A forecast reconstructed from mainnet epoch 639 matched issuer keys in all 21,444 headers of epoch 640. **V2 is experimental.** Mainnet did not sign that forecast. A [standalone verifier](review/praos.md#standalone-replay) now checks consecutive Praos headers from a supplied checkpoint. Trustless acquisition of future ledger views and production costs remain open.
+To check the first block of an epoch, a light client needs evidence of the issuer’s stake and registered VRF key before it can trust that block. This repository implements [Native Transaction and Leader Election State Commitments for Cardano](https://github.com/jtranq/CIPs/tree/cip-consensus-commitments/CIP-consensus-commitments). Each extended signed header commits to transaction IDs and the current and next epochs’ pool distributions. In a private trial, two implementations agreed on 130 headers across two epoch transitions. A forecast reconstructed from mainnet epoch 639 matched issuer keys in all 21,444 headers of epoch 640. **V2 is experimental.** Mainnet did not sign that forecast. A [standalone verifier](review/praos.md#standalone-replay) now checks consecutive Praos headers from a supplied checkpoint. Trustless acquisition of future ledger views and production costs remain open.
 
 ## Problem statement
 
@@ -42,6 +42,10 @@ python3 scripts/check_review.py
 This checks source revisions, checksums, links, recovery records and figures. [Verify a v2 proof](review/reproduction.md#verify-v2) without building a node. We estimate **US$20–30** to [rerun the v1 benchmark suite](review/reproduction.md#rerun-the-experiments) at comparable rental rates.
 
 [V2 specification](specification/v2.md) · [Implementation](review/implementation.md) · [Reproduction guide](review/reproduction.md) · [Benchmark report](results/benchmarks.md)
+
+## Release qualification
+
+**Experimental.** The [v2 qualification report](review/qualification.md) tracks one source candidate against the CIP. An independent implementation recomputed both distributions from 2,636,389 credential records and matched 5,748 historical pool proofs. The 30-epoch full-ledger replay, sustained multi-node fault trials and production performance bounds remain open for this candidate. Earlier v1 results cannot qualify it.
 
 ## Current evidence
 

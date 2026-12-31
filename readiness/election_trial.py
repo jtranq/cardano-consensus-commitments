@@ -340,7 +340,10 @@ if __name__ == "__main__":
     if args.run:
         trial = run(*(p.resolve() for p in args.run))
         report, proofs = check_network(trial)
+        from check_independent import signed
         from praos_replay import network
+
+        print(signed(trial))
 
         oracle = args.run[0].resolve() / "check-lifecycle"
         print(network(trial, oracle))
@@ -364,3 +367,5 @@ if __name__ == "__main__":
             else:
                 require(read(path) == record, "changed " + name)
         print(outputs["summary"])
+        if not args.publish and folder.resolve() == (ROOT / "results/readiness/v2").resolve():
+            subprocess.run([sys.executable, ROOT / "scripts/check_independent.py"], check=True)

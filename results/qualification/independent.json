@@ -1,0 +1,107 @@
+{
+  "stateSha256": "2f21c4722e88d2f6f22e4003e885c5fb653c93304b514f74213dced5474c6a59",
+  "derivation": {
+    "current": {
+      "credentialRows": 1318231,
+      "registrations": 2940,
+      "outsidePoolMap": 0,
+      "total": 21649084080832161,
+      "eligibleEntries": 2873,
+      "zeroBalances": 152
+    },
+    "next": {
+      "credentialRows": 1318158,
+      "registrations": 2940,
+      "outsidePoolMap": 0,
+      "total": 21428692770431788,
+      "eligibleEntries": 2875,
+      "zeroBalances": 152
+    }
+  },
+  "comparisons": {
+    "historical": {
+      "roots": [
+        "8af98ecb66cf8a89cf4b406215e46b69317a29793323da95d978e94d20def050",
+        "1d4577555cf890a90a8a09b69c44eecdbd984a9bbe90f1e290009940d432ca83"
+      ],
+      "valid": 5748,
+      "rejected": 40236,
+      "transcript": "cc52b8b557f5da6c5c46b75ff09d7966c5198c84e0ec24f7a25397cab5685f09"
+    },
+    "private": {
+      "epochs": {
+        "0": {
+          "roots": [
+            "867439651f0e8a902b694ab9225e879e168068adb9fa336c88675eda9a866a27",
+            "867439651f0e8a902b694ab9225e879e168068adb9fa336c88675eda9a866a27"
+          ],
+          "valid": 6,
+          "rejected": 42,
+          "transcript": "a3d1c2334c8a7e6326ebceeb8df9debeaf6dbe736010f6e755c77716c38f2c65"
+        },
+        "1": {
+          "roots": [
+            "867439651f0e8a902b694ab9225e879e168068adb9fa336c88675eda9a866a27",
+            "417bb80df0424c11a7ccd7dee3c3d458e1dadc2c232505452249bf2d6e4d2581"
+          ],
+          "valid": 6,
+          "rejected": 42,
+          "transcript": "963819a0c274f1e06c8ea41cd689d137d0436382c500e4b53b2d454591eb35ff"
+        },
+        "2": {
+          "roots": [
+            "417bb80df0424c11a7ccd7dee3c3d458e1dadc2c232505452249bf2d6e4d2581",
+            "ad0f07d3e58dade00fb51d7af3383f25964dd6c76f11ffc019fbe17b6ddc0965"
+          ],
+          "valid": 6,
+          "rejected": 42,
+          "transcript": "99dcb51916e3598c3329b2a6605c8cb5db80b82dcf69dba18d46aa1aabf72a0b"
+        }
+      },
+      "signedHeaders": 130,
+      "signedRejections": 2
+    },
+    "transactionCases": [
+      {
+        "root": "0b7e2aff55f88fc0f066179794347588843327c69125584407481dc0e579220c",
+        "valid": 3,
+        "rejected": 15
+      },
+      {
+        "root": "45b0cfc220ceec5b7c1c62c4d4193d38e4eba48e8815729ce75f9c0ab0e4c1c0",
+        "valid": 0,
+        "rejected": 0
+      },
+      {
+        "root": "49d752d26f3598aad03cc384fe36f4a5c9114976b862f9a735858362c5e104aa",
+        "valid": 1,
+        "rejected": 5
+      },
+      {
+        "root": "c5688cd701582f64b805d572fc411488af85c4a84c4447c443fedb59854cbb32",
+        "valid": 2,
+        "rejected": 10
+      },
+      {
+        "root": "e73a8a8914c968811c77f667c75a6dfc8206b57896407151b334eb24133eb058",
+        "valid": 24,
+        "rejected": 120
+      },
+      {
+        "root": "43c174949a2c26ebd912b9e3c3ee743a57d15eb0ce172de59b8bfe9716edef50",
+        "valid": 25,
+        "rejected": 125
+      },
+      {
+        "root": "0b20ea663a79208e5acc1a0aa2952e11287c0c7316aba4871c9891cd72a3ac8d",
+        "valid": 256,
+        "rejected": 1280
+      },
+      {
+        "root": "c52cbe321218552aba9e4938f37116538839e4736b9799f5b8cd95d8dc900788",
+        "valid": 258,
+        "rejected": 1290
+      }
+    ]
+  }
+}
