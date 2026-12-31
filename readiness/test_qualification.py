@@ -3,6 +3,8 @@
 from copy import deepcopy
 from itertools import permutations
 import json
+import os
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -101,6 +103,32 @@ class AggregateReplay(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "no host observation"):
                     a.checkpoint(root, 1, 5)
             self.assertFalse((root / "checkpoints/1").exists())
+
+    def test_pull_does_not_trust_incomplete_copy_or_expired_deadline(self):
+        script = Path(__file__).with_name("pull_checkpoints.sh")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            destination = root / "results"
+            call = ["bash", str(script), "test", "/dev/shm/aggregate", str(destination)]
+            for tool, body in (
+                ("ssh", "exit 0"),
+                ("scp", 'for arg in "$@"\ndo dest=$arg\ndone\nmkdir "$dest/1"\necho 1 >"$dest/1/count"'),
+            ):
+                binary = root / tool
+                binary.write_text("#!/bin/sh\n" + body + "\n")
+                binary.chmod(0o700)
+            env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"])
+            for deadline, expected in [
+                ("1", "Deadline reached"),
+                ("4102444800", "missing or unexpected checkpoint file"),
+            ]:
+                result = subprocess.run(
+                    [*call, deadline], env=env, capture_output=True, text=True, timeout=20
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stderr)
+            self.assertTrue((destination / "1/count").exists())
+            self.assertFalse((destination / "2").exists())
 
     def test_schedule(self):
         rows = list(aggregate_replay.schedule())

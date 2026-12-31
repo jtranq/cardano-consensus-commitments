@@ -106,6 +106,14 @@ sudo bash readiness/qualify.sh "$account" "$cpus" /dev/shm/aggregate "$py" aggre
 "$py" readiness/aggregate_replay.py /dev/shm/aggregate --reference "$data"
 ```
 
+For a temporary host, start a second process on an independent controller before replay. Set `host` to an SSH alias with a verified host key and noninteractive access. Run the command below with the same deadline and remote output directory. Use a fresh destination for each experiment. Restarting the same command rechecks previously copied checkpoints.
+
+```bash
+bash readiness/pull_checkpoints.sh "$host" /dev/shm/aggregate "$base/checkpoints" "$REPLAY_STOP_AT"
+```
+
+After each pass the launcher publishes a numbered directory with process records, build metadata, host samples and checksums. The controller copies each directory over SSH and verifies it before waiting for the next one. It needs the [Python packages](../requirements.txt). A stopped controller cannot copy new files. Keep the controller powered or use a host with independent storage. Check any retained prefix with `python3 readiness/aggregate_replay.py "$base/checkpoints/3" --checkpoint`. Only a complete eight-pass archive can produce the final report.
+
 The first [export-free attempt](../results/benchmarks.md#interrupted-export-comparison) cost US$5.663 before the rental expired. The updated estimate includes this additional comparison. Rechecking the seven observed summaries is free.
 
 For the [frozen node comparison](../results/benchmarks.md#frozen-node-comparison) repeat the [integrated pilot commands](../results/benchmarks.md#reproduce-the-integrated-pilot) with a new output directory. Build with `bash devnet/build.sh "$base/resume" resume` and supply `"$base/resume"` as the candidate for both workloads. Keep the original genesis input.

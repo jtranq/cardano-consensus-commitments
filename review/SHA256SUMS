@@ -62,6 +62,7 @@ ecf47c9ee25f59c3c9c11bdb9f327c3ad4d539f944e80e14be37fa622218c2f0  ../readiness/p
 0c11813223db05fa990d1221a8b7f9dd45e3e1bb50391466f2b5e0bab0db406c  ../readiness/pool_cost.py
 4c9790193dab19124374ff2499f0430bab3411f5ea50fd7c62362b7e83d90ad2  ../readiness/primed_report.py
 e929e1d9faed9ceaa9b63023739f1dff99714fba49c4a54cfd72d8bfccb2dbf3  ../readiness/primed_restore.py
+57cd46ad221355a54fd5f364680a5db20c2f176e9bc6989d21dd639ce30a6571  ../readiness/pull_checkpoints.sh
 abfeee1d996bdcc4971b874e8fad944b2eb3bc8a83d5a0a228ff56a6376c6a10  ../readiness/qualification.py
 3c1070a7e942f8398f6254de9a5ecd2d840a0b284294dfe3a87f2532abfdf18d  ../readiness/qualification_host.py
 b93fa8336c236df8cde423415827ef65f57070b0b601085dcdc56e634b821a2f  ../readiness/qualification_replay.py
@@ -107,7 +108,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-8330b2789fa7b2e5e5c7cbf4348936fda2294acfbc5331760e67d81bde26f523  ../readiness/test_qualification.py
+12a807187673c7d0c60e7b9c22abf985acb6e9a4c5927ae442907280e988da6e  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
