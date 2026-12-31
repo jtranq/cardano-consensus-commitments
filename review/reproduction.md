@@ -106,4 +106,13 @@ sudo bash readiness/qualify.sh "$account" "$cpus" /dev/shm/aggregate "$py" aggre
 "$py" readiness/aggregate_replay.py /dev/shm/aggregate --reference "$data"
 ```
 
+The first [export-free attempt](../results/benchmarks.md#interrupted-export-comparison) cost US$5.663 before the rental expired. The updated estimate includes this additional comparison. Rechecking the seven observed summaries is free.
+
 For the [frozen node comparison](../results/benchmarks.md#frozen-node-comparison) repeat the [integrated pilot commands](../results/benchmarks.md#reproduce-the-integrated-pilot) with a new output directory. Build with `bash devnet/build.sh "$base/resume" resume` and supply `"$base/resume"` as the candidate for both workloads. Keep the original genesis input.
+
+For the [full-size pair on delayed links](../results/benchmarks.md#full-size-test-on-one-guest), set `out` to the directory containing both `sync` and `live` results. The driver checks the binary hashes and build plans against them. It uses guest CPUs 0 through 8. Use a host with swap disabled and enough space for three ledger databases. The second command regenerates the initial funds files for verification.
+
+```sh
+python3 readiness/local_sites.py "$base/paired" --integrated "$out" --run "$base/upstream" "$base/resume" "$cli"
+python3 readiness/local_sites.py "$base/paired" --integrated "$out" --regenerate
+```

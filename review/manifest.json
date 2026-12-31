@@ -660,6 +660,16 @@
       "artifact": "results/readiness/preparation/summary.json",
       "limitation": "One 2,875-pool fixture with empty blocks. Timings cover root derivation only. The first block after a restore with no preparation still needs a full fold.",
       "verify": "python3 readiness/recovery_boundary.py results/readiness/preparation"
+    },
+    "interrupted-aggregate": {
+      "profiles": [
+        "aggregate-replay"
+      ],
+      "claim": "Observed process counters for three pairs and a final unpaired control over epochs 640 through 669.",
+      "status": "incomplete",
+      "artifact": "results/readiness/interrupted-aggregate/partial.json",
+      "limitation": "Only the console summaries survived. No raw traces, continuous host checks or final enabled result. The checker tests the arithmetic only.",
+      "verify": "python3 readiness/aggregate_replay.py results/readiness/interrupted-aggregate --observations"
     }
   }
 }

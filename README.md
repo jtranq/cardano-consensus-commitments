@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Across 30 mainnet epochs offline replay slowed 0.50% at the median. Peak memory [missed the 2% target](results/benchmarks.md#memory-diagnostic-results). In a [three-host trial](results/benchmarks.md#three-host-results) with 10.7 million initial UTxOs, all nodes agreed on 1,026 blocks. Against upstream, 99th-percentile (p99) validation time rose 0.350 ms in Latvia and [12.446 ms in India](results/benchmarks.md#india-relay-latency). A [controlled replay](results/benchmarks.md#rollback-limit-results) stayed below the 1 ms target but could not explain the live miss. **Mainnet readiness remains unproven.**
+We propose one Merkle root per signed Cardano block header. With an independently authenticated, settled header, light clients could verify transaction inclusion or active pool stake using compact proofs. Across 30 mainnet epochs offline replay slowed 0.50% at the median. Peak memory [missed the 2% target](results/benchmarks.md#memory-diagnostic-results). An [incomplete follow-up](results/benchmarks.md#interrupted-export-comparison) recorded another miss without per-block exports. In a [three-host trial](results/benchmarks.md#three-host-results) with 10.7 million initial UTxOs, all nodes agreed on 1,026 blocks. Against upstream, 99th-percentile (p99) validation time rose 0.350 ms in Latvia and [12.446 ms in India](results/benchmarks.md#india-relay-latency). A [controlled replay](results/benchmarks.md#rollback-limit-results) stayed below the 1 ms target but could not explain the live miss. **Mainnet readiness remains unproven.**
 
 ## Problem statement
 
@@ -43,7 +43,7 @@ python3 scripts/check_review.py
 
 This checks revisions, checksums, links, recovery records and figures. You can also [verify two proofs](review/reproduction.md#verify-the-example-proofs) locally.
 
-We estimate **US$15–25** to [rerun the benchmark suite](review/reproduction.md#rerun-the-experiments) at comparable Vast.ai rates, including compute, storage and bandwidth.
+We estimate **US$20–30** to [rerun the benchmark suite](review/reproduction.md#rerun-the-experiments) at comparable Vast.ai rates, including compute, storage and bandwidth.
 
 [Specification v1](specification/v1.md) · [Implementation](review/implementation.md) · [Reproduction guide](review/reproduction.md) · [Full benchmark report](results/benchmarks.md)
 
@@ -66,4 +66,4 @@ The [acceptance criteria](results/benchmarks.md#acceptance-criteria) require sus
 
 ## Open questions
 
-We recommend a shared parent if [CIP-0178](https://cips.cardano.org/cip/CIP-0178) activates at the same time. If its transaction field ships first, preserve it. The [trie encoding](specification/v1.md#relationship-to-cip-0178) and [activation era](specification/v1.md#version-selection-and-compatibility) still need agreement. The [current private candidate](review/implementation.md#frozen-private-candidate) handles zero stake, resumes partial preparation and keeps v1 through Dijkstra. The table covers earlier builds.
+We recommend a shared parent if [CIP-0178](https://cips.cardano.org/cip/CIP-0178) activates at the same time. If its transaction field ships first, preserve it. The [trie encoding](specification/v1.md#relationship-to-cip-0178) and [activation era](specification/v1.md#version-selection-and-compatibility) still need agreement. The [new candidate](review/implementation.md#frozen-private-candidate) resumes partial preparation and keeps v1 through Dijkstra. The table covers earlier builds.

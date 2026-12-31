@@ -56,6 +56,7 @@ Repeat the [integrated comparison](#integrated-node-pilot) on independent operat
 | [Matched forging](#fixed-body-results) | All 18 layouts in three conditions. Each cold pair saw system swap activity. | The startup comparison cannot establish a latency bound or characterize normal epoch transitions. |
 | [Integrated node](#integrated-cold-synchronization) | Six rounds per workload with a source-built upstream control. No guest paging. | Physical isolation is unknown. Simulated links had late writes. Live blocks varied and used synthetic payments. |
 | [Cold receivers](#recovery-after-the-japan-route-stalled) | All six UK rounds and the first two Japan rounds. The Japan route stalled during a disabled run. | The incomplete route cannot represent stable synchronization or isolate protocol cost. |
+| [Export-free replay](#interrupted-export-comparison) | Seven process summaries. Monitoring lost contact during the eighth run. | The VM expired before archive retrieval. Excluded from qualification. |
 | [Full replay](#encoder-replay-results) | Seven complete pairs. The eighth enabled pass was interrupted after its control completed. Every pair recorded host swap reads. | Order is unbalanced. Three pairs missed the memory limit. No swap-free subset exists. |
 | [Collector overlap](#partial-results-for-epoch-667) | A reader failure is recorded separately. One full round and one unpaired enabled pass completed after the fix. | Only one comparison. It cannot explain the earlier overruns or establish a memory saving. |
 
@@ -89,6 +90,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | Mainnet memory review | `lean-replay`, `upstream-replay` | [18 original processes](#investigating-the-memory-misses). Upstream alone varied by 9.316% across six passes. | `original-memory` |
 | Heap growth | `lean-replay`, `upstream-replay` | [Six fresh processes](#memory-diagnostic-results). At lower heap growth, peak RSS rose 6.37% against equally tuned upstream. | `memory-trace` |
 | Ledger allocation | `lean-replay`, `upstream-replay` | [Epoch 659](#where-memory-rose). A burst in all 24 processes. The original peak times are unknown. | `memory-burst` |
+| Replay without per-block exports | `aggregate-replay` | [Incomplete pilot](#interrupted-export-comparison). Two observed pairs changed peak RSS by +7.65% and +0.74%. Arithmetic only. | `interrupted-aggregate` |
 | Recent snapshot recovery | `resume` | [Five restore points](#recovering-partial-stake-preparation). At 179 blocks, median root derivation fell from 2.325 ms to 0.012 ms. | `preparation` |
 | Long upstream control | `upstream-relay` | [First series](#repeatability-results). No latency misses in eight pairs. The launcher contaminated peak RSS. | `calibration-first` |
 | Repeated upstream control | `upstream-relay` | [Second series](#repeatability-results). Absolute p99 difference bound 1.077 ms. Corrected memory bound 0.564%. | `calibration` |
@@ -3585,6 +3587,23 @@ Use one `aggregate-replay` executable. D disables commitments and E enables them
 With exports off, start with 32 zero bytes and update a running BLAKE2b-256 digest with the preceding digest, the big-endian 64-bit slot and the root on each block. Substitute 32 zero bytes in D. Check both counts and final digests against the Python reconstruction of all 638,103 slots and roots. With exports on, use the existing per-epoch comparisons. Keep every result including interruptions and threshold misses.
 
 This tests the historical adapter. Both arms pay for the final audit digest in the runs without exports. The comparison cannot measure validation p99 without per-block timing, live synchronization or the full cost against upstream.
+
+### Interrupted export comparison
+
+**Removing per-block exports did not prevent another large peak memory difference.** In the first pair peak resident memory rose 7.65%. In the second export-free pair it rose 0.74%. The largest of the three identical disabled peaks was 14.11% above the smallest. The observations cannot establish how much memory a deployed node would add.
+
+| Mode and order | D peak (MiB) | E peak (MiB) | Peak RSS | Replay time | Allocated bytes | Maximum residency |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| No exports D/E | 15,201.1 | 16,364.1 | +7.651% | +0.360% | +0.727% | +9.079% |
+| Original records E/D | 16,228.1 | 15,982.2 | −1.516% | −2.119% | +0.088% | −1.834% |
+| No exports E/D | 16,411.3 | 16,532.2 | +0.737% | +7.390% | +0.727% | +5.231% |
+| No exports D/E | 17,346.0 | Unknown | | | | |
+
+Changes are enabled relative to disabled in the same executable. Allocation sums all bytes allocated over the run. Maximum residency is the runtime's largest sampled live heap. Neither is the operating system's peak RSS. The two export-free pairs each allocated about 53 GB more cumulatively with commitments. The records pair allocated about 6.54 GB more. Both modes differ in what data they force and when. The figures cannot isolate a cache cost or explain the original 8.43% increase against upstream.
+
+The guest had 48 GiB RAM and reported a Ryzen 9 7950X. We disabled guest swap and reserved two guest cores. The first pair's two audit digests matched the expected values. After seven completed processes, the controller entered low-power sleep while monitoring the eighth. The rental expired before retrieval. The last enabled result is unknown. The queued Linux recovery and network trials have no surviving results from this rental. The provider reported **US$5.663** for compute and disk.
+
+The [transcribed console counters](readiness/interrupted-aggregate/observations.json) are the only surviving measurements. Run `python3 scripts/check_review.py --evidence interrupted-aggregate` to recalculate the differences. The raw logs, per-process archives and continuous monitoring samples were lost. We cannot independently recheck the work performed or rule out interference. **This pilot is excluded from the acceptance tests.**
 
 ### Frozen node comparison
 
