@@ -200,7 +200,7 @@ f403260414442e49cafa49dff1ee91ade76a4724a9702dc663d682a23ff10d62  ../scripts/pai
 a426d4f3bd7553897a03ae8f1894d0e91f9b588fb2c2ce4fae60b38a48637b1c  ../scripts/review_vectors.py
 d73dc85e3cea87e2245cedcad9edb0ae955a7ff674ff5dc29cda0b6d0b9778ef  ../scripts/stake.py
 ce1f254cab74ca89016f01d33d69c8e68ec86f9a5fb0be301526bfb89f8c1fd8  ../scripts/storage.py
-5492228285510b824abf2b88762a2d32d2a1e98431561ea374cfbfca31fa3dc0  ../scripts/test_examples.py
+4be16a954edc4945f8b31a542e0de397f7b4bfe8fb8a9e91f3d8acb80aac4abd  ../scripts/test_examples.py
 65df178459e34519fb4c40ea140c7b589a26ff889397f1be2fd2e4e8e1cf662b  ../scripts/test_pair.py
 36129e13884dee44dbdbc7e74be85e209ab911b8db3f729f157ad1520b3a4362  ../scripts/test_review.py
 348904ad2ff005bed658aab7dda67e2b825f8833b32cfec4cb12f1748f84be0e  ../scripts/test_storage.py

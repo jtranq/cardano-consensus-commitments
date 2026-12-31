@@ -10,12 +10,12 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def examples():
+def examples(version="v1"):
     # Only pass arguments to the verifier. Never execute Markdown as a shell script.
     guide = (ROOT / "review/reproduction.md").read_text()
     for block in re.findall(r"^```sh\n(.*?)^```", guide, flags=re.M | re.S):
         for line in block.replace("\\\n", " ").splitlines():
-            if line.startswith("python3 scripts/verify_v1.py "):
+            if line.startswith(f"python3 scripts/verify_{version}.py "):
                 yield shlex.split(line)[2:]
 
 
@@ -54,3 +54,30 @@ class ProofExamples(unittest.TestCase):
                 result = verify(args)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("Rejected opening", result.stderr)
+
+    def test_election_examples(self):
+        commands = list(examples("v2"))
+        self.assertCountEqual(
+            [args[0] for args in commands],
+            ["results/readiness/v2/transaction.json", "results/readiness/v2/pool.json"],
+        )
+        for args in commands:
+
+            def check():
+                return subprocess.run(
+                    [sys.executable, "-E", "-S", "scripts/verify_v2.py", *args],
+                    cwd=ROOT,
+                    text=True,
+                    capture_output=True,
+                    timeout=15,
+                )
+
+            with self.subTest(proof=args[0]):
+                result = check()
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(
+                    "2520001/7200001" if "pool" in args else "Verified transaction", result.stdout
+                )
+                field = "--target-epoch" if "pool" in args else "--index"
+                args[args.index(field) + 1] = "1"
+                self.assertEqual(check().returncode, 1)
