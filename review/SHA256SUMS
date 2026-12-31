@@ -3,7 +3,7 @@ e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/wor
 48539274ece0dd76d56521cfa00d61e96de3ae13840263e554f32a2bc71b6f19  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
-7e8b2155ff9c3f152e1fbb072561ebe10a069130fbc0883c771e203c63ba1c10  ../devnet/build.sh
+a8928a829fcd7709a3a5d76b0de57b5a9a7e00d8131765b75f9031d68bc8e921  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
 fbed66c7010a91da8b68a1bd8e4f989f3eb79a8486094633c48ddcb44dba4d70  ../devnet/cluster.py
 b6d5a47f7164221b8cc0494eb7ce24bdae556ee34fb80d4c08822a3b383e61eb  ../devnet/lifecycle/Main.hs
@@ -71,7 +71,7 @@ e929e1d9faed9ceaa9b63023739f1dff99714fba49c4a54cfd72d8bfccb2dbf3  ../readiness/p
 abfeee1d996bdcc4971b874e8fad944b2eb3bc8a83d5a0a228ff56a6376c6a10  ../readiness/qualification.py
 3c1070a7e942f8398f6254de9a5ecd2d840a0b284294dfe3a87f2532abfdf18d  ../readiness/qualification_host.py
 b93fa8336c236df8cde423415827ef65f57070b0b601085dcdc56e634b821a2f  ../readiness/qualification_replay.py
-b7a1794399db9ab40648e80fefe172caac6a7f1ed0d2d4af7249c6ab3adbeabc  ../readiness/qualify.sh
+7a3b1c71bee9cd9246812b8f6be84d63ead8fc85bcbcfb0fccfcd2159c5f6c45  ../readiness/qualify.sh
 4d2c60f509299e924b7d8f1bb4d6ffd7b55e6f7742392966fd5a57d0edd6a9ea  ../readiness/readiness_report.py
 a62c33b5696c433048d0ba7b88f98b834c6a5c67bc427be4edf6121a8348e1a3  ../readiness/recovery_boundary.py
 cd473cab71bcf7bf73bffc34f1ad3e47dbe061ee821787b1666f5879a54b542a  ../readiness/relay_calibration.py
@@ -130,9 +130,9 @@ de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/t
 f5eee9759830d9892eb062f4254e075c117803c74d689d80b19ec343dc2b99a9  ../readiness/test_workload.py
 53edb5cfd4533975cea7b8c9321672739bae85399c994cbf63d419390d32f235  ../readiness/testnet.py
 382b25fc0d8e979cc48e1652560f2665be97335f628cf5c442abc95a28c2431e  ../readiness/traffic.py
-86056fa0dd1c25e93d1ce5971305bae95c9a0811ab3e7d04bb1e515313453082  ../readiness/v2-replay.patch
+aec782d242389f13bc3e6c6d8e0e835972c0825044228f4b847ccc5c9ffdaeeb  ../readiness/v2-replay.patch
 591d8ca6b9674ef88bf0eb9187c00e529e7ce0ba888ea74d912a575988c69703  ../readiness/v2_bounds.py
-34e5f8058109010df9613371b943a96a3e532b14c092221590e800d81d3ac968  ../readiness/v2_replay.py
+03008006a3c8059aeea3c72848a3d6f4a39d8cdb02bfeabf75243c452e057309  ../readiness/v2_replay.py
 1636976f91ac7f5845c2953748347bab7445294c08364477d0d91a2a46d1459e  ../readiness/wan.py
 012ae6e3de000e461fd0c5382e63183173d99b40633e2685831390f804315980  ../readiness/wan_clock.py
 e2db6caf3a989c9e0e90a920fd48a708ce5076f8830381d34111248b31e1283a  ../readiness/wan_long.py
@@ -193,7 +193,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 e816f910e6714c01a27db01b30711dab7445276790d69973dd66aae5043ec99c  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-dde8de1f19e937d4192cf95668e06aa3b8182f6268bb730fc59af701dba656c1  ../review/qualification.md
+b2391cbde671145f3376e30f5ff66b6e985e9aa4027935eaceccacdca575a578  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 6a9c142d8a24c013e2215ee2c7b5ebbeb03514bb360443f1d97289cfe46bb443  ../review/statistics.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs

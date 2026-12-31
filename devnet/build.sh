@@ -268,7 +268,7 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
       # Instrument a separate analyser only after linking both node binaries.
       # Keep the on-chain activation rule and full validation path intact.
       tools=ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser
-      files=("$module" "$tools"/{Analysis,HasAnalysis,Block/Cardano}.hs)
+      files=("$module" "$tools"/{Analysis,HasAnalysis,Block/Cardano,Run}.hs)
       trap 'git -C consensus restore -- "${files[@]}"' EXIT
       cp "$here/v2/Commitment.hs" "consensus/$module"
       git -C consensus apply "$here/../readiness/v2-replay.patch"

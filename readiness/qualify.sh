@@ -69,8 +69,8 @@ done
     exec "${as_user[@]}" taskset -c "$cpus" "$python" "$host" "$cpus" --probe "$out" --workload "$2"
   fi
   if [[ $1 == v2 ]]; then
-    [[ $# == 4 ]]
-    exec "${as_user[@]}" taskset -c "$cpus" "$python" -u readiness/v2_replay.py "$out" "$2" --run "$3" "$4"
+    [[ $# == 5 ]]
+    exec "${as_user[@]}" taskset -c "$cpus" "$python" -u readiness/v2_replay.py "$out" "$2" --run "$3" "$4" "$5"
   fi
   if [[ $1 == aggregate ]]; then
     shift

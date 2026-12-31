@@ -140,6 +140,43 @@ def check_mainnet(report):
                 require(str(row[field]) == reference[field], "historical mismatch in " + field)
 
 
+def native_files(db, slot):
+    folder = db / "ledger" / f"{slot}_db-analyser"
+    # The store-ledger command may save the last good tip on a validation error.
+    # Require the requested slot and retain every table and metadata file.
+    require((folder / "state").is_file() and (folder / "meta").is_file(),
+            f"missing native snapshot for slot {slot}")
+    return {str(p.relative_to(folder)): digest(p) for p in sorted(folder.rglob("*")) if p.is_file()}
+
+
+def predecessor(db):
+    n = first_chunk(FIRST) - 1
+    immutable = db / "immutable"
+    data = (immutable / f"{n:05}.chunk").read_bytes()
+    index = (immutable / f"{n:05}.secondary").read_bytes()
+    last = None
+    for header, key, _, _ in blocks(data, index, n):
+        last = header[1], key.hex()
+    require(last == (START, INITIAL), "changed immutable predecessor")
+
+
+def prepare(binary, db, config, out, slot):
+    ledger = db / "ledger"
+    ledger.mkdir(exist_ok=True)
+    require(not any(ledger.iterdir()), "prepare in a disposable DB with an empty ledger directory")
+    out.mkdir()
+    args = [str(binary), "--config", str(config), "--db", str(db), "--in-mem",
+            "--store-ledger", str(slot), "--full-ledger-validation", "+RTS", "-N1", "-T", "-RTS"]
+    identity = digest(binary), digest(config)
+    with (out / "prepare.log").open("xb") as log:
+        subprocess.run(args, stdout=log, stderr=subprocess.STDOUT, check=True)
+    require(identity == (digest(binary), digest(config)), "changed analyser or configuration")
+    record = dict(slot=slot, command=args, analyserSha256=identity[0], configSha256=identity[1],
+                  files=native_files(db, slot), logSha256=digest(out / "prepare.log"))
+    (out / "native.json").write_text(json.dumps(record, indent=2) + "\n")
+    return record
+
+
 def analyse(binary, db, config, out, magic, count, start=None):
     out.mkdir()
     trace = out / "roots.bin"
@@ -183,25 +220,44 @@ def private(binary, root, out, chain, magic, length):
     run = analyse(binary, db, root / "config.json", out, magic, len(entries))
     with (out / "roots.bin").open("rb") as f:
         record = compare(f, entries, magic, signed=True)
-    (out / "private.json").write_text(json.dumps(dict(run=run, result=record), indent=2) + "\n")
+    # Restart exactly at the last epoch-zero block. Compare the first
+    # epoch-one record including both full distributions to the cold run.
+    slot = entries[-2][1][1]
+    native_db = root / "native"
+    native_db.mkdir()
+    shutil.copytree(root / "long/db/immutable", native_db / "immutable")
+    (native_db / "volatile").mkdir()
+    prepared = prepare(binary, native_db, root / "config.json", out / "prepare", slot)
+    resumed = analyse(binary, native_db, root / "config.json", out / "resume", magic, 1, slot)
+    last = record["epochs"][-1]
+    size = BLOCK.size + TABLE.size * 2 + ROW.size * (last["pools"] + last["forecastPools"])
+    tail = (out / "resume/roots.bin").read_bytes()
+    require(len(tail) == size and tail == (out / "roots.bin").read_bytes()[-size:],
+            "native checkpoint changed the first boundary or its distributions")
+    payload = dict(run=run, result=record, native=prepared, resumed=resumed)
+    (out / "private.json").write_text(json.dumps(payload, indent=2) + "\n")
     print("Full private ledger replay", len(entries), "signed blocks through epoch 1", flush=True)
     return len(entries)
 
 
-def run_mainnet(build, db, config, output):
+def run_mainnet(build, db, config, prep, output):
     verify([boundary()], replay=True)
     require(digest(ROOT / "devnet/v2/Commitment.hs") == PIN, "changed candidate")
-    state = db / "ledger" / str(START)
-    require(digest(state / "state") == other.STATE, "changed starting snapshot")
+    predecessor(db)
+    native = json.loads((prep / "native.json").read_text())
+    require(native["slot"] == START and native["files"] == native_files(db, START)
+            and native["configSha256"] == digest(config)
+            and native["analyserSha256"] == digest(build / "v2-analyser")
+            and native["logSha256"] == digest(prep / "prepare.log")
+            and "--full-ledger-validation" in native["command"], "invalid native preparation")
     identities = {name: digest(build / name) for name in
                   ("honest", "honest.plan.json", "v2-analyser", "v2-analyser.plan.json")}
-    snapshots = {name: digest(state / name) for name in ("state", "tables", "meta")}
     before = boundary()
     verify([before], replay=True)
     record = analyse(build / "v2-analyser", db, config, output / "analysis", MAGIC, COUNT, START)
     after = boundary()
     require(all(digest(build / p) == h for p, h in identities.items()), "changed executable or plan")
-    record.update(before=before, after=after, build=identities, snapshot=snapshots, source=PIN,
+    record.update(before=before, after=after, build=identities, native=native, source=PIN,
                   observer=digest(ROOT / "readiness/v2-replay.patch"))
     (output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
 
@@ -213,7 +269,10 @@ def report_mainnet(output, db):
     folder = output / "analysis"
     require(record["exit"] == 0 and record["networkMagic"] == MAGIC and record["source"] == PIN
             and record["observer"] == digest(ROOT / "readiness/v2-replay.patch")
-            and record["snapshot"]["state"] == other.STATE
+            and record["native"]["slot"] == START
+            and record["native"]["files"] == native_files(db, START)
+            and record["native"]["analyserSha256"] == record["analyserSha256"]
+            and record["native"]["configSha256"] == record["configSha256"]
             and record["analyserSha256"] == record["build"]["v2-analyser"]
             and record["traceSha256"] == digest(folder / "roots.bin")
             and record["ledgerCsvSha256"] == digest(folder / "ledger.csv"), "changed run")
@@ -234,10 +293,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("db", type=Path)
-    parser.add_argument("--run", nargs=2, type=Path, metavar=("BUILD", "CONFIG"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--prepare", nargs=2, type=Path, metavar=("BUILD", "CONFIG"))
+    mode.add_argument("--run", nargs=3, type=Path, metavar=("BUILD", "CONFIG", "PREP"))
     args = parser.parse_args()
-    if args.run:
-        build, config = args.run
-        run_mainnet(build.resolve(), args.db.resolve(), config.resolve(), args.output.resolve())
+    if args.prepare:
+        build, config = args.prepare
+        predecessor(args.db)
+        prepare(build.resolve() / "v2-analyser", args.db.resolve(), config.resolve(),
+                args.output.resolve(), START)
+    elif args.run:
+        build, config, prep = args.run
+        run_mainnet(build.resolve(), args.db.resolve(), config.resolve(), prep.resolve(),
+                    args.output.resolve())
     else:
         report_mainnet(args.output, args.db)

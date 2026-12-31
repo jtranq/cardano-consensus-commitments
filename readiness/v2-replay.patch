@@ -175,3 +175,14 @@
    countTxOutputs = analyseBlock countTxOutputs
    blockTxSizes = analyseBlock blockTxSizes
    knownEBBs _ =
+--- a/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser/Run.hs
++++ b/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser/Run.hs
+@@ -128,7 +128,7 @@
+    where
+     shouldStop blk
+       | NotOrigin (blockSlot blk) > pointSlot replayGoal = pure ImmutableDB.NoMoreItems
+-      | otherwise = pure $ ImmutableDB.NextItem blk
++      | otherwise = fail "v2 analyser refuses replay from a missing or older checkpoint"
+ 
+   -- Warn when there is no snapshot exactly at the requested replay goal. In
+   -- that case the LedgerDB is initialised from the newest older snapshot and
