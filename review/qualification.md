@@ -48,3 +48,19 @@ python3 scripts/check_independent.py --state "$work/state"
 ```
 
 The initial comparison exposed a test-harness representation difference between decoded CBOR arrays and Python tuples. After normalizing only the two-field container, the complete tables matched without changing any key, balance or digest. The data source supplies a reproducible test input and confers no chain authentication. No wire-format change is indicated by these checks.
+
+## Competing forecasts
+
+The [v2 fork trial](../readiness/election_fork.py) uses the same node as the signed rejection tests. It starts two producers from a common prefix. Both chains spend the same enterprise UTxO, one to a delegated address and one back to the enterprise wallet. They submit dependent payments and Plutus V2 transactions, including a wrong answer before a valid spend. The harness checks the exact transaction order, absence of script-invalid indices and all signed roots. Each branch's epoch-two go, set and mark supply its historical election sequence. Pool registrations stay fixed in this workload.
+
+The stale-state control substitutes the competing distributions in every epoch-one and epoch-two header. A local sensitivity check on the archived trial also changed one stakeSet balance and its total by one lovelace. The original 130 headers passed and all 67 headers using the modified forecast or promoted root failed. The other 63 remained unchanged.
+
+The live run requires a ChainDB fork-switch event, the exact winning tip, the full winning stake snapshot after adoption and after restart, and independent Haskell replay of both frozen branches from genesis. An accepted branch can still lose under Praos chain selection. This experiment supplies no settlement guarantee. Its default 1,000 outputs, eight traffic batches per branch and one script program exercise correctness at small scale. Keep this trial separate from sustained qualification.
+
+After building the v2 profile with the pinned CLI, use a fresh directory. The full [election trial](../readiness/election_trial.py) also runs this check in candidate CI.
+
+```sh
+python3 readiness/election_fork.py "$BUILD" "$CLI" "$OUT"
+```
+
+Keep `initial.cbor.gz`, `fork.cbor.gz` and `summary.json` together. The first two files preserve genesis inputs, payments, snapshots and both chains. CI logs the outcome and discards the temporary files. A failed run cannot establish any production criterion.

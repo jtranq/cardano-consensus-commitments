@@ -25,7 +25,7 @@ from cluster import (
     write,
 )
 from measure import blocks, combine, distribution, trie
-from scenarios import find_event, has_tip
+from scenarios import find_event
 
 K = 120
 EPOCH = K * 20
@@ -57,11 +57,11 @@ def split_stake(seed, winner=225):
     write(path, genesis)
 
 
-def snapshot(cli, log):
-    return query(cli, log, MAGIC, "stake-snapshot", "--all-stake-pools")
+def snapshot(cli, log, magic=MAGIC):
+    return query(cli, log, magic, "stake-snapshot", "--all-stake-pools")
 
 
-def check_chain(folder, common, txs, first_root, final_root, tip):
+def check_chain(folder, common, txs, first_root, final_root, tip, *, expected_root=None):
     chain = sorted(blocks(folder), key=lambda entry: entry[1][0])
     observed = []
     parent = None
@@ -73,7 +73,9 @@ def check_chain(folder, common, txs, first_root, final_root, tip):
             raise ValueError("invalid branch")
         observed.extend((epoch, tx.hex()) for tx in ids)
         stake = first_root if epoch < 2 else final_root
-        if body[10:] != [combine(MAGIC, slot, epoch, trie(ids), stake)]:
+        expected = (combine(MAGIC, slot, epoch, trie(ids), stake) if expected_root is None
+                    else expected_root(slot, epoch, ids))
+        if body[10:] != [expected]:
             raise ValueError(f"unexpected stake or transaction root at {slot}")
         if parent == bytes.fromhex(common):
             after = key
@@ -83,15 +85,17 @@ def check_chain(folder, common, txs, first_root, final_root, tip):
     return after
 
 
-def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=False, on_frozen=None):
+def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=False,
+        on_frozen=None, elections=None):
     work.mkdir(mode=0o700)
     root = work / "fork"
     seed = work / "seed"
-    generate(cli, seed, pools=3)
+    magic = MAGIC if elections is None else elections.magic
+    generate(cli, seed, pools=3, magic=magic)
     split_stake(seed, winner=450 if large else 225)
     if workload is None:
         ((payment, txid),) = prepare_payments(cli, seed, 1)
-    configure(seed, root, MAGIC, k=K, slot=slot)
+    configure(seed, root, magic, k=K, slot=slot)
     if workload is not None:
         workload.initialize(root)
     a, b = ports(2)
@@ -103,6 +107,11 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=Fals
             shutdown_timeout=300 if workload else 20,
         )
 
+    def has_tip(cli, log, minimum):
+        tip = query(cli, log, magic, "tip")
+        height = tip.get("block")
+        return tip if isinstance(height, int) and height >= minimum else None
+
     def reached(log, slot, height):
         tip = has_tip(cli, log, height)
         return tip if tip and tip["slot"] >= slot else None
@@ -110,7 +119,7 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=Fals
     interval = max(0.05, slot)
     with launch("short", a, [], 1) as log:
         wait_for(lambda: has_tip(cli, log, 1), max(40, slot * 650), "common prefix", interval=interval)
-        initial = snapshot(cli, log)
+        initial = snapshot(cli, log, magic)
     common, prefix, *_ = max(blocks(root / "short/db"), key=lambda entry: entry[1][0])
     shutil.copytree(root / "short/db", root / "long/db")
     with ExitStack() as winner:
@@ -126,7 +135,7 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=Fals
                 long = winner.enter_context(launch("long", b, [], 2))
                 short = loser.enter_context(launch("short", a, [], 1))
             if workload is None:
-                submit(cli, short, MAGIC, payment)
+                submit(cli, short, magic, payment)
                 short_txs, long_txs, expected = [(0, txid)], [], PAYMENT
             else:
                 short_txs, long_txs, expected = workload.submit(cli, seed, short, long)
@@ -137,13 +146,13 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=Fals
                 "stake rotation",
                 interval=interval,
             )
-            paid = snapshot(cli, short)
+            paid = snapshot(cli, short, magic)
         winning = wait_for(
             lambda: reached(long, 2 * EPOCH, losing["block"] + 4),
             max(32, slot * 600),
             "longer competing branch",
         )
-        unpaid = snapshot(cli, long)
+        unpaid = snapshot(cli, long, magic)
 
     # Shutdown may have allowed another block before the chain was frozen.
     def frozen(name, tip):
@@ -155,14 +164,19 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=Fals
 
     losing = frozen("short", losing)
     winning = frozen("long", winning)
-    initial_root, paid_root, unpaid_root = map(distribution, (initial, paid, unpaid))
+    active = distribution if elections is None else elections.active
+    initial_root, paid_root, unpaid_root = map(active, (initial, paid, unpaid))
     change = paid["total"]["stakeSet"] - unpaid["total"]["stakeSet"]
     if change != expected or initial_root != unpaid_root or paid_root == unpaid_root:
         raise ValueError("the branches did not develop the expected stake difference")
     short_child = check_chain(
-        root / "short/db", common, short_txs, initial_root, paid_root, losing
+        root / "short/db", common, short_txs, initial_root, paid_root, losing,
+        expected_root=elections.commitments(paid) if elections else None,
     )
-    long_child = check_chain(root / "long/db", common, long_txs, initial_root, unpaid_root, winning)
+    long_child = check_chain(
+        root / "long/db", common, long_txs, initial_root, unpaid_root, winning,
+        expected_root=elections.commitments(unpaid) if elections else None,
+    )
     if workload is not None:
         workload.freeze(root, initial, paid, unpaid)
     depth = losing["block"] - prefix[0]
@@ -175,9 +189,11 @@ def run(binary, cli, work, *, workload=None, heap_mib=128, slot=0.02, large=Fals
 
     def recovered(log):
         tip = wait_for(lambda: has_tip(cli, log, winning["block"]), 180 if workload else 40, "winning tip")
+        observed = snapshot(cli, log, magic)
         if (
             tip["hash"] != winning["hash"]
-            or distribution(snapshot(cli, log)) != unpaid_root
+            or active(observed) != unpaid_root
+            or (elections is not None and observed != unpaid)
             or find_event(log, "InvalidBlock")
         ):
             raise ValueError("tip or active stake did not recover")

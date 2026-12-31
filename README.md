@@ -45,7 +45,7 @@ This checks source revisions, checksums, links, recovery records and figures. [V
 
 ## Release qualification
 
-**Experimental.** The [v2 qualification report](review/qualification.md) tracks one source candidate against the CIP. An independent implementation recomputed both distributions from 2,636,389 credential records and matched 5,748 historical pool proofs. The 30-epoch full-ledger replay, sustained multi-node fault trials and production performance bounds remain open for this candidate. Earlier v1 results cannot qualify it.
+**Experimental.** The [v2 qualification report](review/qualification.md) tracks one source candidate against the CIP. An independent implementation recomputed both distributions from 2,636,389 credential records and matched 5,748 historical pool proofs. The [fork test](review/qualification.md#competing-forecasts) checks branch-specific forecasts, Plutus spends and recovery. The 30-epoch full-ledger replay, sustained multi-node fault trials and production performance bounds remain open for this candidate. Earlier v1 results cannot qualify it.
 
 ## Current evidence
 

@@ -353,7 +353,10 @@ if __name__ == "__main__":
         folder.mkdir(parents=True, exist_ok=True)
         with archive.open("xb") as f:
             f.write(gzip.compress(cbor2.dumps(trial), mtime=0))
-        print(report)
+        print(report, flush=True)
+        from election_fork import exercise
+
+        exercise(args.run[0].resolve(), args.run[1].resolve(), folder / "fork")
     else:
         from election_snapshot import verify
 

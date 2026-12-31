@@ -6,7 +6,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from candidate_network import MAINNET_OUTPUTS, seed_outputs
+from candidate_network import MAINNET_OUTPUTS, reject_wrong_answer, seed_outputs
 from cluster import MAGIC, PAYMENT, generate, query, read, write
 from divergence import run
 from integrated import counters
@@ -21,7 +21,9 @@ BATCHES = 32
 
 
 class ForkWorkload:
-    def __init__(self, count, output, slot_ms=20):
+    def __init__(self, count, output, slot_ms=20, *, batches=BATCHES, negative=False):
+        self.batches = batches
+        self.negative = negative
         self.slot_ms = slot_ms
         self.count = count
         self.output = output
@@ -43,7 +45,8 @@ class ForkWorkload:
         funds = g["extraConfig"]["initialFunds"]["data"]
         (wallet,) = (k for k in funds if len(k) == 58)
         recipient = next(k for k in funds if len(k) == 114)
-        model = query(cli, short, MAGIC, "protocol-parameters")["costModels"][
+        magic = g["networkMagic"]
+        model = query(cli, short, magic, "protocol-parameters")["costModels"][
             "PlutusV2"
         ]
         self.archive = dict(genesis=self.genesis, model=model)
@@ -51,15 +54,17 @@ class ForkWorkload:
         for role, log, target in (("short", short, recipient), ("long", long, wallet)):
             # The same initial UTxO is spent twice on disconnected chains.
             # Only the losing chain sends the funds to a delegated address.
-            batches, _ = scripted(seed, (wallet, target, funds[wallet]), model, BATCHES)
+            batches, bad = scripted(seed, (wallet, target, funds[wallet]), model, self.batches)
             txs = [tx for batch in batches for tx in batch]
             # A full mempool can block submission until the 2% pool wins
             # another slot. Allow one forecast window on the slower clock.
             timeout = max(15, 720 * self.slot_ms / 1000)
             with closing(
-                Submission(log.parent / "node.socket", MAGIC, timeout=timeout)
+                Submission(log.parent / "node.socket", magic, timeout=timeout)
             ) as conn:
-                for tx in txs:
+                for index, tx in enumerate(txs):
+                    if index == 1 and self.negative:
+                        self.archive[role + "Rejection"] = reject_wrong_answer(conn, bad)
                     conn.submit(tx.tx)
             self.archive[role] = dict(payments=[tx.tx for tx in txs])
             schedules.append([(0, tx.txid.hex()) for tx in txs])

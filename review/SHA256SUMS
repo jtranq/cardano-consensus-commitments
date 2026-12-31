@@ -22,14 +22,15 @@ f9fcd326a877d0fe707bffb926564d066d4092ee5ebaf7c901f824cbe35d5d80  ../readiness/a
 6b24524c4e6e8e5b47c6d3bb7ba172a1af35fd7b69b3387f2ce8d20556c66964  ../readiness/archive.py
 9e0911b16be793cd09c87596a4c619bec5728aecf0326d1ed4d9a1241559854f  ../readiness/audit_network.py
 a3686970b8f65011a295891ea57bebe8c7be4dedd6dec441de7f54687af01362  ../readiness/candidate_boot.py
-9c83f819dd2620e4a9c7ff14005091c646b0affe6e301c717bbd1fd813b374f7  ../readiness/candidate_faults.py
+6f249574f91ed2921650171a1b2791742f5be2cc99da471df8e708cdeb04848a  ../readiness/candidate_faults.py
 ae7b699f55d008122d31276fff94903e5bcd6d8293519d0f299f3f5e3f891af4  ../readiness/candidate_network.py
 d6488df80040d05271c030b15907d21a46da1bd2aec8b7296f6c2e60da64c9cb  ../readiness/candidate_report.py
 0c1109e90a7714829454180c3878ebd6563c09381d39e48aaf42a926b05a1350  ../readiness/candidate_sites.py
 ffd60f04a6d4d17217aeabf6786e706a1c2466ed67dec5e68cab73749594db3c  ../readiness/catchup.py
-516f7520f10339d215ba0c3fc255ec56157d27931672bc9e1f5b6546684d5fbe  ../readiness/divergence.py
+0173a0f2f5cf724a4a39427b363ec41b861ed82786706e561d192af367e61729  ../readiness/divergence.py
+0a56a4c689f97a40acb947f62276ab480e53017be946af1e28ada39da193b4d0  ../readiness/election_fork.py
 e34d4680e2c77690c2fcd920a116622a1c31153a38def7337659b79048c149a4  ../readiness/election_snapshot.py
-309813501ffe0eed3446e8ebe9b173b67bae5aba2f742d2fbd01ca498a68ba27  ../readiness/election_trial.py
+77341db470923807440db796495de80d781ef89be64ce4418e074368d64a113b  ../readiness/election_trial.py
 06f52ac96afe85a141bb21d2cb5e90c0814b157a787433b8e46347c40fc2c2b0  ../readiness/encoding.py
 e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/fetch_driver.py
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py
@@ -188,7 +189,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 e816f910e6714c01a27db01b30711dab7445276790d69973dd66aae5043ec99c  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-6678a3ac8b6ecbef073b957a2a45a06e80b9f27ccfdac3e44d0b7357b54e6480  ../review/qualification.md
+f4b7a30f2d9cbc3652a3de8259922aee41da81dd7627dc5490b23fb7a45c2a7b  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
