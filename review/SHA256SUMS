@@ -5,7 +5,7 @@ d3ea9bbac9ca3d4211dc227631908e92bb9aa41b39a8bf4d13cadb50cbb1c5ca  ../.github/wor
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
 001db2604bce849439cc725dc47fb6f85ecbf8e4985f2ac2319e13398bd3ba91  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
-7d239f95d36f9dff66af5ab0aefe0c7aba97c98e92591d6e0fe2efcb9375ae4a  ../devnet/cluster.py
+fbed66c7010a91da8b68a1bd8e4f989f3eb79a8486094633c48ddcb44dba4d70  ../devnet/cluster.py
 86546fb10b35cdc424f7513355b7aea80ecd5bf8a9e375aa8a07f1fa10810c06  ../devnet/lifecycle/Main.hs
 217958fdec2756dc532785e1a9a11f17916d74f89860439b9fcba91add8baf8e  ../devnet/lifecycle/ZeroStake.hs
 a10654d045887ed3a064159f8f9c1ce31ba09cc4e80b8cd2398c5d7544aa1f2f  ../devnet/lifecycle/candidate-lifecycle.cabal

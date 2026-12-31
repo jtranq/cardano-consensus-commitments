@@ -8,6 +8,7 @@ import os
 import signal
 import socket
 import subprocess
+import sys
 import time
 
 MAGIC = 20261224
@@ -170,9 +171,13 @@ def check_cpus(pid, cpus):
 @contextmanager
 def node(
     binary, seed, root, name, port, peers, pool=None, *,
-    heap_mib=128, usage=None, ipc=False, eventlog=False, cpus=None, startup_timeout=30,
+    heap_mib=128, usage=None, ipc=None, eventlog=False, cpus=None, startup_timeout=30,
     shutdown_timeout=20,
 ):
+    # SIGINT can leave a macOS node running past the next snapshot or fork.
+    # Closing the node's shutdown pipe requests an orderly database close.
+    if ipc is None:
+        ipc = sys.platform == "darwin"
     folder = root / name
     folder.mkdir(exist_ok=True)
     sock = folder / "node.socket"
