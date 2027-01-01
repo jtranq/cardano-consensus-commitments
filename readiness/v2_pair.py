@@ -1,4 +1,4 @@
-"""Run a full-size private producer and restarting validating peer on one Linux host."""
+"""Run a full-size private producer and validating peer on one Linux host."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -15,10 +15,11 @@ import cbor2
 
 from candidate_network import MAINNET_OUTPUTS, sample_outputs, seed_outputs
 from cluster import generate, node, ports, query, read, wait_for, write
-from election_trial import MAGIC, ordered, require
+from election_trial import MAGIC, decode_block, ordered, require
 from integrated import DATA
 from links import link
 from linux_trial import digest
+from scenarios import find_event
 from script_workload import TRAFFIC
 from testnet import timings
 from v2_capacity import CLI_SHA256, K, NODE_SHA256, SLOT_MS, audit_chain, drive, regenerate
@@ -39,8 +40,14 @@ def identity(binary, cli, signed):
     return dict(binary=candidate)
 
 
-def trial(binary, cli, work, signed):
+def trial(binary, cli, work, signed, fault=None):
     build = identity(binary, cli, signed)
+    producer_binary = binary
+    if fault:
+        require(signed and fault in ("missing", "incorrect"), "invalid negative control")
+        producer_binary = binary.with_name("delayed-" + fault)
+        build.update(control=fault, controlBinary=digest(producer_binary))
+        require(build["controlBinary"] != build["binary"], "identical control and validator")
     weights = read(DATA / "weights.json")
     seed, root = work / "seed", work / "network"
     generate(cli, seed, magic=MAGIC)
@@ -56,7 +63,8 @@ def trial(binary, cli, work, signed):
     usage, first, outage = {}, {}, {}
 
     def launch(name, port, peers, stats, pool=None):
-        return node(binary, seed, root, name, port, peers, pool, ipc=True, usage=stats,
+        executable = producer_binary if name == "producer" else binary
+        return node(executable, seed, root, name, port, peers, pool, ipc=True, usage=stats,
                     heap_mib=HEAP, startup_timeout=1200, shutdown_timeout=300)
 
     def tip(log):
@@ -95,26 +103,46 @@ def trial(binary, cli, work, signed):
                 outage["opened"] = tip(producer)["block"]
                 print("Relay socket reopened", outage, flush=True)
 
-        end = drive(cli, seed, details, producer, record, LEAD, observe)
-        require(resumed is not None, "no relay restart")
-        resumed.result()
-        outage.setdefault("opened", tip(producer)["block"])
+        end = drive(cli, seed, details, producer, record, LEAD, None if fault else observe)
+        record["link"] = stats
+        if fault:
+            rejection = wait_for(lambda: find_event(relay_log, "InvalidBlock"), 120,
+                                 "no late rejection", interval=1)
+            final = tip(relay_log)
+            record.update(invalidHash=rejection["block"]["hash"], error=str(rejection["error"]),
+                          relayTip={k: final[k] for k in ("hash", "block", "slot")})
+            print("Validator stopped at", record["relayTip"], flush=True)
+        else:
+            require(resumed is not None, "no relay restart")
+            resumed.result()
+            outage.setdefault("opened", tip(producer)["block"])
 
-        def caught():
-            t = tip(relay_log)
-            return t if (t.get("slot") or 0) >= end else None
+            def caught():
+                t = tip(relay_log)
+                return t if (t.get("slot") or 0) >= end else None
 
-        final = wait_for(caught, 900, "relay did not catch up", interval=0.5)
-        outage["after"] = final["block"]
-        record.update(outage=outage, link=stats)
-        print("Caught up", end, outage, flush=True)
+            final = wait_for(caught, 900, "relay did not catch up", interval=0.5)
+            outage["after"] = final["block"]
+            record["outage"] = outage
+            print("Caught up", end, outage, flush=True)
 
-    require(build == identity(binary, cli, signed), "changed build")
+    require(all(build[k] == v for k, v in identity(binary, cli, signed).items()), "changed build")
     for role, key in (("producer", "chain"), ("relay", "received")):
-        require(not timings(root / role / "events.jsonl")["InvalidBlock"], "unexpected rejection")
-        record[key] = [bytes(b[4]) for b in ordered(root, role) if b[1][1] <= end]
-    record.update(peakKiB=usage["producer"].ru_maxrss,
-                  relayPeakKiB=[first["relay"].ru_maxrss, usage["relay"].ru_maxrss])
+        trace = timings(root / role / "events.jsonl")
+        limit = end
+        if fault and role == "relay":
+            # A volatile DB can contain unadopted blocks. Retain the selected
+            # prefix and check every reported valid candidate against it.
+            limit = record["relayTip"]["slot"]
+            record["validated"] = sorted(set(trace["ValidCandidate"]) - {"genesis (origin)"})
+        else:
+            require(not trace["InvalidBlock"], "unexpected rejection")
+        record[key] = [bytes(b[4]) for b in ordered(root, role) if b[1][1] <= limit]
+    record.update(peakKiB=usage["producer"].ru_maxrss, relayPeakKiB=[first["relay"].ru_maxrss])
+    if fault:
+        require(digest(producer_binary) == build["controlBinary"], "changed negative control")
+    else:
+        record["relayPeakKiB"].append(usage["relay"].ru_maxrss)
     return record
 
 
@@ -135,9 +163,45 @@ def check_peer(record, epochs):
     return dict(outage=outage, relayPeakKiB=peaks, linkBytes=record["link"]["bytes"])
 
 
-def report(folder, signed, suite=None):
+def check_control(record, result):
+    """A negative fixture must identify the exact first bad block and its valid parent."""
+    bad = result["firstInvalid"]
+    height = bad["height"]
+    prefix = record["received"]
+    require(record["control"] == result["control"] and len(record["controlBinary"]) == 64
+            and record["controlBinary"] not in (record["binary"], NODE_SHA256),
+            "wrong control executable")
+    require(record["relayProbes"] == record["probes"] and len(record["chain"]) >= 1033
+            and 0 < len(prefix) == height and prefix == record["chain"][:height],
+            "wrong validated prefix")
+    decoded = [decode_block(raw)[:2] for raw in prefix]
+    body, parent = decoded[-1]
+    require(record["relayTip"] == dict(block=height-1, slot=body[1], hash=bad["parent"])
+            and parent.hex() == bad["parent"] and record["validated"]
+            and set(record["validated"]) <= {key.hex() for _, key in decoded},
+            "unexpected chain selection after rejection")
+    reason = record["error"]
+    supplied = bad["supplied"]
+    require(record["invalidHash"] == bad["hash"] and "InvalidCommitment" in reason
+            and bad["expected"] in reason and ("Nothing" in reason) == (supplied is None)
+            and (supplied is None or supplied in reason), "wrong rejection")
+    peaks = record["relayPeakKiB"]
+    require(len(peaks) == 1 and all(type(p) is int and p > 0 for p in [*peaks, record["peakKiB"]])
+            and record["link"]["targetRttMs"] == 90.84 and record["link"]["bytes"] > 0,
+            "missing control observations")
+    # The first rejected transaction-bearing block is in epoch two. All
+    # earlier epoch-two blocks are empty by construction.
+    return dict(controlBinary=record["controlBinary"], validatedBlocks=height,
+                validatedTransactions=sum(r["transactions"] for r in result["perEpoch"][:2]),
+                validatedScripts=sum(r["scripts"] for r in result["perEpoch"][:2]),
+                relayTip=record["relayTip"], relayPeakKiB=peaks,
+                rejectionReason="InvalidCommitment", linkBytes=record["link"]["bytes"])
+
+
+def report(folder, signed, suite=None, fault=None):
     raw = (folder / "network.cbor.gz").read_bytes()
     data = cbor2.loads(gzip.decompress(raw))
+    require(fault == data.get("control") and (signed or not fault), "wrong trial mode")
     require(data["cli"] == CLI_SHA256, "unknown CLI")
     if signed:
         require(data["binary"] != NODE_SHA256 and len(data["plan"]) == 64, "missing v2 identity")
@@ -148,9 +212,9 @@ def report(folder, signed, suite=None):
         require(signed and data["cli"] == tools["cli"] and tools["build"]["candidate"] ==
                 dict(binary=data["binary"], plan=data["plan"]), "different private suite")
     regenerate(data)
-    result = audit_chain(data, signed=signed, heap=HEAP, lead=LEAD)
-    result.update(check_peer(data, result["perEpoch"]), archive=sha256(raw).hexdigest(),
-                  plan=data.get("plan"))
+    result = audit_chain(data, signed=signed, heap=HEAP, lead=LEAD, fault=fault)
+    peer = check_control(data, result) if fault else check_peer(data, result["perEpoch"])
+    result.update(peer, archive=sha256(raw).hexdigest(), plan=data.get("plan"))
     return result
 
 
@@ -158,7 +222,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--run", type=Path, nargs=2, metavar=("NODE", "CLI"))
-    parser.add_argument("--stock", action="store_true", help="use the ten-field upstream release")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stock", action="store_true", help="use the ten-field upstream release")
+    mode.add_argument("--fault", choices=("missing", "incorrect"),
+                      help="require rejection of a signed epoch-two negative control")
     parser.add_argument("--suite", type=Path, help="require the candidate and CLI from this suite.json")
     args = parser.parse_args()
     signed = not args.stock
@@ -166,21 +233,22 @@ def main():
         args.output.mkdir(parents=True)
         with TemporaryDirectory() as tmp:
             try:
-                data = trial(*(p.resolve() for p in args.run), Path(tmp), signed)
+                data = trial(*(p.resolve() for p in args.run), Path(tmp), signed, args.fault)
             except Exception:
                 for path in (Path(tmp) / "network").glob("*/stderr"):
                     print(path.parent.name, path.read_text()[-1800:], flush=True)
                 raise
         raw = gzip.compress(cbor2.dumps(data), mtime=0)
         (args.output / "network.cbor.gz").write_bytes(raw)
-    summary = report(args.output, signed, args.suite)
+    summary = report(args.output, signed, args.suite, args.fault)
     target = args.output / "summary.json"
     if args.run:
         write(target, summary)
     require(read(target) == summary, "changed pair result")
     print(json.dumps(summary, indent=2))
     if args.run and signed and os.environ.get("GITHUB_ACTIONS") == "true":
-        print("::notice title=V2 full-size pair::" + json.dumps(summary, separators=(",", ":")))
+        label = args.fault or "pair"
+        print(f"::notice title=V2 full-size {label}::" + json.dumps(summary, separators=(",", ":")))
 
 
 if __name__ == "__main__":

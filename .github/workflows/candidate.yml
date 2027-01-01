@@ -9,6 +9,10 @@ on:
         type: boolean
         default: false
         description: Run the 10,734,520-output producer and relay trial
+      late_controls:
+        type: boolean
+        default: false
+        description: Require both signed rejection cases under full-size script traffic
 
 permissions:
   contents: read
@@ -26,6 +30,7 @@ jobs:
     name: Full node, codecs and private network (${{ matrix.profile }})
     env:
       PROFILE: ${{ matrix.profile }}
+      V2_LATE_CONTROLS: ${{ matrix.profile == 'v2' && (inputs.late_controls || (github.event_name == 'push' && contains(github.event.head_commit.message, '[late-controls]'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -154,3 +159,37 @@ jobs:
         run: |
           cmp "$RUNNER_TEMP/pair/summary.json" "$RUNNER_TEMP/pair-copy/summary.json"
           python3 readiness/v2_pair.py "$RUNNER_TEMP/pair-copy" --suite "$RUNNER_TEMP/elections/suite.json"
+      - name: Reject signed epoch-two controls under script traffic
+        if: env.V2_LATE_CONTROLS == 'true'
+        timeout-minutes: 85
+        run: |
+          for fault in missing incorrect; do
+            python3 -u readiness/v2_pair.py "$RUNNER_TEMP/controls/$fault" --fault "$fault" \
+              --suite "$RUNNER_TEMP/elections/suite.json" \
+              --run "$RUNNER_TEMP/$PROFILE/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
+          done
+      - name: Retain the two public rejection records
+        if: env.V2_LATE_CONTROLS == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-delayed-controls
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/controls/*/network.cbor.gz
+            ${{ runner.temp }}/controls/*/summary.json
+      - name: Download the rejection records
+        if: env.V2_LATE_CONTROLS == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: v2-delayed-controls
+          path: ${{ runner.temp }}/controls-copy
+          digest-mismatch: error
+      - name: Recompute the rejected roots and compare the exact accepted prefixes
+        if: env.V2_LATE_CONTROLS == 'true'
+        run: |
+          for fault in missing incorrect; do
+            cmp "$RUNNER_TEMP/controls/$fault/summary.json" "$RUNNER_TEMP/controls-copy/$fault/summary.json"
+            python3 readiness/v2_pair.py "$RUNNER_TEMP/controls-copy/$fault" --fault "$fault" \
+              --suite "$RUNNER_TEMP/elections/suite.json"
+          done

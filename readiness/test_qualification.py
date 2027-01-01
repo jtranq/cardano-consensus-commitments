@@ -98,6 +98,59 @@ class RelayWorkload(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pair.check_peer(live | change, epochs)
 
+    def test_delayed_controls_require_the_first_nonempty_block(self):
+        """Synthetic headers test the archive reader only. No KES signatures are produced."""
+        import cbor2
+        from election_trial import decode_block
+        import independent_v2 as other
+        import v2_pair as pair
+
+        folder = DATA.parent / "qualification/stock-pair"
+        stock = read_cbor(folder, "network")
+        roots = list(map(bytes.fromhex, pair.read(folder / "summary.json")["roots"]))
+        for fault in ("missing", "incorrect"):
+            live = dict(stock, control=fault, controlBinary="a"*64, binary="b"*64,
+                        chain=[], relayPeakKiB=[100], validated=[])
+            del live["received"]
+            previous = None
+            for raw in stock["chain"]:
+                body, _, ids = decode_block(raw, missing=True)
+                body[2] = previous
+                height, slot = body[:2]
+                epoch = slot // (20 * pair.K)
+                active, future = roots[epoch:epoch+2]
+                tx = other.transactions(ids)[0]
+                expected = other.commitment(pair.MAGIC, slot, epoch, tx,
+                                            other.elections(epoch, active, future))
+                bad = epoch == 2 and bool(ids)
+                if not bad:
+                    body.append(expected)
+                elif fault == "incorrect":
+                    state = other.elections(epoch, active, other.digest(future))
+                    body.append(other.commitment(pair.MAGIC, slot, epoch, tx, state))
+                header = cbor2.dumps([body, bytes(448)])
+                key = other.digest(header)
+                if bad and "received" not in live:
+                    supplied = "Nothing" if fault == "missing" else body[10].hex()
+                    live.update(received=live["chain"].copy(), invalidHash=key.hex(),
+                                error=f"InvalidCommitment {expected.hex()} {supplied}")
+                if "received" not in live:
+                    live["validated"].append(key.hex())
+                    live["relayTip"] = dict(block=height, slot=slot, hash=key.hex())
+                live["chain"].append(raw[:3] + header + raw[-body[6]:])
+                previous = key
+            args = dict(signed=True, heap=pair.HEAP, lead=pair.LEAD)
+            result = pair.audit_chain(live, fault=fault, **args)
+            self.assertFalse(result["signedCommitments"])
+            self.assertEqual(pair.check_control(live, result)["validatedBlocks"],
+                             len(live["received"]))
+            for change in (dict(received=live["received"][:-1]),
+                           dict(validated=live["validated"] + [live["invalidHash"]]),
+                           dict(invalidHash="0"*64), dict(error="InvalidCommitment"),
+                           dict(relayTip=live["relayTip"] | dict(hash=live["invalidHash"]))):
+                with self.assertRaises(ValueError):
+                    pair.check_control(live | change, result)
+
     def test_upstream_capacity_archive(self):
         import v2_capacity as v
         from hashlib import sha256

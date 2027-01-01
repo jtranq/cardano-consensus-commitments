@@ -113,14 +113,15 @@ def audit(record):
     return audit_chain(record, signed=False, heap=HEAP, lead=LEAD)
 
 
-def audit_chain(record, *, signed, heap, lead):
-    """Check actual or hypothetical roots, with the wire format fixed by the caller."""
+def audit_chain(record, *, signed, heap, lead, fault=None):
+    """The caller selects the wire format and any explicitly requested negative fixture."""
     from check_independent import pools, tx_cases
     from election import combine, consensus, h
     from pair_input import trie
     from script_workload import SCRIPT
     from v2_network import entries
 
+    require(fault is None or (signed and fault in ("missing", "incorrect")), "unknown control")
     weights = read(DATA / "weights.json")
     markers = dict.fromkeys(probes(MAINNET_OUTPUTS, weights), 2_000_000)
     require(record["probes"] == markers, "dormant output probes")
@@ -148,10 +149,15 @@ def audit_chain(record, *, signed, heap, lead):
     parent, last, seen = None, -1, []
     trace = sha256()
     openings = []
+    failures = []
     for i, raw in enumerate(record["chain"]):
-        body, key, ids = decode_block(raw, missing=not signed)
+        header, bodies, witnesses, _, invalid = cbor2.loads(raw)[1]
+        control = fault if header[0][1] // (K * 20) == 2 and bodies else None
+        omitted = not signed or control == "missing"
+        body, key, ids = decode_block(raw, missing=omitted)
         height, slot, previous = body[:3]
-        require(len(body) == (11 if signed else 10) and (height, previous) == (i, parent) and slot > last, "wrong wire format or chain")
+        require(len(body) == (10 if omitted else 11) and (height, previous) == (i, parent)
+                and slot > last, "wrong wire format or chain")
         parent, last = key, slot
         e = slot // (K * 20)
         require(e < len(snapshots), "missing snapshot")
@@ -162,7 +168,6 @@ def audit_chain(record, *, signed, heap, lead):
         row["blocks"] += 1
         row["transactions"] += len(ids)
         row["deposits"] += sum(tx in deposits for tx in ids)
-        _, bodies, witnesses, _, invalid = cbor2.loads(raw)[1]
         require(not invalid and len(witnesses) == len(ids) == len(bodies), "invalid transaction")
         # Recover the exact epoch-two set from the initial delegation map and
         # the deposits actually included before the first boundary.
@@ -185,7 +190,16 @@ def audit_chain(record, *, signed, heap, lead):
         pair = consensus(e, *roots[e:e+2])
         tx = trie(ids)
         commitment = combine(MAGIC, slot, e, tx, pair)
-        if signed:
+        if control:
+            supplied = None
+            if control == "incorrect":
+                bad = consensus(e, roots[e], h(roots[e+1]))
+                supplied = combine(MAGIC, slot, e, tx, bad)
+                require(body[10] == supplied != commitment, "different false forecast")
+            failures.append(dict(height=i, slot=slot, hash=key.hex(), parent=previous.hex(),
+                                 transactions=len(ids), expected=commitment.hex(),
+                                 supplied=None if omitted else supplied.hex()))
+        elif signed:
             require(body[10] == commitment, "signed commitment mismatch")
         context = MAGIC, slot, e, commitment
         if signed and row["blocks"] == 1:
@@ -203,7 +217,13 @@ def audit_chain(record, *, signed, heap, lead):
             "wrong promoted pool weights")
     details = (dict(commitmentsSha256=trace.hexdigest(), boundaryProofs=openings) if signed
                else dict(hypotheticalSha256=trace.hexdigest()))
-    return dict(tool="candidate" if signed else "stock", signedCommitments=signed,
+    if fault:
+        require(failures and failures[0]["height"] + 1 < len(record["chain"]),
+                "missing nonempty control or descendant")
+        details = dict(control=fault, firstInvalid=failures[0], invalidBlocks=len(failures),
+                       expectedSha256=trace.hexdigest(), expectedBoundaryProofs=openings)
+    return dict(tool="control" if fault else ("candidate" if signed else "stock"),
+                signedCommitments=signed and fault is None,
                 networkMagic=MAGIC, heapLimitMiB=heap,
                 slotMs=SLOT_MS, epochLength=K * 20, leadSeconds=lead, outputs=MAINNET_OUTPUTS,
                 pools=len(weights), demandRows=len(batches), perEpoch=per_epoch,

@@ -403,6 +403,24 @@ python3 readiness/v2_pair.py "$PAIR" --suite "$EVIDENCE/suite.json"
 
 The [candidate workflow](../.github/workflows/candidate.yml) enables this trial with the `full_size` dispatch input or a `[full-size]` push on main. The v2 job reuses the just-tested executable and requires the same node, Cabal plan and CLI hashes. It downloads and rechecks `v2-full-size-pair` after upload. Keep its summary and digest outside the temporary artifact store. The trial covers a relay outage and rejoin. It still needs competing branches, signed negative controls, a broader script and UTxO mix and longer runs under production conditions. A process peak or a sum of peaks cannot serve as an upstream comparison.
 
+## Signed rejection during script traffic
+
+The optional `late_controls` job input or a `[late-controls]` push on main selects two additional private producers. The build links the ordinary candidate first. Each test producer is built separately, with the same activation predicate as the candidate. They follow v2 until the first nonempty block of epoch two. On every nonempty block in that epoch, one omits the commitment and the other uses BLAKE2b-256 of the forecast root in place of the root. All other inputs to the digest stay unchanged. The producer can extend its own branch. The validator always runs the unmodified v2 executable identified by the private suite.
+
+Use a fresh build and suite as described [below](#rechecking-a-private-suite), enabling the extra binaries when building. The two cases run sequentially. Each starts two fresh databases, uses the [same full-size genesis procedure and schedule](#two-nodes-at-full-utxo-count) and leaves the peer connected during both transitions. Each run checks the complete producer schedule separately from the shorter validated prefix.
+
+```sh
+V2_LATE_CONTROLS=true bash devnet/build.sh "$BUILD" v2 --negative
+python3 readiness/election_trial.py "$EVIDENCE" --run "$BUILD" "$CLI" "$STOCK"
+for fault in missing incorrect
+do
+  python3 readiness/v2_pair.py "$CONTROLS/$fault" --fault "$fault" --suite "$EVIDENCE/suite.json" --run "$BUILD/honest" "$CLI"
+  python3 readiness/v2_pair.py "$CONTROLS/$fault" --fault "$fault" --suite "$EVIDENCE/suite.json"
+done
+```
+
+The checker requires the exact first offending header hash, the independently expected commitment, the actual supplied value or its absence and an `InvalidCommitment` error. The validator's selected tip must equal the parent of that block, every retained prefix byte must match, and every observed valid candidate must belong to that prefix. The checker only accepts the specified departures from the encoding. Its expected roots after rejection refer to the producer's branch. The live node checks signatures and ledger validity. The offline reader checks the recorded data, including header width and body hashes. Synthetic tests with placeholder signatures only exercise that reader. A rejection on one branch alone cannot demonstrate recovery from a competing valid fork.
+
 ## Rechecking a private suite
 
 On a successful v2 job from a push to main, the [workflow](../.github/workflows/candidate.yml) requests 14 days of retention for `v2-public-evidence`. The archive includes the original positive and negative blocks, initial public genesis data, both branches, replay rows, boundary traces and the relay workload. The workflow selects these files explicitly. The binary and plan hashes are measurements. The archive omits the executables, private keys and node databases.

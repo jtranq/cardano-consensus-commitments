@@ -263,6 +263,21 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
         exit 1
       fi
       build_node incompatible
+      if [[ ${V2_LATE_CONTROLS:-false} == true ]]; then
+        # Two private test producers. Keep empty blocks valid so the first
+        # rejection in epoch two always names a block carrying transactions.
+        for fault in missing incorrect; do
+          if [[ $fault == missing ]]; then
+            sed '/^  | otherwise = (Just root,/i\  | epoch == 2, not (null txs) = (Nothing, Nothing)' \
+              "$here/v2/Commitment.hs" > "consensus/$module"
+          else
+            sed 's/"\\x01", future]/"\\x01", if epoch == 2 \&\& not (null txs) then C.hashBytes future else future]/' \
+              "$here/v2/Commitment.hs" > "consensus/$module"
+          fi
+          grep -q 'epoch == 2.*not (null txs)' "consensus/$module"
+          build_node "delayed-$fault"
+        done
+      fi
     fi
     if [[ $inspect == --negative || $inspect == --observer ]]; then
       # Instrument a separate analyser only after linking both node binaries.
