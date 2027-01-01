@@ -103,3 +103,16 @@ jobs:
             ${{ runner.temp }}/elections/fork/replay/resume/ledger.csv
             ${{ runner.temp }}/elections/fork/replay/prepare/native.json
             ${{ runner.temp }}/elections/fork/replay/prepare/prepare.log
+      - name: Download the published v2 archive into a fresh directory
+        if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: v2-public-evidence
+          path: ${{ runner.temp }}/retained
+          digest-mismatch: error
+      - name: Recheck downloaded private trial against the original build and reject altered copies
+        if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          pin=$(sha256sum "$RUNNER_TEMP/elections/suite.json" | cut -d ' ' -f 1)
+          python3 readiness/v2_suite.py "$RUNNER_TEMP/retained" "$pin" --test-corruption \
+            --tools "$RUNNER_TEMP/$PROFILE" "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"

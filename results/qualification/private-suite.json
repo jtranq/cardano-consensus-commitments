@@ -1,0 +1,135 @@
+{
+  "commit": "08580b170394a5dc74b5d12422f2ea2199636422",
+  "completed": "2027-01-01T13:27:53Z",
+  "conclusion": "success",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53143347261/job/164565869170",
+  "started": "2027-01-01T13:12:36Z",
+  "archive": {
+    "digest": "sha256:4ab022bd165f3c3e623cf88c0ebf5355502ef91d3f6504e3beec92dec0a624a0",
+    "expires_at": "2027-01-15T13:27:49Z",
+    "id": 18402978520,
+    "name": "v2-public-evidence",
+    "size_in_bytes": 1658418
+  },
+  "pin": "b52477f93c07b484082adede48427154828304bd5efded2506e23797c06146bf",
+  "annotations": [
+    {
+      "title": "V2 relay workload",
+      "report": {
+        "blocksByEpoch": [
+          75,
+          75,
+          1
+        ],
+        "pools": 2875,
+        "transactions": 1377,
+        "proofs": {
+          "pool": 17250,
+          "rejectedPool": 120750,
+          "transaction": 1377,
+          "rejectedTransaction": 6885
+        },
+        "poolTranscript": "abca704be5486fbf22f6accd086d9393c615deb98f93ce5420782ee7cd0b900d",
+        "scripts": 344,
+        "roots": [
+          "312d63f0633fc8d7b305cb883baf36aa9ab998a131788ea0e634d8396b27adea",
+          "312d63f0633fc8d7b305cb883baf36aa9ab998a131788ea0e634d8396b27adea",
+          "b68beb3be35d2698d4e8fe5c7e3d13f9494981106900424d77568608e3017c9c",
+          "add032013f05423bcafc3117ae3af36e1d8cd432eca42552f598f90c882f87ee"
+        ],
+        "outputs": 50000,
+        "links": {
+          "relay": 1361275,
+          "edge": 1359880
+        },
+        "outage": {
+          "before": 19,
+          "offline": 48,
+          "after": 150
+        },
+        "tip": "cd92872c127cad58ccae4b58e9939380dfc60168b79cd97780f0df02d73ae928",
+        "candidate": {
+          "binary": "4c57ca914be6656593ba927ccfa0347b478a7d6c37f534cc17f789befd3f76ad",
+          "plan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+        },
+        "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+        "genesisHash": "be7c9e54a83bac1f9cc1aa262de84de1dd196f8f061d0d1fa00b4d877a40193f",
+        "slotMs": 10,
+        "epochLength": 3200,
+        "demandRows": 96,
+        "archive": "2f60a6c72e49e491c0303d02db499851f13af31bbf95aea383512a2a416009e3"
+      }
+    },
+    {
+      "title": "V2 competing branches",
+      "report": {
+        "commonSlot": 37,
+        "epochLength": 2400,
+        "rollbackBlocks": 75,
+        "removedPayment": "3d99091597ade7bbe05cc8088007419e0320261ce3a7bf53d5ffc895568b658a",
+        "activeStakeDifference": 700000000,
+        "discardedStakeRoot": "895f2f525aeb82d11a3af95b6a1471b544e4b4364bc7427f7bd381cf38bd696b",
+        "recoveredStakeRoot": "84e4cf47a91ec2a081bfda23915620e4a627ef73ec6b51ba90a4763fe2cf9a0a",
+        "discarded": {
+          "hash": "0aac0cc3fc96625cb37c8bdac35de3d117fd827f86c5990f0d832ac8606c57eb",
+          "block": 76,
+          "slot": 4848
+        },
+        "recovered": {
+          "hash": "8520cd99e82fa3ca49fee2a3efd3483587f2aa09f9897aabd7d9b4d9aead6f63",
+          "block": 702,
+          "slot": 4852
+        },
+        "matchedAfterRestart": true,
+        "immutableBlocks": 350,
+        "branches": {
+          "short": {
+            "blocks": 77,
+            "transactions": 60,
+            "scripts": 15,
+            "roots": [
+              "84e4cf47a91ec2a081bfda23915620e4a627ef73ec6b51ba90a4763fe2cf9a0a",
+              "84e4cf47a91ec2a081bfda23915620e4a627ef73ec6b51ba90a4763fe2cf9a0a",
+              "895f2f525aeb82d11a3af95b6a1471b544e4b4364bc7427f7bd381cf38bd696b",
+              "863b377ad1547f78f5f62a5add271cfeb08ee49736f92d787b33dc16b369eac2"
+            ]
+          },
+          "long": {
+            "blocks": 703,
+            "transactions": 60,
+            "scripts": 15,
+            "roots": [
+              "84e4cf47a91ec2a081bfda23915620e4a627ef73ec6b51ba90a4763fe2cf9a0a",
+              "84e4cf47a91ec2a081bfda23915620e4a627ef73ec6b51ba90a4763fe2cf9a0a",
+              "84e4cf47a91ec2a081bfda23915620e4a627ef73ec6b51ba90a4763fe2cf9a0a",
+              "40a0eabb555aac66b6bca56024c47306b81bbcf02f1c1ce55684c7249d74efb1"
+            ]
+          }
+        },
+        "genesisOutputs": 1000,
+        "invalidScriptsRejected": 2,
+        "build": {
+          "candidate": {
+            "binary": "4c57ca914be6656593ba927ccfa0347b478a7d6c37f534cc17f789befd3f76ad",
+            "plan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+          },
+          "oracle": "0000260b079790e40e96a74db41dc542eef42370f0f4a3b92dbd3a49d5ba4e64",
+          "analyser": "9f006cc8ecebf6e5a0a63949bad98df156b805f50cd0fc48f24a0ef06ccdfe07",
+          "analyserPlan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+        },
+        "files": {
+          "fork.cbor.gz": "6a452f2643512bdb2150fd8af8a95fdce9c8f6a74d4359d84b3512a44e8c3a95",
+          "initial.cbor.gz": "7f110cafa9648b7af28739d5da64bab3586b3382f1e1095dac4ad721ec9db32b",
+          "replay/private.json": "81375ee26abcdea88ef807b33e57fba6e27a0cbf9d6d46f73ce84febdbb7050c",
+          "replay/roots.bin": "a3c1c191c71ccfa25e9bde4d808a1291eec06f4de305370bc05b5bc306f91f2c",
+          "replay/resume/roots.bin": "17d8eebc855943394e13beeefbe5e1c804fe66c394ff8f6d03392880501f9271",
+          "replay/ledger.csv": "adfd844cc42ff64d38efb7a868d539da1deac584d54fe203399cf42359d47368",
+          "replay/resume/ledger.csv": "230e59de0babdacc80918e4b7a0d8fe942b3d6bd669bf4072b5b3903d01c127a",
+          "replay/prepare/prepare.log": "a0f7c319923e25b4be9b9da48ba4b458f0f28956440c98bbb76713ec4deae2d0",
+          "replay/prepare/native.json": "6547bb58021576ea80012cfe7f444315adf86ec478cd47019a6bf391ba84dcf7"
+        },
+        "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb"
+      }
+    }
+  ]
+}

@@ -298,6 +298,10 @@ All three nodes agreed through block 131. The trial observed one epoch-two block
 
 On a successful v2 job from a push to main, the [workflow](../.github/workflows/candidate.yml) requests 14 days of retention for `v2-public-evidence`. The archive includes the original positive and negative blocks, initial public genesis data, both branches, replay rows, boundary traces and the relay workload. The workflow selects these files explicitly. The binary and plan hashes are measurements. The archive omits the executables, private keys and node databases.
 
+The [corrected CSV trial at 08580b1](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53143347261/job/164565869170) checked the cold and resumed ledgers and generated the [first archived suite](../results/qualification/private-suite.json). All three nodes agreed on 151 blocks across epochs of 75, 75 and 1 observed blocks. They processed 1,377 transactions with 344 Plutus V2 spends. The distant relay stopped at height 19 and recovered to height 150. The separate fork discarded 75 blocks, recovered the 703-block branch and checked 350 immutable blocks. Both trials used the same binary and plan digests as the earlier 132-block trial. The archive was 1,658,418 bytes. The repository stores the notices, manifest digest and archive metadata. Direct download in the research workspace returned HTTP 403 at the storage redirect, so that run verifies the files before upload only.
+
+For subsequent pushes, the workflow downloads the published artifact to a fresh directory, verifies its archive digest and uses the original manifest digest and original tools to check the downloaded copy. It then appends one byte in each of four disposable copies. The checker must identify the changed manifest, cold ledger CSV, resumed trace and relay report. The relay report mutation preserves its parsed JSON value. The manifest pins its exact bytes.
+
 Use the checkout matching the job's commit and its pinned Python dependencies. Set `RUN` to the candidate lifecycle run ID and `JOB` to the v2 job ID. Keep the suite digest independently when saving a copy.
 
 ```sh
@@ -305,7 +309,7 @@ REPO=jtranq/cardano-consensus-commitments
 PIN=$(gh api "repos/$REPO/check-runs/$JOB/annotations" \
   --jq '.[] | select(.title == "V2 private suite SHA-256") | .message')
 gh run download "$RUN" --repo "$REPO" -n v2-public-evidence -D "$EVIDENCE"
-python3 readiness/v2_suite.py "$EVIDENCE" "$PIN"
+python3 readiness/v2_suite.py "$EVIDENCE" "$PIN" --test-corruption
 ```
 
 For a local run use the fresh output directory of `readiness/election_trial.py --run` and the suite digest printed by that command. Add `--tools "$BUILD" "$CLI" "$STOCK"` to rehash the original executables and plans. The [offline checker](../readiness/v2_suite.py) verifies the manifest, compares the independent calculations and reruns the branch, boundary and relay checks. It also binds the source, observer patch and historical input files. It cannot establish which process ran, reconstruct the private network interaction, or independently authenticate the logs or the digest's publisher. The signed block controls test validation. Adoption and restart test recovery of the selected chain. These checks do not establish settlement.

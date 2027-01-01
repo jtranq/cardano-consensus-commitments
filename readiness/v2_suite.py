@@ -5,6 +5,8 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
 
 from election_trial import check_network, require
 from check_independent import signed
@@ -65,12 +67,40 @@ def verify(folder, pin, local=None):
     return actual
 
 
+def altered_copies(folder, pin):
+    """Exercise the archival checks on disposable copies of a verified suite."""
+    cases = {
+        "suite.json": "different private suite",
+        "fork/replay/ledger.csv": "changed fork files",
+        "fork/replay/resume/roots.bin": "changed fork files",
+        # Extra whitespace leaves the JSON value unchanged. Its bytes are pinned too.
+        "relays/summary.json": "changed private evidence",
+    }
+    with TemporaryDirectory() as tmp:
+        for i, (name, message) in enumerate(cases.items()):
+            copy = copytree(folder, Path(tmp) / str(i))
+            with (copy / name).open("ab") as stream:
+                stream.write(b" ")
+            try:
+                verify(copy, pin)
+            except ValueError as error:
+                if str(error) != message:
+                    raise
+            else:
+                raise ValueError(f"accepted modified {name}")
+            print("Rejected changed", name)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("pin", help="independently retained SHA-256 of suite.json")
     parser.add_argument("--tools", nargs=3, type=Path, metavar=("BUILD", "CLI", "STOCK"))
+    parser.add_argument("--test-corruption", action="store_true",
+                        help="repeat with four deliberately altered copies in temporary storage")
     args = parser.parse_args()
     result = verify(args.folder, args.pin, args.tools)
     print("Checked private evidence. Local executable comparison", bool(args.tools))
     print(json.dumps(result, indent=2))
+    if args.test_corruption:
+        altered_copies(args.folder, args.pin)
