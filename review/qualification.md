@@ -14,7 +14,7 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 | Checkpoint behavior | The [checkpoint tests](praos.md#rejection-and-fork-tests) cover stale keys, rollback and stopping at the last authenticated distribution. |
 | Private relay and fork recovery | [The archived trial](#rechecking-a-private-suite) checked a common tip, relay catch-up and a separate 75-block rollback across two boundaries on the same build. |
 | Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
-| Sustained multi-node load and faults | Open. [Two nodes at full UTxO count](#two-nodes-at-full-utxo-count) recovered from a relay outage. The same candidate rejected [both signed controls under load](#signed-rejection-during-script-traffic). The [partition trial](#partition-under-script-traffic) tracks competing Plutus branches and rollback. Sustained production testing remains outstanding. |
+| Sustained multi-node load and faults | Open. [One build](#full-size-trials-on-one-build) recovered from an outage, rejected two signed controls and rolled back 63 blocks with 10,734,520 outputs. Sustained production testing remains outstanding. |
 | Performance | Open. Require strict one-sided 95% upper bounds on the median paired increase over upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
 ## Independent comparison
@@ -359,6 +359,19 @@ python3 readiness/v2_capacity.py "$OUT" --run "$WORK/bin/cardano-node" "$WORK/bi
 
 The release producer and CLI report node revision `206291115de9cc2c6661827e60748468062f421b`. No v2 node, validating peer, competing fork or paired performance comparison participated in this run. A production exercise still needs the full candidate network under sustained load and faults. Do not combine this upstream result with a small v2 run to claim that criterion.
 
+## Full-size trials on one build
+
+The private runs below used the same candidate executable, SHA-256 `4c57ca914be6656593ba927ccfa0347b478a7d6c37f534cc17f789befd3f76ad`, and Cabal plan, SHA-256 `d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c`. The [qualification tests](../readiness/test_qualification.py) compare their manifests, CLI, source, binary and plan identities. The two faulty producers are separate fixtures. Each trial uses fresh keys and a new private genesis with 10,734,520 outputs and the same pool weight multiset.
+
+| Exercise | Observation | Evidence |
+| --- | --- | --- |
+| [Relay restart](#two-nodes-at-full-utxo-count) | Recovered the full 1,033-block prefix after missing a boundary | [Record](../results/qualification/full-size-pair.json) |
+| [Missing commitment](#signed-rejection-during-script-traffic) | Rejected height 701 and stayed at 700 | [Record](../results/qualification/delayed-controls.json) |
+| [Signed false forecast](#signed-rejection-during-script-traffic) | Rejected height 617 and stayed at 616 | [Record](../results/qualification/delayed-controls.json) |
+| [Competing branches](#partition-under-script-traffic) | Discarded 63 blocks and recovered both winning distributions | [Record](../results/qualification/full-size-fork.json) |
+
+These are short, separate two-process exercises on loopback. The 1,024 demand rows control transaction counts and target sizes. They do not reproduce production timing, churn through the full UTxO set or exercise a representative range of Plutus programs. The next qualification run should measure sustained throughput, workload diversity, stalls, rejected submissions and recovery while faults recur on separate machines. Preserve the same candidate identity across replay, load and performance studies. The results so far support retaining the 34-byte extension.
+
 ## Two nodes at full UTxO count
 
 The [v2 run at bf592a5](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53158967925/job/164614955374) matched all 1,033 blocks through slot 54,291 in both databases. The relay reported height 95 before stopping. It missed the first boundary at height 342. Its socket reopened at producer height 662 and it reached height 1,034. The audit stops at height 1,032, the last scheduled observation. The [job record](../results/qualification/full-size-pair.json) binds the validator to the same executable, build plan and CLI as the three-node trial and the separate 62-block rollback in this job.
@@ -449,6 +462,20 @@ done
 The checker requires the exact first offending header hash, the independently expected commitment, the actual supplied value or its absence and an `InvalidCommitment` error. The validator's selected tip must equal the parent of that block, every retained prefix byte must match, and every observed valid candidate must belong to that prefix. The checker only accepts the specified departures from the encoding. Its expected roots after rejection refer to the producer's branch. The live node checks signatures and ledger validity. The offline reader checks the recorded data, including header width and body hashes. Synthetic tests with placeholder signatures only exercise that reader. A rejection on one branch alone cannot demonstrate recovery from a competing valid fork.
 
 ## Partition under script traffic
+
+The [v2 run at 535dbb0](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53184705288/job/164696176497) passed the partition test. Both branches shared five blocks through slot 234. The smaller producer reached height 67 in epoch two, then restarted as a relay. It discarded 63 blocks containing 60 conflicting transactions with 15 script spends. The 305 delegated deposits on the winning branch in epoch zero increased the active stake in epoch two by 30,500 ADA. Substituting the winning distributions changed the computed commitment on every discarded block in epochs one and two.
+
+The relay socket reopened at producer height 858. The first observed tip after the switch was height 148 at slot 6,324. The relay subsequently reproduced all 1,033 winning blocks through slot 42,546 and matched the final active and forecast distributions. The winning branch included 8,919 transactions with 2,230 script spends across four observed epochs. No submission needed a retry. Both implementations agreed on 23,000 pool openings at the first blocks of those epochs and rejected 161,000 mutations. This branch recovery is an observation of node chain selection. It establishes no settlement depth.
+
+The [job record](../results/qualification/full-size-fork.json) includes both artifact digests, the pinned suite manifest, both branch summaries, process peaks and link byte counts. CI downloaded the partition archive and reproduced the full report in a fresh directory. The workspace received HTTP 403 downloading that archive. While the artifacts remain available through 15 January 2027, the following commands check the original records.
+
+```sh
+gh run download 53184705288 -n v2-public-evidence -D "$EVIDENCE"
+gh run download 53184705288 -n v2-partition -D "$BRANCH"
+echo "8ea69afc6194ac53268752b8f2b9e9c9766a2d1cc269219e3e1351f12aea7301  $EVIDENCE/suite.json" | sha256sum -c -
+echo "c82a9228e5295b422b3a7f7d94efacea9f73ca737dc243077a32fd0882f52c3a  $BRANCH/network.cbor.gz" | sha256sum -c -
+python3 readiness/v2_partition.py "$BRANCH" --suite "$EVIDENCE/suite.json"
+```
 
 The [partition trial](../readiness/v2_partition.py) starts two private producers on a loopback link with the full output count. After at least five shared blocks it closes the link. Both spend the same initial output. The primary submits 1,024 demand rows and sends payments to a delegated address. The second producer submits the first eight rows and returns payments to an enterprise address. Each branch exercises Plutus V2 and the incorrect redeemer. After observing an epoch-two block, the driver stops the smaller producer and restarts its database as a relay. It requires a new fork switch after restart, a shared prefix, competing descendants, rollback depth within the security parameter and identical winning blocks through the workload cutoff.
 

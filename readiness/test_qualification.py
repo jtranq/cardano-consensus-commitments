@@ -40,6 +40,46 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_full_size_fork_and_all_controls_share_the_candidate(self):
+        from hashlib import sha256
+        import v2_partition as v
+
+        folder = DATA.parent / "qualification"
+        outage = v.read(folder / "full-size-pair.json")
+        controls = v.read(folder / "delayed-controls.json")
+        fork = v.read(folder / "full-size-fork.json")
+        identity = outage["manifest"]["tools"]
+        for result in (outage, controls, fork):
+            manifest = result["manifest"]
+            self.assertEqual(sha256((json.dumps(manifest, indent=2)+"\n").encode()).hexdigest(),
+                             result["pin"])
+            self.assertEqual(manifest["tools"]["build"]["candidate"], identity["build"]["candidate"])
+            self.assertEqual(manifest["tools"]["cli"], identity["cli"])
+            self.assertEqual(manifest["source"], outage["manifest"]["source"])
+        trial = fork["partition"]
+        self.assertEqual(fork["conclusion"], "success")
+        self.assertEqual({k: trial[k] for k in ("binary", "plan")}, identity["build"]["candidate"])
+        self.assertIs(trial["signedCommitments"], True)
+        for field in ("cli", "pools", "outputs", "traffic", "demandRows", "transactions",
+                      "scripts", "scriptBlake2b256"):
+            self.assertEqual(trial[field], outage["fullSize"][field])
+        self.assertEqual((trial["securityParam"], trial["slotMs"]), (v.K, v.SLOT_MS))
+        self.assertEqual(trial["discardedBlocks"], trial["discard"]["block"]+1)
+        self.assertEqual(trial["discardedBlocks"] - trial["commonBlocks"], trial["rollbackBlocks"])
+        self.assertTrue(0 < trial["rollbackBlocks"] <= v.K)
+        self.assertEqual(trial["discard"]["slot"] // v.EPOCH, 2)
+        self.assertLess(trial["discard"]["block"], trial["switched"]["block"])
+        self.assertLess(trial["opened"]["block"], trial["blocks"])
+        self.assertGreaterEqual(trial["peerEnd"]["block"]+1, trial["blocks"])
+        self.assertEqual(trial["roots"][:2], trial["discardedRoots"][:2])
+        self.assertNotEqual(trial["roots"][2], trial["discardedRoots"][2])
+        for field in ("blocks", "transactions", "scripts"):
+            self.assertEqual(sum(row[field] for row in trial["perEpoch"]), trial[field])
+        for i, (_, proof) in enumerate(zip(trial["perEpoch"], trial["boundaryProofs"], strict=True)):
+            self.assertEqual(proof["roots"], trial["roots"][i:i+2])
+            self.assertEqual(proof["valid"], trial["pools"]*2)
+            self.assertEqual(proof["rejected"], proof["valid"]*7)
+
     def test_delayed_receipts_use_same_validator_and_stop_at_parent(self):
         from hashlib import sha256
         folder = DATA.parent / "qualification"
