@@ -1,0 +1,694 @@
+diff --git a/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/CanHardFork.hs b/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/CanHardFork.hs
+index 04ae3f946e96a4de19239b120c2c9622b8dcf603..317216d24476bbcfe4c304b6cac23cadd85b765b 100644
+--- a/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/CanHardFork.hs
++++ b/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/CanHardFork.hs
+@@ -363,7 +363,7 @@ translateLedgerStateByronToShelleyWrapper =
+                       epochNo
+                       (byronLedgerState ledgerByron)
+                 , shelleyLedgerTransition =
+-                    ShelleyTransitionInfo{shelleyAfterVoting = 0}
++                    ShelleyTransitionInfo{shelleyAfterVoting = 0, shelleyStakeRoot = Nothing}
+                 , shelleyLedgerTables = emptyLedgerTables
+                 }
+         }
+@@ -683,6 +683,7 @@ translateLedgerStateBabbageToConwayWrapper =
+     TranslateLedgerState
+       { translateLedgerStateWith = \_epochNo ->
+           noNewTickingDiffs
++            . primeShelleyStakeRoot (SL.sgNetworkMagic $ shelleyLedgerGenesis $ unwrapLedgerConfig cfgConway)
+             . unFlip
+             . unComp
+             . SL.translateEra' (getConwayTranslationContext cfgConway)
+@@ -721,6 +722,7 @@ translateLedgerStateConwayToDijkstraWrapper =
+     TranslateLedgerState
+       { translateLedgerStateWith = \_epochNo ->
+           noNewTickingDiffs
++            . primeShelleyStakeRoot (SL.sgNetworkMagic $ shelleyLedgerGenesis $ unwrapLedgerConfig cfgDijkstra)
+             . unFlip
+             . unComp
+             . SL.translateEra' (getDijkstraTranslationContext cfgDijkstra)
+diff --git a/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/Node.hs b/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/Node.hs
+index a06e55be6903fbaf4793a4f0fdf735a36e56ddc0..7ef9b45868cb3106179bfbe2f0d8d2c4bf7c7090 100644
+--- a/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/Node.hs
++++ b/ouroboros-consensus-cardano/src/ouroboros-consensus-cardano/Ouroboros/Consensus/Cardano/Node.hs
+@@ -861,7 +861,7 @@ protocolInfoCardano (SomeHasFS hasFS) paramsCardano
+             Shelley.ShelleyCodecConfig
+             Shelley.ShelleyCodecConfig
+             Shelley.ShelleyCodecConfig
+-            Shelley.ShelleyCodecConfig
++            (Shelley.ShelleySnapshotConfig $ SL.sgNetworkMagic genesisShelley)
+             Shelley.ShelleyCodecConfig
+       , topLevelConfigStorage =
+           CardanoStorageConfig
+@@ -940,11 +940,13 @@ protocolInfoCardano (SomeHasFS hasFS) paramsCardano
+           hasFS
+           tcfg
+           (Shelley.shelleyLedgerState stowed)
+-      pure . Flip . unstowLedgerTables $
+-        stowed
+-          { Shelley.shelleyLedgerState =
+-              seedInitialStakeSnapshots initialLeiosMaxKeyAge trigger newNES
+-          }
++      let seeded =
++            stowed
++              { Shelley.shelleyLedgerState =
++                  seedInitialStakeSnapshots initialLeiosMaxKeyAge trigger newNES
++              }
++      primed <- pure $! Shelley.primeShelleyStakeRoot (SL.sgNetworkMagic genesisShelley) seeded
++      pure . Flip $ unstowLedgerTables primed
+
+     shelleyTcfgs :: NP WrapTransitionConfig (CardanoShelleyEras c)
+     shelleyTcfgs =
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ebe6dc52520bffe022cda1f0f9d3bc05a3778dbf
+--- /dev/null
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
+@@ -0,0 +1,117 @@
++{-# LANGUAGE DataKinds #-}
++{-# LANGUAGE DeriveAnyClass #-}
++{-# LANGUAGE DeriveGeneric #-}
++{-# LANGUAGE OverloadedStrings #-}
++{-# LANGUAGE ScopedTypeVariables #-}
++{-# LANGUAGE TypeApplications #-}
++
++-- | Research v2 replaces only the commitment module in the pinned private node.
++module Ouroboros.Consensus.Shelley.Ledger.Commitment
++  ( Cache, Root, derive, prepare, prime, promote
++  ) where
++
++import Cardano.Crypto.Hash (Hash, hashFromBytes, hashToBytes)
++import Cardano.Ledger.BaseTypes.NonZero (unNonZero)
++import Cardano.Ledger.Coin (unCoin, unCompactCoin)
++import qualified Cardano.Ledger.Commitment as C
++import qualified Cardano.Ledger.Commitment.Pair as Pair
++import qualified Cardano.Ledger.Core as Core
++import Cardano.Ledger.Hashes (HASH, extractHash, unVRFVerKeyHash)
++import Cardano.Ledger.Keys (KeyHash (..))
++import Cardano.Ledger.Shelley.LedgerState
++  ( EpochState (esSnapshots), NewEpochState (nesEL, nesEs, nesPd) )
++import Cardano.Ledger.State
++  ( IndividualPoolStake (..), PoolDistr (..), SnapShots (ssStakeMarkPoolDistr) )
++import Cardano.Ledger.TxIn (TxId (..))
++import Cardano.Protocol.Praos.BlockHeader (CommitmentRoot)
++import Cardano.Slotting.Slot (EpochNo (..), SlotNo (..))
++import qualified Data.ByteString as B
++import Data.Foldable (toList)
++import qualified Data.Map.Strict as Map
++import Data.Maybe (fromMaybe)
++import Data.Proxy (Proxy (..))
++import Data.Typeable (typeRep)
++import Data.Word (Word32)
++import GHC.Generics (Generic)
++import Lens.Micro ((^.))
++import NoThunks.Class (NoThunks)
++import Ouroboros.Consensus.Shelley.Eras (ConwayEra, DijkstraEra, ShelleyBasedEra)
++
++type Root = Hash HASH CommitmentRoot
++
++-- The cache travels with the branch. Do not retain the pool map or snapshot.
++data Cache = Complete !EpochNo !C.Digest !C.Digest | Promoted !EpochNo !C.Digest
++  deriving (Show, Generic, NoThunks)
++
++enabled :: forall era. ShelleyBasedEra era => Word32 -> Proxy era -> Bool
++enabled magic era =
++  magic == 20261228 &&
++  (typeRep era == typeRep (Proxy @ConwayEra) || typeRep era == typeRep (Proxy @DijkstraEra))
++
++distribution :: PoolDistr -> C.Digest
++distribution pd = C.hashBytes $ B.concat
++  [ "\x12", C.u64 (fromIntegral (Map.size pools)), C.u64 total, C.u64 denominator
++  , reduce (zipWith leaf [0..] (Map.toAscList pools))
++  ]
++ where
++  pools = unPoolDistr pd
++  amount = unCompactCoin . individualTotalPoolStake
++  total = Map.foldl' (\n p -> n + amount p) 0 pools
++  denominator = fromInteger (unCoin (unNonZero (pdTotalActiveStake pd)))
++  leaf i (KeyHash pool, info) = C.hashBytes $ B.concat
++    [ "\x10", C.u64 i, hashToBytes pool, C.u64 (amount info)
++    , hashToBytes (unVRFVerKeyHash (individualPoolStakeVrf info))
++    ]
++  reduce [] = B.empty
++  reduce [root] = root
++  reduce layer = reduce (pairs layer)
++  pairs (l:r:rest) = C.hashBytes ("\x11" <> l <> r) : pairs rest
++  pairs rest = rest
++
++-- Only the next distribution on the same branch can be promoted. The new
++-- mark is available after the tick, so compute it when a block needs it.
++promote :: EpochNo -> EpochNo -> Maybe Cache -> Maybe Cache
++promote previous current (Just (Complete source _ future))
++  | source == previous, current > previous, current == succ previous =
++      Just $! Promoted current future
++promote _ _ _ = Nothing
++
++roots :: NewEpochState era -> Maybe Cache -> (C.Digest, C.Digest)
++roots state cached =
++  case cached of
++    Just (Complete e active next) | e == current -> (active, next)
++    Just (Promoted e active) | e == current -> (active, future)
++    _ -> (distribution (nesPd state), future)
++ where
++  current = nesEL state
++  future = distribution (ssStakeMarkPoolDistr (esSnapshots (nesEs state)))
++
++prime :: forall era. ShelleyBasedEra era => Word32 -> NewEpochState era -> Maybe Cache
++prime magic state
++  | enabled magic (Proxy @era) = Just $! uncurry (Complete (nesEL state)) (roots state Nothing)
++  | otherwise = Nothing
++
++-- Both roots are mandatory from the first block. There is no background prefix.
++prepare :: NewEpochState era -> Maybe Cache -> Maybe Cache
++prepare _ = id
++
++derive ::
++  forall era. ShelleyBasedEra era =>
++  Word32 -> SlotNo -> NewEpochState era -> Core.BlockBody era ->
++  Maybe Cache -> (Maybe Root, Maybe Cache)
++derive magic (SlotNo slot) state body cached
++  | not (enabled magic (Proxy @era)) = (Nothing, Nothing)
++  | otherwise = (Just root, Just $! cache)
++ where
++  (active, future) = roots state cached
++  cache = Complete (nesEL state) active future
++  txs = map (hashToBytes . extractHash . unTxId . Core.txIdTx) (toList (body ^. Core.txSeqBlockBodyL))
++  tx = Pair.transactionRoot txs
++  EpochNo epoch = nesEL state
++  consensus = C.hashBytes $ B.concat
++    ["\x13", C.u64 epoch, "\x00", active, "\x01", future]
++  digest = C.hashBytes $ B.concat
++    [ "\0cardano-commitments/v2", C.u64 (fromIntegral magic), C.u64 slot, C.u64 epoch
++    , "\x01", tx, "\x02", consensus
++    ]
++  root = fromMaybe (error "BLAKE2b-256 digest width") (hashFromBytes digest)
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Config.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Config.hs
+index dc4c918d2525f874633b09f68735e30a6e970a0e..bd7dd11decee582a44090c3cbe6a550334112c4a 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Config.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Config.hs
+@@ -26,7 +26,7 @@ import Cardano.Ledger.Binary (FromCBOR, ToCBOR)
+ import qualified Cardano.Ledger.Shelley.API as SL
+ import Data.Map.Strict (Map)
+ import qualified Data.Map.Strict as Map
+-import Data.Word (Word64)
++import Data.Word (Word32, Word64)
+ import GHC.Generics (Generic)
+ import NoThunks.Class (NoThunks (..))
+ import Ouroboros.Consensus.Block
+@@ -96,8 +96,11 @@ mkShelleyBlockConfig protVer genesis blockIssuerVKeys =
+   Codec config
+ -------------------------------------------------------------------------------}
+
+--- | No particular codec configuration is needed for Shelley
+-data instance CodecConfig (ShelleyBlock proto era) = ShelleyCodecConfig
++-- | Snapshot reconstruction uses the local network magic. The on-disk bytes
++-- and the wire format are identical for both configurations.
++data instance CodecConfig (ShelleyBlock proto era)
++  = ShelleyCodecConfig
++  | ShelleySnapshotConfig !Word32
+   deriving (Generic, NoThunks)
+
+ {-------------------------------------------------------------------------------
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs
+index c9672c091af1e471ba4ed61667a258719f862677..183e1230c3c70f13138f4f66fc3783ddafffffd7 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Forge.hs
+@@ -11,7 +11,7 @@ import qualified Cardano.Ledger.Core as SL
+   , mkBasicBlockBody
+   , txSeqBlockBodyL
+   )
+-import qualified Cardano.Ledger.Shelley.API as SL (Block (..), extractValidatedTx)
++import qualified Cardano.Ledger.Shelley.API as SL (Block (..), extractValidatedTx, sgNetworkMagic)
+ import qualified Cardano.Protocol.TPraos.BlockHeader as SL
+ import Control.Exception
+ import qualified Data.Sequence.Strict as Seq
+@@ -23,10 +23,16 @@ import Ouroboros.Consensus.Ledger.SupportsMempool
+ import Ouroboros.Consensus.Protocol.Abstract (CanBeLeader)
+ import Ouroboros.Consensus.Protocol.Ledger.HotKey (HotKey)
+ import Ouroboros.Consensus.Shelley.Ledger.Block
++import qualified Ouroboros.Consensus.Shelley.Ledger.Commitment as Commitment
+ import Ouroboros.Consensus.Shelley.Ledger.Config
+   ( shelleyProtocolVersion
+   )
+ import Ouroboros.Consensus.Shelley.Ledger.Integrity
++import Ouroboros.Consensus.Shelley.Ledger.Ledger
++  ( ShelleyTransition (shelleyStakeRoot)
++  , Ticked (tickedShelleyLedgerState, tickedShelleyLedgerTransition)
++  , shelleyLedgerGenesis
++  )
+ import Ouroboros.Consensus.Shelley.Ledger.Mempool
+ import Ouroboros.Consensus.Shelley.Protocol.Abstract
+   ( ProtoCrypto
+@@ -61,11 +67,19 @@ forgeShelleyBlock
+           (SL.hashBlockBody @era body)
+           actualBodySize
+           protocolVersion
++          commitment
+       let blk = mkShelleyBlock $ SL.Block hdr body
+       return $
+         assert (verifyBlockIntegrity (configSlotsPerKESPeriod $ configConsensus fbConfig) blk) $
+           blk
+    where
++    (commitment, _) =
++      Commitment.derive
++        (SL.sgNetworkMagic $ shelleyLedgerGenesis $ configLedger fbConfig)
++        fbCurrentSlotNo
++        (tickedShelleyLedgerState fbCurrentTickedLedgerState)
++        body
++        (shelleyStakeRoot $ tickedShelleyLedgerTransition fbCurrentTickedLedgerState)
+     protocolVersion = shelleyProtocolVersion $ configBlock fbConfig
+
+     body =
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs
+index 05c8492d292ea62514b572b2ee875162d9b40134..a2a99dab845b3839ea9b5f6549efaf09eb5e45df 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs
+@@ -30,6 +30,7 @@ module Ouroboros.Consensus.Shelley.Ledger.Ledger
+   , ShelleyTransition (..)
+   , Ticked (..)
+   , castShelleyTip
++  , primeShelleyStakeRoot
+   , shelleyLedgerTipPoint
+   , shelleyTipToPoint
+
+@@ -42,6 +43,7 @@ module Ouroboros.Consensus.Shelley.Ledger.Ledger
+   , shelleyLedgerGenesis
+
+     -- * Auxiliary
++  , ShelleyBlockError (..)
+   , ShelleyLedgerEvent (..)
+   , ShelleyReapplyException (..)
+   , getPParams
+@@ -97,6 +99,7 @@ import qualified Codec.CBOR.Encoding as CBOR
+ import Codec.Serialise (decode, encode)
+ import Control.Arrow (left, second)
+ import qualified Control.Exception as Exception
++import Control.Monad (unless)
+ import Control.Monad.Except
+ import qualified Control.State.Transition.Extended as STS
+ import Data.Coerce
+@@ -127,11 +130,13 @@ import Ouroboros.Consensus.Ledger.Tables.Utils
+ import Ouroboros.Consensus.Protocol.Ledger.Util (isNewEpoch)
+ import Ouroboros.Consensus.Shelley.Eras (ShelleyBasedEra (..))
+ import Ouroboros.Consensus.Shelley.Ledger.Block
++import qualified Ouroboros.Consensus.Shelley.Ledger.Commitment as Commitment
+ import Ouroboros.Consensus.Shelley.Ledger.Config
+ import Ouroboros.Consensus.Shelley.Ledger.Protocol ()
+ import Ouroboros.Consensus.Shelley.Protocol.Abstract
+   ( EnvelopeCheckError
+   , ShelleyProtocolHeader
++  , pHeaderCommitment
+   , envelopeChecks
+   )
+ import Ouroboros.Consensus.Util
+@@ -296,8 +301,8 @@ deriving instance
+
+ -- | Information required to determine the hard fork point from Shelley to the
+ -- next ledger
+-newtype ShelleyTransition = ShelleyTransitionInfo
+-  { shelleyAfterVoting :: Word32
++data ShelleyTransition = ShelleyTransitionInfo
++  { shelleyAfterVoting :: !Word32
+   -- ^ The number of blocks in this epoch past the voting deadline
+   --
+   -- We record this to make sure that we can tell the HFC about hard forks
+@@ -315,9 +320,31 @@ newtype ShelleyTransition = ShelleyTransitionInfo
+   --    a new protocol version update scheduled on the next epoch boundary,
+   --    and notify the HFC that we need to transition into a new era at that
+   --    point.
++  , shelleyStakeRoot :: !(Maybe Commitment.Cache)
++  -- ^ Branch-local active digest and preparation for its direct successor.
++  -- Neither is serialized. Restore the active digest from the recovered ledger.
+   }
+-  deriving stock (Eq, Show, Generic)
+-  deriving newtype NoThunks
++  deriving stock (Show, Generic)
++  deriving anyclass NoThunks
++
++-- A cold cache after snapshot recovery represents the same ledger state.
++instance Eq ShelleyTransition where
++  a == b = shelleyAfterVoting a == shelleyAfterVoting b
++
++-- Replace any prior cache, even when the epoch matches. Genesis injection and
++-- snapshot recovery can supply different distributions for the same epoch.
++primeShelleyStakeRoot ::
++  ShelleyBasedEra era =>
++  Word32 ->
++  LedgerState (ShelleyBlock proto era) mk ->
++  LedgerState (ShelleyBlock proto era) mk
++primeShelleyStakeRoot magic st =
++  st
++    { shelleyLedgerTransition =
++        (shelleyLedgerTransition st)
++          { shelleyStakeRoot = Commitment.prime magic (shelleyLedgerState st)
++          }
++    }
+
+ shelleyLedgerTipPoint ::
+   LedgerState (ShelleyBlock proto era) mk ->
+@@ -536,7 +563,7 @@ untickedShelleyLedgerTipPoint = shelleyTipToPoint . untickedShelleyLedgerTip
+ type instance AuxLedgerEvent (ShelleyBlock proto era) = ShelleyLedgerEvent era
+
+ instance ShelleyBasedEra era => IsLedger LedgerState (ShelleyBlock proto era) where
+-  type LedgerErr LedgerState (ShelleyBlock proto era) = SL.BlockTransitionError era
++  type LedgerErr LedgerState (ShelleyBlock proto era) = ShelleyBlockError era
+
+   applyChainTickLedgerResult
+     evs
+@@ -554,7 +581,14 @@ instance ShelleyBasedEra era => IsLedger LedgerState (ShelleyBlock proto era) wh
+               -- The voting resets each epoch
+               if isNewEpoch ei (shelleyTipSlotNo <$> shelleyLedgerTip) slotNo
+                 then
+-                  ShelleyTransitionInfo{shelleyAfterVoting = 0}
++                  ShelleyTransitionInfo
++                    { shelleyAfterVoting = 0
++                    , shelleyStakeRoot =
++                        Commitment.promote
++                          (nesEL shelleyLedgerState)
++                          (nesEL l')
++                          (shelleyStakeRoot shelleyLedgerTransition)
++                    }
+                 else
+                   shelleyLedgerTransition
+           , tickedShelleyLedgerState = l'
+@@ -626,10 +660,19 @@ instance
+       . Core.neededTxInsForBlock
+       . shelleyBlockRaw
+
++data ShelleyBlockError era
++  = ShelleyBodyError !(SL.BlockTransitionError era)
++  | InvalidCommitment !(Maybe Commitment.Root) !(Maybe Commitment.Root)
++  deriving Generic
++
++deriving instance ShelleyBasedEra era => Eq (ShelleyBlockError era)
++deriving instance ShelleyBasedEra era => Show (ShelleyBlockError era)
++deriving instance ShelleyBasedEra era => NoThunks (ShelleyBlockError era)
++
+ data ShelleyReapplyException
+   = forall era.
+-    Show (SL.BlockTransitionError era) =>
+-    ShelleyReapplyException (SL.BlockTransitionError era)
++    ShelleyBasedEra era =>
++    ShelleyReapplyException (ShelleyBlockError era)
+
+ instance Show ShelleyReapplyException where
+   show (ShelleyReapplyException err) = "(ShelleyReapplyException " <> show err <> ")"
+@@ -653,7 +696,7 @@ applyHelper ::
+   ShelleyBlock proto era ->
+   Ticked LedgerState (ShelleyBlock proto era) ValuesMK ->
+   Either
+-    (SL.BlockTransitionError era)
++    (ShelleyBlockError era)
+     ( LedgerResult
+         (ShelleyBlock proto era)
+         (LedgerState (ShelleyBlock proto era) DiffMK)
+@@ -664,11 +707,23 @@ applyHelper f cfg blk stBefore = do
+         , tickedShelleyLedgerState
+         } = stowLedgerTables stBefore
+
++  let SL.Block hdr body = shelleyBlockRaw blk
++      (expected, stakeRoot) =
++        Commitment.derive
++          (SL.sgNetworkMagic $ shelleyLedgerGenesis cfg)
++          (blockSlot blk)
++          tickedShelleyLedgerState
++          body
++          (shelleyStakeRoot tickedShelleyLedgerTransition)
++      supplied = pHeaderCommitment hdr
++
+   ledgerResult <-
+-    f
+-      globals
+-      tickedShelleyLedgerState
+-      (shelleyBlockRaw blk)
++    left ShelleyBodyError $
++      f globals tickedShelleyLedgerState (shelleyBlockRaw blk)
++
++  -- A correct KES signature authenticates the producer's claim only.
++  -- Compare it with the ticked state before exposing the new ledger version.
++  unless (supplied == expected) $ Left (InvalidCommitment expected supplied)
+
+   let track ::
+         LedgerState (ShelleyBlock proto era) ValuesMK ->
+@@ -692,7 +747,8 @@ applyHelper f cfg blk stBefore = do
+                   newNewEpochState
+               , shelleyLedgerTransition =
+                   ShelleyTransitionInfo
+-                    { shelleyAfterVoting =
++                    { shelleyStakeRoot = Commitment.prepare newNewEpochState stakeRoot
++                    , shelleyAfterVoting =
+                         -- We count the number of blocks that have been applied after the
+                         -- voting deadline has passed.
+                         (if blockSlot blk >= votingDeadline then succ else id) $
+@@ -824,7 +880,7 @@ encodeShelleyTransition ShelleyTransitionInfo{shelleyAfterVoting} =
+ decodeShelleyTransition :: Decoder s ShelleyTransition
+ decodeShelleyTransition = do
+   shelleyAfterVoting <- CBOR.decodeWord32
+-  return ShelleyTransitionInfo{shelleyAfterVoting}
++  return ShelleyTransitionInfo{shelleyAfterVoting, shelleyStakeRoot = Nothing}
+
+ encodeShelleyLedgerState ::
+   ShelleyCompatible proto era =>
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/Serialisation.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/Serialisation.hs
+index 23a8ae893a20fad7c49be5d6cde5cf5ff1e9d7ce..1acb73e1102c75a7ac47f2cd44ffe71eb5b56bbc 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/Serialisation.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/Serialisation.hs
+@@ -94,7 +94,10 @@ instance
+   ShelleyCompatible proto era =>
+   DecodeDisk (ShelleyBlock proto era) (LedgerState (ShelleyBlock proto era) EmptyMK)
+   where
+-  decodeDisk _ = decodeShelleyLedgerState
++  decodeDisk ShelleyCodecConfig = decodeShelleyLedgerState
++  decodeDisk (ShelleySnapshotConfig magic) = do
++    st <- decodeShelleyLedgerState
++    pure $! primeShelleyStakeRoot magic st
+
+ -- | @'ChainDepState' ('BlockProtocol' ('ShelleyBlock' era))@
+ instance ShelleyCompatible proto era => EncodeDisk (ShelleyBlock proto era) TPraosState where
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/TPraos.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/TPraos.hs
+index 5460c01eae2fa23ba7f0fd75e9eff9593de8a1f0..40e6e5454ff77889590aa536028d3b40262072ad 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/TPraos.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Node/TPraos.hs
+@@ -297,7 +297,7 @@ protocolInfoTPraosShelleyBased
+           ShelleyLedgerState
+             { shelleyLedgerTip = Origin
+             , shelleyLedgerState = injected
+-            , shelleyLedgerTransition = ShelleyTransitionInfo{shelleyAfterVoting = 0}
++            , shelleyLedgerTransition = ShelleyTransitionInfo{shelleyAfterVoting = 0, shelleyStakeRoot = Nothing}
+             , shelleyLedgerTables = emptyLedgerTables
+             }
+
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Abstract.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Abstract.hs
+index b603019dff69e224c105bd83818bbeeb20f4aff0..bde5ed36cb9abbbc9b6f9a1a4568b9c302cd653d 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Abstract.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Abstract.hs
+@@ -34,6 +34,7 @@ import Cardano.Ledger.Hashes
+   )
+ import Cardano.Ledger.Keys (KeyRole (BlockIssuer), VKey)
+ import Cardano.Protocol.Crypto (Crypto, VRF)
++import Cardano.Protocol.Praos.BlockHeader (CommitmentRoot)
+ import Cardano.Protocol.TPraos.BlockHeader (PrevHash)
+ import Cardano.Slotting.Block (BlockNo)
+ import Cardano.Slotting.Slot (SlotNo)
+@@ -109,6 +110,8 @@ class
+   pHeaderHash :: ShelleyProtocolHeader proto -> ShelleyHash
+   pHeaderPrevHash :: ShelleyProtocolHeader proto -> PrevHash
+   pHeaderBodyHash :: ShelleyProtocolHeader proto -> Hash.Hash HASH EraIndependentBlockBody
++  pHeaderCommitment :: ShelleyProtocolHeader proto -> Maybe (Hash.Hash HASH CommitmentRoot)
++  pHeaderCommitment _ = Nothing
+   pHeaderSlot :: ShelleyProtocolHeader proto -> SlotNo
+   pHeaderBlock :: ShelleyProtocolHeader proto -> BlockNo
+   pHeaderSize :: ShelleyProtocolHeader proto -> Natural
+@@ -160,6 +163,7 @@ class ProtocolHeaderSupportsKES proto where
+     Int ->
+     -- | Protocol version
+     ProtVer ->
++    Maybe (Hash.Hash HASH CommitmentRoot) ->
+     m (ShelleyProtocolHeader proto)
+
+ -- | ProtocolHeaderSupportsProtocol` provides support for the concrete
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Praos.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Praos.hs
+index 86fb9fccd6d8579d1c6a18a99f26432e4fbeda79..37809d0810deb16237550ffb2198f13a3ec0f0b3 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Praos.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/Praos.hs
+@@ -48,6 +48,7 @@ type instance ShelleyProtocolHeader (Praos c) = Header c
+ instance PraosCrypto c => ProtocolHeaderSupportsEnvelope (Praos c) where
+   pHeaderHash hdr = ShelleyHash $ headerHash hdr
+   pHeaderPrevHash (Header body _) = hbPrev body
++  pHeaderCommitment (Header body _) = hbCommitment body
+   pHeaderBodyHash (Header body _) = hbBodyHash body
+   pHeaderSlot (Header body _) = hbSlotNo body
+   pHeaderBlock (Header body _) = hbBlockNo body
+@@ -94,7 +95,7 @@ instance PraosCrypto c => ProtocolHeaderSupportsKES (Praos c) where
+           currentKesPeriod - startOfKesPeriod
+       | otherwise =
+           0
+-  mkHeader hk cbl il slotNo blockNo prevHash bbHash sz protVer = do
++  mkHeader hk cbl il slotNo blockNo prevHash bbHash sz protVer commitment = do
+     PraosFields{praosSignature, praosToSign} <- forgePraosFields hk cbl il mkBhBodyBytes
+     pure $ Header praosToSign praosSignature
+    where
+@@ -116,6 +117,7 @@ instance PraosCrypto c => ProtocolHeaderSupportsKES (Praos c) where
+           , hbBodyHash = bbHash
+           , hbOCert = praosToSignOCert
+           , hbProtVer = protVer
++          , hbCommitment = commitment
+           }
+
+ instance PraosCrypto c => ProtocolHeaderSupportsProtocol (Praos c) where
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/TPraos.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/TPraos.hs
+index 45c71bc3a55d7c7889d1b89cb7d0ba6211a29f79..9aa3a4f6a48c1eea672f8e22678eaf095ebb81c9 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/TPraos.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Protocol/TPraos.hs
+@@ -96,7 +96,7 @@ instance PraosCrypto c => ProtocolHeaderSupportsKES (TPraos c) where
+           currentKesPeriod - startOfKesPeriod
+       | otherwise =
+           0
+-  mkHeader hotKey canBeLeader isLeader curSlot curNo prevHash bbHash actualBodySize protVer = do
++  mkHeader hotKey canBeLeader isLeader curSlot curNo prevHash bbHash actualBodySize protVer _ = do
+     TPraosFields{tpraosSignature, tpraosToSign} <-
+       forgeTPraosFields hotKey canBeLeader isLeader mkBhBody
+     pure $ SL.BHeader tpraosToSign tpraosSignature
+diff --git a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/ShelleyHFC.hs b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/ShelleyHFC.hs
+index 1493b4d4b1644f8c2ee4af32f20ca66898971712..5238ce569292802fd8f9992f058c82931a0c02bd 100644
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/ShelleyHFC.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/ShelleyHFC.hs
+@@ -206,7 +206,7 @@ shelleyTransition
+       . Shelley.Inspect.pparamsUpdate
+       $ state
+    where
+-    ShelleyTransitionInfo{..} = shelleyLedgerTransition state
++    ShelleyTransitionInfo{shelleyAfterVoting = shelleyAfterVoting} = shelleyLedgerTransition state
+
+     -- 'shelleyLedgerConfig' contains a dummy 'EpochInfo' but this does not
+     -- matter for extracting the genesis config
+@@ -377,7 +377,7 @@ instance
+           ShelleyLedgerState
+             { shelleyLedgerTip = tip'
+             , shelleyLedgerState = state'
+-            , shelleyLedgerTransition = ShelleyTransitionInfo 0
++            , shelleyLedgerTransition = ShelleyTransitionInfo 0 Nothing
+             , shelleyLedgerTables = translateShelleyTables tables
+             }
+
+diff --git a/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Examples.hs b/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Examples.hs
+index 94e77b953b0b938d06a16305c7d19033f785f525..c8e3a9be9eda1a4afea65a4ac646335dcbc42764 100644
+--- a/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Examples.hs
++++ b/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Examples.hs
+@@ -205,7 +205,7 @@ fromShelleyLedgerExamples
+                 , shelleyTipHash = hash
+                 }
+         , shelleyLedgerState = leNewEpochState
+-        , shelleyLedgerTransition = ShelleyTransitionInfo{shelleyAfterVoting = 0}
++        , shelleyLedgerTransition = ShelleyTransitionInfo{shelleyAfterVoting = 0, shelleyStakeRoot = Nothing}
+         , shelleyLedgerTables = LedgerTables EmptyMK
+         }
+     chainDepState = TPraosState (NotOrigin 1) pleChainDepState
+@@ -271,6 +271,7 @@ fromShelleyLedgerExamplesPraos
+           , hbBodySize = SL.bsize bhBody
+           , hbBodyHash = SL.bhash bhBody
+           , hbOCert = SL.bheaderOCert bhBody
++          , hbCommitment = Nothing
+           , hbProtVer = SL.bprotver bhBody
+           }
+       hSig = coerce bhSig
+@@ -363,7 +364,7 @@ fromShelleyLedgerExamplesPraos
+                 , shelleyTipHash = hash
+                 }
+         , shelleyLedgerState = leNewEpochState
+-        , shelleyLedgerTransition = ShelleyTransitionInfo{shelleyAfterVoting = 0}
++        , shelleyLedgerTransition = ShelleyTransitionInfo{shelleyAfterVoting = 0, shelleyStakeRoot = Nothing}
+         , shelleyLedgerTables = emptyLedgerTables
+         }
+     chainDepState =
+diff --git a/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Generators.hs b/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Generators.hs
+index e62d9a81016fed240137eb75ce0cc624f736346e..5688c82a4fdde670e121672f972e7f7cfb7b2a1b 100644
+--- a/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Generators.hs
++++ b/ouroboros-consensus-cardano/src/unstable-shelley-testlib/Test/Consensus/Shelley/Generators.hs
+@@ -148,6 +148,7 @@ instance
+           , Praos.hbBodySize = SL.bsize bhBody
+           , Praos.hbBodyHash = SL.bhash bhBody
+           , Praos.hbOCert = SL.bheaderOCert bhBody
++          , Praos.hbCommitment = Nothing
+           , Praos.hbProtVer = SL.bprotver bhBody
+           }
+       hSig = coerce bhSig
+@@ -294,7 +295,7 @@ instance CanMock proto era => Arbitrary (ShelleyTip proto era) where
+       <*> arbitrary
+
+ instance Arbitrary ShelleyTransition where
+-  arbitrary = ShelleyTransitionInfo <$> arbitrary
++  arbitrary = ShelleyTransitionInfo <$> arbitrary <*> pure Nothing
+
+ instance
+   (Arbitrary (InstantStake era), CanMock proto era) =>
+diff --git a/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Consensus/Protocol/Serialisation/Generators.hs b/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Consensus/Protocol/Serialisation/Generators.hs
+index 6715ca42c48b4de94be7ec2b5dfb5b545f8c1e48..a89ef50f3cee298b037e207136d3a24ecef7d626 100644
+--- a/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Consensus/Protocol/Serialisation/Generators.hs
++++ b/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Consensus/Protocol/Serialisation/Generators.hs
+@@ -57,6 +57,7 @@ instance Praos.PraosCrypto c => Arbitrary (HeaderBody c) where
+           <*> arbitrary
+           <*> ocert
+           <*> arbitrary
++          <*> arbitrary
+
+ instance Praos.PraosCrypto c => Arbitrary (Header c) where
+   arbitrary = do
+diff --git a/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Ouroboros/Consensus/Protocol/Praos/Header.hs b/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Ouroboros/Consensus/Protocol/Praos/Header.hs
+index db186a28f36f3ad95b6bfdee46a8d3dc88a390a0..bda4fb510b906cabcfad93b990420091f3809d2d 100644
+--- a/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Ouroboros/Consensus/Protocol/Praos/Header.hs
++++ b/ouroboros-consensus-protocol/src/unstable-protocol-testlib/Test/Ouroboros/Consensus/Protocol/Praos/Header.hs
+@@ -447,6 +447,7 @@ genHeaderBody context = do
+   hbBodyHash <- genHash
+   (hbOCert, kesPeriod) <- genCert hbSlotNo context
+   let hbProtVer = protocolVersionZero
++      hbCommitment = Nothing
+       headerBody = HeaderBody{..}
+   pure $ (headerBody, kesPeriod)
+  where
+diff --git a/ouroboros-consensus.cabal b/ouroboros-consensus.cabal
+index a5cae0a50eb0c3cfb0138edce54a08680bb35349..3b600150147ade7f13c7ecd6a671a9a6d8af201b 100644
+--- a/ouroboros-consensus.cabal
++++ b/ouroboros-consensus.cabal
+@@ -1567,6 +1567,7 @@ library cardano
+     Ouroboros.Consensus.Shelley.Ledger
+     Ouroboros.Consensus.Shelley.Ledger.Block
+     Ouroboros.Consensus.Shelley.Ledger.Config
++    Ouroboros.Consensus.Shelley.Ledger.Commitment
+     Ouroboros.Consensus.Shelley.Ledger.Forge
+     Ouroboros.Consensus.Shelley.Ledger.Inspect
+     Ouroboros.Consensus.Shelley.Ledger.Integrity
+@@ -1598,6 +1599,7 @@ library cardano
+     bytestring,
+     cardano-base,
+     cardano-binary,
++    cardano-commitment-poc,
+     cardano-crypto,
+     cardano-crypto-class:cardano-crypto-class,
+     cardano-crypto-wrapper,
+diff --git a/tracing/Ouroboros/Consensus/Tracing/Era/Shelley.hs b/tracing/Ouroboros/Consensus/Tracing/Era/Shelley.hs
+index 348692dfee7cee1c366d5e34dae04b8e0095672f..e26649a7613c35580f5b7367e2ef5a3bc2d6fda0 100644
+--- a/tracing/Ouroboros/Consensus/Tracing/Era/Shelley.hs
++++ b/tracing/Ouroboros/Consensus/Tracing/Era/Shelley.hs
+@@ -292,6 +292,21 @@ instance
+       , "failures" .= fmap (forMachine dtal) fs
+       ]
+
++instance
++  ( Consensus.ShelleyBasedEra era
++  , LogFormatting (PredicateFailure (Ledger.EraRule "BBODY" era))
++  , NFData (PredicateFailure (Ledger.EraRule "BBODY" era))
++  ) =>
++  LogFormatting (ShelleyBlockError era)
++  where
++  forMachine dtal (ShelleyBodyError failure) = forMachine dtal failure
++  forMachine _ (InvalidCommitment expected supplied) =
++    mconcat
++      [ "kind" .= String "InvalidCommitment"
++      , "expected" .= fmap show expected
++      , "supplied" .= fmap show supplied
++      ]
++
+ instance
+   Consensus.ShelleyBasedEra era =>
+   LogFormatting (ShelleyLedgerUpdate era)

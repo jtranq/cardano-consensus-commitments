@@ -69,6 +69,9 @@ jobs:
           restore-keys: candidate-ubuntu24-ghc967-
       - name: Build the pinned node, run codec tests and compile the lifecycle checker
         run: bash devnet/build.sh "$RUNNER_TEMP/$PROFILE" "$PROFILE" --negative
+      - name: Recover both upstream trees from the v2 sources and reapply the review patches
+        if: matrix.profile == 'v2'
+        run: python3 -S upstream/verify.py --build "$RUNNER_TEMP/$PROFILE"
       - name: Fetch the pinned CLI and unmodified producer
         working-directory: ${{ runner.temp }}
         run: |

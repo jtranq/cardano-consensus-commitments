@@ -1,4 +1,4 @@
-659fa6a07cc82c0e5adc264ba1822264aa4c5e78f3fd77672961ba4b8260baf4  ../.github/workflows/candidate.yml
+c5fdeccbb51450635d46d987761614055d44d07b87ed56bde93a59fdb200d761  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 48539274ece0dd76d56521cfa00d61e96de3ae13840263e554f32a2bc71b6f19  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
@@ -236,6 +236,7 @@ bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/prao
 9308f2aee5c4db3a29d60d33c95f43c00df92c30e2bad89e4e090d27067e82be  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 11a8996c2a1e50382255f99fb7c0e0044f07dbd8670052829f56fbd135a99984  ../review/statistics.md
+e105d49fbc4e271a181fc6f259246c7ea65b98cc2715873b33de230425c3f162  ../review/upstream.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs
@@ -288,3 +289,7 @@ a0120ec2bbc6218148e4b9fd0b7e6d77c02530627f47395c097666d39fed80c8  ../specificati
 ff16fe590349b46fcff650a4451b379216b1c5c202e6058e7b20663ae8faf2ba  ../specification/vectors/transaction.json
 a37263308be7e4abde0180f61ca253e3e40336fad06d2d6a57638d7fc8e1a92d  ../specification/vectors/transactions.json
 47e4609a25b9749632aac86b0d162badc6c7c8a03c311b499368850a145cd799  ../specification/vectors/zero-stake/candidate.json
+ef1a283dc820af258a93c7e1abfbae6e3dca9cf9bff78251c0ab80b2eaa3f749  ../upstream/consensus.patch
+c33138f62724cdace1e01fbd880e889da821c4e5d414ff77ab35b4cc6c3ef4ba  ../upstream/ledger.patch
+9e8c4da11486e61f97f294196a3626983d08c486b8aa123ed2d5202c9ae0b39c  ../upstream/manifest.json
+1f88476c96d6509b3b812edb891b767c445841f7000c43a4bec1ac39f61ca190  ../upstream/verify.py

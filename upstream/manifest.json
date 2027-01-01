@@ -1,0 +1,26 @@
+{
+  "networkMagic": 20261228,
+  "projects": {
+    "ledger": {
+      "upstream": "IntersectMBO/cardano-ledger",
+      "base": "526942ec923cff341ade0560740e5f2834e582ee",
+      "baseTree": "58ec2f2a9738b88e75efba1adf91556d047f6515",
+      "reference": "3dda9d90611784ff3db012c375a184f548c2d898",
+      "referenceTree": "41ef1f44ded671f9712e94906653fe8c252675d9",
+      "candidateTree": "41ef1f44ded671f9712e94906653fe8c252675d9",
+      "changes": 8,
+      "sha256": "c33138f62724cdace1e01fbd880e889da821c4e5d414ff77ab35b4cc6c3ef4ba"
+    },
+    "consensus": {
+      "upstream": "IntersectMBO/ouroboros-consensus",
+      "base": "88ae3dbc203891130b77247d9efd0f5606da1533",
+      "baseTree": "083530ad81119da499629f65b1635537bdffc006",
+      "reference": "0321b5ae88ea871e315998efb657fd3ceed42585",
+      "referenceTree": "50ac6a20c5abc6f69e944987b813c6ba39da3deb",
+      "candidateTree": "313c8dabcc5ae2029cf53bfc0228563ffed8c048",
+      "changes": 18,
+      "sha256": "ef1a283dc820af258a93c7e1abfbae6e3dca9cf9bff78251c0ab80b2eaa3f749",
+      "overlay": "ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs"
+    }
+  }
+}

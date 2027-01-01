@@ -35,6 +35,8 @@ A transaction proof establishes inclusion at a given position. It says nothing a
 
 ## Start reviewing
 
+The [Ledger and Consensus review patches](review/upstream.md) apply directly to the pinned IntersectMBO source trees. They reproduce the private v2 candidate and preserve the disabled mainnet rule. Use `python3 -S upstream/verify.py` with GitHub CLI to check both directions without compiling Haskell.
+
 Run this check from the repository root. It needs only Bash and Python 3.11+.
 
 ```sh
