@@ -50,37 +50,45 @@ def trial(binary, cli, work):
         record["probes"] = sample_outputs(cli, log, MAINNET_OUTPUTS, weights, magic=MAGIC)
         record["startupToProbesNs"] = time.monotonic_ns() - begin
         print("Loaded dormant outputs", record["startupToProbesNs"], flush=True)
-        model = query(cli, log, MAGIC, "protocol-parameters")["costModels"]["PlutusV2"]
-        schedule, bad = scripted(seed, details, model, BATCHES)
-        record["batches"] = [[p.txid for p in batch] for batch in schedule]
-        sent = 0
-        with log.open() as stream, closing(
-                Submission(log.parent / "node.socket", MAGIC, timeout=120)) as conn:
-            for cursor in range(BATCHES + 512):
-                block = wait_for(lambda: next_adoption(stream), LEAD + 120 if not cursor else 120,
-                                 "upstream stopped")
-                end = block["slot"]
-                epoch = end // (K * 20)
-                if epoch not in record["snapshots"]:
-                    snapshot = query(cli, log, MAGIC, "stake-snapshot", "--all-stake-pools")
-                    record["snapshots"][epoch] = snapshot
-                    print("Epoch", epoch, "slot", end, "block", cursor, "sent", sent, flush=True)
-                if cursor < BATCHES:
-                    for payment in schedule[cursor]:
-                        if sent == 1:
-                            record["rejection"] = reject_wrong_answer(conn, bad)
-                        conn.submit(payment.tx)
-                        sent += 1
-                if cursor >= BATCHES + 8 and epoch >= 2:
-                    break
-            else:
-                raise TimeoutError("did not cross two boundaries")
+        end = drive(cli, seed, details, log, record, LEAD)
     record["peakKiB"] = usage["producer"].ru_maxrss
     record["chain"] = [bytes(r[4]) for r in ordered(root, "producer") if r[1][1] <= end]
     require(record["chain"] and decode_block(record["chain"][-1], True)[0][1] == end,
             "missing last block")
     require(record["binary"] == digest(binary) and record["cli"] == digest(cli), "tools changed")
     return record
+
+
+def drive(cli, seed, details, log, record, lead, observe=None):
+    """Submit the fixed schedule at adopted blocks. The observer may manage a relay."""
+    model = query(cli, log, MAGIC, "protocol-parameters")["costModels"]["PlutusV2"]
+    schedule, bad = scripted(seed, details, model, BATCHES)
+    record["batches"] = [[p.txid for p in batch] for batch in schedule]
+    sent = 0
+    with log.open() as stream, closing(
+            Submission(log.parent / "node.socket", MAGIC, timeout=120)) as conn:
+        for cursor in range(BATCHES + 512):
+            block = wait_for(lambda: next_adoption(stream), lead + 120 if not cursor else 120,
+                             "producer stopped")
+            end = block["slot"]
+            epoch = end // (K * 20)
+            if epoch not in record["snapshots"]:
+                snapshot = query(cli, log, MAGIC, "stake-snapshot", "--all-stake-pools")
+                record["snapshots"][epoch] = snapshot
+                print("Epoch", epoch, "slot", end, "block", cursor, "sent", sent, flush=True)
+            if observe is not None:
+                observe(cursor, epoch)
+            if cursor < BATCHES:
+                for payment in schedule[cursor]:
+                    if sent == 1:
+                        record["rejection"] = reject_wrong_answer(conn, bad)
+                    conn.submit(payment.tx)
+                    sent += 1
+            if cursor >= BATCHES + 8 and epoch >= 2:
+                break
+        else:
+            raise TimeoutError("did not cross two boundaries")
+    return end
 
 
 def regenerate(record):
@@ -101,12 +109,18 @@ def regenerate(record):
 
 def audit(record):
     """Check the stock chain, including its absence of a signed commitment."""
-    from check_independent import tx_cases
+    require((record["binary"], record["cli"]) == (NODE_SHA256, CLI_SHA256), "wrong release identity")
+    return audit_chain(record, signed=False, heap=HEAP, lead=LEAD)
+
+
+def audit_chain(record, *, signed, heap, lead):
+    """Check actual or hypothetical roots, with the wire format fixed by the caller."""
+    from check_independent import pools, tx_cases
     from election import combine, consensus, h
     from pair_input import trie
     from script_workload import SCRIPT
+    from v2_network import entries
 
-    require((record["binary"], record["cli"]) == (NODE_SHA256, CLI_SHA256), "wrong release identity")
     weights = read(DATA / "weights.json")
     markers = dict.fromkeys(probes(MAINNET_OUTPUTS, weights), 2_000_000)
     require(record["probes"] == markers, "dormant output probes")
@@ -133,10 +147,11 @@ def audit(record):
     per_epoch = [dict(blocks=0, transactions=0, scripts=0, deposits=0) for _ in snapshots]
     parent, last, seen = None, -1, []
     trace = sha256()
+    openings = []
     for i, raw in enumerate(record["chain"]):
-        body, key, ids = decode_block(raw, missing=True)
+        body, key, ids = decode_block(raw, missing=not signed)
         height, slot, previous = body[:3]
-        require(len(body) == 10 and (height, previous) == (i, parent) and slot > last, "stock chain")
+        require(len(body) == (11 if signed else 10) and (height, previous) == (i, parent) and slot > last, "wrong wire format or chain")
         parent, last = key, slot
         e = slot // (K * 20)
         require(e < len(snapshots), "missing snapshot")
@@ -168,10 +183,17 @@ def audit(record):
                 row["scripts"] += 1
         seen.extend(ids)
         pair = consensus(e, *roots[e:e+2])
-        hypothetical = combine(MAGIC, slot, e, trie(ids), pair)
+        tx = trie(ids)
+        commitment = combine(MAGIC, slot, e, tx, pair)
+        if signed:
+            require(body[10] == commitment, "signed commitment mismatch")
+        context = MAGIC, slot, e, commitment
+        if signed and row["blocks"] == 1:
+            tables = [entries(snapshots[e], f, registrations) for f in ("stakeSet", "stakeMark")]
+            openings.append(pools(tables, context, tx))
         if ids:
-            tx_cases(ids, context=(MAGIC, slot, e, hypothetical), state=pair)
-        trace.update(hypothetical)
+            tx_cases(ids, context=context, state=pair)
+        trace.update(commitment)
     require(seen == schedule and all(r["blocks"] for r in per_epoch), "missing demand or block")
     require(all(r["scripts"] for r in per_epoch[:3])
             and record["rejection"] == "PlutusV2 evaluation failed", "missing script coverage")
@@ -179,12 +201,15 @@ def audit(record):
     require(delta == PAYMENT * per_epoch[0]["deposits"] > 0, "wrong promoted stake")
     require(predicted == {bytes.fromhex(p): v["stakeSet"] for p, v in snapshots[2]["pools"].items()},
             "wrong promoted pool weights")
-    return dict(tool="stock", signedCommitments=False, networkMagic=MAGIC, heapLimitMiB=HEAP,
-                slotMs=SLOT_MS, epochLength=K * 20, leadSeconds=LEAD, outputs=MAINNET_OUTPUTS,
+    details = (dict(commitmentsSha256=trace.hexdigest(), boundaryProofs=openings) if signed
+               else dict(hypotheticalSha256=trace.hexdigest()))
+    return dict(tool="candidate" if signed else "stock", signedCommitments=signed,
+                networkMagic=MAGIC, heapLimitMiB=heap,
+                slotMs=SLOT_MS, epochLength=K * 20, leadSeconds=lead, outputs=MAINNET_OUTPUTS,
                 pools=len(weights), demandRows=len(batches), perEpoch=per_epoch,
                 transactions=len(seen), scripts=sum(r["scripts"] for r in per_epoch),
                 blocks=len(record["chain"]), tip=parent.hex(), lastSlot=last,
-                firstStakeChange=delta, hypotheticalSha256=trace.hexdigest(),
+                firstStakeChange=delta, **details,
                 roots=[r.hex() for r in roots], scriptBlake2b256=h(SCRIPT).hex(),
                 **{k: record[k] for k in ("binary", "cli", "traffic", "fundsBytes", "fundsSha256",
                                           "genesis", "probes", "startupToProbesNs", "peakKiB", "rejection")})

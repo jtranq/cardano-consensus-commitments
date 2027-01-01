@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full_size:
+        type: boolean
+        default: false
+        description: Run the 10,734,520-output producer and relay trial
 
 permissions:
   contents: read
@@ -118,3 +123,34 @@ jobs:
           pin=$(sha256sum "$RUNNER_TEMP/elections/suite.json" | cut -d ' ' -f 1)
           python3 readiness/v2_suite.py "$RUNNER_TEMP/retained" "$pin" --test-corruption \
             --tools "$RUNNER_TEMP/$PROFILE" "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"
+      - name: Run the full-size producer and relay with the same build
+        id: large
+        if: matrix.profile == 'v2' && (inputs.full_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-size]')))
+        timeout-minutes: 55
+        run: |
+          free -h
+          df -h "$RUNNER_TEMP"
+          python3 -u readiness/v2_pair.py "$RUNNER_TEMP/pair" --suite "$RUNNER_TEMP/elections/suite.json" \
+            --run "$RUNNER_TEMP/$PROFILE/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
+      - name: Retain public full-size pair evidence
+        if: steps.large.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-full-size-pair
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/pair/network.cbor.gz
+            ${{ runner.temp }}/pair/summary.json
+      - name: Download the full-size pair evidence
+        if: steps.large.outcome == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: v2-full-size-pair
+          path: ${{ runner.temp }}/pair-copy
+          digest-mismatch: error
+      - name: Check both full-size chains and reconstruct the genesis files
+        if: steps.large.outcome == 'success'
+        run: |
+          cmp "$RUNNER_TEMP/pair/summary.json" "$RUNNER_TEMP/pair-copy/summary.json"
+          python3 readiness/v2_pair.py "$RUNNER_TEMP/pair-copy" --suite "$RUNNER_TEMP/elections/suite.json"

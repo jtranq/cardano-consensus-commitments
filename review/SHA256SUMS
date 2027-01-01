@@ -1,4 +1,4 @@
-fc966d42ae6ed92ca42d9974e427ffa5e245c329a02e5fb21db01bb204814ec3  ../.github/workflows/candidate.yml
+33752f426c79666c1b04ad79c541ce384a9c608ba76cb7ec8ea01f67c7d1ff2c  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 48539274ece0dd76d56521cfa00d61e96de3ae13840263e554f32a2bc71b6f19  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
@@ -115,7 +115,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-89d6458ef82b1a6c97beb2174e27f47cca9e73208cab29e275c893a0a2034cdd  ../readiness/test_qualification.py
+f862a023ea6cbc4ec56fff64494a4748aacd11ab433ad6880e8d5a1964e29544  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -135,10 +135,11 @@ f5eee9759830d9892eb062f4254e075c117803c74d689d80b19ec343dc2b99a9  ../readiness/t
 1418aa559761119e4289ee5767b97d7df249ccde02c8f60a0d4be51532121c06  ../readiness/v2-replay.patch
 f633e82f49a27a7d2e3457d47d8d17cf74f0e4c8e2d369efcb584093762182fb  ../readiness/v2_blocks.py
 bb8147f58b9c6c09d07929a390da3fa6139b74820c561a1e59dd48e81264e4ce  ../readiness/v2_bounds.py
-cb6bdf978d73b10fa4c7b6e13f25368ef44801be2a1048937ddf560552de845c  ../readiness/v2_capacity.py
+805cbf81e7fcf370e5ebc4ac9fb4c4dda9d56eac706593c1d5fd14c6499a087b  ../readiness/v2_capacity.py
 9f7ab81badec1cda885086c1ec58e74d3f834e0581cf796910d2a8ff2302b549  ../readiness/v2_history.py
 3e26c9d0cee82c87cca2ae0701a6829fd7fe1b55e8cea6be3bbda6959d2b8704  ../readiness/v2_ledger_fixture.py
 7262c3759382d3f19fed5878b9ca8c9a55c89584f3eb0b827372e6d28d79942d  ../readiness/v2_network.py
+09fbf339f191248f28c66e23d22c0e649883dfe72841d7f339d5ee08c814f07b  ../readiness/v2_pair.py
 923e6f88715c738ad4f0755205a850b2f2d65a42406d709e7ae23fd00a171cc6  ../readiness/v2_profile.py
 b1f540b2b52636f809265305f3b6a741c6f6197ddc479dc9ebf2db9cf313d382  ../readiness/v2_receipts.py
 bedd59a83d0e464797180029d86a21c699defb50b3a819bfb87059a88d5b1791  ../readiness/v2_replay.py
@@ -220,7 +221,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 e4b6921ef4b019e5d74207f4de150e24ccd32ad40bad9f8b8087dbd105e2abe6  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-8a8f6385073a69d188e07d7dcad34dca4df940f2d52a6674144a99b176bb2ddc  ../review/qualification.md
+fb62ddfe6a560acd361c0279a53ca0e74240b5d5e030ad3d8178c05482ce8ab5  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 11a8996c2a1e50382255f99fb7c0e0044f07dbd8670052829f56fbd135a99984  ../review/statistics.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs

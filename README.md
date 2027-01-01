@@ -53,7 +53,7 @@ The [independent ledger reader](review/qualification.md#independent-ledger-input
 
 In the [extended private trial](review/qualification.md#four-epochs-with-a-relay-outage), three v2 nodes agreed on 233 blocks across four epochs with 2,317 transactions and 579 Plutus V2 spends. A relay missed an epoch boundary and caught up after restart. The same build recovered from an 84-block rollback in a separate fork test and reproduced a 100 ADA forecast change from a restored ledger.
 
-One [stock producer](review/qualification.md#full-size-upstream-fixture) handled 10,734,520 initial outputs and 8,919 transactions across four private epochs. This capacity check used no v2 nodes. The [30-epoch full-ledger replay](review/qualification.md#full-validation-replay), sustained multi-node fault trials and [production performance bounds](review/statistics.md) remain open for this candidate. Earlier v1 results cannot qualify it.
+One [stock producer](review/qualification.md#full-size-upstream-fixture) handled 10,734,520 initial outputs and 8,919 transactions across four private epochs. This capacity check used no v2 nodes. The [full-size two-node procedure](review/qualification.md#two-nodes-at-full-utxo-count) also exercises a relay restart across a boundary. The [30-epoch full-ledger replay](review/qualification.md#full-validation-replay), sustained multi-node fault trials and [production performance bounds](review/statistics.md) remain open for this candidate. Earlier v1 results cannot qualify it.
 
 ## Current evidence
 

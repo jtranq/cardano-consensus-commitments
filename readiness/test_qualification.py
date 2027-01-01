@@ -40,6 +40,25 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_full_size_relay_evidence(self):
+        import v2_pair as pair
+
+        blocks = list(range(1033))
+        epochs = [dict(blocks=300), dict(blocks=330), dict(blocks=403)]
+        outage = dict(before=95, stopped=98, offline=301, opened=692, after=1033)
+        live = dict(chain=blocks, received=blocks, outage=outage, relayProbes={"utxo": 1},
+                    probes={"utxo": 1}, peakKiB=500, relayPeakKiB=[100, 200],
+                    link=dict(targetRttMs=90.84, bytes=1024))
+        self.assertEqual(pair.check_peer(live, epochs)["outage"], outage)
+        for change in (dict(received=blocks[:-1]), dict(received=blocks[::-1]),
+                       dict(relayProbes={}), dict(peakKiB=0), dict(relayPeakKiB=[100]),
+                       dict(outage=outage | dict(offline=299)),
+                       dict(outage=outage | dict(stopped=300)),
+                       dict(outage=outage | dict(after=1031)),
+                       dict(link=dict(targetRttMs=90.84, bytes=0))):
+            with self.assertRaises(ValueError):
+                pair.check_peer(live | change, epochs)
+
     def test_upstream_capacity_archive(self):
         import v2_capacity as v
         from hashlib import sha256
@@ -48,6 +67,8 @@ class RelayWorkload(unittest.TestCase):
         record = read_cbor(folder, "capacity")
         archive = sha256((folder / "capacity.cbor.gz").read_bytes()).hexdigest()
         self.assertEqual(v.audit(record) | dict(archiveSha256=archive), v.read(folder / "summary.json"))
+        with self.assertRaises(ValueError):
+            v.audit_chain(record, signed=True, lead=v.LEAD, heap=v.HEAP)
         for change in (dict(probes={}), dict(binary="0"*64), dict(traffic="1"*64),
                        dict(chain=record["chain"][1:]), dict(batches=record["batches"][:-1])):
             with self.assertRaises(ValueError):

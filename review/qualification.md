@@ -359,6 +359,25 @@ python3 readiness/v2_capacity.py "$OUT" --run "$WORK/bin/cardano-node" "$WORK/bi
 
 The release producer and CLI report node revision `206291115de9cc2c6661827e60748468062f421b`. No v2 node, validating peer, competing fork or paired performance comparison participated in this run. A production exercise still needs the full candidate network under sustained load and faults. Do not combine this upstream result with a small v2 run to claim that criterion.
 
+## Two nodes at full UTxO count
+
+The [two-process trial](../readiness/v2_pair.py) runs a producer and a validating relay with separate databases. Each receives the same 10,734,520 initial outputs, 2,875 private registrations, two runtime capabilities and a 6,000 MiB heap limit. The producer submits the same 1,024 demand rows as the [single-node preflight](#full-size-upstream-fixture) and checks rejection of the incorrect redeemer. A TCP proxy targets 90.84 ms round-trip latency. The driver stops the relay at producer height 96. The producer keeps accepting payments and Plutus spends. Once epoch one starts, the driver launches the relay in a separate thread so that rebuilding its ledger does not suspend transaction submission.
+
+Check the producer heights just after shutdown and just before restart against the first block of epoch one. Require identical block bytes in both databases over the observed prefix. Reconstruct both genesis files and all initial delegated balances, check every transaction ID and script position and reconstruct the promoted balances from the actual deposits. On v2, also verify the signed field at every block and compare every pool opening and seven mutations at the first observed block of each epoch. The checker reads both public chains from the compressed archive. A stock run requires the pinned ten-field release. It contributes no signed v2 evidence.
+
+The smaller heap comes from a local capacity experiment. A test of the pinned node's V2LSM backend with 50,000 outputs stopped at ledger initialization when Linux refused `setupURing` with `Operation not permitted`. Using the ordinary V2InMemory backend, the stock node at the lower heap limit loaded all 10,734,520 outputs, answered three dormant-output queries and forged a block. Its peak through shutdown was 5,186,048 KiB. This startup measurement motivated the concurrent test. It supplies no performance bound.
+
+Use the pinned CLI from the capacity check, a fresh output directory per run and the same build and suite manifest as the private tests.
+
+```sh
+python3 readiness/v2_pair.py "$PAIR" --suite "$EVIDENCE/suite.json" --run "$BUILD/honest" "$CLI"
+python3 readiness/v2_pair.py "$PAIR" --suite "$EVIDENCE/suite.json"
+python3 readiness/v2_pair.py "$CONTROL" --stock --run "$STOCK" "$CLI"
+python3 readiness/v2_pair.py "$CONTROL" --stock
+```
+
+The [candidate workflow](../.github/workflows/candidate.yml) enables this trial with the `full_size` dispatch input or a `[full-size]` push on main. The v2 job reuses the just-tested executable and requires the same node, Cabal plan and CLI hashes. It downloads and rechecks `v2-full-size-pair` after upload. Keep its summary and digest outside the temporary artifact store. The trial covers a relay outage and rejoin. It still needs competing branches, signed negative controls, a broader script and UTxO mix and longer runs under production conditions. A process peak or a sum of peaks cannot serve as an upstream comparison.
+
 ## Rechecking a private suite
 
 On a successful v2 job from a push to main, the [workflow](../.github/workflows/candidate.yml) requests 14 days of retention for `v2-public-evidence`. The archive includes the original positive and negative blocks, initial public genesis data, both branches, replay rows, boundary traces and the relay workload. The workflow selects these files explicitly. The binary and plan hashes are measurements. The archive omits the executables, private keys and node databases.
