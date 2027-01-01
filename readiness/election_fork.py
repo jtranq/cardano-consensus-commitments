@@ -14,7 +14,9 @@ from candidate_network import MAINNET_OUTPUTS
 from cluster import read, write
 from divergence import run
 from lifecycle import freeze
-from long_sync import encode
+from long_sync import encode, read_cbor
+from linux_trial import digest
+from election_trial import decode_block, require
 import independent_v2 as other
 from election import Distribution, combine, consensus
 from pair_input import trie
@@ -105,8 +107,109 @@ class Elections(ForkWorkload):
         encode(self.output / "fork.cbor.gz", self.archive)
 
 
+def files(output):
+    return {p: digest(output / p) for p in (
+        "fork.cbor.gz", "initial.cbor.gz", "replay/private.json",
+        "replay/roots.bin", "replay/resume/roots.bin",
+        "replay/ledger.csv", "replay/resume/ledger.csv",
+        "replay/prepare/prepare.log", "replay/prepare/native.json",
+    )}
+
+
+def identity(build):
+    return dict(candidate=dict(binary=digest(build / "honest"),
+                               plan=digest(build / "honest.plan.json")),
+                oracle=digest(build / "check-lifecycle"),
+                analyser=digest(build / "v2-analyser"),
+                analyserPlan=digest(build / "v2-analyser.plan.json"))
+
+
+def recheck(output, build):
+    """Reconstruct both branch commitments and the cold and restarted replay boundary."""
+    from v2_replay import BLOCK, ROW, TABLE, compare
+    from pair_input import h
+
+    report = read(output / "summary.json")
+    require(report["build"] == identity(build) and report["files"] == files(output),
+            "changed fork build or files")
+    data = read_cbor(output, "fork")
+    genesis = read_cbor(output, "initial")
+    length = genesis["epochLength"]
+    checker = Elections(report["genesisOutputs"], output)
+    require(genesis["networkMagic"] == checker.magic and length == report["epochLength"],
+            "changed fork genesis")
+    checker.keys = {p: bytes.fromhex(v["vrf"])
+                    for p, v in genesis["extraConfig"]["stakePools"]["data"].items()}
+    start = checker.active(data["initial"])
+    for name, tip in (("short", "discarded"), ("long", "recovered")):
+        branch, expected = data[name], report["branches"][name]
+        snapshot = branch["snapshot"]
+        roots = checker.sequence(snapshot)
+        require(roots[0] == start and [r.hex() for r in roots] == expected["roots"]
+                and roots[2].hex() == report[tip + "StakeRoot"], "wrong branch roots")
+        derive = checker.commitments(snapshot)
+        last, parent, seen, epochs = -1, None, [], set()
+        for i, raw in enumerate(branch["chain"]):
+            header, key, ids = decode_block(raw)
+            slot = header[1]
+            e = slot // length
+            require((header[0], header[2]) == (i, parent) and slot > last and e <= 2
+                    and header[10] == derive(slot, e, ids) and not cbor2.loads(raw)[1][4],
+                    "broken fork or commitment")
+            require(e == 0 or not ids, "late payment")
+            last, parent = slot, key
+            seen.extend(ids)
+            epochs.add(e)
+        payments = [cbor2.loads(tx) for tx in branch["payments"]]
+        require(epochs == {0, 1, 2} and len(branch["chain"]) == expected["blocks"]
+                and seen == [h(cbor2.dumps(tx[0])) for tx in payments]
+                and len(seen) == expected["transactions"]
+                and sum(5 in tx[1] for tx in payments) == expected["scripts"] > 0
+                and data[name + "Rejection"] == "PlutusV2 evaluation failed"
+                and report[tip] == dict(hash=parent.hex(), block=len(branch["chain"])-1, slot=last),
+                "wrong branch transactions or tip")
+    short, long = data["short"]["chain"], data["long"]["chain"]
+    depth = report["rollbackBlocks"]
+    fork = len(short) - depth
+    require(0 < depth <= genesis["securityParam"] and 0 < fork < len(short) < len(long)
+            and short[:fork] == long[:fork] and short[fork] != long[fork]
+            and decode_block(short[fork-1])[0][1] == report["commonSlot"]
+            and report["discardedStakeRoot"] != report["recoveredStakeRoot"]
+            and report["recoveredStakeRoot"] == start.hex()
+            and report["matchedAfterRestart"] is True, "wrong rollback point")
+    path = output / "replay"
+    receipt = read(path / "private.json")
+    entries = []
+    for raw in long:
+        header, key, ids = decode_block(raw)
+        entries.append((header[1] // length, header, key, ids, len(raw)))
+        if header[1] >= length:
+            break
+    with (path / "roots.bin").open("rb") as stream:
+        result = compare(stream, entries, checker.magic, signed=True)
+    require(receipt["result"] == result and len(entries) == report["immutableBlocks"]
+            and receipt["native"] == read(path / "prepare/native.json")
+            and receipt["native"]["slot"] == entries[-2][1][1]
+            and receipt["native"]["logSha256"] == digest(path / "prepare/prepare.log")
+            and receipt["native"]["analyserSha256"] == report["build"]["analyser"],
+            "wrong private replay")
+    for arm, directory in (("run", path), ("resumed", path / "resume")):
+        r = receipt[arm]
+        require(r["traceSha256"] == digest(directory / "roots.bin")
+                and r["ledgerCsvSha256"] == digest(directory / "ledger.csv")
+                and r["analyserSha256"] == report["build"]["analyser"]
+                and r["configSha256"] == receipt["native"]["configSha256"]
+                and r["exit"] == 0 and r["networkMagic"] == checker.magic, "wrong analyser")
+    row = result["epochs"][-1]
+    size = BLOCK.size + 2 * TABLE.size + ROW.size * (row["pools"] + row["forecastPools"])
+    require((path / "resume/roots.bin").read_bytes() == (path / "roots.bin").read_bytes()[-size:],
+            "different resumed boundary")
+    return report
+
+
 def exercise(build, cli, output, *, outputs=1000, batches=8, slot_ms=20, heap=512):
     output.mkdir(parents=True)
+    before = identity(build)
     workload = Elections(outputs, output, slot_ms, batches=batches, negative=True)
     with TemporaryDirectory() as tmp:
         work = Path(tmp) / "branches"
@@ -128,8 +231,10 @@ def exercise(build, cli, output, *, outputs=1000, batches=8, slot_ms=20, heap=51
         # The configuration seeds a private Conway state. Historical elections
         # are injected only into the diagnostic process, never the live nodes.
         compare(build / "check-lifecycle", root / "config.json")
-    report.update(branches=workload.forks, genesisOutputs=outputs, invalidScriptsRejected=2)
+    report.update(branches=workload.forks, genesisOutputs=outputs, invalidScriptsRejected=2,
+                  build=before, files=files(output), cli=digest(cli))
     write(output / "summary.json", report)
+    recheck(output, build)
     print("Checked v2 rollback", report, flush=True)
     if os.environ.get("GITHUB_ACTIONS") == "true":
         print("::notice title=V2 competing branches::" + json.dumps(report, separators=(",", ":")))

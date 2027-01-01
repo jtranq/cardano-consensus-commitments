@@ -180,7 +180,10 @@ def compare(oracle, config):
 
 
 def run(cmd, pairs, claims):
-    subprocess.run(cmd, input=cbor2.dumps([pairs, claims]), timeout=90, check=True)
+    good = subprocess.run(cmd, input=cbor2.dumps([pairs, claims]), timeout=90, capture_output=True)
+    if good.returncode:
+        raise RuntimeError("historical comparison failed " + good.stderr[-1000:].decode(errors="replace"))
+    print(good.stdout.decode(), end="", flush=True)
     # Supply a real early replacement as the correct forecast, holding the
     # independently reconstructed target fixed. Fail at the preceding epoch.
     index = 656 - (FIRST - 1)

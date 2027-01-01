@@ -1,0 +1,59 @@
+{
+  "commit": "602bf5a7d7dc963133279d1788e2591d592e9e77",
+  "completed": "2027-01-01T12:35:20Z",
+  "conclusion": "success",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53137458500/job/164547449891",
+  "started": "2027-01-01T12:19:16Z",
+  "annotations": [
+    {
+      "report": {
+        "activeStakeDifference": 700000000,
+        "branches": {
+          "long": {
+            "blocks": 703,
+            "roots": [
+              "86c78359ae98896e1bfb4dbb9b84ca27f9b59838d478391b9427ee494553001f",
+              "86c78359ae98896e1bfb4dbb9b84ca27f9b59838d478391b9427ee494553001f",
+              "86c78359ae98896e1bfb4dbb9b84ca27f9b59838d478391b9427ee494553001f",
+              "05790df606070b3eff21b887ce9de008b02df643c62c06afc980c9d08c8e5c64"
+            ],
+            "scripts": 15,
+            "transactions": 60
+          },
+          "short": {
+            "blocks": 61,
+            "roots": [
+              "86c78359ae98896e1bfb4dbb9b84ca27f9b59838d478391b9427ee494553001f",
+              "86c78359ae98896e1bfb4dbb9b84ca27f9b59838d478391b9427ee494553001f",
+              "b61c12eb7d58543a3dfa25e0e489d313915e88ea775dc461ed335a2450723a0e",
+              "8edb2647c2f6663e63ce9c5336d583debc896976561fc3498f96066e8d87024e"
+            ],
+            "scripts": 15,
+            "transactions": 60
+          }
+        },
+        "commonSlot": 65,
+        "discarded": {
+          "block": 60,
+          "hash": "fb64790058d4213efcdb5799857af97e7b1ec2270d327022f596b33477d896a5",
+          "slot": 4866
+        },
+        "discardedStakeRoot": "b61c12eb7d58543a3dfa25e0e489d313915e88ea775dc461ed335a2450723a0e",
+        "epochLength": 2400,
+        "genesisOutputs": 1000,
+        "immutableBlocks": 352,
+        "invalidScriptsRejected": 2,
+        "matchedAfterRestart": true,
+        "recovered": {
+          "block": 702,
+          "hash": "6d3d8db4a11c76f039fd3a046003c9d798518a60bc13478d40d14ec6586edb87",
+          "slot": 4848
+        },
+        "recoveredStakeRoot": "86c78359ae98896e1bfb4dbb9b84ca27f9b59838d478391b9427ee494553001f",
+        "removedPayment": "4bcb172fe8eb7ff76d494d38767aca5f5c80421bdea0d99729b7e7294752820f",
+        "rollbackBlocks": 59
+      },
+      "title": "V2 competing branches"
+    }
+  ]
+}

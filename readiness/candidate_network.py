@@ -39,10 +39,10 @@ def probes(count, weights):
     return [h(dormant(i)).hex() + "#0" for i in (0, n // 2, n - 1)]
 
 
-def sample_outputs(cli, log, count, weights):
+def sample_outputs(cli, log, count, weights, *, magic=MAGIC):
     keys = probes(count, weights)
     args = [v for key in keys for v in ("--tx-in", key)]
-    outputs = query(cli, log, MAGIC, "utxo", *args, "--output-json")
+    outputs = query(cli, log, magic, "utxo", *args, "--output-json")
     if set(outputs) != set(keys) or any(
         output["value"] != {"lovelace": 2_000_000} for output in outputs.values()
     ):

@@ -366,15 +366,17 @@ if __name__ == "__main__":
             f.write(gzip.compress(cbor2.dumps(trial), mtime=0))
         print(report, flush=True)
         from election_fork import exercise
+        from v2_network import exercise as relay_exercise
 
         try:
             exercise(args.run[0].resolve(), args.run[1].resolve(), folder / "fork")
+            relay_exercise(args.run[0].resolve(), args.run[1].resolve(), folder / "relays")
         except Exception as error:
             import os
 
             if os.environ.get("GITHUB_ACTIONS") == "true":
                 message = str(error).replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")
-                print("::error title=Private v2 fork and replay::" + message, flush=True)
+                print("::error title=Private v2 fork, replay and relays::" + message, flush=True)
             raise
     else:
         from election_snapshot import verify

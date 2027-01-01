@@ -39,6 +39,64 @@ from replay_memory import (
 )
 
 
+class RelayWorkload(unittest.TestCase):
+    def test_relay_record_and_faults(self):
+        import cbor2
+        import v2_network as v
+        from pair_input import h
+
+        # Structural fixture only. The live nodes are responsible for signature
+        # and ledger validation. Keep one zero-stake pool in all three views.
+        pool, idle = bytes(28).hex(), (b"x"*28).hex()
+        keys = {pool: {"vrf": bytes(32).hex()}, idle: {"vrf": (b"v"*32).hex()}}
+
+        def snap(a, b):
+            funds = dict(stakeSet=a, stakeMark=b)
+            return dict(total=funds, pools={pool: funds, idle: dict(stakeSet=0, stakeMark=0)})
+
+        end = 55 + v.PAYMENT
+        snapshots = {0: snap(55, 55), 1: snap(55, end), 2: snap(end, end)}
+        roots = v.linked_roots(snapshots, keys)
+        parent, chain, txs = None, [], []
+        for i in range(3):
+            bodies = [{0: j} for j in range(13)] if i == 0 else []
+            witnesses = [{5: {}} if j % 4 == 1 else {} for j in range(len(bodies))]
+            fields = [bodies, witnesses, {}, []]
+            terms = list(map(cbor2.dumps, fields))
+            ids = [h(cbor2.dumps(b)) for b in bodies]
+            txs.extend(ids)
+            state = v.consensus(i, *roots[i:i+2])
+            signed = v.combine(v.MAGIC, i, i, v.trie(ids), state)
+            header = [i, i, parent, None, None, None, sum(map(len, terms)),
+                      h(b"".join(map(h, terms))), None, None, signed]
+            raw = [header, bytes(448)]
+            parent = h(cbor2.dumps(raw))
+            chain.append(cbor2.dumps([7, [raw, *fields]]))
+        markers = dict.fromkeys(v.probes(100, [55, 0]), 2_000_000)
+        links = dict(relay=dict(bytes=10, targetRttMs=90.84),
+                     edge=dict(bytes=20, targetRttMs=209.39))
+        record = dict(snapshots=snapshots, registrations=keys, outputs=100,
+                      probes=dict.fromkeys(v.ROLES, markers), length=1, chain=chain,
+                      relays=dict.fromkeys(v.ROLES[1:], snapshots[2]), traffic=v.digest(v.TRAFFIC),
+                      batches=[txs], rejection="PlutusV2 evaluation failed",
+                      candidate=dict(binary="a"*64, plan="b"*64), cli="c"*64,
+                      genesisHash="d"*64, slotMs=1,
+                      outage=dict(before=1, offline=2, after=3), links=links)
+        with patch.object(v, "read", return_value=[55, 0]):
+            summary = v.check(record)
+            self.assertEqual(summary["scripts"], 3)
+            self.assertEqual(summary["proofs"], dict(pool=12, rejectedPool=84,
+                                                     transaction=13, rejectedTransaction=65))
+            for change in (dict(chain=chain[:-1]), dict(batches=[txs[::-1]]),
+                           dict(outage=dict(before=1, offline=1, after=2)),
+                           dict(snapshots={**snapshots, 1: snap(55, 55)}),
+                           dict(relays=dict.fromkeys(v.ROLES[1:], snapshots[0])),
+                           dict(registrations={pool: keys[pool]}),
+                           dict(rejection="unrelated failure")):
+                with self.assertRaises(ValueError):
+                    v.check(record | change)
+
+
 class History(unittest.TestCase):
     def test_native_distribution_encoding(self):
         from native_history import decode, encode
@@ -52,6 +110,7 @@ class History(unittest.TestCase):
 
     def test_native_history_vectors(self):
         from native_history import prepare, RESULT
+        from native_proofs import audit
 
         pairs, claims, blocks, report = prepare()
         self.assertEqual(report, json.loads(RESULT.read_bytes()))
@@ -60,6 +119,8 @@ class History(unittest.TestCase):
         self.assertEqual([i+639 for i, (_, alt) in enumerate(pairs) if alt],
                          [647, 650, 656, 669])
         self.assertEqual(report["changed"], [646, 647, 649, 650, 655, 656, 668, 669])
+        proofs = audit(pairs, claims, blocks)
+        self.assertEqual(proofs, json.loads(RESULT.with_name("native-proofs.json").read_bytes()))
 
     def test_historical_transcript(self):
         from v2_replay import check_reconstruction, RESULTS
@@ -618,6 +679,104 @@ class V2Replay(unittest.TestCase):
 
 
 class V2Bounds(unittest.TestCase):
+    def test_same_candidate_for_both_private_trials(self):
+        import election_fork
+        import v2_bounds as audit
+        import v2_network
+
+        identity = dict(binary="a"*64, plan="b"*64)
+        fork = dict(build=dict(candidate=identity), cli="c"*64, rollbackBlocks=4)
+        network = dict(candidate=identity, cli=fork["cli"], outputs=50_000, demandRows=96,
+                       blocksByEpoch=[82, 80, 2])
+        args = [Path(k) for k in ("build", "fork", "relays")]
+        with patch.object(election_fork, "recheck", return_value=fork), \
+                patch.object(v2_network, "recheck", return_value=network), \
+                patch.object(audit, "digest", return_value="d"*64):
+            self.assertEqual(audit.link_private(identity, *args)["rollbackBlocks"], 4)
+            for field in identity:
+                changed = {**identity, field: "0"*64}
+                with self.assertRaises(ValueError):
+                    audit.link_private(changed, *args)
+                with patch.dict(network, candidate=changed), self.assertRaises(ValueError):
+                    audit.link_private(identity, *args)
+            with patch.dict(fork, cli="0"*64), self.assertRaises(ValueError):
+                audit.link_private(identity, *args)
+
+    def test_replay_link_requires_original_observations(self):
+        from hashlib import sha256
+        import v2_bounds as audit
+        import v2_replay as replay
+
+        root = Path("fixture")
+        build, output, db, prep, config = [root / name for name in
+                                           ("build", "out", "db", "prep", "config.json")]
+        files = {prep / "prepare.log": b"prepare", config: b"config", output / "summary.json": b"ok"}
+        files.update({build / name: name.encode() for name in
+                      ("honest", "honest.plan.json", "v2-analyser", "v2-analyser.plan.json")})
+
+        def digest(p):
+            return sha256(files[p]).hexdigest()
+
+        native = dict(logSha256=digest(prep / "prepare.log"), configSha256=digest(config))
+        identities = {p.name: digest(p) for p in files if p.parent == build}
+        record = dict(native=native, build=identities)
+        files[prep / "native.json"] = json.dumps(native).encode()
+        files[output / "run.json"] = json.dumps(record).encode()
+        candidate = dict(binary=identities["honest"], plan=identities["honest.plan.json"])
+
+        def link():
+            return audit.link_replay(candidate, build, output, db, prep, config)
+
+        with patch.object(Path, "read_bytes", lambda p: files[p]), \
+                patch.object(audit, "digest", digest), \
+                patch.object(replay, "verify_mainnet", return_value=b"ok") as verify:
+            self.assertEqual(link(), digest(output / "summary.json"))
+            verify.assert_called_once_with(output, db, record)
+            for path in (prep / "prepare.log", config, output / "summary.json",
+                         *(build / name for name in identities)):
+                with self.subTest(path=path), patch.dict(files, {path: b"changed"}):
+                    with self.assertRaises(ValueError):
+                        link()
+            with patch.dict(candidate, binary="0" * 64), self.assertRaises(ValueError):
+                link()
+            verify.side_effect = FileNotFoundError("missing observer trace")
+            with self.assertRaises(FileNotFoundError):
+                link()
+
+    def test_replay_commands_reject_fallback(self):
+        import v2_replay as replay
+
+        base = ["analyser", "--config", "config", "--db", "db", "--in-mem"]
+        prep = base + ["--store-ledger", str(replay.START), "--full-ledger-validation",
+                       "+RTS", "-N1", "-T", "-RTS"]
+        scan = base + ["--num-blocks-to-process", str(replay.COUNT), "--benchmark-ledger-ops",
+                       "--out-file", "analysis/ledger.csv", "--analyse-from", str(replay.START),
+                       "+RTS", "-N1", "-T", "-s", "-RTS"]
+        record = dict(native=dict(command=prep), command=scan)
+        replay.validate_commands(record)
+        for path, index, replacement in (("native", 8, "--reapply"), ("native", 7, "0"),
+                                         ("trial", 7, "1"), ("trial", 12, "1"),
+                                         ("trial", 8, "--reapply")):
+            altered = deepcopy(record)
+            (altered["native"] if path == "native" else altered)["command"][index] = replacement
+            with self.assertRaises(ValueError):
+                replay.validate_commands(altered)
+
+    def test_host_reuse_and_order_effects(self):
+        from fractions import Fraction
+        import v2_bounds as v
+
+        # Repeating the same two hosts gives eight trials, still only two hosts.
+        pairs = [dict(host=host, first=arm, delta=dict.fromkeys(v.LIMITS, Fraction(index, 2)))
+                 for host in ("A", "B") for arm, index in zip(v.ARMS * 2, (0, 1, 0, 1))]
+        self.assertTrue(v.bounds([p["delta"] for p in pairs])["syncPercent"]["belowLimit"])
+        diagnostic = v.host_sensitivity(pairs)
+        self.assertIsNone(diagnostic["boundsOnHostMedians"]["syncPercent"]["upper"])
+        for h in diagnostic["hosts"]:
+            self.assertEqual(h["center"]["syncPercent"], Fraction(1, 4))
+            self.assertEqual(h["firstArm"]["stock"]["syncPercent"], 0)
+            self.assertEqual(h["firstArm"]["candidate"]["syncPercent"], Fraction(1, 2))
+
     def test_nearest_rank_and_exact_upper(self):
         from fractions import Fraction
         import v2_bounds as v

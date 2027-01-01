@@ -262,6 +262,24 @@ def private(binary, root, out, chain, magic, length):
     return len(entries)
 
 
+def validate_commands(record):
+    """Check validation mode and window, allowing retained files to move."""
+    native = record["native"]["command"]
+    scan = record["command"]
+    for args in (native, scan):
+        require(type(args) is list and len(args) > 5 and
+                all(type(s) is str and s for s in args) and
+                args[1] == "--config" and args[3] == "--db" and args[5] == "--in-mem",
+                "unexpected replay command")
+    require(native[6:] == ["--store-ledger", str(START), "--full-ledger-validation",
+                           "+RTS", "-N1", "-T", "-RTS"], "wrong preparation mode or slot")
+    require(len(scan) == 18 and scan[6:10] == ["--num-blocks-to-process", str(COUNT),
+                                               "--benchmark-ledger-ops", "--out-file"]
+            and Path(scan[10]).name == "ledger.csv"
+            and scan[11:] == ["--analyse-from", str(START), "+RTS", "-N1", "-T", "-s", "-RTS"],
+            "wrong analysis mode or range")
+
+
 def run_mainnet(build, db, config, prep, output):
     verify([boundary()], replay=True)
     require(digest(ROOT / "devnet/v2/Commitment.hs") == PIN, "changed candidate")
@@ -280,16 +298,22 @@ def run_mainnet(build, db, config, prep, output):
     after = boundary()
     require(all(digest(build / p) == h for p, h in identities.items()), "changed executable or plan")
     record.update(before=before, after=after, build=identities, native=native, source=PIN,
-                  observer=digest(ROOT / "readiness/v2-replay.patch"))
+                  observer=digest(ROOT / "readiness/v2-replay.patch"),
+                  analysisLogSha256=digest(output / "analysis/analyser.log"))
+    validate_commands(record)
     (output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
 
 
-def report_mainnet(output, db):
-    record = json.loads((output / "run.json").read_text())
+def verify_mainnet(output, db, record):
+    """Recompute the report from frozen inputs without changing the evidence."""
+    validate_commands(record)
+    predecessor(db)
     events = [json.loads(line) for line in (output / "monitor.jsonl").read_text().splitlines()]
     host = check_coverage(events, [(record["before"], record["after"])], True)
     folder = output / "analysis"
-    require(record["exit"] == 0 and record["networkMagic"] == MAGIC and record["source"] == PIN
+    require(type(record["exit"]) is int and record["exit"] == 0 and record["networkMagic"] == MAGIC
+            and record["source"] == PIN == digest(ROOT / "devnet/v2/Commitment.hs")
+            and record["analysisLogSha256"] == digest(folder / "analyser.log")
             and record["observer"] == digest(ROOT / "readiness/v2-replay.patch")
             and record["native"]["slot"] == START
             and record["native"]["files"] == native_files(db, START)
@@ -301,13 +325,18 @@ def report_mainnet(output, db):
     with (folder / "roots.bin").open("rb") as f:
         result = compare(f, historical(db), MAGIC, signed=False)
     check_mainnet(result)
-    result.update(host=host, runSha256=digest(output / "run.json"))
-    text = json.dumps(result, indent=2) + "\n"
+    result.update(host=host, runSha256=digest(output / "run.json"),
+                  monitorSha256=digest(output / "monitor.jsonl"))
+    return (json.dumps(result, indent=2) + "\n").encode()
+
+
+def report_mainnet(output, db):
+    text = verify_mainnet(output, db, json.loads((output / "run.json").read_bytes()))
     path = output / "summary.json"
     if path.exists():
-        require(path.read_text() == text, "changed replay report")
+        require(path.read_bytes() == text, "changed replay report")
     else:
-        path.write_text(text)
+        path.write_bytes(text)
     print("Validated 638,103 historical Conway blocks. V2 digests are hypothetical.")
 
 

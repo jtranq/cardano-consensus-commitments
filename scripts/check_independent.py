@@ -81,14 +81,16 @@ def pools(rows, context, tx):
                 transcript=trace.hexdigest())
 
 
-def tx_cases(ids):
+def tx_cases(ids, *, context=None, state=None):
     tx, paths = second.transactions(ids)
     require(tx == trie(ids), "transaction trie")
     vectors = transaction_case("CIP", ids, range(len(ids)))
-    state = h(b"independent transaction test")
-    root = combine(20261228, 1, 0, tx, state)
-    context = (20261228, 1, 0, root)
-    anchor = Anchor(*context[:3], root.hex())
+    require((context is None) == (state is None), "incomplete transaction context")
+    if context is None:
+        state = h(b"independent transaction test")
+        context = (20261228, 1, 0, combine(20261228, 1, 0, tx, state))
+    require(context[3] == combine(*context[:3], tx, state), "wrong transaction context")
+    anchor = Anchor(*context[:3], context[3].hex())
 
     def original(index, claim, nodes):
         return verify_tx(anchor, index, claim.hex(), dict(

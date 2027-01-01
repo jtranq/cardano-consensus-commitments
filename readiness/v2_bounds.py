@@ -121,6 +121,21 @@ def schedule(plan):
                         yield group, name, host, i, arm
 
 
+def host_sensitivity(pairs):
+    """One equally weighted median per host, retaining order effects for inspection."""
+    grouped = defaultdict(list)
+    for pair in pairs:
+        grouped[pair["host"]].append(pair)
+    hosts = []
+    for host, trials in grouped.items():
+        def middle(group):
+            return {name: median([p["delta"][name] for p in group]) for name in LIMITS}
+
+        by_order = {arm: middle([p for p in trials if p["first"] == arm]) for arm in ARMS}
+        hosts.append(dict(host=host, pairs=len(trials), center=middle(trials), firstArm=by_order))
+    return dict(hosts=hosts, boundsOnHostMedians=bounds([h["center"] for h in hosts]))
+
+
 def evaluate(plan, records):
     require(set(plan["builds"]) == set(ARMS), "missing builds")
     binaries = {hashed(plan["builds"][key]["binary"]) for key in ARMS}
@@ -152,7 +167,7 @@ def evaluate(plan, records):
         previous[host] = b
         pair[arm] = measure(row, work)
         if len(pair) == 2:
-            groups[group, name].append(dict(host=host, index=index, readings=pair,
+            groups[group, name].append(dict(host=host, index=index, first=next(iter(pair)), readings=pair,
                                            delta=effects(pair["stock"], pair["candidate"])))
             pair = {}
     require(groups and not pair, "incomplete study")
@@ -160,6 +175,7 @@ def evaluate(plan, records):
     for (group, name), pairs in groups.items():
         metrics = bounds([p["delta"] for p in pairs])
         results.append(dict(hardware=group, workload=name, pairs=pairs, metrics=metrics,
+                            hostSensitivity=host_sensitivity(pairs),
                             belowLimits=all(m["belowLimit"] for m in metrics.values())))
     return dict(strata=results, allBoundsBelowLimits=all(s["belowLimits"] for s in results))
 
@@ -176,18 +192,54 @@ def bind_builds(plan, stock, candidate):
     check_plans(plans, historical=False)
 
 
+def link_replay(build, candidate, output, db, prep, config):
+    """An archived summary alone is insufficient to bind a study to a replay."""
+    from v2_replay import verify_mainnet
+
+    raw = (output / "run.json").read_bytes()
+    receipt = json.loads(raw, object_pairs_hook=fields)
+    native = json.loads((prep / "native.json").read_bytes(), object_pairs_hook=fields)
+    require(native == receipt["native"] and native["logSha256"] == digest(prep / "prepare.log")
+            and native["configSha256"] == digest(config), "different replay preparation")
+    files = ("honest", "honest.plan.json", "v2-analyser", "v2-analyser.plan.json")
+    identities = {name: digest(candidate / name) for name in files}
+    require(receipt["build"] == identities
+            and build == dict(binary=identities["honest"], plan=identities["honest.plan.json"]),
+            "replay and paired study used different candidates")
+    summary = (output / "summary.json").read_bytes()
+    require(summary == verify_mainnet(output, db, receipt), "replay differs from raw observations")
+    require(raw == (output / "run.json").read_bytes(), "replay receipt changed during audit")
+    return sha256(summary).hexdigest()
+
+
+def link_private(build, candidate, fork, relays):
+    from election_fork import recheck as fork_record
+    from v2_network import recheck as relay_record
+
+    branches = fork_record(fork, candidate)
+    network = relay_record(relays)
+    require(branches["build"]["candidate"] == network["candidate"] == build
+            and branches["cli"] == network["cli"], "different private node or CLI")
+    return dict(fork=digest(fork / "summary.json"), relays=digest(relays / "summary.json"),
+                outputs=network["outputs"], demandRows=network["demandRows"],
+                blocksByEpoch=network["blocksByEpoch"], rollbackBlocks=branches["rollbackBlocks"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("sha256", help="independently retained digest of the preregistration")
     parser.add_argument("--audit", nargs=3, type=Path, metavar=("STOCK", "CANDIDATE", "JSONL_GZ"))
-    parser.add_argument("--replay", type=Path, help="bind the study to a completed v2 replay")
+    parser.add_argument("--replay", nargs=4, type=Path, metavar=("OUTPUT", "DB", "PREP", "CONFIG"),
+                        help="recompute and bind the study to a completed native v2 replay")
+    parser.add_argument("--private", nargs=2, type=Path, metavar=("FORK", "RELAYS"),
+                        help="recheck both private trials on the candidate under study")
     args = parser.parse_args()
     data = args.plan.read_bytes()
     require(sha256(data).hexdigest() == hashed(args.sha256), "changed preregistration")
     plan = json.loads(data, object_pairs_hook=fields)
     if not args.audit:
-        require(args.replay is None, "use --replay with --audit")
+        require(args.replay is None and args.private is None, "link evidence with --audit")
         for key in schedule(plan):
             print(json.dumps(key))
         return
@@ -195,21 +247,11 @@ def main():
     bind_builds(plan, stock, candidate)
     with gzip.open(records, "rt") as stream:
         result = evaluate(plan, (json.loads(line, object_pairs_hook=fields) for line in stream))
-    result.update(plan=args.sha256, raw=digest(records), linkedReplay=None)
+    result.update(plan=args.sha256, raw=digest(records), linkedReplay=None, linkedPrivate=None)
+    if args.private:
+        result["linkedPrivate"] = link_private(plan["builds"]["candidate"], candidate, *args.private)
     if args.replay:
-        from v2_replay import check_mainnet
-
-        summary = json.loads((args.replay / "summary.json").read_text(), object_pairs_hook=fields)
-        run = (args.replay / "run.json").read_bytes()
-        receipt = json.loads(run, object_pairs_hook=fields)
-        check_mainnet(summary)
-        build = plan["builds"]["candidate"]
-        require(receipt["exit"] == 0 and receipt["source"] == PIN
-                and sha256(run).hexdigest() == summary["runSha256"]
-                and receipt["build"]["honest"] == build["binary"]
-                and receipt["build"]["honest.plan.json"] == build["plan"],
-                "replay and paired study used different candidates")
-        result["linkedReplay"] = digest(args.replay / "summary.json")
+        result["linkedReplay"] = link_replay(plan["builds"]["candidate"], candidate, *args.replay)
     print(json.dumps(result, default=str, indent=2))
     if not result["allBoundsBelowLimits"]:
         raise SystemExit(1)

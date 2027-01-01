@@ -109,13 +109,18 @@ The [driver](../readiness/native_history.py) prepares 32 distributions with 90,6
 
 The [candidate diagnostic](../devnet/lifecycle/Main.hs) decodes blocks and pool maps using the pinned Haskell packages. It injects the active distribution and the next distribution into the fields read by the unmodified commitment function. For each body, compare cold computation, promotion from the previous pair and freshly primed state. Repeat with four early key changes and require exactly eight different digests. A separate run substitutes the premature epoch 656 map while retaining the correct claim. The diagnostic must first fail on the epoch 655 forecast. The production mainnet activation predicate must stay disabled.
 
+The [independent proof comparison](../readiness/native_proofs.py) verifies both roles at every one of the 31 sample digests. The two Python builders produced byte-identical proofs for 175,672 pool openings and all 423 transaction paths. Both verifiers rejected the same 1,229,704 pool cases and 2,115 transaction cases. Each mutation counts once across both verifiers. These counts include repeated pools and overlapping maps. The [per-epoch records](../results/qualification/native-proofs.json) pin the input digest, both roots, the transaction root, a SHA-256 transcript of pool IDs and openings in role and pool order, and the case counts. The Haskell comparison tests the combined digest. Proof generation and rejection here are Python checks.
+
 The first command checks the Python fixtures offline. The second re-extracts the exact inputs from 11 snapshot prefixes and 31 hash-pinned immutable archives with curl and Python. Allow several gigabytes of transfer. The third uses the v2 lifecycle binary and the Conway configuration of the private fork trial. The [fork driver](../readiness/election_fork.py) also invokes this comparison before removing the trial directory.
 
 ```sh
 python3 readiness/native_history.py
 python3 readiness/native_history.py --fetch
 python3 readiness/native_history.py --candidate "$BUILD/check-lifecycle" "$FORK/config.json"
+python3 readiness/native_proofs.py
 ```
+
+The [pinned node job at 602bf5a](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53137458500/job/164547449891) passed the comparison for both sets of 31 inputs, including the required failure at the epoch 655 forecast. The job also ran the [fork and restart trial](#competing-forecasts). It rolled back 59 blocks after a common prefix ending at slot 65, adopted the 703-block branch and replayed 352 immutable blocks through the first boundary. The [job notice](../results/qualification/native-trial.json) records branch summaries. That run predates the executable and plan links in the paired study audit.
 
 The synthetic state isolates commitment computation. It bypasses the ledger rules that generate the tables. No signer authenticated the injected state. The [native full replay](#full-validation-replay) remains required to test ledger derivation and the actual transitions.
 
@@ -225,6 +230,29 @@ python3 readiness/election_fork.py "$BUILD" "$CLI" "$OUT"
 
 Keep `initial.cbor.gz`, `fork.cbor.gz` and `summary.json` together. The first two files preserve genesis inputs, payments, snapshots and both chains. CI logs the outcome and discards the temporary files. A failed run cannot establish any production criterion.
 
+## Three-node script and relay trial
+
+The [v2 workload](../readiness/v2_network.py) assigns the 2,875 archived epoch 640 weights to private pool IDs. One pool signs. The producer sends blocks to two validating relays over separate loopback TCP proxies targeting 90.84 and 209.39 ms round-trip delay. The driver submits dependent payments and Plutus V2 spends following the pinned [traffic sample](../results/readiness/traffic.csv). It submits a wrong script answer before the first correct script spend, stops the distant relay one quarter of the way through the schedule and restarts it halfway through.
+
+The checker requires identical block bytes through a common endpoint on all three nodes, the scheduled transaction IDs in order, no script-invalid indices, a specific phase-two rejection and a relay that fell behind and caught up. Both Python commitment implementations check every signed field against the observed epoch snapshots. The implementations compare every pool opening at each epoch's first block and every transaction path at its containing block. Each proof is bound to that block's signed field. They must agree on seven invalid cases per pool opening and five per transaction path. Every forecast must become the next active root. The first active stake change must match the deposits actually included in epoch zero. Final snapshots must match at both relays. These checks assume static pool registrations and use the ledger views from the live trial.
+
+| Configuration | Genesis outputs | Demand rows | Slot length | Epoch length |
+| --- | ---: | ---: | ---: | ---: |
+| CI | 50,000 | 96 | 10 ms | 3,200 slots |
+| Larger exercise | 10,734,520 | 1,024 | 100 ms | 14,000 slots |
+
+Use a new output directory for each trial. The second command checks the compressed archive offline. The larger configuration streams dormant initial funds, gives the nodes 1,200 seconds of lead time and sets a 16 GiB heap ceiling per process. Plan disk space for all three local databases and memory for all processes and their non-heap allocations. Keep the larger exercise separate from CI.
+
+```sh
+python3 readiness/v2_network.py "$SMALL" --run "$BUILD" "$CLI"
+python3 readiness/v2_network.py "$SMALL"
+python3 readiness/v2_network.py "$LARGE" --run "$BUILD" "$CLI" --scale
+```
+
+The [paired study audit](statistics.md) can recheck both private trials and compare their binary and Cabal plan digests with the performance candidate. Keep the full build directory, fork and relay output directories together. For the fork the offline checker reconstructs both histories, the common prefix and rollback depth, the winning branch's immutable transcript and the exact resumed boundary. Actual adoption and restart are live observations.
+
+The live run retains public registration data, block bytes, transaction order, snapshots, output probes and link counters in `network.cbor.gz` plus a digest in `summary.json`. Ephemeral signing keys stay in the temporary node directories. The offline check cannot independently observe the live processes, network delay, actual outage or rejected submission. CI records a notice and discards the temporary files. A dormant output count and a single script shape cannot establish sustained production load. The [competing fork trial](#competing-forecasts) still runs separately. Do not combine those runs into a production-scale pass.
+
 ## Full validation replay
 
 [The replay driver](../readiness/v2_replay.py) uses the pinned DB Analyser with a [diagnostic observer](../readiness/v2-replay.patch). The build links the honest node before applying the diagnostic patch. It restores the consensus checkout on exit. Only the separate analyser writes the transcript. Its observer runs after successful header and ledger application and receives the original block and its ticked pre-application ledger view. The analyser refuses reapplication mode. The ordinary activation predicate still rejects extra fields on mainnet. The observer computes a hypothetical digest in the supplied network domain without feeding it to chain selection.
@@ -250,6 +278,6 @@ sudo bash readiness/qualify.sh "$USER" "$CPUS" "$OUT" "$PYTHON" v2 "$DB" "$BUILD
 "$PYTHON" readiness/v2_replay.py "$OUT" "$DB"
 ```
 
-The preparation command verifies the immutable predecessor and runs the pinned analyser from genesis with full ledger validation. Allow for the extra bootstrap cost. It requires a new native snapshot named `191116786_db-analyser` and hashes all its files, the log, executable and configuration. A partial snapshot at an earlier tip cannot satisfy the check. The analyser refuses fallback to reapplication from an older checkpoint. The monitored 30-epoch phase uses that exact snapshot. The final command independently rechecks an existing run. Keep the build plans, binaries, run receipt, host observations, ledger CSV, log, observer trace and summary. The observer adds exports and duplicate work. Its timings are unsuitable for measuring production overhead. The old epoch 639 state remains an independent reference for the first active root.
+The preparation command verifies the immutable predecessor and runs the pinned analyser from genesis with full ledger validation. Allow for the extra bootstrap cost. It requires a new native snapshot named `191116786_db-analyser` and hashes all its files, the log, executable and configuration. A partial snapshot at an earlier tip cannot satisfy the check. The analyser refuses fallback to reapplication from an older checkpoint. The monitored 30-epoch phase uses that exact snapshot. The final command independently rechecks an existing run. Keep the build plans, binaries, configuration, preparation directory, run receipt, host observations, ledger CSV, analyser log, observer trace and summary. The [paired study](statistics.md#reproducible-records) checks the original files again when linking its findings to this run. The observer adds exports and duplicate work. Its timings are unsuitable for measuring production overhead. The old epoch 639 state remains an independent reference for the first active root.
 
 **Status**. The transcript reader matched a reconstruction from all 130 archived private headers and rejected truncation, extra data, a skipped record, a bad denominator, a changed pool ID and a changed digest. The live test compares a fresh private replay with one resumed from the last epoch-zero block. The first epoch-one digest and both complete pool tables must be byte-identical. The 30-epoch mainnet run remains outstanding. The available workspace has 16 GiB total memory against the replay protocol's 40 GiB available-memory minimum. Mainnet checkpoint preparation, replay and performance on production hardware remain unverified.

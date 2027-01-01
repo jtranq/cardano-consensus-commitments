@@ -14,6 +14,12 @@ The estimand is the median paired effect for each metric within a hardware class
 
 The sign calculation assumes independent paired effects with a common median within each stratum. Host reuse, drift or order effects can violate that assumption. Examine effects by host, order and time, repeat on independent allocations and withhold a qualification claim if dependence remains. These are marginal 95% bounds. They do not form a simultaneous 95% confidence region. The CIP should specify the estimand, workload classes, measurement sites and confidence procedure to make different implementers' results comparable.
 
+### Dependence within hosts
+
+The [auditor](../readiness/v2_bounds.py) also records the median paired effect by host and by which arm ran first. For a sensitivity analysis, it gives each host one vote using its median and applies the same order-statistic calculation across hosts. This changes the estimand to the median of host medians. The result depends on independent host allocations and does not repair bias from shared hardware or traffic.
+
+The [synthetic regression test](../readiness/test_qualification.py) repeats four measurements on each of two hosts. Each host reports 0% added sync time with stock first and 0.5% with the candidate first. The nominal eight-pair upper bound clears 1%, even though the ordering perfectly predicts the change. Each host median is 0.25%. Two independent host observations give no finite 95% sign bound. Inspect the `hostSensitivity` section of every stratum before interpreting `allBoundsBelowLimits`. This synthetic example illustrates the risk of treating repeated measurements as independent evidence. It supplies no production observation.
+
 ## Precision planning
 
 For illustration, if the true probability that one paired effect falls strictly below its limit is `p`, the probability that the upper bound clears it is `Pr[Binomial(n, p) >= r]`. With two hosts and balanced order, the following are the smallest multiples of four attaining at least 95% probability for a single metric under that model.
@@ -52,9 +58,13 @@ Generate the order once. In plan order, each group, workload and host receives i
 ```sh
 python3 readiness/v2_bounds.py plan.json "$PIN" > schedule.jsonl
 python3 readiness/v2_bounds.py plan.json "$PIN" \
-  --audit "$STOCK" "$BUILD" runs.jsonl.gz --replay "$REPLAY" > bounds.json
+  --audit "$STOCK" "$BUILD" runs.jsonl.gz \
+  --replay "$REPLAY" "$DB" "$PREP" "$CONFIG" \
+  --private "$FORK_RESULTS" "$RELAY_RESULTS" > bounds.json
 ```
 
 Each line of the gzipped JSONL input describes one run. Store the exact five-element schedule array in `key`, its matching build object in `build` and its workload hash in `input`. Include `status` (`ok` only for a completed, correct run), `receipt` (unique digest of the raw run archive), `before` and `after` host samples, the complete outer `monitor` sample array, `sync` as a two-element start and end array, `peakRssBytes`, and unfiltered duration arrays `forgeNs` and `validationNs`. All timing values use nanoseconds. Keep the clock domain and configuration fixed per host. The program rejects duplicate JSON keys, reused receipt digests, changed arm order, missing records, invalid monitoring and mismatched builds. A completed report above any limit or without a finite bound exits nonzero.
 
-The optional replay link checks the full-window summary and the identity of the original candidate executable and Cabal plan. Always [recheck the raw replay](qualification.md#full-validation-replay) before using it. Independently verify the allocation records, source provenance, pilot independence, events, workload realism and raw receipt contents. Their digests cannot establish those facts. A statistical report alone cannot certify a release.
+The optional `--private` link reads the [fork](qualification.md#competing-forecasts) and [relay](qualification.md#three-node-script-and-relay-trial) archives. It checks both node and plan hashes against the study, matches the CLI, checks the fork's analyser, plan and lifecycle executable against the build directory and rechecks both branches, the private replay boundary and the relay history. The report includes the scale and rollback depth. A null `linkedPrivate` means these checks were omitted. Even with this link the operator must demonstrate sustained production load and live fault recovery separately.
+
+The optional `--replay` link requires the monitored replay directory, ChainDB, preparation directory and mainnet configuration from the [full replay procedure](qualification.md#full-validation-replay). The candidate build directory must still contain both the node and the diagnostic analyser with their plans. The audit verifies these four identities, the native snapshot, preparation log, config, observer patch, analyser log, CSV, trace, monitor and validation commands. It reads the historical blocks again to recompute every commitment and requires the resulting summary to match byte for byte. The audit never replaces a missing summary. Keep the input directories immutable while checking. A null `linkedReplay` marks a standalone statistics calculation. Independently verify the allocation records, source provenance, pilot independence, events, workload realism and raw receipt contents. Their digests cannot establish those facts. A statistical report alone cannot certify a release.

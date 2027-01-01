@@ -1,0 +1,606 @@
+{
+  "domain": 20261228,
+  "signed": false,
+  "input": "433617a91b578ba3bb5b51081d6255c309352fb2375ad591b073f3e7b0dc353c",
+  "counts": {
+    "pools": {
+      "valid": 175672,
+      "rejected": 1229704
+    },
+    "paths": {
+      "valid": 423,
+      "rejected": 2115
+    }
+  },
+  "results": [
+    {
+      "epoch": 639,
+      "slot": 191116786,
+      "hash": "dc0ddf012ab72b81a89f2a4c2f8047e4bb829b2e49ad61e00eca10ff446c4f55",
+      "pools": {
+        "roots": [
+          "8af98ecb66cf8a89cf4b406215e46b69317a29793323da95d978e94d20def050",
+          "1d4577555cf890a90a8a09b69c44eecdbd984a9bbe90f1e290009940d432ca83"
+        ],
+        "valid": 5748,
+        "rejected": 40236,
+        "transcript": "cc52b8b557f5da6c5c46b75ff09d7966c5198c84e0ec24f7a25397cab5685f09"
+      },
+      "paths": {
+        "root": "0b7e2aff55f88fc0f066179794347588843327c69125584407481dc0e579220c",
+        "valid": 3,
+        "rejected": 15
+      }
+    },
+    {
+      "epoch": 640,
+      "slot": 191116802,
+      "hash": "8dace70e5a3b20e0cdc27bc28134cc85f4cf94f4e6ba5913ec119f2dc3afc671",
+      "pools": {
+        "roots": [
+          "1d4577555cf890a90a8a09b69c44eecdbd984a9bbe90f1e290009940d432ca83",
+          "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93"
+        ],
+        "valid": 5748,
+        "rejected": 40236,
+        "transcript": "64bddca4e9cd49c1e22705b65346ba920e2deed22909394205b072ea60c174d2"
+      },
+      "paths": {
+        "root": "1f67cc998f0e520aee9f48a9eb27c0ad980ab6136fcc84fa30bd6d3146998bd7",
+        "valid": 4,
+        "rejected": 20
+      }
+    },
+    {
+      "epoch": 641,
+      "slot": 191548800,
+      "hash": "2e6e710675a9078af2f2c99dbf7388a33663e0466beee0e77a23cf84040bcb8e",
+      "pools": {
+        "roots": [
+          "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93",
+          "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6"
+        ],
+        "valid": 5745,
+        "rejected": 40215,
+        "transcript": "f7a101b005184a8cb73f344dfba91e675c901dafee58f6c598c4525e98d75bc5"
+      },
+      "paths": {
+        "root": "c59d291b4b4dcff64ada7b1ebafbb8c8870a33fef98663358817b44e14497c06",
+        "valid": 22,
+        "rejected": 110
+      }
+    },
+    {
+      "epoch": 642,
+      "slot": 191980825,
+      "hash": "4a909dd9c59fb60a2e3526e5cda361d02fd82b27a777a36fac018796f8339156",
+      "pools": {
+        "roots": [
+          "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6",
+          "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec"
+        ],
+        "valid": 5723,
+        "rejected": 40061,
+        "transcript": "8d4a10da9b1781d56a0470679b3c8740b2447593f6c1902471426bcf8875f13c"
+      },
+      "paths": {
+        "root": "a5bcc0a7754fa00d329f070b0608e5bca570ca8b56a3b6814e46b66f42520ae2",
+        "valid": 19,
+        "rejected": 95
+      }
+    },
+    {
+      "epoch": 643,
+      "slot": 192412817,
+      "hash": "54c191283ba3be6af6ea3d96c4af774345edabd8e02023c4e46023bf7172ba8b",
+      "pools": {
+        "roots": [
+          "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec",
+          "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057"
+        ],
+        "valid": 5698,
+        "rejected": 39886,
+        "transcript": "a03d5a5e48d58a781f73f2df5eaf2debf7b718d21c6693607c8359eae5bd5392"
+      },
+      "paths": {
+        "root": "055c470ccd6eb5520d23bb2aa691c9a94eff6fa8ae5368846ca6a95985a2d424",
+        "valid": 5,
+        "rejected": 25
+      }
+    },
+    {
+      "epoch": 644,
+      "slot": 192845302,
+      "hash": "015882f2550987f52cf4bd7efef7262d705934ea9e3bd12f10fedb2f283f16bd",
+      "pools": {
+        "roots": [
+          "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057",
+          "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21"
+        ],
+        "valid": 5692,
+        "rejected": 39844,
+        "transcript": "6eb43986e27967694c8b2380cb6e068ed0c1826d990757a3baf404892d0b2df9"
+      },
+      "paths": {
+        "root": "8585c11caa4b460a8df79e32b3f9bcad75e54ca3790947df1d65bdb29324235c",
+        "valid": 17,
+        "rejected": 85
+      }
+    },
+    {
+      "epoch": 645,
+      "slot": 193276807,
+      "hash": "393a8e2f1bca040908e417d764b62c5db7bdcfd4e7a52260934eb134d1e133ac",
+      "pools": {
+        "roots": [
+          "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21",
+          "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0"
+        ],
+        "valid": 5688,
+        "rejected": 39816,
+        "transcript": "bbfdc22ab60f26b7854b55ebd403063db5d892a19e64b0f2846c30877876b428"
+      },
+      "paths": {
+        "root": "f3a0da8a7d56d07df01c196a1d3c891ce01db7818b6526a3181e1051e2a74844",
+        "valid": 11,
+        "rejected": 55
+      }
+    },
+    {
+      "epoch": 646,
+      "slot": 193708804,
+      "hash": "381b265bfea7c10e390178cbd4ee5712c38b0162a98ec3c52081ad9fb9e81626",
+      "pools": {
+        "roots": [
+          "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0",
+          "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917"
+        ],
+        "valid": 5687,
+        "rejected": 39809,
+        "transcript": "900e7eb131c19074e5936eabefc74b46beb64f815bb76f9ce6096567a590cd12"
+      },
+      "paths": {
+        "root": "ea6bc6748b0259b5538b0c852e544ce7f70a5ff025d5111bed0789455840f8a0",
+        "valid": 5,
+        "rejected": 25
+      }
+    },
+    {
+      "epoch": 647,
+      "slot": 194140800,
+      "hash": "957f9d85a475eacaa7e12c413374dafb9629a5472ec8a5a0cf21be77f2a1b0c2",
+      "pools": {
+        "roots": [
+          "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917",
+          "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d"
+        ],
+        "valid": 5687,
+        "rejected": 39809,
+        "transcript": "6955d824883f1544969a5a88dc07992d5f103b34b7b66278329670a334296abf"
+      },
+      "paths": {
+        "root": "265c7b567928cbe50210f392461f791182c546f9ba636904c4d10d4bfd6b0463",
+        "valid": 1,
+        "rejected": 5
+      }
+    },
+    {
+      "epoch": 648,
+      "slot": 194572802,
+      "hash": "aa82a9407ce491c03ca99708bf5f638b845bc1ccd58fdd3ce3ffac7c5af63f5e",
+      "pools": {
+        "roots": [
+          "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d",
+          "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df"
+        ],
+        "valid": 5686,
+        "rejected": 39802,
+        "transcript": "9d6e2744cfc4e55e5de78a474d3c2c4d34a2170968e5f89e34c5ac92e45112c6"
+      },
+      "paths": {
+        "root": "bc516f8fbd8f13055f8c93d80de65bb2204ebe506a5178a0322a0608b7e43b62",
+        "valid": 4,
+        "rejected": 20
+      }
+    },
+    {
+      "epoch": 649,
+      "slot": 195004880,
+      "hash": "32c61caebbf71a93dc4f0b4786f7d16daca034f56bef351ffa50ff8d5d38d6a4",
+      "pools": {
+        "roots": [
+          "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df",
+          "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124"
+        ],
+        "valid": 5673,
+        "rejected": 39711,
+        "transcript": "9c10d0102a656b4a5f9c2b3a4f24692b6d6ed031c162d92f82acb5650c1f7d40"
+      },
+      "paths": {
+        "root": "04daee588b134f956b89e17baeab975f928cd4887c5894225ef525032e8bb0a7",
+        "valid": 19,
+        "rejected": 95
+      }
+    },
+    {
+      "epoch": 650,
+      "slot": 195436800,
+      "hash": "d158a81e43252ab1fd3e070a07a405ef17ad5a3e3e5a1576bc05611f8e17ed8d",
+      "pools": {
+        "roots": [
+          "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124",
+          "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe"
+        ],
+        "valid": 5658,
+        "rejected": 39606,
+        "transcript": "ea332d0c004acfae7ec85686136e069b07d8928079147990d2842226d7cbad8a"
+      },
+      "paths": {
+        "root": "6588e5569168a25e52c656e50efccf5da6f03c850fb0b8f6ce7fbac8ab241b12",
+        "valid": 2,
+        "rejected": 10
+      }
+    },
+    {
+      "epoch": 651,
+      "slot": 195868813,
+      "hash": "80d1380e394ee2aa762eac45f18f5bf2d19d3b0bd6e78b151387da7be817cff8",
+      "pools": {
+        "roots": [
+          "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe",
+          "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6"
+        ],
+        "valid": 5655,
+        "rejected": 39585,
+        "transcript": "a06ffbba743eba25b070811bd59b6f5d950e5585d5ef2ffdde89a1f512fa6b8b"
+      },
+      "paths": {
+        "root": "6422b71b45fc31d03b590ce35aecac1e2a5af03a948a61d4be3a7b424c10ff98",
+        "valid": 10,
+        "rejected": 50
+      }
+    },
+    {
+      "epoch": 652,
+      "slot": 196300819,
+      "hash": "2bbb4f72e3d432bd92dbfb1fc340065b9350d4122615410b8edf6c704cf09df0",
+      "pools": {
+        "roots": [
+          "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6",
+          "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd"
+        ],
+        "valid": 5654,
+        "rejected": 39578,
+        "transcript": "02b7046894a03435af2503bf500acd18fc9f4509b84095a309d9596a3a1f53dc"
+      },
+      "paths": {
+        "root": "4eb4e742397ff605f566472abba023cb3aedafad5d4914ec5cb797bd637751e6",
+        "valid": 17,
+        "rejected": 85
+      }
+    },
+    {
+      "epoch": 653,
+      "slot": 196732814,
+      "hash": "b43b8f4f28d651538ff6d4ea7a9b886e192dfe3feb4fc7b2c21aa9c02cfc1ddd",
+      "pools": {
+        "roots": [
+          "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd",
+          "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311"
+        ],
+        "valid": 5653,
+        "rejected": 39571,
+        "transcript": "86af61d50b0a7e67da3f4a30dd3a0a163aade6f4667109012d3f513a4a737694"
+      },
+      "paths": {
+        "root": "f88ec59276d42b597a640826a823fd1925de1a8ef7494f4bf653ead2a0d9ce7a",
+        "valid": 2,
+        "rejected": 10
+      }
+    },
+    {
+      "epoch": 654,
+      "slot": 197164803,
+      "hash": "abeb738d63575b3e01d89ee6ef9e885b63f3608bb7a3637a565840bc9aaa1613",
+      "pools": {
+        "roots": [
+          "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311",
+          "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9"
+        ],
+        "valid": 5653,
+        "rejected": 39571,
+        "transcript": "88725ff2292ad83d7d9aaf5c611f723049977e37c54e88d2b43630602fb5e0c8"
+      },
+      "paths": {
+        "root": "80a649944423a812c7ad4569e81e5b23c58e9b8243690ee910021616dc7c4f70",
+        "valid": 5,
+        "rejected": 25
+      }
+    },
+    {
+      "epoch": 655,
+      "slot": 197596812,
+      "hash": "6970cb08f113daaa96a7cad95e987e49666baf9267d257baacb57e9db64f55a1",
+      "pools": {
+        "roots": [
+          "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9",
+          "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04"
+        ],
+        "valid": 5653,
+        "rejected": 39571,
+        "transcript": "afc351f6c4017298f5af6211053544f5b88b5294d91ad6dca27947bf549b68a5"
+      },
+      "paths": {
+        "root": "dfd4be93114c2c7aaf9819974a2a348d09ed1c31d3144337cd0541c30bdc3b1a",
+        "valid": 7,
+        "rejected": 35
+      }
+    },
+    {
+      "epoch": 656,
+      "slot": 198028861,
+      "hash": "5e5817e8b7bdfae7191ce27628c0827b110203b3c7a17a00e7d47bb659536684",
+      "pools": {
+        "roots": [
+          "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04",
+          "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4"
+        ],
+        "valid": 5654,
+        "rejected": 39578,
+        "transcript": "e0738cd676d2a700e0fddce15531df42863bbfdd0a6a11beb4d6b818b4101945"
+      },
+      "paths": {
+        "root": "0e16e4de9b087a2a18fdbda89ea920e575094c7e32cb827347eae43c25ce6e7c",
+        "valid": 16,
+        "rejected": 80
+      }
+    },
+    {
+      "epoch": 657,
+      "slot": 198460831,
+      "hash": "bb09d982b00aefc14710c05befe8a0d5446befd8e5ce729669fee173c189a504",
+      "pools": {
+        "roots": [
+          "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4",
+          "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8"
+        ],
+        "valid": 5654,
+        "rejected": 39578,
+        "transcript": "0d1f952cc1a41987882bca2fa291d12f64fcb09ce90388a6d97c967d163f30ea"
+      },
+      "paths": {
+        "root": "09d79f5eceebc67d598c6e6160d8437c9975cc7a5d9103c6f6c0a1facb216368",
+        "valid": 24,
+        "rejected": 120
+      }
+    },
+    {
+      "epoch": 658,
+      "slot": 198892843,
+      "hash": "de6f91499a680a1b8dc87c026c61429ab80934fb98aeffbddfa1aa1b3dd7ce18",
+      "pools": {
+        "roots": [
+          "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8",
+          "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4"
+        ],
+        "valid": 5649,
+        "rejected": 39543,
+        "transcript": "7db1d7e68c2f495ddae1b3ff79f93f216a542e5a671af7fb18e2922acb83f4d6"
+      },
+      "paths": {
+        "root": "ec0b039fc5bc53e40dd6d840799d9b951b368082b5aaf20e0b32ed5a90f6de19",
+        "valid": 23,
+        "rejected": 115
+      }
+    },
+    {
+      "epoch": 659,
+      "slot": 199324807,
+      "hash": "675e9326010995a0695360f3042311936f69187ae5b756f7dfd7fa02d6f6716b",
+      "pools": {
+        "roots": [
+          "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4",
+          "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f"
+        ],
+        "valid": 5647,
+        "rejected": 39529,
+        "transcript": "2653c059f5433bd2badbe6d7c539317e47b263c14a207d7133e6e718891d99a6"
+      },
+      "paths": {
+        "root": "0a1d51d30e5af991980bbe26a83ae25de528f631cb7624e16c4b0c9fa351f995",
+        "valid": 6,
+        "rejected": 30
+      }
+    },
+    {
+      "epoch": 660,
+      "slot": 199756854,
+      "hash": "3fa374bec078c6a67a2b38dd0e1da04bdc7f5d3e1072d1871abde3dd771edf30",
+      "pools": {
+        "roots": [
+          "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f",
+          "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394"
+        ],
+        "valid": 5646,
+        "rejected": 39522,
+        "transcript": "9fcecebab67be9b957c53cb43a6c5956cc43b5bb175da749724716bb4ebb725a"
+      },
+      "paths": {
+        "root": "72f00f59f14b1a4f2b6a502c5d6f3862006ff242e5175a39482af62acd619aef",
+        "valid": 49,
+        "rejected": 245
+      }
+    },
+    {
+      "epoch": 661,
+      "slot": 200188812,
+      "hash": "02ea0e0c762bac0ce4baec997ea470e8addb890eaf1be145f5c6a7759f4f1d8c",
+      "pools": {
+        "roots": [
+          "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394",
+          "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a"
+        ],
+        "valid": 5643,
+        "rejected": 39501,
+        "transcript": "b569e4b18a68b461ffd1456348ed45ec5910b014ef13d1d80a0dd95e3bd933ac"
+      },
+      "paths": {
+        "root": "42c6ce91104c09ba1aa79169f8fb851b5f4b53c151a8288d977076b35bb509ee",
+        "valid": 30,
+        "rejected": 150
+      }
+    },
+    {
+      "epoch": 662,
+      "slot": 200620811,
+      "hash": "d297f94e78ccb30ff358eb52b9969d9f8b9a4ded308a1cc5acd423e4af14cf38",
+      "pools": {
+        "roots": [
+          "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a",
+          "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c"
+        ],
+        "valid": 5640,
+        "rejected": 39480,
+        "transcript": "d1eb406155db0a878d8efa52fad658778a944e9ad2d2b4164eb3fc95389e8993"
+      },
+      "paths": {
+        "root": "125ba76a0f3da2201684f8a7b6a4497ff0a7f84d2d5c1a5511530cc9982ff1e4",
+        "valid": 6,
+        "rejected": 30
+      }
+    },
+    {
+      "epoch": 663,
+      "slot": 201052824,
+      "hash": "91f3c934b8671c1036536657fc566a226fcadf924071c3e1fa674c938c762045",
+      "pools": {
+        "roots": [
+          "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c",
+          "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f"
+        ],
+        "valid": 5637,
+        "rejected": 39459,
+        "transcript": "b85427ee93a9153c1bf59da2b1b55e06f96dd785fdd8d7eba0e8853daee5ffd4"
+      },
+      "paths": {
+        "root": "7b73cca0b29025934daf3e57425efaf75609380e391f8d6581cae0bfba09d5d4",
+        "valid": 44,
+        "rejected": 220
+      }
+    },
+    {
+      "epoch": 664,
+      "slot": 201484837,
+      "hash": "8e922070e4b22923e355a6e5a9537421f4c3701b03ebf9fd4088ee5cff97b3b8",
+      "pools": {
+        "roots": [
+          "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f",
+          "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14"
+        ],
+        "valid": 5636,
+        "rejected": 39452,
+        "transcript": "5615c2e2c548264ee97c30182c3c61fa4ba3ef04288596338900b5a76320da10"
+      },
+      "paths": {
+        "root": "67fedb52b14eb16b88d8c21b4f3d302d6f544194146076a5f295f95f87e4c11d",
+        "valid": 16,
+        "rejected": 80
+      }
+    },
+    {
+      "epoch": 665,
+      "slot": 201916803,
+      "hash": "ed9f1e32e765ff7c36a1b91a97b2d54e39e73f433dfde2a019ea57a1fb05d030",
+      "pools": {
+        "roots": [
+          "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14",
+          "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be"
+        ],
+        "valid": 5636,
+        "rejected": 39452,
+        "transcript": "8bfbf4c87c4675b4a938ee08826db2fc0da11c278568da4b993483dde231a1a1"
+      },
+      "paths": {
+        "root": "f27c5dbd5b6a5867393dd29a835a13f133e5660b31961347dcf56b707a1200c1",
+        "valid": 5,
+        "rejected": 25
+      }
+    },
+    {
+      "epoch": 666,
+      "slot": 202348807,
+      "hash": "ea09c718f62b150443fe53b9052533b32e480108a737b21d25a55206e4bc9be4",
+      "pools": {
+        "roots": [
+          "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be",
+          "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f"
+        ],
+        "valid": 5635,
+        "rejected": 39445,
+        "transcript": "5f2081e471c00b15aeb2a941c0e0c70ebab380ce36ac4d178de9c1d7ae58bd3a"
+      },
+      "paths": {
+        "root": "bd49247768e434668250499b38406969a8756ed5019c06224ee7572d4e844d09",
+        "valid": 17,
+        "rejected": 85
+      }
+    },
+    {
+      "epoch": 667,
+      "slot": 202780827,
+      "hash": "b3101fe3eb00db8bcff82b3354821b0a501eec5fb437b17a34ba04e31e7c6d12",
+      "pools": {
+        "roots": [
+          "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f",
+          "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3"
+        ],
+        "valid": 5633,
+        "rejected": 39431,
+        "transcript": "9e5e04453f2d8174b9b31dc191732175e86b7b1c7a1ba7fdc968223059e877e9"
+      },
+      "paths": {
+        "root": "c265680fa8b304434377daa5194faf38b8f6474b80dcf617a91e398877a9db9c",
+        "valid": 7,
+        "rejected": 35
+      }
+    },
+    {
+      "epoch": 668,
+      "slot": 203212812,
+      "hash": "8171e83d9c81f36ca59101ad3b380674942d2b358d2dbe0c736b5be151faf0a6",
+      "pools": {
+        "roots": [
+          "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3",
+          "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a"
+        ],
+        "valid": 5631,
+        "rejected": 39417,
+        "transcript": "f412b459826797596c06d793db0a1011460713e628d424a31730bce36f94729e"
+      },
+      "paths": {
+        "root": "a41729ddbf7bb362cc34070f553bf5c683e08bb5dda081e5e5c62635a70ea030",
+        "valid": 6,
+        "rejected": 30
+      }
+    },
+    {
+      "epoch": 669,
+      "slot": 203644852,
+      "hash": "2c7bc4b8eb8e4ae053e6793d3d30ddcfd2b66c5779e6c88887b87a1499350983",
+      "pools": {
+        "roots": [
+          "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a",
+          "cbaf458c506a007531e625bf85b7843182a25d3c295826dd763b2d194a3ecd4f"
+        ],
+        "valid": 5630,
+        "rejected": 39410,
+        "transcript": "f56e85b723ed9bb924e1971681332d9e47254caebb09ef45ddf46dd8146eb05a"
+      },
+      "paths": {
+        "root": "2381988158f02185578754fc04a9d55fb5c0f6a213bf926bf9a7eae9417e1924",
+        "valid": 21,
+        "rejected": 105
+      }
+    }
+  ]
+}
