@@ -14,7 +14,7 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 | Checkpoint behavior | The [checkpoint tests](praos.md#rejection-and-fork-tests) cover stale keys, rollback and stopping at the last authenticated distribution. |
 | Private relay and fork recovery | [The archived trial](#rechecking-a-private-suite) checked a common tip, relay catch-up and a separate 75-block rollback across two boundaries on the same build. |
 | Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
-| Sustained multi-node load and faults | Open. [Two nodes at full UTxO count](#two-nodes-at-full-utxo-count) recovered from a relay outage. The [smaller trials](#four-epochs-with-a-relay-outage) cover signed negative controls, competing Plutus branches and rollback. Sustained load with all faults remains outstanding. |
+| Sustained multi-node load and faults | Open. [Two nodes at full UTxO count](#two-nodes-at-full-utxo-count) recovered from a relay outage. The same candidate rejected [both signed controls under load](#signed-rejection-during-script-traffic). The [partition trial](#partition-under-script-traffic) tracks competing Plutus branches and rollback. Sustained production testing remains outstanding. |
 | Performance | Open. Require strict one-sided 95% upper bounds on the median paired increase over upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
 ## Independent comparison
@@ -405,6 +405,29 @@ The [candidate workflow](../.github/workflows/candidate.yml) enables this trial 
 
 ## Signed rejection during script traffic
 
+Both [signed controls at 7bd7391](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53176186245/job/164669229330) passed with 10,734,520 outputs. The job subsequently failed in a separate partition trial. CI uploaded both rejection records, downloaded them afresh, checked the artifact digest and reproduced both reports before starting the partition. The [retained summary](../results/qualification/delayed-controls.json) has the executable and plan hashes, complete reports, typed retry observations, archive digests and later failure. Both reports identify the same validator as the earlier full-size relay exercise.
+
+| Signed input | First invalid height | Slot | Transactions in that block | Accepted transactions | Accepted script spends | Final validator height |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Missing field | 701 | 28,007 | 5 | 6,443 | 1,611 | 700 |
+| False forecast | 617 | 28,086 | 1 | 5,712 | 1,428 | 616 |
+
+The validator reported `InvalidCommitment` for the exact header in each case. Its tip matched the valid parent byte for byte. The producer continued, completing all 8,919 transactions in each run. Each needed one retry after a `MempoolTxTooSlow` rejection, at 5.290969342 and 5.292708913 seconds respectively. These stalls require investigation before any latency claim. The tests establish functional rejection on a loaded node. They give no upper bound on performance overhead.
+
+The workspace received HTTP 403 downloading the artifact. Some Actions notices were truncated at 4 KiB. Both complete JSON reports appeared twice in the job log, once before upload and once on recheck. The archived summaries use those matching copies. To check the original inputs while retained, use a fresh directory for each download. The control artifact expires on 15 January 2027.
+
+```sh
+gh run download 53176186245 -n v2-public-evidence -D "$EVIDENCE"
+gh run download 53176186245 -n v2-delayed-controls -D "$CONTROLS"
+echo "c7e26b328eb435691e0b71d2ce8fa2e86dd406ee1b78819d47b643ac3c493409  $EVIDENCE/suite.json" | sha256sum -c -
+echo "e52781bfc19676647fb465a07e38685e956be6e399bd4553ba1ecf712f4a7d2f  $CONTROLS/missing/network.cbor.gz" | sha256sum -c -
+echo "9c8685509db1cf7879576463d573f951401237fabcfedb01bbd4fd8b6461d60d  $CONTROLS/incorrect/network.cbor.gz" | sha256sum -c -
+for fault in missing incorrect
+do
+  python3 readiness/v2_pair.py "$CONTROLS/$fault" --fault "$fault" --suite "$EVIDENCE/suite.json"
+done
+```
+
 The [first full-size attempt at 180294f](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53169099383/job/164646973517) **failed** during the missing-field workload. After 7,807 submissions at the start of epoch three, a later submission received `MempoolTxTooSlow` with a duration of 5.193143701 seconds. The [job record](../results/qualification/delayed-timeout.json) preserves the transaction ID, exact reason, progress, tool hashes and smaller suite. The driver exited before collecting the validator's decision or starting the false-forecast workload. Neither case counts. The runtime also reported an 8.72 s maximum major GC pause on the producer. The data do not establish a causal link.
 
 Subsequent functional trials allow one resubmission of identical bytes only after that explicit mempool rejection names the exact transaction ID. Every retry goes in the report. A second rejection, any other rejection or an ambiguous connection error stops the case. The checker still requires every scheduled transaction to appear exactly once in order. It checks any recorded retry against those IDs. A retry does not erase the original delay or qualify a performance observation. The workflow attempts both controls separately and still fails if either one fails.
@@ -431,7 +454,28 @@ The [partition trial](../readiness/v2_partition.py) starts two private producers
 
 The audit follows parent hashes from each selected tip because a volatile database can still contain discarded blocks. It checks branch-specific stake and transaction roots, both recovered distributions, the conflicting spend and the losing branch's script positions. Substituting the winner's view into discarded blocks must change their calculated commitments in epochs one and two. The trial rejects a late socket reopening if no workload transactions remain. The selection event comes from the full node. Header validity alone cannot establish which fork to select or whether a block is settled.
 
-Two upstream attempts informed the design. The initial proxy waited for live connections during shutdown and timed out. The revised proxy closes both ends, with a regression test on a live socket. In the next attempt the split followed height 4 at slot 161. The primary submitted all 8,919 transactions, but the pool with the 701st largest weight did not reach a second boundary within 500 seconds. That run retained no competing tip trace. The revised trial records each observed competing height and gives the smaller producer the 601st largest weight, preserving the 2,875-weight multiset. Neither earlier attempt proves rollback.
+Three upstream attempts at full UTxO count informed the design. The initial proxy waited for live connections during shutdown and timed out. The revised proxy closes both ends, with a regression test on a live socket. In the next attempt the split followed height 4 at slot 161. The primary submitted all 8,919 transactions, but the pool with the 701st largest weight did not reach a second boundary within 500 seconds. That run retained no competing tip trace.
+
+The next attempt used the 601st largest weight. After a split at height 5, slot 132, the isolated node included all 60 conflicting transactions at slot 804. It forged 21 blocks through slot 10,795 and then stalled at height 26. The [filtered node trace](../results/qualification/forecast-stop.json.gz) records all 13,683 leadership checks observed in epoch zero. Of these, 12,587 reported that the pool was not the leader. All 1,075 checks after slot 12,917 reported `TraceNoLedgerView`. The distance from the last adopted block to the last slot in the calculated forecast window was `ceil(3 × 700 / 0.99) = 2,122`. A validator with no available ledger view cannot check the next leader. This failure occurred on upstream before any commitment comparison.
+
+The [v2 attempt with the 601st weight](../results/qualification/delayed-controls.json) last observed the smaller producer at height 8 and slot 4,452. The primary reached epoch three. The driver timed out after 500 seconds without recording a second transition on the smaller branch. No rollback counts for that run. Only the upstream trace directly establishes the missing ledger view.
+
+The revised partition fixture uses the 501st largest weight, preserving the full weight multiset. It raises the private security parameter to 1,350 and keeps 14,000 slots per epoch and an active slots coefficient of 0.99. The resulting forecast window spans 4,091 slots. The primary must still overtake the losing branch within the available forecast. The full-size partition uses 20 ms slots to allow a cold restart during the demand schedule. These are test parameters. They imply no change to Cardano's production settings or the CIP.
+
+In a [reduced upstream pilot](../results/qualification/partition-pilot/summary.json) with 50,000 outputs, 5 ms slots and a 15-second startup allowance, the branches shared 43 blocks. The restarting node discarded 38 blocks, including 60 transactions and 15 script spends, and recovered the winning ledger. Its first observed winning tip was at height 90. The audit matched the first 1,033 blocks of the winning branch with 8,919 transactions and 2,230 scripts. The archive contains ten-field upstream headers only. Recheck the pilot or the earlier failed trace with the following commands.
+
+```sh
+python3 readiness/v2_partition.py results/qualification/partition-pilot --stock --pilot
+python3 -m unittest discover -s readiness -p test_qualification.py -k disconnected
+```
+
+In the [full upstream run](../results/qualification/stock-partition/summary.json) the nodes shared five blocks through slot 463. The smaller producer reached height 59 at slot 29,711. It spent the same initial output on 60 transactions, including 15 Plutus V2 spends. The 272 delegated payments on the winning branch in epoch zero increased active stake in epoch two by 27,200 ADA. Both histories used the same 10,734,520 initial outputs and the same registrations.
+
+The peer reopened at producer height 962. The next 70 observed winning blocks included 479 transactions. The peer discarded 55 blocks and first reported a winning tip at height 106, slot 5,625. After catching up it matched all 1,033 blocks through slot 43,367 and both final pool distributions. Recomputing the discarded branch's hypothetical commitments with the winning distributions changed every observed epoch-one and epoch-two digest. The upstream nodes did not sign those digests. Both peak RSS and observed link byte counts appear in the record. These measurements describe a functional trial on a shared host.
+
+```sh
+python3 readiness/v2_partition.py results/qualification/stock-partition --stock
+```
 
 Use workflow input `partition` or a `[full-fork]` push on main. The candidate job pins the same CLI, binary and plan used by the other private tests. For a local run use unused output directories.
 

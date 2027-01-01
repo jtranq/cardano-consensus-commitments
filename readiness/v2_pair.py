@@ -198,7 +198,7 @@ def check_control(record, result):
                 rejectionReason="InvalidCommitment", linkBytes=record["link"]["bytes"])
 
 
-def load_trial(folder, signed, suite, fault):
+def load_trial(folder, signed, suite, fault, outputs=MAINNET_OUTPUTS):
     raw = (folder / "network.cbor.gz").read_bytes()
     data = cbor2.loads(gzip.decompress(raw))
     require(fault == data.get("control") and (signed or not fault), "wrong trial mode")
@@ -211,7 +211,7 @@ def load_trial(folder, signed, suite, fault):
         tools = read(suite)["tools"]
         require(signed and data["cli"] == tools["cli"] and tools["build"]["candidate"] ==
                 dict(binary=data["binary"], plan=data["plan"]), "different private suite")
-    regenerate(data)
+    regenerate(data, outputs)
     return data, sha256(raw).hexdigest()
 
 
@@ -223,7 +223,7 @@ def report(folder, signed, suite=None, fault=None):
     return result
 
 
-def main(branch_trial=None, branch_audit=None, description=__doc__):
+def main(branch_trial=None, branch_audit=None, description=__doc__, pilot=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("output", type=Path)
     parser.add_argument("--run", type=Path, nargs=2, metavar=("NODE", "CLI"))
@@ -232,16 +232,21 @@ def main(branch_trial=None, branch_audit=None, description=__doc__):
     if not branch_trial:
         mode.add_argument("--fault", choices=("missing", "incorrect"),
                           help="require rejection of a signed epoch-two negative control")
+    if pilot:
+        parser.add_argument("--pilot", action="store_true", help="reproduce the reduced upstream fork")
     parser.add_argument("--suite", type=Path, help="require the candidate and CLI from this suite.json")
     args = parser.parse_args()
     signed = not args.stock
+    profile = pilot if getattr(args, "pilot", False) else {}
+    if profile and signed:
+        parser.error("--pilot requires --stock")
     fault = getattr(args, "fault", None)
     if args.run:
         args.output.mkdir(parents=True)
         with TemporaryDirectory() as tmp:
             try:
                 params = (*(p.resolve() for p in args.run), Path(tmp), signed)
-                data = branch_trial(*params) if branch_trial else trial(*params, fault)
+                data = branch_trial(*params, **profile) if branch_trial else trial(*params, fault)
             except Exception:
                 for path in (Path(tmp) / "network").glob("*/stderr"):
                     print(path.parent.name, path.read_text()[-1800:], flush=True)
@@ -249,8 +254,9 @@ def main(branch_trial=None, branch_audit=None, description=__doc__):
         raw = gzip.compress(cbor2.dumps(data), mtime=0)
         (args.output / "network.cbor.gz").write_bytes(raw)
     if branch_audit:
-        data, archive = load_trial(args.output, signed, args.suite, None)
-        summary = branch_audit(data, signed) | dict(archive=archive)
+        data, archive = load_trial(args.output, signed, args.suite, None,
+                                   outputs=profile.get("outputs", MAINNET_OUTPUTS))
+        summary = branch_audit(data, signed, **profile) | dict(archive=archive)
     else:
         summary = report(args.output, signed, args.suite, fault)
     target = args.output / "summary.json"

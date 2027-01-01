@@ -107,20 +107,20 @@ def drive(cli, seed, details, log, record, lead, observe=None):
     return end
 
 
-def regenerate(record):
+def regenerate(record, outputs=MAINNET_OUTPUTS):
     """Reproduce both hashed files from public inputs. No node or secret keys needed."""
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         write(root / "config.json", {})
         write(root / "shelley-genesis.json", record["template"])
-        genesis = seed_outputs(root, MAINNET_OUTPUTS, stream=True)
+        genesis = seed_outputs(root, outputs, stream=True)
         funds = root / "funds.json"
         require(genesis == record["genesis"] and funds.stat().st_size == record["fundsBytes"]
                 and digest(funds) == record["fundsSha256"], "different full-size genesis")
         # The fixture is a flat object with hex keys and integral balances.
         with funds.open("rb") as stream:
             entries = 1 + sum(chunk.count(b",") for chunk in iter(lambda: stream.read(1 << 20), b""))
-        require(entries == MAINNET_OUTPUTS, "wrong output count")
+        require(entries == outputs, "wrong output count")
 
 
 def audit(record):
@@ -129,7 +129,8 @@ def audit(record):
     return audit_chain(record, signed=False, heap=HEAP, lead=LEAD)
 
 
-def audit_chain(record, *, signed, heap, lead, fault=None):
+def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
+                outputs=MAINNET_OUTPUTS):
     """The caller selects the wire format and any explicitly requested negative fixture."""
     from check_independent import pools, tx_cases
     from election import combine, consensus, h
@@ -139,14 +140,15 @@ def audit_chain(record, *, signed, heap, lead, fault=None):
 
     require(fault is None or (signed and fault in ("missing", "incorrect")), "unknown control")
     weights = read(DATA / "weights.json")
-    markers = dict.fromkeys(probes(MAINNET_OUTPUTS, weights), 2_000_000)
+    markers = dict.fromkeys(probes(outputs, weights), 2_000_000)
     require(record["probes"] == markers, "dormant output probes")
     snapshots = record["snapshots"]
     require(sorted((r["stakeSet"] for r in snapshots[0]["pools"].values()), reverse=True) == weights,
             "unexpected starting weights")
     genesis = record["template"]
-    require(genesis["networkMagic"] == MAGIC and genesis["slotLength"] == SLOT_MS / 1000
-            and genesis["epochLength"] == 20 * K and genesis["securityParam"] == K, "wrong network")
+    require(genesis["networkMagic"] == MAGIC and genesis["slotLength"] == slot_ms / 1000
+            and genesis["activeSlotsCoeff"] == 0.99 and genesis["epochLength"] == 20 * K
+            and genesis["securityParam"] == k, "wrong network")
     current = {bytes.fromhex(pool): v["stakeSet"] for pool, v in snapshots[0]["pools"].items()}
     predicted = initial_weights(genesis)
     require(predicted == current, "stake differs from funded credentials")
@@ -249,7 +251,7 @@ def audit_chain(record, *, signed, heap, lead, fault=None):
     return dict(tool="control" if fault else ("candidate" if signed else "stock"),
                 signedCommitments=signed and fault is None,
                 networkMagic=MAGIC, heapLimitMiB=heap,
-                slotMs=SLOT_MS, epochLength=K * 20, leadSeconds=lead, outputs=MAINNET_OUTPUTS,
+                slotMs=slot_ms, epochLength=K * 20, leadSeconds=lead, outputs=outputs,
                 pools=len(weights), demandRows=len(batches), perEpoch=per_epoch,
                 transactions=len(seen), scripts=sum(r["scripts"] for r in per_epoch),
                 blocks=len(record["chain"]), tip=parent.hex(), lastSlot=last,

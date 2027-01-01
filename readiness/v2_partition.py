@@ -16,13 +16,16 @@ from links import link
 from linux_trial import digest
 from script_workload import TRAFFIC, scripted
 from testnet import timings
-from v2_capacity import K, SLOT_MS, audit_chain, drive
+from v2_capacity import K as BASE_K, audit_chain, drive
 from v2_pair import HEAP, LEAD, identity, main
 from workload import Submission, network, populate
 
-EPOCH = 20 * K
+EPOCH = 20 * BASE_K
+K = 1350
+SLOT_MS = 20
 SHORT_ROWS = 8
-RANK = 601
+RANK = 501
+PILOT = dict(outputs=50_000, slot_ms=5, lead=15)
 
 
 def allocate(seed, weights):
@@ -52,15 +55,19 @@ def ancestry(root, role, tip):
     return chain[::-1]
 
 
-def trial(binary, cli, work, signed):
+def trial(binary, cli, work, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS, lead=LEAD):
     build = identity(binary, cli, signed)
     seed, root = work / "seed", work / "network"
     weights = read(DATA / "weights.json")
     generate(cli, seed, pools=2, magic=MAGIC)
     details = allocate(seed, weights)
-    network(seed, seed, root, MAGIC, k=K, slot=SLOT_MS / 1000, start=int(time.time()) + LEAD)
+    network(seed, seed, root, MAGIC, k=K, slot=slot_ms / 1000, start=int(time.time()) + lead)
     template = read(root / "shelley-genesis.json")
-    genesis = seed_outputs(root, MAINNET_OUTPUTS, stream=True)
+    # Widen the forecast horizon without changing the number of slots
+    # in the demand schedule. seed_outputs recomputes ShelleyGenesisHash.
+    template["epochLength"] = EPOCH
+    write(root / "shelley-genesis.json", template)
+    genesis = seed_outputs(root, outputs, stream=True)
     inputs = root / "funds.json"
     data = dict(**build, cli=digest(cli), traffic=digest(TRAFFIC), genesis=genesis,
                 template=template, snapshots={}, fundsBytes=inputs.stat().st_size,
@@ -80,7 +87,7 @@ def trial(binary, cli, work, signed):
         return query(cli, log, MAGIC, "stake-snapshot", "--all-stake-pools")
 
     def probe(log):
-        return sample_outputs(cli, log, MAINNET_OUTPUTS, weights, magic=MAGIC)
+        return sample_outputs(cli, log, outputs, weights, magic=MAGIC)
 
     def switches(log):
         return sum(e["data"].get("kind") == "TraceAddBlockEvent.SwitchedToAFork"
@@ -107,7 +114,8 @@ def trial(binary, cli, work, signed):
                 last = point
             return (point["slot"] or 0) >= 2 * EPOCH
 
-        wait_for(crossed, 500, "competing pool did not cross two epochs", interval=1)
+        wait_for(crossed, 3 * EPOCH * slot_ms / 1000 + 60,
+                 "competing pool did not cross two epochs", interval=1)
         data["losingView"] = stake(short)
         peer.close()
         key, body, *_ = ordered(root, "peer")[-1]
@@ -142,7 +150,7 @@ def trial(binary, cli, work, signed):
         data["split"] = tip(short)
         print("Link closed", data["split"], flush=True)
         recovering = worker.submit(compete)
-        end = drive(cli, seed, details, producer, data, LEAD)
+        end = drive(cli, seed, details, producer, data, lead)
         final = recovering.result()
         wait_for(lambda: (tip(final)["slot"] or 0) >= end, 300, "relay behind", interval=0.5)
         data["peerEnd"] = tip(final)
@@ -257,7 +265,7 @@ def discarded_branch(data, rows, common, expected, signed):
                 discardedRoots=[root.hex() for root in roots], rollbackBlocks=len(rows)-common)
 
 
-def audit(data, signed):
+def audit(data, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS, lead=LEAD):
     from v2_network import distribution
 
     chain, peer, short = data["chain"], data["received"], data["discarded"]
@@ -282,7 +290,8 @@ def audit(data, signed):
     require(first_spend(short) == first_spend(chain)
             and not set(data["shortIds"]).intersection(t for row in data["batches"] for t in row),
             "no conflicting spend")
-    result = audit_chain(data | dict(chain=chain[:limit]), signed=signed, heap=HEAP, lead=LEAD)
+    result = audit_chain(data | dict(chain=chain[:limit]), signed=signed, heap=HEAP, lead=lead,
+                         k=K, slot_ms=slot_ms, outputs=outputs)
     roots = list(map(bytes.fromhex, result["roots"]))
     registrations = data["template"]["extraConfig"]["stakePools"]["data"]
     e = data["peerEnd"]["slot"] // EPOCH
@@ -290,7 +299,7 @@ def audit(data, signed):
                 for f in ("stakeSet", "stakeMark")]
     require(restored == roots[e:e+2], "stale ledger after rejoin")
     result.update(discarded_branch(data, short_rows, common, roots, signed))
-    result.update(commonBlocks=common, peerPeakKiB=data["peerPeakKiB"],
+    result.update(commonBlocks=common, securityParam=K, peerPeakKiB=data["peerPeakKiB"],
                   linkBytes=[s["bytes"] for s in data["links"]],
                   plan=data.get("plan"), **{k:data[k] for k in
                     ("split", "discard", "beforeRejoin", "opened", "switched", "peerEnd")})
@@ -298,4 +307,4 @@ def audit(data, signed):
 
 
 if __name__ == "__main__":
-    main(trial, audit, __doc__)
+    main(trial, audit, __doc__, PILOT)

@@ -40,6 +40,87 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_delayed_receipts_use_same_validator_and_stop_at_parent(self):
+        from hashlib import sha256
+        folder = DATA.parent / "qualification"
+        pair = json.loads((folder / "full-size-pair.json").read_text())["fullSize"]
+        trial = json.loads((folder / "delayed-controls.json").read_text())
+        manifest = trial["manifest"]
+        self.assertEqual(sha256((json.dumps(manifest, indent=2)+"\n").encode()).hexdigest(),
+                         trial["pin"])
+        self.assertEqual([r["control"] for r in trial["controls"]], ["missing", "incorrect"])
+        for result in trial["controls"]:
+            self.assertEqual({k:result[k] for k in ("binary", "plan")},
+                             manifest["tools"]["build"]["candidate"])
+            for key in ("binary", "plan", "cli", "outputs", "pools", "traffic", "transactions",
+                        "scripts", "epochLength", "slotMs"):
+                self.assertEqual(result[key], pair[key])
+            bad = result["firstInvalid"]
+            self.assertEqual(bad["height"], result["validatedBlocks"])
+            self.assertEqual(bad["height"], result["relayTip"]["block"] + 1)
+            self.assertEqual(bad["parent"], result["relayTip"]["hash"])
+            self.assertEqual(bad["slot"] // result["epochLength"], 2)
+            self.assertGreater(bad["transactions"], 0)
+            self.assertNotEqual(bad["expected"], bad["supplied"])
+            self.assertEqual(bad["supplied"] is None, result["control"] == "missing")
+            self.assertEqual(result["rejectionReason"], "InvalidCommitment")
+            self.assertEqual(len(result["slowSubmissions"]), 1)
+
+    def test_full_size_partition_archive(self):
+        import v2_partition as v
+
+        folder = DATA.parent / "qualification/stock-partition"
+        data = read_cbor(folder, "network")
+        report = v.audit(data, False)
+        self.assertEqual(report | dict(archive=v.digest(folder / "network.cbor.gz")),
+                         v.read(folder / "summary.json"))
+        self.assertEqual(report["outputs"], v.MAINNET_OUTPUTS)
+        self.assertFalse(report["signedCommitments"])
+        selected = data["chain"][data["opened"]["block"]+1:report["blocks"]]
+        self.assertEqual(sum(len(v.decode_block(raw, missing=True)[2]) for raw in selected), 479)
+        with self.assertRaises(ValueError):
+            v.audit(data, False, **v.PILOT)
+
+    def test_reduced_partition_archive(self):
+        import v2_pair as pair
+        import v2_partition as v
+
+        folder = DATA.parent / "qualification/partition-pilot"
+        data, archive = pair.load_trial(folder, False, None, None, v.PILOT["outputs"])
+        summary = v.audit(data, False, **v.PILOT)
+        self.assertEqual(summary | dict(archive=archive), v.read(folder / "summary.json"))
+        self.assertFalse(summary["signedCommitments"])
+        self.assertEqual(summary["commonBlocks"] + summary["rollbackBlocks"],
+                         summary["discardedBlocks"])
+        with self.assertRaises(ValueError):
+            v.audit(data, False)
+        rows = v.select(data["discarded"], data["discard"], False)
+        roots = list(map(bytes.fromhex, summary["roots"]))
+        for change in (dict(losingView=data["recoveredView"]), dict(shortIds=[]),
+                       dict(shortRejection="")):
+            with self.assertRaises(ValueError):
+                v.discarded_branch(data | change, rows, summary["commonBlocks"], roots, False)
+
+    def test_disconnected_producer_lost_ledger_view(self):
+        from fractions import Fraction
+        import gzip
+        import math
+
+        with gzip.open(DATA.parent / "qualification/forecast-stop.json.gz") as stream:
+            run = json.load(stream)
+        network = run["network"]
+        events = [e["data"] for e in run["events"]]
+        slots = {kind: [e["slot"] for e in events if e["kind"] == kind] for kind in (
+            "TraceStartLeadershipCheck", "TraceNodeNotLeader", "TraceAdoptedBlock", "TraceNoLedgerView")}
+        starts = slots.pop("TraceStartLeadershipCheck")
+        self.assertEqual(sorted(n for rows in slots.values() for n in rows), starts)
+        self.assertEqual(starts[-1], network["epochLength"]-1)
+        horizon = math.ceil(3 * network["securityParam"] / Fraction(str(network["activeSlotsCoeff"])))
+        last = slots["TraceAdoptedBlock"][-1]
+        missing = slots["TraceNoLedgerView"]
+        self.assertEqual(missing, [n for n in starts if n > last + horizon])
+        self.assertEqual((last, horizon, missing[0], len(missing)), (10795, 2122, 12918, 1075))
+
     def test_only_retry_explicit_slow_rejection_once(self):
         from unittest.mock import Mock
         import v2_capacity as v

@@ -1,0 +1,119 @@
+{
+  "tool": "stock",
+  "signedCommitments": false,
+  "networkMagic": 20261228,
+  "heapLimitMiB": 6000,
+  "slotMs": 20,
+  "epochLength": 14000,
+  "leadSeconds": 360,
+  "outputs": 10734520,
+  "pools": 2875,
+  "demandRows": 1024,
+  "perEpoch": [
+    {
+      "blocks": 307,
+      "transactions": 3004,
+      "scripts": 751,
+      "deposits": 272
+    },
+    {
+      "blocks": 337,
+      "transactions": 2840,
+      "scripts": 710,
+      "deposits": 288
+    },
+    {
+      "blocks": 332,
+      "transactions": 2770,
+      "scripts": 693,
+      "deposits": 285
+    },
+    {
+      "blocks": 57,
+      "transactions": 305,
+      "scripts": 76,
+      "deposits": 41
+    }
+  ],
+  "transactions": 8919,
+  "scripts": 2230,
+  "blocks": 1033,
+  "tip": "025ea077fa9e0d3871570cbd853d457455dd78b3a954ea06a52b1c463952c5e4",
+  "lastSlot": 43367,
+  "firstStakeChange": 27200000000,
+  "hypotheticalSha256": "8db2ec39fce2eac4b45af612cfa6782c392c8349afa023be2582849cdbe51e97",
+  "roots": [
+    "33638125862564db5aa8a5bd26fbbc06dcc67871d18795eff3036f8ebc547838",
+    "33638125862564db5aa8a5bd26fbbc06dcc67871d18795eff3036f8ebc547838",
+    "cad712b7056f59dbc33e3c98c0edf742dfe9c101e6441cf20885739cba042952",
+    "93c4b84663bccad9250dd8a6a06dcbb21c605d8976346263492525e73434cbbc",
+    "28735bdded40231849a6f3cd874de286a9bb0ca7e3e2ac2f69c86d0f2d8f9b2b"
+  ],
+  "scriptBlake2b256": "85acb0d713b109da6a3c941e1c1f62cf69307d7ea1497c651f97bd87fd4ad353",
+  "binary": "811e12bbc9bb035fa8f840d3fdab205abd53a2a46031a4eb05f434451f189ceb",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "traffic": "f37d4f7fae7f016915f308e1d39b31230c73350e80ef2ba0430e94075813ebbb",
+  "fundsBytes": 740845964,
+  "fundsSha256": "7c87ef71aca81a6801ce52233de9fbf3f9cfd2bd5d194517a6e31012683c84a5",
+  "genesis": "6348946f26baa53c2152891f5c51908a4bcd3b2c0a3e2e7f466b137afdbb4de9",
+  "probes": {
+    "f930a501e1335e2d371283adb41f80e2c72f6ebf3b8b4968e579f2464ee49be7#0": 2000000,
+    "3eac162d66e5447fa47a445994213f7f9a14181860c53a641d5a1dedeb42792f#0": 2000000,
+    "a2abfd088e890ac3576022ef4acdb79a8af8c7ddd14a6fbe4a601e0188865d07#0": 2000000
+  },
+  "startupToProbesNs": 342065139685,
+  "peakKiB": 5171148,
+  "rejection": "PlutusV2 evaluation failed",
+  "discardedBlocks": 60,
+  "discardedTransactions": 60,
+  "discardedScripts": 15,
+  "discardedRoots": [
+    "33638125862564db5aa8a5bd26fbbc06dcc67871d18795eff3036f8ebc547838",
+    "33638125862564db5aa8a5bd26fbbc06dcc67871d18795eff3036f8ebc547838",
+    "33638125862564db5aa8a5bd26fbbc06dcc67871d18795eff3036f8ebc547838",
+    "b8c2259bd3d211aea55373babdfa20f44e1876471403224897533511478e0c51"
+  ],
+  "rollbackBlocks": 55,
+  "commonBlocks": 5,
+  "securityParam": 1350,
+  "peerPeakKiB": [
+    5073944,
+    5072864
+  ],
+  "linkBytes": [
+    9621,
+    10292699
+  ],
+  "plan": null,
+  "split": {
+    "hash": "f21deea7161129ec543d0e6af6fdf18c4abf243b4a44c8822750ba46d379d52f",
+    "slot": 463,
+    "block": 4
+  },
+  "discard": {
+    "hash": "1aa2f3916c0bf8e956d78f70bdf62b460497c97300c51ac2fa7575766ff13338",
+    "slot": 29711,
+    "block": 59
+  },
+  "beforeRejoin": {
+    "hash": "519a331c6bf2988172aaf452fe3d4d11252a654e800464666b0e617bc0a54726",
+    "slot": 30380,
+    "block": 707
+  },
+  "opened": {
+    "hash": "1c366a5300c1ef840b95662524666048922bcbb96dc3e30ee801032c1e84c47d",
+    "slot": 41242,
+    "block": 962
+  },
+  "switched": {
+    "hash": "8d05b9ab20c340536f8748544c9c15f8bc97186594689015d52923c852f7b6ed",
+    "slot": 5625,
+    "block": 106
+  },
+  "peerEnd": {
+    "hash": "025ea077fa9e0d3871570cbd853d457455dd78b3a954ea06a52b1c463952c5e4",
+    "slot": 43367,
+    "block": 1032
+  },
+  "archive": "79b1d9e739e31c5dd65fd5f807a01392cd47d71cce0f2f6beac48f05d7ed8f00"
+}
