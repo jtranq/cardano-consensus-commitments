@@ -40,6 +40,27 @@ from replay_memory import (
 
 
 class History(unittest.TestCase):
+    def test_native_distribution_encoding(self):
+        from native_history import decode, encode
+
+        table = {bytes(28): (0, b"a" * 32), b"b" * 28: (9, bytes(32))}
+        raw = encode(table)
+        self.assertEqual(decode(raw), table)
+        for bad in (raw + b"x", raw[:-1] + b"\x08"):
+            with self.assertRaises(ValueError):
+                decode(bad)
+
+    def test_native_history_vectors(self):
+        from native_history import prepare, RESULT
+
+        pairs, claims, blocks, report = prepare()
+        self.assertEqual(report, json.loads(RESULT.read_bytes()))
+        self.assertEqual((len(pairs), len(claims), len(blocks)), (32, 31, 31))
+        self.assertEqual(sum(r["transactions"] for r in report["claims"]), 423)
+        self.assertEqual([i+639 for i, (_, alt) in enumerate(pairs) if alt],
+                         [647, 650, 656, 669])
+        self.assertEqual(report["changed"], [646, 647, 649, 650, 655, 656, 668, 669])
+
     def test_historical_transcript(self):
         from v2_replay import check_reconstruction, RESULTS
 

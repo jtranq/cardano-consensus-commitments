@@ -2,6 +2,7 @@
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE RankNTypes #-}
+{-# LANGUAGE TypeApplications #-}
 
 -- Replay the actual private forks through the candidate, including the ledger
 -- tables. Equality of LedgerState alone deliberately ignores ShelleyStakeRoot.
@@ -43,6 +44,13 @@ import Ouroboros.Consensus.Shelley.Ledger.SupportsProtocol ()
 import Ouroboros.Consensus.Storage.Serialisation (decodeDisk, encodeDisk)
 import System.Environment (getArgs)
 #ifdef ELECTIONS
+import qualified Cardano.Crypto.Hash as Crypto
+import Cardano.Ledger.BaseTypes (natVersion)
+import Cardano.Ledger.Binary (decodeFull)
+import Cardano.Ledger.State (PoolDistr)
+import Codec.CBOR.Decoding (decodeWord64)
+import qualified Data.ByteString as B
+import Data.Word (Word64)
 import PraosOracle (checkPraos)
 #endif
 #ifdef ZERO_STAKE
@@ -199,6 +207,7 @@ main = do
   case args of
 #ifdef ELECTIONS
     ["--praos"] -> checkPraos
+    ["--history", path, samples] -> historyTest path samples
     ["--elections", path, chain] -> electionTest path chain
     ["--activation", path, successor] -> do
       translationTest Core.mkBasicBlockBody path
@@ -213,6 +222,70 @@ main = do
     _ -> fail "expected two branches and their fixture configurations"
 
 #ifdef ELECTIONS
+-- Historical distribution pairs under the private activation domain. The
+-- bodies come from mainnet and the surrounding ledger is a private fixture.
+-- Neither a chain tick nor a ledger transition is being simulated here.
+historyTest :: FilePath -> FilePath -> IO ()
+historyTest path samples = do
+  (cfg, genesis) <- load path
+  blocks <- readBlocks cfg samples
+  check "historical block count" (length blocks == 31)
+  let template = fst (view genesis)
+  (tables, claims) <- L.getContents >>= decode historyInput
+  check "historical table count" (length tables == 32 && length claims == 31)
+  let adjacent = zip tables (drop 1 tables)
+      trials = zip3 [639..669] adjacent (zip claims blocks)
+      changes = [e | (e, _, ((_, a, b), _)) <- trials, a /= b]
+  check "unexpected early-key epochs" (changes == [646,647,649,650,655,656,668,669])
+  let runSide pick claim =
+        let step carried (e, ((a, badA), (b, badB)), ((s, target, altered), block)) = do
+              let epoch = EpochNo e
+                  slot = SlotNo s
+                  current = pick a badA
+                  forecast = pick b badB
+                  expected = claim target altered
+                  es = nesEs template
+                  snapshots = (esSnapshots es) { ssStakeMarkPoolDistr = forecast }
+                  state = template { nesEL = epoch, nesPd = current
+                                   , nesEs = es { esSnapshots = snapshots } }
+                  (body, signed) = bodyOf block
+                  derive network = C.derive network slot state body
+                  (cold, fresh) = derive magic Nothing
+                  (warm, cached) = derive magic carried
+                  promote = C.promote epoch (succ epoch)
+                  label = "historical pair " ++ show e
+              check (label ++ " sample") (blockSlot block == slot && isNothing signed)
+              check (label ++ " digest") (fmap Crypto.hashToBytes cold == Just expected)
+              check (label ++ " promotion") (warm == cold && (e == 639 || isJust carried))
+              check (label ++ " cache") (isJust (promote fresh) && isJust (promote cached))
+              check (label ++ " priming") (fst (derive magic (C.prime magic state)) == cold)
+              check (label ++ " mainnet activation") (isNothing (fst (derive 764824073 Nothing)))
+              pure (promote cached)
+        in foldM step Nothing trials
+  _ <- runSide const const
+  _ <- runSide (flip const) (flip const)
+  putStrLn "Verified 31 historical election pairs and eight premature-key differences"
+
+historyInput :: Decoder s ([(PoolDistr, PoolDistr)], [(Word64, B.ByteString, B.ByteString)])
+historyInput = do
+  arity 2
+  arity 32
+  tables <- replicateM 32 $ do
+    arity 2
+    primary <- distribution
+    replacement <- decodeBytes
+    early <- if B.null replacement then pure primary else parse replacement
+    pure (primary, early)
+  arity 31
+  claims <- replicateM 31 $ do
+    arity 3
+    (,,) <$> decodeWord64 <*> decodeBytes <*> decodeBytes
+  pure (tables, claims)
+ where
+  arity n = decodeListLen >>= \m -> unless (n == m) (fail "historical input arity")
+  parse raw = either (fail . show) pure (decodeFull (natVersion @10) (L.fromStrict raw))
+  distribution = decodeBytes >>= parse
+
 -- Restore the predecessor of every block, including both epoch boundaries.
 -- The same signed root must survive both ordinary and recovered replay.
 electionTest :: FilePath -> FilePath -> IO ()

@@ -1,0 +1,280 @@
+{
+  "network": 20261228,
+  "maps": 32,
+  "rows": 90680,
+  "rawMaps": 11,
+  "rawRows": 31120,
+  "changed": [
+    646,
+    647,
+    649,
+    650,
+    655,
+    656,
+    668,
+    669
+  ],
+  "sourceBytes": {
+    "639": "dafa33dbe7188ab2d319caa8545d464f4e2eb75a95606ab8a7bc6049e7a68a03",
+    "647": "e4b9fb068aa70e76bae44a9eeb9918020f89e2e1eea6e00e148dd215f707d9aa",
+    "648": "5b4dec78468f4a1aa9bce3d30a81773184d9761409c4d7d3aea56d68fd3339f9",
+    "649": "8f9c0853ba9040c9a802194dd196cf147e49bd2cf54859ae51bb367cd837c2a9",
+    "664": "8fd2477018f7fb0ecbc7cff45069ee2a0d92cce9feed48124f8f95b516196ab2",
+    "665": "45caf8b13927685bf95ce793870f9a78fb00e7b1177c849c69950f1590e236e3",
+    "666": "dfefd71591202bd2677e16282665d5ae2574c95786870da5fd031e0c6e9dc279",
+    "667": "f91a05d3777afcfcf030cd480d17f7a44639cbec4feb98c6639f4b647d0a33ce",
+    "668": "4927aa978ee60837096a8df3c6d0b263105027a30e683bd50d75e64bc8432c29",
+    "669": "3bae55a9330a44ffe9814d5f8c32fc6593060b914fcc1f4cec31a66d7739eae8",
+    "670": "b0100791763d20ae7875f9fca34382058abe2140feb9dddb8e16748cfabc8f80"
+  },
+  "claims": [
+    {
+      "epoch": 639,
+      "slot": 191116786,
+      "block": "dc0ddf012ab72b81a89f2a4c2f8047e4bb829b2e49ad61e00eca10ff446c4f55",
+      "transactions": 3,
+      "target": "ef5d863969e409b1a22da0c75ccd15131c5655c8d7dce5ad1dcdeb3e10535fdc",
+      "early": "ef5d863969e409b1a22da0c75ccd15131c5655c8d7dce5ad1dcdeb3e10535fdc"
+    },
+    {
+      "epoch": 640,
+      "slot": 191116802,
+      "block": "8dace70e5a3b20e0cdc27bc28134cc85f4cf94f4e6ba5913ec119f2dc3afc671",
+      "transactions": 4,
+      "target": "81e035b315b1c5d72ed2ad20602c44b79c0b8ebb9b7e39ff1e6a813ef7a35252",
+      "early": "81e035b315b1c5d72ed2ad20602c44b79c0b8ebb9b7e39ff1e6a813ef7a35252"
+    },
+    {
+      "epoch": 641,
+      "slot": 191548800,
+      "block": "2e6e710675a9078af2f2c99dbf7388a33663e0466beee0e77a23cf84040bcb8e",
+      "transactions": 22,
+      "target": "ee7d699b48c7c31d7935ff84e259e041143035a36f8b70f37775a48d78a958fe",
+      "early": "ee7d699b48c7c31d7935ff84e259e041143035a36f8b70f37775a48d78a958fe"
+    },
+    {
+      "epoch": 642,
+      "slot": 191980825,
+      "block": "4a909dd9c59fb60a2e3526e5cda361d02fd82b27a777a36fac018796f8339156",
+      "transactions": 19,
+      "target": "546a2db010b960cd7a3c188fbae6e8dd6020fec98670b4af41d316984558bdf2",
+      "early": "546a2db010b960cd7a3c188fbae6e8dd6020fec98670b4af41d316984558bdf2"
+    },
+    {
+      "epoch": 643,
+      "slot": 192412817,
+      "block": "54c191283ba3be6af6ea3d96c4af774345edabd8e02023c4e46023bf7172ba8b",
+      "transactions": 5,
+      "target": "a4bbb449fbe57f418a4406581b46a32a65e77921dc5e53bc3da6ec5c38474fb3",
+      "early": "a4bbb449fbe57f418a4406581b46a32a65e77921dc5e53bc3da6ec5c38474fb3"
+    },
+    {
+      "epoch": 644,
+      "slot": 192845302,
+      "block": "015882f2550987f52cf4bd7efef7262d705934ea9e3bd12f10fedb2f283f16bd",
+      "transactions": 17,
+      "target": "dd8c40b80faad464ec35c004497f305e736a4f3506272adaeb95ab820506fd00",
+      "early": "dd8c40b80faad464ec35c004497f305e736a4f3506272adaeb95ab820506fd00"
+    },
+    {
+      "epoch": 645,
+      "slot": 193276807,
+      "block": "393a8e2f1bca040908e417d764b62c5db7bdcfd4e7a52260934eb134d1e133ac",
+      "transactions": 11,
+      "target": "db809e08b11d7358301c083eb78a83f229e70a68b87c6ca3d3cdbddd844dc175",
+      "early": "db809e08b11d7358301c083eb78a83f229e70a68b87c6ca3d3cdbddd844dc175"
+    },
+    {
+      "epoch": 646,
+      "slot": 193708804,
+      "block": "381b265bfea7c10e390178cbd4ee5712c38b0162a98ec3c52081ad9fb9e81626",
+      "transactions": 5,
+      "target": "26363e1f41dc1e9e8a550f52d7cc939778a4abdeb9b20c1c3566773339884aea",
+      "early": "de6d5c8890482073d039c76c0185c47309de0e8def465829a43da196710bbdae"
+    },
+    {
+      "epoch": 647,
+      "slot": 194140800,
+      "block": "957f9d85a475eacaa7e12c413374dafb9629a5472ec8a5a0cf21be77f2a1b0c2",
+      "transactions": 1,
+      "target": "f83086dbb612fe78a62ee0e7c53285c4b2f3e4f56f674a84bbf12ebdb7b2b98a",
+      "early": "a28b8d576fee780862e643f566e941b48d5d9973446cc46e2c7250ce96ff6076"
+    },
+    {
+      "epoch": 648,
+      "slot": 194572802,
+      "block": "aa82a9407ce491c03ca99708bf5f638b845bc1ccd58fdd3ce3ffac7c5af63f5e",
+      "transactions": 4,
+      "target": "d32be7a954ba81eac62fb24ec7ca6b6c6b8f70078ff86816149f0d0f93ed5f39",
+      "early": "d32be7a954ba81eac62fb24ec7ca6b6c6b8f70078ff86816149f0d0f93ed5f39"
+    },
+    {
+      "epoch": 649,
+      "slot": 195004880,
+      "block": "32c61caebbf71a93dc4f0b4786f7d16daca034f56bef351ffa50ff8d5d38d6a4",
+      "transactions": 19,
+      "target": "e5a3640abc01d0c9337f1165c23724c03aca617a0d61a3455819b6e796c11dad",
+      "early": "c88065cf050fe2d6cab60d00bce4a115b500c07452ffef0f386034a4e0f6a10c"
+    },
+    {
+      "epoch": 650,
+      "slot": 195436800,
+      "block": "d158a81e43252ab1fd3e070a07a405ef17ad5a3e3e5a1576bc05611f8e17ed8d",
+      "transactions": 2,
+      "target": "60a4a522c7a297eba558655ee7ff65ba5d1ef07c8e8e23552ab1baf54661b935",
+      "early": "53aa01bc62928e5e8b7907b4bb072a2264f9687b0738c67c36495df42a6e4885"
+    },
+    {
+      "epoch": 651,
+      "slot": 195868813,
+      "block": "80d1380e394ee2aa762eac45f18f5bf2d19d3b0bd6e78b151387da7be817cff8",
+      "transactions": 10,
+      "target": "8b013308ac42d51a468924320702ee3e42c4d9653c5ff1d13b754b3f3bfcadab",
+      "early": "8b013308ac42d51a468924320702ee3e42c4d9653c5ff1d13b754b3f3bfcadab"
+    },
+    {
+      "epoch": 652,
+      "slot": 196300819,
+      "block": "2bbb4f72e3d432bd92dbfb1fc340065b9350d4122615410b8edf6c704cf09df0",
+      "transactions": 17,
+      "target": "c8a8f2e4f7ce198084052bbdf055c225a1d44230b5a70e42351a99430d743633",
+      "early": "c8a8f2e4f7ce198084052bbdf055c225a1d44230b5a70e42351a99430d743633"
+    },
+    {
+      "epoch": 653,
+      "slot": 196732814,
+      "block": "b43b8f4f28d651538ff6d4ea7a9b886e192dfe3feb4fc7b2c21aa9c02cfc1ddd",
+      "transactions": 2,
+      "target": "ea67ee4ba9efdba313563b926df266708877bb6313a2b98e8f6a969e492cdc2e",
+      "early": "ea67ee4ba9efdba313563b926df266708877bb6313a2b98e8f6a969e492cdc2e"
+    },
+    {
+      "epoch": 654,
+      "slot": 197164803,
+      "block": "abeb738d63575b3e01d89ee6ef9e885b63f3608bb7a3637a565840bc9aaa1613",
+      "transactions": 5,
+      "target": "9617a48bdc774f061a5c36399f2c43aaec2efa2f4cb4e408dc49347ce176441b",
+      "early": "9617a48bdc774f061a5c36399f2c43aaec2efa2f4cb4e408dc49347ce176441b"
+    },
+    {
+      "epoch": 655,
+      "slot": 197596812,
+      "block": "6970cb08f113daaa96a7cad95e987e49666baf9267d257baacb57e9db64f55a1",
+      "transactions": 7,
+      "target": "1b65dd52a415219c7bdd90e44273459f7029e2266d5734bfbda5fe7177727a94",
+      "early": "f5e4aa2e515a1c162dca55522bd1444eb6e2bd9e6d0e183ff0dd1786d84e01c9"
+    },
+    {
+      "epoch": 656,
+      "slot": 198028861,
+      "block": "5e5817e8b7bdfae7191ce27628c0827b110203b3c7a17a00e7d47bb659536684",
+      "transactions": 16,
+      "target": "290a41de752812f7879267e5fad5b271e3e86b59c3564d7fec229fed2e95c91c",
+      "early": "6cea2af25973e48afcc6a1ca44b7de6bd7c56cb10757002e42918c8ec7cb60ab"
+    },
+    {
+      "epoch": 657,
+      "slot": 198460831,
+      "block": "bb09d982b00aefc14710c05befe8a0d5446befd8e5ce729669fee173c189a504",
+      "transactions": 24,
+      "target": "7229938b719ed7ee1d37ea99d63de7c4f9fdf62d674a14a365e2fc8ccbb4f259",
+      "early": "7229938b719ed7ee1d37ea99d63de7c4f9fdf62d674a14a365e2fc8ccbb4f259"
+    },
+    {
+      "epoch": 658,
+      "slot": 198892843,
+      "block": "de6f91499a680a1b8dc87c026c61429ab80934fb98aeffbddfa1aa1b3dd7ce18",
+      "transactions": 23,
+      "target": "5a46c5ba80d845268fae63b2479fd93e24e73ca45a17f3833238b1452ca65b7a",
+      "early": "5a46c5ba80d845268fae63b2479fd93e24e73ca45a17f3833238b1452ca65b7a"
+    },
+    {
+      "epoch": 659,
+      "slot": 199324807,
+      "block": "675e9326010995a0695360f3042311936f69187ae5b756f7dfd7fa02d6f6716b",
+      "transactions": 6,
+      "target": "bba6b641398fbf9f572226a22793e6d92373149f70f60ec970dd007789a1599b",
+      "early": "bba6b641398fbf9f572226a22793e6d92373149f70f60ec970dd007789a1599b"
+    },
+    {
+      "epoch": 660,
+      "slot": 199756854,
+      "block": "3fa374bec078c6a67a2b38dd0e1da04bdc7f5d3e1072d1871abde3dd771edf30",
+      "transactions": 49,
+      "target": "4935d3934fdfe622674456964b8194dd24f543718ac47dd5884a5ded89d0b2c0",
+      "early": "4935d3934fdfe622674456964b8194dd24f543718ac47dd5884a5ded89d0b2c0"
+    },
+    {
+      "epoch": 661,
+      "slot": 200188812,
+      "block": "02ea0e0c762bac0ce4baec997ea470e8addb890eaf1be145f5c6a7759f4f1d8c",
+      "transactions": 30,
+      "target": "53977acfdaf8f07410f87e49eff197824625500c09c98859ebd79fa2f0b7c9b1",
+      "early": "53977acfdaf8f07410f87e49eff197824625500c09c98859ebd79fa2f0b7c9b1"
+    },
+    {
+      "epoch": 662,
+      "slot": 200620811,
+      "block": "d297f94e78ccb30ff358eb52b9969d9f8b9a4ded308a1cc5acd423e4af14cf38",
+      "transactions": 6,
+      "target": "b99c7feb4213dca79b05744fc486a1369286f41c26ed58141650fdd999ce62cd",
+      "early": "b99c7feb4213dca79b05744fc486a1369286f41c26ed58141650fdd999ce62cd"
+    },
+    {
+      "epoch": 663,
+      "slot": 201052824,
+      "block": "91f3c934b8671c1036536657fc566a226fcadf924071c3e1fa674c938c762045",
+      "transactions": 44,
+      "target": "1e426721192b4ac51d1856b9c6596e7877bd6c019e7584bf6e702518fe98d0a8",
+      "early": "1e426721192b4ac51d1856b9c6596e7877bd6c019e7584bf6e702518fe98d0a8"
+    },
+    {
+      "epoch": 664,
+      "slot": 201484837,
+      "block": "8e922070e4b22923e355a6e5a9537421f4c3701b03ebf9fd4088ee5cff97b3b8",
+      "transactions": 16,
+      "target": "ca483d8e27a427e39ea293d767aa6fefb852c6ff619d2f1e29c8bee2ef0a6837",
+      "early": "ca483d8e27a427e39ea293d767aa6fefb852c6ff619d2f1e29c8bee2ef0a6837"
+    },
+    {
+      "epoch": 665,
+      "slot": 201916803,
+      "block": "ed9f1e32e765ff7c36a1b91a97b2d54e39e73f433dfde2a019ea57a1fb05d030",
+      "transactions": 5,
+      "target": "6068259e2d7753daa669d9a46ee02e8aacb45d8ed4163dc7f8212783962f73e5",
+      "early": "6068259e2d7753daa669d9a46ee02e8aacb45d8ed4163dc7f8212783962f73e5"
+    },
+    {
+      "epoch": 666,
+      "slot": 202348807,
+      "block": "ea09c718f62b150443fe53b9052533b32e480108a737b21d25a55206e4bc9be4",
+      "transactions": 17,
+      "target": "0f5422af3f1afdc0380c4d3b9575d35b758abbfb7a3cd324badc3d79e7e5efa7",
+      "early": "0f5422af3f1afdc0380c4d3b9575d35b758abbfb7a3cd324badc3d79e7e5efa7"
+    },
+    {
+      "epoch": 667,
+      "slot": 202780827,
+      "block": "b3101fe3eb00db8bcff82b3354821b0a501eec5fb437b17a34ba04e31e7c6d12",
+      "transactions": 7,
+      "target": "ce2cfc3e2fc61e35ac8407e5124db7c10715d7dc705dbc1d24321bb2df0db709",
+      "early": "ce2cfc3e2fc61e35ac8407e5124db7c10715d7dc705dbc1d24321bb2df0db709"
+    },
+    {
+      "epoch": 668,
+      "slot": 203212812,
+      "block": "8171e83d9c81f36ca59101ad3b380674942d2b358d2dbe0c736b5be151faf0a6",
+      "transactions": 6,
+      "target": "e3af3829f76db85adb6464ea176586e11cf6d07c827929358da9025972a85081",
+      "early": "35706bb73833b774dc036c8dffdac343d491f16f64fbe48a217d27aa21afbdc7"
+    },
+    {
+      "epoch": 669,
+      "slot": 203644852,
+      "block": "2c7bc4b8eb8e4ae053e6793d3d30ddcfd2b66c5779e6c88887b87a1499350983",
+      "transactions": 21,
+      "target": "e05201f2850d4c9c0f2b4fb2df0b893ebb45494cb041fab14f601c4ec7c7576e",
+      "early": "6a64ff117d71e121af05b75e872b6a25fae84aaf8e1b07bf5d4373dac3043082"
+    }
+  ]
+}

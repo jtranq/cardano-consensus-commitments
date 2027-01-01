@@ -101,6 +101,24 @@ The negative control in [the reconstruction](../readiness/v2_history.py) applies
 
 See the four `earlyReplacement` entries in the [distribution records](../results/qualification/distributions.json). Including the preceding forecasts would make 169,886 block positions in eight epochs depend on the disputed roots. This is a sensitivity count. Only full ledger validation can adjudicate all the intervening state transitions. Include a non-producing pool that rotates its VRF key in the CIP interoperability vectors. Require complete map comparisons even on epochs with no block from the changed pool. Preserve the existing digest and 34-byte extension.
 
+## Native election comparison
+
+[These fixtures](../results/qualification/historical-pd.cbor.gz) preserve the original `nesPd` bytes from eleven hashed Conway states and 31 original blocks. The [expected digest pairs](../results/qualification/native-history.json) cover the last block of epoch 639 and the first block of each epoch 640–669. They include 423 transaction IDs. Each sampled first block must point to the independently recorded tip of the previous epoch. The blocks are separated by gaps.
+
+The [driver](../readiness/native_history.py) prepares 32 distributions with 90,680 entries including repeated pools. Eleven raw maps contain 31,120 entries. Each of the nine overlapping maps from epochs 647–649 and 664–669 must equal the reconstruction pool by pool. The two remaining raw maps anchor epochs 639 and 670. For the other 21 epochs, encode the verified weights and registration hashes in the ledger's historical three-field individual stake format. The two Python algorithms agreed on all expected combined digests under the private network magic 20261228.
+
+The [candidate diagnostic](../devnet/lifecycle/Main.hs) decodes blocks and pool maps using the pinned Haskell packages. It injects the active distribution and the next distribution into the fields read by the unmodified commitment function. For each body, compare cold computation, promotion from the previous pair and freshly primed state. Repeat with four early key changes and require exactly eight different digests. A separate run substitutes the premature epoch 656 map while retaining the correct claim. The diagnostic must first fail on the epoch 655 forecast. The production mainnet activation predicate must stay disabled.
+
+The first command checks the Python fixtures offline. The second re-extracts the exact inputs from 11 snapshot prefixes and 31 hash-pinned immutable archives with curl and Python. Allow several gigabytes of transfer. The third uses the v2 lifecycle binary and the Conway configuration of the private fork trial. The [fork driver](../readiness/election_fork.py) also invokes this comparison before removing the trial directory.
+
+```sh
+python3 readiness/native_history.py
+python3 readiness/native_history.py --fetch
+python3 readiness/native_history.py --candidate "$BUILD/check-lifecycle" "$FORK/config.json"
+```
+
+The synthetic state isolates commitment computation. It bypasses the ledger rules that generate the tables. No signer authenticated the injected state. The [native full replay](#full-validation-replay) remains required to test ledger derivation and the actual transitions.
+
 ## Historical transaction and commitment scan
 
 Across epochs 640–669, both Python trie builders agreed on all 638,103 transaction roots. Both verifiers accepted all 5,570,192 transaction proofs and rejected a one-bit change to each claimed transaction ID. There were 85,980 empty blocks. Each verifier checked the same paths against synthetic v2 digests. The negative cases count claims, with each claim tested in both implementations. Proofs use original transaction body bytes including transactions marked script-invalid. No transaction ID comes from re-encoding a decoded body.
@@ -217,7 +235,7 @@ Each binary record starts with the big-endian 64-bit slot and epoch and 32-byte 
 
 The earlier [four-field consensus decoder](https://github.com/jtranq/ouroboros-consensus/blob/720ed9293cd3ebbc492c1de3488817c3ae55f910/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs) ends with `shelleyLedgerLatestPerasCertRound`. In the pinned 613,899,670-byte state that field is an empty optional value. The epoch 639 tip decodes to block 13,610,157 and the expected hash. The final 106,422 bytes are the HeaderState.
 
-Run `python3 readiness/v2_history.py --state "$DB/ledger/191116786/state"` to repeat a byte-level check in memory. After checking the original SHA-256, the probe hashes a hypothetical envelope with byte 251 changed from `84` to `83` and byte 613,793,247 (`80`) omitted, using zero-based offsets. The resulting SHA-256 is `332b211d0a45ebf68127e87c3a78d885ac5405e1f92d6397a3dcfc69e384fe2a`. No snapshot is written. The pinned analyser has not decoded this trial. Nested ledger codecs, tables, metadata and restoration equivalence remain unverified. Test those separately against a native restore before considering an import utility. Retain native preparation for release qualification.
+Run `python3 readiness/v2_history.py --state "$DB/ledger/191116786/state"` to repeat a byte-level check in memory. After checking the original SHA-256, the probe hashes a hypothetical envelope with byte 251 changed from `84` to `83` and byte 613,793,247 (`80`) omitted, using zero-based offsets. The resulting SHA-256 is `332b211d0a45ebf68127e87c3a78d885ac5405e1f92d6397a3dcfc69e384fe2a`. No snapshot is written. The pinned analyser has not decoded this trial. The [pinned ledger codec](https://github.com/jtranq/cardano-ledger/blob/3dda9d90611784ff3db012c375a184f548c2d898/libs/cardano-ledger-core/src/Cardano/Ledger/State/SnapShots.hs) also requires a three-field mark wrapper, a two-field set wrapper and eleven fields per pool summary including an optional BLS key. The epoch 639 snapshot contains unwrapped mark and set snapshots with ten-field pool summaries. The envelope edit leaves these incompatible nested encodings untouched. A successful `PoolDistr` decode alone cannot establish snapshot compatibility. Test the ledger codecs, tables, metadata and restoration equivalence against a native restore before considering an import utility. Retain native preparation for release qualification.
 
 ### Run on an admitted replay host
 

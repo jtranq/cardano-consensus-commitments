@@ -102,7 +102,7 @@ def extra_keys(data):
     return {k.hex(): v[4].hex() for k, v in pools.items() if v[8] == 0}
 
 
-def reconstruct(inputs, weights, issuers, initial, reference, handoffs):
+def reconstruct(inputs, weights, issuers, initial, reference, handoffs, *, observe=None):
     keys = {k: v for k, (_, v) in initial.items()}
     for p, v in inputs["inactive"].items():
         k = other.width(bytes.fromhex(p), 28)
@@ -144,6 +144,8 @@ def reconstruct(inputs, weights, issuers, initial, reference, handoffs):
             require(issuer_stream(issuers, wrong, count) == record, "early key visible to issuers")
             record["earlyReplacement"] = dict(pool=changed[0].hex(), root=altered.root.hex())
         record.update(epoch=e, current=tree.root.hex(), pools=len(table), rotations=rotations)
+        if observe is not None:
+            observe(e, table, wrong if changed else None)
         result.append(record)
         before = table
     require(differences == [647, 650, 656, 669], "changed replacement control")
@@ -160,7 +162,7 @@ def reconstruct(inputs, weights, issuers, initial, reference, handoffs):
     return result
 
 
-def history(state=None):
+def history(state=None, *, observe=None):
     inputs = json.loads((DATA / "registrations.json").read_bytes())
     if state:
         data = state.read_bytes()
@@ -176,7 +178,7 @@ def history(state=None):
         reference = {int(row["epoch"]): row for row in csv.DictReader(stream)}
     with gzip.open(BASE / "encoding/pools.bin.gz", "rb") as weights, \
             gzip.open(DATA / "issuers.bin.gz", "rb") as issuers:
-        records = reconstruct(inputs, weights, issuers, initial, reference, handoffs)
+        records = reconstruct(inputs, weights, issuers, initial, reference, handoffs, observe=observe)
     require(records == json.loads((DATA / "distributions.json").read_bytes()),
             "distribution or issuer transcript mismatch")
     return inputs, reference, records

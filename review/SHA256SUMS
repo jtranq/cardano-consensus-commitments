@@ -6,7 +6,7 @@ af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boun
 a8928a829fcd7709a3a5d76b0de57b5a9a7e00d8131765b75f9031d68bc8e921  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
 fbed66c7010a91da8b68a1bd8e4f989f3eb79a8486094633c48ddcb44dba4d70  ../devnet/cluster.py
-b6d5a47f7164221b8cc0494eb7ce24bdae556ee34fb80d4c08822a3b383e61eb  ../devnet/lifecycle/Main.hs
+0ba1ef2385188b230bc3752c58ad5540d45463302d40da0796743d0b0f3c095c  ../devnet/lifecycle/Main.hs
 8fa347985afdf6ecc472bd65a8fd7421d296058ab83f799daeccf5a3423522ec  ../devnet/lifecycle/PraosOracle.hs
 217958fdec2756dc532785e1a9a11f17916d74f89860439b9fcba91add8baf8e  ../devnet/lifecycle/ZeroStake.hs
 800a08291cc62803ff8ea4ab83d7808c265b2dbcbdd72c798d6fcfa8d63e4245  ../devnet/lifecycle/candidate-lifecycle.cabal
@@ -28,7 +28,7 @@ d6488df80040d05271c030b15907d21a46da1bd2aec8b7296f6c2e60da64c9cb  ../readiness/c
 0c1109e90a7714829454180c3878ebd6563c09381d39e48aaf42a926b05a1350  ../readiness/candidate_sites.py
 ffd60f04a6d4d17217aeabf6786e706a1c2466ed67dec5e68cab73749594db3c  ../readiness/catchup.py
 0173a0f2f5cf724a4a39427b363ec41b861ed82786706e561d192af367e61729  ../readiness/divergence.py
-2f1e2aca9721bb5dea63d51d446e72c1d0426cf952fce53461f5787afa388b6f  ../readiness/election_fork.py
+7d0df2d74f30da4a9af78fed8bab9254e5afd5b7d2e5d6a9ef029faa96f034a0  ../readiness/election_fork.py
 e34d4680e2c77690c2fcd920a116622a1c31153a38def7337659b79048c149a4  ../readiness/election_snapshot.py
 a6ae381b09424980e58148250cc1c8ae5115e867443537edf6793659ee934fa6  ../readiness/election_trial.py
 06f52ac96afe85a141bb21d2cb5e90c0814b157a787433b8e46347c40fc2c2b0  ../readiness/encoding.py
@@ -59,6 +59,7 @@ a8ac43d2fb3171a3b8b7001cad194b37501a4b391b90f2a05dd03b5f5f1c0138  ../readiness/l
 2edfbffdee0c3155b00940ea853e37095d7b5ffa537a7fe6ac410bc83f3b13cc  ../readiness/long_sync.py
 e2ad26b71bda504e231f0d681313ba0236a6712ed8aa30619e12c26daf03ebfa  ../readiness/long_sync_report.py
 155e982d1d1cbe646cda2e431437a24d74d51766e4eb4256b622ad55b4163885  ../readiness/memory_samples.py
+d588dc72bfd0df42349cbe0ca685ae0f1bc738820b37bdd00977e60342451e9b  ../readiness/native_history.py
 5556fa604dbc5e8912e998a29a194c8e67c41b081d1fda9a22b74d9aca1fb016  ../readiness/network_report.py
 9c0ffac2d8d07a7c5bdd94324277c850b9de22c9967afaa92104ef502b4d6eea  ../readiness/partial_epoch.py
 e33ba9a577a56bad1403c8e1db09ebe9d91bbe9780624cd9253f093e62f1d96f  ../readiness/phases.py
@@ -113,7 +114,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-726ae6dfb2776e87a410141d5c8741769c69194c18cf23db420e99f30758dead  ../readiness/test_qualification.py
+3947cfe86ca327581b9eee2e90212be3ec3544ac4168b3f782c53d40b03f061a  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -133,7 +134,7 @@ f5eee9759830d9892eb062f4254e075c117803c74d689d80b19ec343dc2b99a9  ../readiness/t
 aec782d242389f13bc3e6c6d8e0e835972c0825044228f4b847ccc5c9ffdaeeb  ../readiness/v2-replay.patch
 f633e82f49a27a7d2e3457d47d8d17cf74f0e4c8e2d369efcb584093762182fb  ../readiness/v2_blocks.py
 591d8ca6b9674ef88bf0eb9187c00e529e7ce0ba888ea74d912a575988c69703  ../readiness/v2_bounds.py
-6a3a5bec958b8749057e1a6b183d7c77cf02f303abdff141dbacb6ab68a2fa35  ../readiness/v2_history.py
+9f7ab81badec1cda885086c1ec58e74d3f834e0581cf796910d2a8ff2302b549  ../readiness/v2_history.py
 923e6f88715c738ad4f0755205a850b2f2d65a42406d709e7ae23fd00a171cc6  ../readiness/v2_profile.py
 b1f540b2b52636f809265305f3b6a741c6f6197ddc479dc9ebf2db9cf313d382  ../readiness/v2_receipts.py
 431eab42f3274a609b7113d2665c6bd03b92e844bce893be43e42b19c14befd0  ../readiness/v2_replay.py
@@ -160,8 +161,10 @@ fbfe9fb46be4ce2364b45e5f3e8d562fdf664c89c8945dd3043773eaea996183  ../results/fig
 ff22db56ebbc340cd8298581a9d3a5ae2b937bcea49ecb943ed9f27613633404  ../results/qualification/blocks.json
 046abab9bc8cc76222be9b9fcf9ef9d7cbb45f26c9779aa3ab4fe8e258e47df6  ../results/qualification/distributions.json
 a4916bceb71523ec5ee662c295d62d52785c3aa894fa37707ff5f262da87d4c2  ../results/qualification/handoffs.json
+d7756b703cc93cfda3ec3393590aae66afb198552121e6f48b0cb926fb6c88bb  ../results/qualification/historical-pd.cbor.gz
 1088e7f14218f3a782debadda2649dd486dbdbc977290de55870d76d401c28ed  ../results/qualification/independent.json
 2c19a5a817dd7304e40936a9d75eee539cac0f76205c1e9cd75a9dbf0c9dac50  ../results/qualification/issuers.bin.gz
+433617a91b578ba3bb5b51081d6255c309352fb2375ad591b073f3e7b0dc353c  ../results/qualification/native-history.json
 65fa2f4c0310cb51bbe9abf0932aea5cf1aebf89674300d2c4f08bbad2f2f7df  ../results/qualification/private.json
 02676f39ca2f19d495f040ceeede5273503cefa04ce8eff42e2a78754a5a7a08  ../results/qualification/profile.json
 8c9ae3ee0038e80eeebbc163bf955a84d4ed7e3176a1df71420593bec72b0313  ../results/qualification/registrations.json
@@ -203,7 +206,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 e4b6921ef4b019e5d74207f4de150e24ccd32ad40bad9f8b8087dbd105e2abe6  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-e916af12310dbb8858d3a6d7a84f964bd454f91b8ba9436866d0729ad79d9663  ../review/qualification.md
+7549f83665ba30997536212e9f17e62d778e9c1757372195faa5a984c9602d30  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 6a9c142d8a24c013e2215ee2c7b5ebbeb03514bb360443f1d97289cfe46bb443  ../review/statistics.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
