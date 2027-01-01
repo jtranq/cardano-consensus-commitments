@@ -1,0 +1,46 @@
+{
+  "epoch": 674,
+  "checkpoint": 205977556,
+  "stateSha256": "e153b0ff526a1f4bc51b442cb1452dac3db0819563f8de1f1f0a633629ae39f8",
+  "parent": "bca43e36f86f266ac51f0666c3973c253ce5699c99f2c3aeb1db7d4840504e8a",
+  "successor": 205977601,
+  "header": "10a9a5defe04b95741964ee036b367d4e418cfd423e6f37f77b928848ccd5876",
+  "archiveSha256": "44db1d1ee7394f83164b0e79d9657c3abdd7118138d832d3d5cfbb194f51f5dc",
+  "signed": false,
+  "current": {
+    "credentials": 1291811,
+    "registrations": 2878,
+    "included": 2809,
+    "zero": 150,
+    "stake": 21501579609117111,
+    "bytes": 88847134,
+    "sha256": "f80dbf3210ef1e7bec147dc1c1ffe143c2cdcadbaced2a440b011ed28ff6be3a"
+  },
+  "forecast": {
+    "credentials": 1291180,
+    "registrations": 2876,
+    "included": 2807,
+    "zero": 148,
+    "stake": 21453228727117140,
+    "bytes": 88803240,
+    "sha256": "97043e77e0afaf243737704274769b4a61856b7ddab2edaa102d41ce4ab58af9"
+  },
+  "changedVrf": 0,
+  "added": 1,
+  "removed": 3,
+  "commitment": "eef95e24131e7cc4dd044a799aaee861874beeea8e0a722d53bcc521fa7a57c9",
+  "proofs": {
+    "roots": [
+      "5b433452acdb650e42cdcbc5da8591f227e24b47094eeddde5bdc232a065f1fc",
+      "a601883cc095ea2937ed8eec98db0ec636f5a8d2920a772913610da8cf2b5de5"
+    ],
+    "valid": 5616,
+    "rejected": 39312,
+    "transcript": "fb34a45bce9460c3ae09576ebebdb937fc89f99d86b7002ac63bd1c5ec8d1568"
+  },
+  "paths": {
+    "root": "b4c3bc92c28e4827e674884f7b18c8f2f3b94337b377f23b5cf2c3366cbaa0f7",
+    "valid": 1,
+    "rejected": 5
+  }
+}

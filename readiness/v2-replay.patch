@@ -1,6 +1,6 @@
 --- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
 +++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
-@@ -7,7 +7,7 @@
+@@ -7,10 +7,14 @@
  
  -- | Research v2 replaces only the commitment module in the pinned private node.
  module Ouroboros.Consensus.Shelley.Ledger.Commitment
@@ -9,7 +9,14 @@
    ) where
  
  import Cardano.Crypto.Hash (Hash, hashFromBytes, hashToBytes)
-@@ -28,6 +28,8 @@
++import Cardano.Ledger.BaseTypes (natVersion)
++import Cardano.Ledger.Binary (serialize')
++import qualified Cardano.Ledger.State as Ledger
++import Control.Monad (when)
+ import Cardano.Ledger.BaseTypes.NonZero (unNonZero)
+ import Cardano.Ledger.Coin (unCoin, unCompactCoin)
+ import qualified Cardano.Ledger.Commitment as C
+@@ -28,6 +32,8 @@
  import qualified Data.ByteString as B
  import Data.Foldable (toList)
  import qualified Data.Map.Strict as Map
@@ -18,7 +25,7 @@
  import Data.Maybe (fromMaybe)
  import Data.Proxy (Proxy (..))
  import Data.Typeable (typeRep)
-@@ -99,9 +101,16 @@
+@@ -99,9 +105,16 @@
    forall era. ShelleyBasedEra era =>
    Word32 -> SlotNo -> NewEpochState era -> Core.BlockBody era ->
    Maybe Cache -> (Maybe Root, Maybe Cache)
@@ -37,7 +44,7 @@
   where
    (active, future) = roots state cached
    cache = Complete (nesEL state) active future
-@@ -115,3 +124,38 @@
+@@ -115,3 +128,54 @@
      , "\x01", tx, "\x02", consensus
      ]
    root = fromMaybe (error "BLAKE2b-256 digest width") (hashFromBytes digest)
@@ -64,9 +71,25 @@
 +        if boundary && fst (diagnostic magic slot nes body Nothing) /= Just root
 +          then fail "v2 promotion disagrees with fresh distribution"
 +          else B.appendFile path $ B.concat ([C.u64 n, C.u64 e, hashToBytes root] ++ rows)
++        -- Emit the raw ledger inputs independently of the two PoolDistr tables.
++        -- Neither snapshot serializes its cached distribution or total.
++        when boundary $ do
++          let snaps = esSnapshots (nesEs nes)
++              current = Ledger.ssSnapShot (Ledger.ssStakeSet snaps)
++              forecast = Ledger.msSnapShot (Ledger.ssStakeMark snaps)
++              target = path ++ ".ledger"
++          B.appendFile target (C.u64 n <> C.u64 e)
++          writeSnapshot target current
++          writeSnapshot target forecast
 +        writeIORef ref (Just (now, c))
 +      _ -> fail "absent v2 digest"
 + where
++  writeSnapshot :: FilePath -> Ledger.SnapShot -> IO ()
++  writeSnapshot target snap = do
++    let raw = serialize' (natVersion @10) snap
++    B.appendFile target (C.u64 (fromIntegral (B.length raw)))
++    B.appendFile target raw
++
 +  snapshot :: PoolDistr -> B.ByteString
 +  snapshot pd = B.concat $
 +    C.u64 (fromIntegral (Map.size pools)) :

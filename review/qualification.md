@@ -10,7 +10,7 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 | --- | --- |
 | Roots, openings and rejection | [Independent comparison](../results/qualification/independent.json) below, [signed private trial](../results/readiness/v2/summary.json) and [checkpoint checks](praos.md). See also [historical promotions](#historical-promotions). Agreement is limited to these corpora. |
 | Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
-| Sustained multi-node load and faults | Open. The [private trials](#observed-private-result) cover signed negative controls, a switch between competing Plutus branches, two delayed relays, rollback and restart. It does not cover sustained mainnet-scale UTxOs and scripts with faults. |
+| Sustained multi-node load and faults | Open. The [private trials](#observed-private-result) cover signed negative controls, a switch between competing Plutus branches, two delayed relays, rollback and restart. The trials do not cover sustained mainnet-scale UTxOs and scripts with faults. |
 | Performance | Open. Require strict one-sided 95% upper bounds against upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
 ## Independent comparison
@@ -300,7 +300,7 @@ On a successful v2 job from a push to main, the [workflow](../.github/workflows/
 
 The [corrected CSV trial at 08580b1](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53143347261/job/164565869170) checked the cold and resumed ledgers and generated the [first archived suite](../results/qualification/private-suite.json). All three nodes agreed on 151 blocks across epochs of 75, 75 and 1 observed blocks. They processed 1,377 transactions with 344 Plutus V2 spends. The distant relay stopped at height 19 and recovered to height 150. The separate fork discarded 75 blocks, recovered the 703-block branch and checked 350 immutable blocks. Both trials used the same binary and plan digests as the earlier 132-block trial. The archive was 1,658,418 bytes. The repository stores the notices, manifest digest and archive metadata. Direct download in the research workspace returned HTTP 403 at the storage redirect, so that run verifies the files before upload only.
 
-For subsequent pushes, the workflow downloads the published artifact to a fresh directory, verifies its archive digest and uses the original manifest digest and original tools to check the downloaded copy. It then appends one byte in each of four disposable copies. The checker must identify the changed manifest, cold ledger CSV, resumed trace and relay report. The relay report mutation preserves its parsed JSON value. The manifest pins its exact bytes.
+For subsequent pushes, the workflow downloads the published artifact to a fresh directory, verifies its archive digest and uses the original manifest digest and original tools to check the downloaded copy. It then appends one byte in each of six disposable copies. The checker must identify the changed manifest, cold ledger CSV, resumed trace, both credential transcripts and relay report. The relay report mutation preserves its parsed JSON value. The manifest pins its exact bytes.
 
 Use the checkout matching the job's commit and its pinned Python dependencies. Set `RUN` to the candidate lifecycle run ID and `JOB` to the v2 job ID. Keep the suite digest independently when saving a copy.
 
@@ -313,6 +313,38 @@ python3 readiness/v2_suite.py "$EVIDENCE" "$PIN" --test-corruption
 ```
 
 For a local run use the fresh output directory of `readiness/election_trial.py --run` and the suite digest printed by that command. Add `--tools "$BUILD" "$CLI" "$STOCK"` to rehash the original executables and plans. The [offline checker](../readiness/v2_suite.py) verifies the manifest, compares the independent calculations and reruns the branch, boundary and relay checks. It also binds the source, observer patch and historical input files. It cannot establish which process ran, reconstruct the private network interaction, or independently authenticate the logs or the digest's publisher. The signed block controls test validation. Adoption and restart test recovery of the selected chain. These checks do not establish settlement.
+
+## Independent ledger inputs
+
+The [replay observer](../readiness/v2-replay.patch) extracts a second transcript from each first ticked Conway state in the run. It serializes the underlying set and mark snapshots with ledger binary version 10 before block application can change their inputs. The analyser writes the transcript only after successful validation. The honest node and its 34-byte extension are unchanged.
+
+The [independent reader](../scripts/independent_ledger.py) decodes the two original credential maps. It rejects duplicate credentials and pool IDs, sums positive balances by delegation, uses each registration's own VRF hash and includes pools with delegators even if every balance is zero. It cross-checks the aggregate amounts and fractions against the snapshot summaries. The [pinned codec](https://github.com/jtranq/cardano-ledger/blob/3dda9d90611784ff3db012c375a184f548c2d898/libs/cardano-ledger-core/src/Cardano/Ledger/State/SnapShots.hs#L281-L339) has eleven pool fields and omits the derived total. The checker derives the denominator, compares every pool with the separately observed `nesPd` and mark distribution, and checks both proof algorithms against the observer digest and, on private networks, the signed field. Each opening gets seven negative controls. Both implementations still depend on the same underlying ledger transition and registration count. This comparison cannot detect a ledger bug that consistently corrupts all its source data.
+
+The additional file `roots.bin.ledger` has one record per observed epoch. Each record contains a big-endian 64-bit slot and epoch followed by set and mark, each preceded by a big-endian 64-bit byte length. A resumed boundary must reproduce the entire record byte for byte. The checker rejects trailing records, wrong slots, swapped roles, truncated snapshots and inconsistent stake or registration data. It limits each diagnostic snapshot to 1 GiB. This is an offline reader limit. Budget for two snapshots per epoch plus framing, in addition to the database and ordinary transcript. Using the epoch 674 pair size for all 30 epochs would require about 5.33 GB of extra disk. These files stay out of the header and peer protocol.
+
+### Mainnet epoch 674
+
+The [recorded comparison](../results/qualification/ledger-674.json) used the 518,245,706-byte state after block 14,342,237 at slot 205977556 and its direct successor at slot 205977601. The child belongs to the same epoch. Both tables matched the independent [pool-summary walker](../scripts/stake.py) and the set matched the stored `nesPd`, including all fractions and VRF hashes.
+
+| Snapshot | Credential rows | Registrations | Included pools | Zero balances |
+| --- | ---: | ---: | ---: | ---: |
+| Set | 1,291,811 | 2,878 | 2,809 | 150 |
+| Mark | 1,291,180 | 2,876 | 2,807 | 148 |
+
+One pool entered and three left the distribution. No continuing pool changed its VRF hash. Dropping zero-balance entries changed each root. Both Python algorithms agreed on 5,616 pool openings and the single transaction path and rejected 39,312 altered pool claims and five altered transaction claims. The combined digest is hypothetical. This one state outside epochs 640–669 supplies a codec and credential check only. It contributes no blocks to the full replay total.
+
+Run the [fixture check](../readiness/v2_ledger_fixture.py) at the repository root with the pinned dependencies. The state and chunk hashes guard every fixed offset. If an archive has expired, use the matching local copy.
+
+```sh
+bucket=https://storage.googleapis.com/cdn.aggregator.release-mainnet.api.mithril.network/cardano-database
+work=$(mktemp -d)
+mkdir "$work/downloads"
+curl -fsSL "$bucket/ancillary/mainnet-e674-i9537.ancillary.tar.zst" -o "$work/downloads/ancillary.tar.zst"
+curl -fsSL "$bucket/immutable/09536.tar.zst" -o "$work/downloads/09536.tar.zst"
+grep -E 'downloads/(ancillary|09536)\.tar\.zst$' fixtures.sha256 | (cd "$work" && sha256sum -c -)
+tar --zstd -xf "$work/downloads/ancillary.tar.zst" -C "$work" ledger/205977556/state
+python3 readiness/v2_ledger_fixture.py "$work/ledger/205977556/state" "$work/downloads/09536.tar.zst"
+```
 
 ## Full validation replay
 
@@ -343,6 +375,6 @@ sudo bash readiness/qualify.sh "$USER" "$CPUS" "$OUT" "$PYTHON" v2 "$DB" "$BUILD
 "$PYTHON" readiness/v2_replay.py "$OUT" "$DB"
 ```
 
-The preparation command verifies the immutable predecessor and runs the pinned analyser from genesis with full ledger validation. Allow for the extra bootstrap cost. It requires a new native snapshot named `191116786_db-analyser` and hashes all its files, the log, executable and configuration. A partial snapshot at an earlier tip cannot satisfy the check. The analyser refuses fallback to reapplication from an older checkpoint. The monitored 30-epoch phase uses that exact snapshot. The final command independently rechecks an existing run. Keep the build plans, binaries, configuration, preparation directory, run receipt, host observations, ledger CSV, analyser log, observer trace and summary. The [paired study](statistics.md#reproducible-records) checks the original files again when linking its findings to this run. The observer adds exports and duplicate work. Its timings are unsuitable for measuring production overhead. The old epoch 639 state remains an independent reference for the first active root.
+The preparation command verifies the immutable predecessor and runs the pinned analyser from genesis with full ledger validation. Allow for the extra bootstrap cost. It requires a new native snapshot named `191116786_db-analyser` and hashes all its files, the log, executable and configuration. A partial snapshot at an earlier tip cannot satisfy the check. The analyser refuses fallback to reapplication from an older checkpoint. The monitored 30-epoch phase uses that exact snapshot. The final command independently rechecks an existing run. Keep the build plans, binaries, configuration, preparation directory, run receipt, host observations, ledger CSV, analyser log, observer trace, credential transcript and summary. The [paired study](statistics.md#reproducible-records) checks the original files again when linking its findings to this run. The observer adds exports and duplicate work. Its timings are unsuitable for measuring production overhead. The old epoch 639 state remains an independent reference for the first active root.
 
 **Status**. The transcript reader matched a reconstruction from all 130 archived private headers and rejected truncation, extra data, a skipped record, a bad denominator, a changed pool ID and a changed digest. The live test compares a fresh private replay with one resumed from the last epoch-zero block. The first epoch-one digest and both complete pool tables must be byte-identical. The 30-epoch mainnet run remains outstanding. The available workspace has 16 GiB total memory against the replay protocol's 40 GiB available-memory minimum. Mainnet checkpoint preparation, replay and performance on production hardware remain unverified.

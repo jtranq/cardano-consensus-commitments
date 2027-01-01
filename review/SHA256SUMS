@@ -1,4 +1,4 @@
-fdd31442e7a07861fad79b15265e3cdea7103d31febfb92d902e3303b18f8c8a  ../.github/workflows/candidate.yml
+fc966d42ae6ed92ca42d9974e427ffa5e245c329a02e5fb21db01bb204814ec3  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 48539274ece0dd76d56521cfa00d61e96de3ae13840263e554f32a2bc71b6f19  ../.github/workflows/review.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
@@ -28,7 +28,7 @@ d6488df80040d05271c030b15907d21a46da1bd2aec8b7296f6c2e60da64c9cb  ../readiness/c
 0c1109e90a7714829454180c3878ebd6563c09381d39e48aaf42a926b05a1350  ../readiness/candidate_sites.py
 ffd60f04a6d4d17217aeabf6786e706a1c2466ed67dec5e68cab73749594db3c  ../readiness/catchup.py
 0173a0f2f5cf724a4a39427b363ec41b861ed82786706e561d192af367e61729  ../readiness/divergence.py
-e7c66caa7c83d51fecacc786dcda40ff9c898a318aebaa6af7b1e86392888e5c  ../readiness/election_fork.py
+c59ec106271191e5e210b2fc0c9723d331490ba210fb233003f67ffc7aa570b9  ../readiness/election_fork.py
 e34d4680e2c77690c2fcd920a116622a1c31153a38def7337659b79048c149a4  ../readiness/election_snapshot.py
 c51f5ad9228afb8ae64a1f9b2d62b797efad1405d2c06f67e133f0b683aff4b0  ../readiness/election_trial.py
 06f52ac96afe85a141bb21d2cb5e90c0814b157a787433b8e46347c40fc2c2b0  ../readiness/encoding.py
@@ -115,7 +115,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-fa2937184a974474d74b6259a55f41b2c32a1c78413835f4d8219a94a89e322f  ../readiness/test_qualification.py
+0cb3d01154c021e2654a755f852452e07fbf90ce7472f66e66f786b6902bc650  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -132,15 +132,16 @@ de3977cb505c41816c5b827f577e3f7d9e5f2f20c476f08677a3b5fc4f91606a  ../readiness/t
 f5eee9759830d9892eb062f4254e075c117803c74d689d80b19ec343dc2b99a9  ../readiness/test_workload.py
 53edb5cfd4533975cea7b8c9321672739bae85399c994cbf63d419390d32f235  ../readiness/testnet.py
 382b25fc0d8e979cc48e1652560f2665be97335f628cf5c442abc95a28c2431e  ../readiness/traffic.py
-f02652dfd60429fdb92156bdf160dd9c3f7c02970ee90f8d1bd789660d95db92  ../readiness/v2-replay.patch
+1418aa559761119e4289ee5767b97d7df249ccde02c8f60a0d4be51532121c06  ../readiness/v2-replay.patch
 f633e82f49a27a7d2e3457d47d8d17cf74f0e4c8e2d369efcb584093762182fb  ../readiness/v2_blocks.py
 bb8147f58b9c6c09d07929a390da3fa6139b74820c561a1e59dd48e81264e4ce  ../readiness/v2_bounds.py
 9f7ab81badec1cda885086c1ec58e74d3f834e0581cf796910d2a8ff2302b549  ../readiness/v2_history.py
+3e26c9d0cee82c87cca2ae0701a6829fd7fe1b55e8cea6be3bbda6959d2b8704  ../readiness/v2_ledger_fixture.py
 57423c803e37fe6ea4deb468dcd77d8285a8c9e0dc3d2d4881414063a9aa4bb6  ../readiness/v2_network.py
 923e6f88715c738ad4f0755205a850b2f2d65a42406d709e7ae23fd00a171cc6  ../readiness/v2_profile.py
 b1f540b2b52636f809265305f3b6a741c6f6197ddc479dc9ebf2db9cf313d382  ../readiness/v2_receipts.py
-091740ecc5fae35c61fe82942f139bd8d3e32fc0b0aec9e69314e384f6a9693e  ../readiness/v2_replay.py
-f51356345ce964ab7c74a152bcb01b8a21d1fb09aedce84cb4345701c4cae7fd  ../readiness/v2_suite.py
+67ce31690ef257a4e6202bb558fc7748e5c4a5ff0f37b57f84f57da5195164e7  ../readiness/v2_replay.py
+93497d8487a052603f4b46fb15f84bfbe7e4757bec434a656171a4d1853e2b3e  ../readiness/v2_suite.py
 1636976f91ac7f5845c2953748347bab7445294c08364477d0d91a2a46d1459e  ../readiness/wan.py
 012ae6e3de000e461fd0c5382e63183173d99b40633e2685831390f804315980  ../readiness/wan_clock.py
 e2db6caf3a989c9e0e90a920fd48a708ce5076f8830381d34111248b31e1283a  ../readiness/wan_long.py
@@ -167,6 +168,7 @@ a4916bceb71523ec5ee662c295d62d52785c3aa894fa37707ff5f262da87d4c2  ../results/qua
 d7756b703cc93cfda3ec3393590aae66afb198552121e6f48b0cb926fb6c88bb  ../results/qualification/historical-pd.cbor.gz
 1088e7f14218f3a782debadda2649dd486dbdbc977290de55870d76d401c28ed  ../results/qualification/independent.json
 2c19a5a817dd7304e40936a9d75eee539cac0f76205c1e9cd75a9dbf0c9dac50  ../results/qualification/issuers.bin.gz
+a7c335ef6cb1cd22c31a35b846638371b4a8d20c420e257a96673e2cd90c402f  ../results/qualification/ledger-674.json
 433617a91b578ba3bb5b51081d6255c309352fb2375ad591b073f3e7b0dc353c  ../results/qualification/native-history.json
 a5da23e8dd4581f2e7b7d567c1dfcd5121e0ac2a7c0ca7a0f9e7cd6d13ee2ddd  ../results/qualification/native-proofs.json
 0be8b4f033c28f9a48203a6843bff13fda60d14b346015d6cd6850fba05197b1  ../results/qualification/native-trial.json
@@ -213,7 +215,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 e4b6921ef4b019e5d74207f4de150e24ccd32ad40bad9f8b8087dbd105e2abe6  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-fe86c10aecce42c34d534afc17a3a298da1d89dae779e662107858f113bf12d0  ../review/qualification.md
+b71993fb7ed15016bedfceeac88842c66f68ed3b4682a0f4c6edacf12a7f0927  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 b10b559926991419dd7ad15023e217c7cb0bd5d15414fc45897c09ca49fcd49d  ../review/statistics.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
@@ -227,6 +229,7 @@ d56ac9859fd54689d8070298142de28ef32143c5e1137ff78735bc018f569dec  ../scripts/che
 dbb6a6b7f1b27a2fc7c3fb966e9725c746c944be0c9e93b729d9618b674253f8  ../scripts/check_roots.py
 327d6249ffa9edaa99727486f2a2f403b236f5653cbdad47acc2e65b47e54611  ../scripts/election.py
 9914dda6620c274794c0e75fb9b55744675884dbfa627a6ecfbf9e67408b53e7  ../scripts/fixtures.sh
+5b2170333f38d098df3992ff390cac6b98d6c2977efd3a5c6db4fc12c55cf6fc  ../scripts/independent_ledger.py
 0a53e6cf70d9be873e8c16654f02778993d3c3276622589ff6f9952bde19fa8a  ../scripts/independent_v2.py
 70d81fd7dbbd09157802293d5262748571be7e38d6b5fb6fb054ebe82ed9f0b7  ../scripts/pair_bench.py
 a040704218ec50d7a065a23b7db96995a9bdb6cea671d04b2b6e13a02e02b25a  ../scripts/pair_input.py

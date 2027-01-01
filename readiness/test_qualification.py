@@ -661,6 +661,80 @@ process_seconds=5
             hook_diagnostics(clocks[CLOCK.size :])
 
 
+class NativeSnapshots(unittest.TestCase):
+    def test_credential_derived_distributions(self):
+        from fractions import Fraction
+        from io import BytesIO
+        from struct import pack
+        import cbor2
+        from independent_ledger import snapshot
+        import v2_replay as v
+
+        p, idle, excluded = (bytes([n])*28 for n in (1, 2, 3))
+        key, replacement = bytes(32), b"k"*32
+        credentials = [([0, p], [8, p]), ([1, p], [3, p])]
+
+        def entry(n, amount, vrf=key):
+            return [amount, Fraction(amount, 11), [], 0, vrf, [], 0, 0, 0, n, b""]
+
+        def raw(rows=credentials, pool=None, zero=None, duplicate=False):
+            registrations = [(p, pool or entry(2, 11)), (idle, zero or entry(1, 0)),
+                             (excluded, entry(0, 0))]
+            if duplicate:
+                registrations += registrations[:1]
+            def mapping(items):
+                return b"\xbf" + b"".join(cbor2.dumps(x) for pair in items for x in pair) + b"\xff"
+            return b"\x82" + mapping(rows) + mapping(registrations)
+
+        active = raw()
+        future = raw(pool=entry(2, 11, replacement))
+        expected = {p: (11, key), idle: (0, key)}
+        self.assertEqual(snapshot(active)[0], expected)
+        self.assertEqual(snapshot(cbor2.dumps([{}, {}]))[0], {})
+        self.assertEqual(snapshot(cbor2.dumps([{}, {idle: entry(1, 0)}]))[0], {idle: (0, key)})
+        for bad in (raw(credentials[:1]), raw(credentials + credentials[:1]), raw(duplicate=True),
+                    raw(pool=entry(1, 11)), raw(pool=entry(2, 11)[:-1]), raw(zero=entry(1, 1)),
+                    raw([([1, p], [11, excluded])]), raw([([2, p], [11, p])]), active+b"x"):
+            with self.assertRaises(ValueError):
+                snapshot(bad)
+
+        def table(k):
+            return v.TABLE.pack(2, 11) + v.ROW.pack(p, 11, k) + v.ROW.pack(idle, 0, key)
+
+        def view(a, b):
+            return pack(">QQ", 9, 0) + b"".join(pack(">Q", len(x))+x for x in (a, b))
+
+        digest = v.other.commitment(42, 9, 0, v.other.transactions([])[0], v.other.elections(
+            0, v.other.Tree(expected).root, v.other.Tree({**expected, p: (11, replacement)}).root))
+        header = [0, 9, None] + [None]*7 + [digest]
+        def replay(ledger, k=replacement):
+            trace = v.BLOCK.pack(9, 0, digest) + table(key) + table(k)
+            return v.compare(BytesIO(trace), [(0, header, key, [], 100)], 42,
+                             signed=True, snapshots=BytesIO(ledger))
+
+        evidence = view(active, future)
+        result = replay(evidence)["epochs"][0]
+        self.assertEqual(result["ledger"]["proofs"]["valid"], 4)
+        self.assertEqual(result["ledger"]["proofs"]["rejected"], 28)
+        for damaged in (view(future, active), view(active, active), evidence[:-1], evidence+b"x",
+                        bytes(16)+evidence[16:]):
+            with self.assertRaises(ValueError):
+                replay(damaged)
+        with self.assertRaises(ValueError):
+            replay(evidence, key)
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / "resume").mkdir()
+            (path / "roots.bin.ledger").write_bytes(view(active, active)+evidence)
+            resumed = path / "resume/roots.bin.ledger"
+            resumed.write_bytes(evidence)
+            v.check_restored_snapshots(path, result)
+            resumed.write_bytes(view(future, active))
+            with self.assertRaises(ValueError):
+                v.check_restored_snapshots(path, result)
+
+
 class V2Replay(unittest.TestCase):
     def test_ledger_csv_and_disk_order(self):
         from io import StringIO

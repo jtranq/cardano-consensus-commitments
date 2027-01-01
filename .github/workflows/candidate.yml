@@ -98,8 +98,10 @@ jobs:
             ${{ runner.temp }}/elections/fork/fork.cbor.gz
             ${{ runner.temp }}/elections/fork/replay/private.json
             ${{ runner.temp }}/elections/fork/replay/roots.bin
+            ${{ runner.temp }}/elections/fork/replay/roots.bin.ledger
             ${{ runner.temp }}/elections/fork/replay/ledger.csv
             ${{ runner.temp }}/elections/fork/replay/resume/roots.bin
+            ${{ runner.temp }}/elections/fork/replay/resume/roots.bin.ledger
             ${{ runner.temp }}/elections/fork/replay/resume/ledger.csv
             ${{ runner.temp }}/elections/fork/replay/prepare/native.json
             ${{ runner.temp }}/elections/fork/replay/prepare/prepare.log

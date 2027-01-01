@@ -11,7 +11,8 @@ from struct import Struct
 import subprocess
 
 from archive import FIRST, END, RECORD, blocks, decode, first_chunk
-from check_independent import require
+from check_independent import pools, require
+from independent_ledger import boundary as derive_ledger
 from election import Distribution, combine, consensus
 import independent_v2 as other
 from pair_input import MAGIC
@@ -52,7 +53,7 @@ def distribution(stream):
     require(max(1, tree.total) == denominator, "wrong ledger denominator")
     ref = Distribution((p, n, k) for p, (n, k) in rows.items())
     require(tree.root == ref.root, "distribution disagreement")
-    return tree
+    return tree, rows
 
 
 COLUMNS = [
@@ -85,11 +86,16 @@ def observations(stream, chain, previous):
 
 
 def checked_replay(folder, chain, magic, *, signed, previous):
-    with (folder / "ledger.csv").open(newline="") as ledger, (folder / "roots.bin").open("rb") as f:
-        return compare(f, observations(ledger, chain, previous), magic, signed=signed)
+    with (
+        (folder / "ledger.csv").open(newline="") as ledger,
+        (folder / "roots.bin").open("rb") as f,
+        (folder / "roots.bin.ledger").open("rb") as snapshots,
+    ):
+        return compare(f, observations(ledger, chain, previous), magic,
+                       signed=signed, snapshots=snapshots)
 
 
-def compare(stream, chain, magic, *, signed):
+def compare(stream, chain, magic, *, signed, snapshots=None):
     """Read each source once. The caller supplies independently decoded blocks."""
     epochs = []
     order = sha256()
@@ -106,8 +112,8 @@ def compare(stream, chain, magic, *, signed):
         require(len(header) == (11 if signed else 10), "unexpected wire version")
         previous, last, height = key, slot, header[0]
         if not epochs or epoch != row["epoch"]:
-            active = distribution(stream)
-            future = distribution(stream)
+            active, current_rows = distribution(stream)
+            future, next_rows = distribution(stream)
             if epochs:
                 require(epoch == row["epoch"] + 1 and active.root.hex() == row["forecast"],
                         "forecast failed to promote")
@@ -121,6 +127,15 @@ def compare(stream, chain, magic, *, signed):
                        pools=active.size, activeStake=active.total, current=active.root.hex(),
                        forecast=future.root.hex(), forecastPools=future.size,
                        forecastStake=future.total)
+            # The legacy transcript unit test has no native snapshots. Every
+            # invocation of checked_replay supplies both serialized ledger views.
+            if snapshots is not None:
+                derived, info = derive_ledger(snapshots, slot, epoch)
+                require(derived == [current_rows, next_rows],
+                        f"independent credential sums disagree at epoch {epoch}")
+                context = magic, slot, epoch, root
+                info["proofs"] = pools(derived, context, other.transactions(ids)[0])
+                row["ledger"] = info
             epochs.append(row)
         tx, _ = other.transactions(ids)
         expected = other.commitment(magic, slot, epoch, tx, pair)
@@ -136,6 +151,7 @@ def compare(stream, chain, magic, *, signed):
         row["blockBytes"] += width
         row.update(tip=key.hex(), lastSlot=slot)
     require(epochs and not stream.read(1), "missing blocks or extra transcript")
+    require(snapshots is None or not snapshots.read(1), "extra ledger snapshot")
     row["rootSequenceSha256"] = sequence.hexdigest()
     if not signed:
         row["orderSha256"] = epoch_order.hexdigest()
@@ -251,7 +267,18 @@ def analyse(binary, db, config, out, magic, count, start=None):
             raise RuntimeError(log.read().decode(errors="replace"))
     return dict(command=args, networkMagic=magic, exit=status.returncode,
                 traceSha256=digest(trace), configSha256=digest(config),
+                snapshotsSha256=digest(out / "roots.bin.ledger"),
                 analyserSha256=digest(binary), ledgerCsvSha256=digest(out / "ledger.csv"))
+
+
+def check_restored_snapshots(out, last):
+    """Compare the entire final set and mark payloads, including every credential."""
+    size = 32 + sum(last["ledger"][role]["bytes"] for role in ("current", "forecast"))
+    with (out / "roots.bin.ledger").open("rb") as cold:
+        cold.seek(-size, 2)
+        expected = file_digest(cold, "sha256").hexdigest()
+    require(digest(out / "resume/roots.bin.ledger") == expected,
+            "different resumed ledger snapshots")
 
 
 def private(binary, root, out, chain, magic, length):
@@ -287,6 +314,7 @@ def private(binary, root, out, chain, magic, length):
     with (out / "resume/ledger.csv").open(newline="") as f:
         require(list(observations(f, entries[-1:], slot)) == entries[-1:], "wrong resumed row")
     last = record["epochs"][-1]
+    check_restored_snapshots(out, last)
     size = BLOCK.size + TABLE.size * 2 + ROW.size * (last["pools"] + last["forecastPools"])
     tail = (out / "resume/roots.bin").read_bytes()
     require(len(tail) == size and tail == (out / "roots.bin").read_bytes()[-size:],
@@ -294,6 +322,8 @@ def private(binary, root, out, chain, magic, length):
     payload = dict(run=run, result=record, native=prepared, resumed=resumed)
     (out / "private.json").write_text(json.dumps(payload, indent=2) + "\n")
     print("Full private ledger replay", len(entries), "signed blocks through epoch 1", flush=True)
+    rows = [r["ledger"] for r in record["epochs"]]
+    print("Independent replay", json.dumps(rows, separators=(",", ":")), flush=True)
     return len(entries)
 
 
@@ -356,6 +386,7 @@ def verify_mainnet(output, db, record):
             and record["native"]["configSha256"] == record["configSha256"]
             and record["analyserSha256"] == record["build"]["v2-analyser"]
             and record["traceSha256"] == digest(folder / "roots.bin")
+            and record["snapshotsSha256"] == digest(folder / "roots.bin.ledger")
             and record["ledgerCsvSha256"] == digest(folder / "ledger.csv"), "changed run")
     result = checked_replay(folder, historical(db), MAGIC, signed=False, previous=START)
     check_mainnet(result)

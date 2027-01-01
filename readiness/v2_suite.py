@@ -72,6 +72,8 @@ def altered_copies(folder, pin):
     cases = {
         "suite.json": "different private suite",
         "fork/replay/ledger.csv": "changed fork files",
+        "fork/replay/roots.bin.ledger": "changed fork files",
+        "fork/replay/resume/roots.bin.ledger": "changed fork files",
         "fork/replay/resume/roots.bin": "changed fork files",
         # Extra whitespace leaves the JSON value unchanged. Its bytes are pinned too.
         "relays/summary.json": "changed private evidence",
@@ -97,7 +99,7 @@ if __name__ == "__main__":
     parser.add_argument("pin", help="independently retained SHA-256 of suite.json")
     parser.add_argument("--tools", nargs=3, type=Path, metavar=("BUILD", "CLI", "STOCK"))
     parser.add_argument("--test-corruption", action="store_true",
-                        help="repeat with four deliberately altered copies in temporary storage")
+                        help="repeat with deliberately altered copies in temporary storage")
     args = parser.parse_args()
     result = verify(args.folder, args.pin, args.tools)
     print("Checked private evidence. Local executable comparison", bool(args.tools))

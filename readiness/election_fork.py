@@ -111,6 +111,7 @@ def files(output):
     return {p: digest(output / p) for p in (
         "fork.cbor.gz", "initial.cbor.gz", "replay/private.json",
         "replay/roots.bin", "replay/resume/roots.bin",
+        "replay/roots.bin.ledger", "replay/resume/roots.bin.ledger",
         "replay/ledger.csv", "replay/resume/ledger.csv",
         "replay/prepare/prepare.log", "replay/prepare/native.json",
     )}
@@ -126,7 +127,7 @@ def identity(build):
 
 def recheck(output, build):
     """Reconstruct both branch commitments and the cold and restarted replay boundary."""
-    from v2_replay import BLOCK, ROW, TABLE, checked_replay, observations
+    from v2_replay import BLOCK, ROW, TABLE, checked_replay, check_restored_snapshots, observations
     from pair_input import h
 
     report = read(output / "summary.json")
@@ -198,11 +199,13 @@ def recheck(output, build):
     for arm, directory in (("run", path), ("resumed", path / "resume")):
         r = receipt[arm]
         require(r["traceSha256"] == digest(directory / "roots.bin")
+                and r["snapshotsSha256"] == digest(directory / "roots.bin.ledger")
                 and r["ledgerCsvSha256"] == digest(directory / "ledger.csv")
                 and r["analyserSha256"] == report["build"]["analyser"]
                 and r["configSha256"] == receipt["native"]["configSha256"]
                 and r["exit"] == 0 and r["networkMagic"] == checker.magic, "wrong analyser")
     row = result["epochs"][-1]
+    check_restored_snapshots(path, row)
     size = BLOCK.size + 2 * TABLE.size + ROW.size * (row["pools"] + row["forecastPools"])
     require((path / "resume/roots.bin").read_bytes() == (path / "roots.bin").read_bytes()[-size:],
             "different resumed boundary")
