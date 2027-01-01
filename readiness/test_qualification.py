@@ -39,6 +39,30 @@ from replay_memory import (
 )
 
 
+class History(unittest.TestCase):
+    def test_first_registration_and_replacement(self):
+        from v2_history import activation
+
+        pool = bytes(28)
+        first = [191116802, 0, pool.hex(), bytes(32).hex()]
+        later = [191116803, 1, pool.hex(), (b"x" * 32).hex()]
+        schedule = activation({}, [first, later])
+        self.assertEqual(schedule[642][pool], bytes(32))
+        self.assertEqual(schedule[643][pool], b"x" * 32)
+        for bad in ([later, first], [first, first], [[0, *first[1:]]]):
+            with self.assertRaises(ValueError):
+                activation({}, bad)
+
+    def test_invalid_issuer_position_and_weight(self):
+        from io import BytesIO
+        from v2_history import issuer_stream
+
+        table = {bytes(28): (0, bytes(32))}
+        for data in (b"", b"\0\1", b"\0\0"):
+            with self.assertRaises(ValueError):
+                issuer_stream(BytesIO(data), table, 1)
+
+
 class AggregateReplay(unittest.TestCase):
     def test_missing_duplicate_truncated_and_wrong_arm(self):
         a = aggregate_replay

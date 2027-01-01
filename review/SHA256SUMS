@@ -113,7 +113,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-94ba8b5a9dea3aaecdfac231336365b6efa313fc7bb73af335addffe030fabfc  ../readiness/test_qualification.py
+bbdea9242ecf8fd4010ccfe57e3e257ad575e0724584a23b551c47c29e5c7b79  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -132,6 +132,7 @@ f5eee9759830d9892eb062f4254e075c117803c74d689d80b19ec343dc2b99a9  ../readiness/t
 382b25fc0d8e979cc48e1652560f2665be97335f628cf5c442abc95a28c2431e  ../readiness/traffic.py
 aec782d242389f13bc3e6c6d8e0e835972c0825044228f4b847ccc5c9ffdaeeb  ../readiness/v2-replay.patch
 591d8ca6b9674ef88bf0eb9187c00e529e7ce0ba888ea74d912a575988c69703  ../readiness/v2_bounds.py
+f7dd07c32d6993de86b68953442ac98a6101b248ffa4ee4ea6743f4231891c14  ../readiness/v2_history.py
 03008006a3c8059aeea3c72848a3d6f4a39d8cdb02bfeabf75243c452e057309  ../readiness/v2_replay.py
 1636976f91ac7f5845c2953748347bab7445294c08364477d0d91a2a46d1459e  ../readiness/wan.py
 012ae6e3de000e461fd0c5382e63183173d99b40633e2685831390f804315980  ../readiness/wan_clock.py
@@ -153,9 +154,12 @@ fbfe9fb46be4ce2364b45e5f3e8d562fdf664c89c8945dd3043773eaea996183  ../results/fig
 4dbfbe415d833c7e06016776deb25a9fe48a39ad61bdb3165ea70f6d525331f9  ../results/figures/sites.svg
 70af3e5df272b48c86ac0699d1e24f34de7ad77f6b75bde48441655bb134b12b  ../results/praos/epoch639.cbor
 103e1bde0009365968f9e6c4bb136d64054c546a6fc8e9891dbbde46bacecd6b  ../results/praos/replay.json
+1605009efeb0a6f87ba84f08b8f27337f26a31d3ae34b6cb390fe40e56ade0d1  ../results/qualification/distributions.json
 a4916bceb71523ec5ee662c295d62d52785c3aa894fa37707ff5f262da87d4c2  ../results/qualification/handoffs.json
 1088e7f14218f3a782debadda2649dd486dbdbc977290de55870d76d401c28ed  ../results/qualification/independent.json
+2c19a5a817dd7304e40936a9d75eee539cac0f76205c1e9cd75a9dbf0c9dac50  ../results/qualification/issuers.bin.gz
 65fa2f4c0310cb51bbe9abf0932aea5cf1aebf89674300d2c4f08bbad2f2f7df  ../results/qualification/private.json
+8c9ae3ee0038e80eeebbc163bf955a84d4ed7e3176a1df71420593bec72b0313  ../results/qualification/registrations.json
 0565e7dd8d37d57ef277c08eb51073ec584a6fa6443cfcee82063cf9315a7044  ../results/readiness/0-on.csv
 c30b712f6336f0e64e5a5e37ffb00f5e3dc0d5622b6599911a4ea5a14016bdde  ../results/readiness/allocation/SHA256SUMS
 97d01659cd182943d6a4eee6e6e5b49c245d719aaf6099b8124ff1eb22e10d88  ../results/readiness/candidate/SHA256SUMS
@@ -192,9 +196,9 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
-e816f910e6714c01a27db01b30711dab7445276790d69973dd66aae5043ec99c  ../review/manifest.json
+812322def96673b60aef3bd199653f539336d5281e64a1b925e127b8a790fae5  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-218f80673cbe5ba72a77ded58b1456ddeaef7bd2f1da7d6b4f982e1af8d86cb3  ../review/qualification.md
+6c176d488d0a45803c783d0afb41f576418b2df72f22a2f095dd1c50e94edd1a  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 6a9c142d8a24c013e2215ee2c7b5ebbeb03514bb360443f1d97289cfe46bb443  ../review/statistics.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs

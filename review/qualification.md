@@ -71,6 +71,23 @@ python3 scripts/audit_handoffs.py --fetch
 
 The results support the CIP's snapshot-specific key rule. Add these two rotations to the interoperability vectors and preserve the 34-byte extension. No header format change follows from this experiment. A matching snapshot sequence alone cannot establish that the intervening transaction and script rules were applied correctly.
 
+## Registration and weight reconstruction
+
+The [distributions](../results/qualification/distributions.json) are a second input for checking a future native replay. All 30 current roots were reconstructed from archived pool amounts and registration events. The two Python tree algorithms agreed on 84,992 current-role paths, including repeated pools across epochs. At each available comparison the roots matched the independently decoded snapshot. For epochs 640–668 the forecast in this reconstruction is the next current root by construction. Epoch 669 uses the epoch 670 snapshot. These assignments cannot test whether the node actually promoted its cache.
+
+The [reconstruction](../readiness/v2_history.py) checks the v1 weight archive against all 30 recorded stake roots. It seeds the VRF map with 2,875 eligible pools from the epoch 639 mark and the other 65 registrations from the same snapshot. Two of those 65 enter later active maps. The [certificate file](../results/qualification/registrations.json) covers epochs 638–669, including two epochs of preparation. Its rows contain slot, zero-based transaction position, pool ID and VRF key hash. The slot and transaction position are sufficient in this corpus because each transaction contains at most one pool registration. Ignore transactions marked script-invalid.
+
+A first registration in epoch E can appear in the E+2 distribution. An update queued for a previously registered pool waits another boundary and can appear in E+3. The active pool map changed VRF keys for three continuing pool IDs, entering epochs 648, 651 and 657. The rotation into 670 is covered separately above. This reconstruction tracks previously seen IDs and takes membership from the historical weights. It does not implement retirement, re-registration after retirement or full certificate validation. Restrict this rule to these pinned inputs.
+
+The [issuer index](../results/qualification/issuers.bin.gz) contains one big-endian unsigned 16-bit position per block in ascending pool ID order, reset each epoch. All 638,103 positions selected a positive amount. The per-epoch SHA-256 of consecutive pool ID and VRF hash pairs agreed with the pairs from the actual headers. Distinct issuers ranged from 903 to 972 per epoch. This checks registered identities only. It gives no additional VRF proof, leader threshold, KES or settlement guarantee.
+
+```sh
+python3 readiness/v2_history.py
+python3 readiness/v2_history.py --state "$DB/ledger/191116786/state"
+```
+
+The first command checks the archived rows and issuer index. The second also checks the 65 extra entries against the complete SHA-256-pinned predecessor state. Use the credential-level comparison above to check the initial 2,875 entries. Recheck the registration and issuer transcripts against original block bytes before relying on an export.
+
 ## Adversarial encoding
 
 The [comparison script](../scripts/check_independent.py) also gives each of 14 malformed transaction paths its own correctly rehashed anchor. This prevents a root mismatch from hiding a parser error. Both verifiers reject nonminimal and indefinite CBOR, surplus bytes, bad widths and nibbles, unary or malformed branches, empty extensions and extensions leading to leaves or other extensions. Positive syntax controls cover all unsigned CBOR width changes through the maximum 64-bit index. These are isolated path tests, with no claim that a block contains that many transactions.

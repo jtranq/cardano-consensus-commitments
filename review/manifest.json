@@ -711,6 +711,16 @@
       "artifact": "results/praos/replay.json",
       "limitation": "Historical stake roots are synthetic. The second private transition assumes ledger-valid forecasts. Header validity does not establish settlement.",
       "verify": "python3 scripts/test_praos.py"
+    },
+    "v2-history": {
+      "profiles": [
+        "v2"
+      ],
+      "claim": "Registration and historical weight reconstruction for 30 epochs, including positive stake for all recorded issuer positions.",
+      "status": "demonstrated",
+      "artifact": "results/qualification/distributions.json",
+      "limitation": "Uses archived ledger amounts and synthetic forecasts. The offline index is checked against stored header transcripts. No native ledger replay or signature check.",
+      "verify": "python3 readiness/v2_history.py"
     }
   },
   "v2": {

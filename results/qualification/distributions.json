@@ -1,0 +1,278 @@
+[
+  {
+    "issuerPools": 964,
+    "issuerSha256": "a20dce9c564e4c9151a13eae027d843012f693a0c474a374d9eaf0a81e1a1077",
+    "epoch": 640,
+    "current": "1d4577555cf890a90a8a09b69c44eecdbd984a9bbe90f1e290009940d432ca83",
+    "pools": 2875,
+    "rotations": [],
+    "forecast": "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93"
+  },
+  {
+    "issuerPools": 969,
+    "issuerSha256": "bbaa7e598119f44a1ff4fffc8f87139aff3a4d741620b1e4a076658e243e2a2b",
+    "epoch": 641,
+    "current": "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93",
+    "pools": 2873,
+    "rotations": [],
+    "forecast": "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6"
+  },
+  {
+    "issuerPools": 943,
+    "issuerSha256": "fb6cee6c5460d00ab4a7fc2bd0eec4014d4013c0f0afd5de12124a329a83527a",
+    "epoch": 642,
+    "current": "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6",
+    "pools": 2872,
+    "rotations": [],
+    "forecast": "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec"
+  },
+  {
+    "issuerPools": 972,
+    "issuerSha256": "4d867354dfa5ba7163021121755bc75a09fb5d776ccfc7e83d8eaaf8f8f6a2b8",
+    "epoch": 643,
+    "current": "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec",
+    "pools": 2851,
+    "rotations": [],
+    "forecast": "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057"
+  },
+  {
+    "issuerPools": 903,
+    "issuerSha256": "bcc654f21a780b49156fd6b560373f68c4eed5e1dc39faa08a0bb42dde31425a",
+    "epoch": 644,
+    "current": "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057",
+    "pools": 2847,
+    "rotations": [],
+    "forecast": "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21"
+  },
+  {
+    "issuerPools": 904,
+    "issuerSha256": "29db5746128925340fac79672e5104ce4966b1e3580e9368f12aee7f030249cf",
+    "epoch": 645,
+    "current": "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21",
+    "pools": 2845,
+    "rotations": [],
+    "forecast": "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0"
+  },
+  {
+    "issuerPools": 931,
+    "issuerSha256": "309ca01aad7fae3295d02b11e934725055befad8abf758bf586bb77f59a9f805",
+    "epoch": 646,
+    "current": "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0",
+    "pools": 2843,
+    "rotations": [],
+    "forecast": "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917"
+  },
+  {
+    "issuerPools": 943,
+    "issuerSha256": "b8429227e46bc857b1e907bade72cf5851a4c081668ee2ac124c7d81170a688e",
+    "epoch": 647,
+    "current": "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917",
+    "pools": 2844,
+    "rotations": [],
+    "forecast": "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d"
+  },
+  {
+    "issuerPools": 932,
+    "issuerSha256": "9fa6e6179eb62325a3a687ca52fe8b524566655ab97833a7784af528fad11802",
+    "epoch": 648,
+    "current": "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d",
+    "pools": 2843,
+    "rotations": [
+      "b5dccc08f2117bcb5236d14e47207aeee0af5c6253d93700ca6d4c84"
+    ],
+    "forecast": "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df"
+  },
+  {
+    "issuerPools": 928,
+    "issuerSha256": "f93dc87f42179aadc34577d1c9892b076f38ad45059142c20d2c51181771588c",
+    "epoch": 649,
+    "current": "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df",
+    "pools": 2843,
+    "rotations": [],
+    "forecast": "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124"
+  },
+  {
+    "issuerPools": 945,
+    "issuerSha256": "58eebcaad60c136b81ab25d8c8d15ddc21794fdf4e6ba341a6d0a3c5eb221180",
+    "epoch": 650,
+    "current": "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124",
+    "pools": 2830,
+    "rotations": [],
+    "forecast": "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe"
+  },
+  {
+    "issuerPools": 939,
+    "issuerSha256": "81f7c550bd428ff07af75888ffab3531b467a2fc0f5a4cf03b5793c57e7d4ade",
+    "epoch": 651,
+    "current": "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe",
+    "pools": 2828,
+    "rotations": [
+      "0ac4b2cb44acb291581564a22f3bb5bd4aab2ff6ce1088640cc1d2fd"
+    ],
+    "forecast": "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6"
+  },
+  {
+    "issuerPools": 944,
+    "issuerSha256": "bbbb199c7b256e41b4af9bf7cb57f11a081f93e14b153b18fbe31c61033df683",
+    "epoch": 652,
+    "current": "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6",
+    "pools": 2827,
+    "rotations": [],
+    "forecast": "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd"
+  },
+  {
+    "issuerPools": 921,
+    "issuerSha256": "9e7d687b36ba4ba5d5e059aa87f16799bb40773481b2505b83cb537e3862bb1c",
+    "epoch": 653,
+    "current": "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd",
+    "pools": 2827,
+    "rotations": [],
+    "forecast": "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311"
+  },
+  {
+    "issuerPools": 953,
+    "issuerSha256": "700c4b3de0856496ffba27d892de22565d34ead6c6a2b2d86fa267876609bd01",
+    "epoch": 654,
+    "current": "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311",
+    "pools": 2826,
+    "rotations": [],
+    "forecast": "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9"
+  },
+  {
+    "issuerPools": 935,
+    "issuerSha256": "1c582ef9d651e3719a05dba91b07e50abd33536ac8315d2fff42285bad8ac0f4",
+    "epoch": 655,
+    "current": "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9",
+    "pools": 2827,
+    "rotations": [],
+    "forecast": "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04"
+  },
+  {
+    "issuerPools": 937,
+    "issuerSha256": "75f72b90b74ce80ea10ac41a02df05a9eb7d5e6d1da9cef7d9a8e7707b6efaf7",
+    "epoch": 656,
+    "current": "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04",
+    "pools": 2826,
+    "rotations": [],
+    "forecast": "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4"
+  },
+  {
+    "issuerPools": 921,
+    "issuerSha256": "b929c5608740c36b88fd87e96c2869a9f31b7a7f12e0d3a68d6c66bccf99b25d",
+    "epoch": 657,
+    "current": "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4",
+    "pools": 2828,
+    "rotations": [
+      "a50d1fd3cda9b9452cb149474a601d24332a870a6fe32b60add3a98b"
+    ],
+    "forecast": "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8"
+  },
+  {
+    "issuerPools": 952,
+    "issuerSha256": "913af7a09708e75f52b07f4234acd3ab9a301b55dcf75aa6a2a3daa5ee17fb2a",
+    "epoch": 658,
+    "current": "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8",
+    "pools": 2826,
+    "rotations": [],
+    "forecast": "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4"
+  },
+  {
+    "issuerPools": 933,
+    "issuerSha256": "a96dbe66e33ff89c48fc0edaff6d2a1578fab53600d3f41e61834b64aeeb15d1",
+    "epoch": 659,
+    "current": "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4",
+    "pools": 2823,
+    "rotations": [],
+    "forecast": "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f"
+  },
+  {
+    "issuerPools": 944,
+    "issuerSha256": "50868faacd53e145328e5ba109727d1dfd1394046a63a41c79291a680c9d2599",
+    "epoch": 660,
+    "current": "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f",
+    "pools": 2824,
+    "rotations": [],
+    "forecast": "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394"
+  },
+  {
+    "issuerPools": 931,
+    "issuerSha256": "084071e53095b36253bb56c47b2094cd924c284a715ac6be4b530a4411d30d22",
+    "epoch": 661,
+    "current": "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394",
+    "pools": 2822,
+    "rotations": [],
+    "forecast": "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a"
+  },
+  {
+    "issuerPools": 937,
+    "issuerSha256": "84b9de11a25008f21559ef4975899db02827ab9457faba020a8228e337fc7001",
+    "epoch": 662,
+    "current": "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a",
+    "pools": 2821,
+    "rotations": [],
+    "forecast": "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c"
+  },
+  {
+    "issuerPools": 932,
+    "issuerSha256": "13d9af4001b9e784bda8cb8ed73877e208ede22d84833c073d99a1367e6f00b1",
+    "epoch": 663,
+    "current": "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c",
+    "pools": 2819,
+    "rotations": [],
+    "forecast": "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f"
+  },
+  {
+    "issuerPools": 933,
+    "issuerSha256": "10ee907e5c0154405a6b7261078931663503a7f9cb19d40f8c8753eabd2515cb",
+    "epoch": 664,
+    "current": "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f",
+    "pools": 2818,
+    "rotations": [],
+    "forecast": "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14"
+  },
+  {
+    "issuerPools": 939,
+    "issuerSha256": "e4bb1f21271959e4d4dd9b3b9cd7e2fd9b8966fdcc482d69a900625a618432f5",
+    "epoch": 665,
+    "current": "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14",
+    "pools": 2818,
+    "rotations": [],
+    "forecast": "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be"
+  },
+  {
+    "issuerPools": 942,
+    "issuerSha256": "1f23bf116d4e0e0a8118c8dee31944c49c7e2dac46361434a2abc38dfa3a627e",
+    "epoch": 666,
+    "current": "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be",
+    "pools": 2818,
+    "rotations": [],
+    "forecast": "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f"
+  },
+  {
+    "issuerPools": 939,
+    "issuerSha256": "5c27a557d6e24b9cdced905b4b9a2569be4007a082226b4eae66bfe937f9feea",
+    "epoch": 667,
+    "current": "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f",
+    "pools": 2817,
+    "rotations": [],
+    "forecast": "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3"
+  },
+  {
+    "issuerPools": 933,
+    "issuerSha256": "3a80941c85a6b879043be991c43a13ed6b81cc5a5a7a311e71a5c62f54a418c0",
+    "epoch": 668,
+    "current": "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3",
+    "pools": 2816,
+    "rotations": [],
+    "forecast": "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a"
+  },
+  {
+    "issuerPools": 940,
+    "issuerSha256": "de99d447f66bcd02de2cdcb73c55917374d231fdb3453288b51cb4aa1d34fe69",
+    "epoch": 669,
+    "current": "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a",
+    "pools": 2815,
+    "rotations": [],
+    "forecast": "cbaf458c506a007531e625bf85b7843182a25d3c295826dd763b2d194a3ecd4f"
+  }
+]
