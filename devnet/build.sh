@@ -263,6 +263,13 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
         exit 1
       fi
       build_node incompatible
+      # Negative fixture only. The validator must reject the extra field
+      # even when a producer computes a well-formed digest in Babbage.
+      sed -e 's/(ConwayEra, DijkstraEra, ShelleyBasedEra)/(BabbageEra, ConwayEra, DijkstraEra, ShelleyBasedEra)/' \
+          -e 's/(typeRep era == typeRep (Proxy @ConwayEra)/(typeRep era == typeRep (Proxy @BabbageEra) || typeRep era == typeRep (Proxy @ConwayEra)/' \
+          "$here/v2/Commitment.hs" > "consensus/$module"
+      grep -q 'Proxy @BabbageEra' "consensus/$module"
+      build_node early
       if [[ ${V2_LATE_CONTROLS:-false} == true ]]; then
         # Two private test producers. Keep empty blocks valid so the first
         # rejection in epoch two always names a block carrying transactions.

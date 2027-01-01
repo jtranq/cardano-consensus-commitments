@@ -1,0 +1,55 @@
+# Private activation rehearsal
+
+The [CIP](https://github.com/jtranq/CIPs/blob/c94cc2cb3f04ece726448f1cd6c7baefdd6e8dcc/CIP-consensus-commitments/README.md) makes the parent chain and candidate slot authoritative for header format. The [live trial](../readiness/v2_activation.py) forces two transitions on disposable private magic 20261228. The candidate activates at the first Conway block and retains the extension in Dijkstra. These era names describe a private test configuration. Production activation still requires agreement on an era, transaction rules, header CDDL and deployment plan.
+
+| Epoch | Ledger era | Upstream fields | Candidate fields | Required observation |
+| ---: | --- | ---: | ---: | --- |
+| 0 | Babbage | 10 | 10 | Legacy and candidate peers follow the producer. Save a pre-activation snapshot. |
+| 1 | Conway | 10 | 11 | Restore the relay from Babbage. Check the first commitment. Submit one 100 ADA transfer to a delegated address. |
+| 2 | Dijkstra | 10 | 11 | Spend the Conway change in a second 100 ADA transfer. Check the new forecast. |
+| 3 | Dijkstra | 10 | 11 | Check that the preceding forecast is the active root. Compare the relay's final distributions. |
+
+The trial uses 240 slots per epoch, 70 ms slots, one pool, security parameter 12, and an initial genesis protocol major version of 8. The hard-fork test configuration fixes the Conway and Dijkstra epochs to 1 and 2. All traffic is on loopback. The pinned CLI rejected a Babbage stake-snapshot query in the initial experiment. The checker now derives the initial weights from funded credentials and delegations and compares them with the first observed Conway distribution. Later comparisons use the full nodes' reported weights. Rewards affect the mark, so the net stake change cannot be attributed solely to the payment.
+
+## Stock control
+
+Two stock trials with one payment matched 386 and 357 blocks. The snapshots were at slots 1 and 3. A third trial added a second payment spending the Conway change in Dijkstra at slot 501 and matched 376 blocks. A fourth trial with new keys produced the [archived control](../results/qualification/activation-stock/summary.json). Both nodes matched 377 blocks. The relay restored a snapshot at slot 1. The payments appeared at heights 145 and 253. The first blocks in the four epochs were at slots 1, 241, 480 and 724. The first header in each epoch carried protocol version `[12, 0]`. The same version appeared before and after both transitions. The block's position in authenticated era history must determine the required fields. Inferring the era from that version would give the same answer for all four observations.
+
+The upstream control never signs a v2 commitment. Its calculated digests test the inputs and the checker. To check the original block bytes, install libsodium and the [Python dependencies](../requirements.txt) and run the following from the repository root.
+
+```sh
+python3 readiness/v2_activation.py results/qualification/activation-stock
+python3 -m unittest discover -s readiness -p test_qualification.py -k Activation
+```
+
+## Candidate and negative controls
+
+Use a fresh [v2 build](qualification.md#candidate-identity) and the pinned upstream node and CLI from the [capacity check](qualification.md#full-size-upstream-fixture). Choose unused output directories. The negative build links the ordinary candidate first and produces separate test executables. The stock control only needs the last command.
+
+```sh
+bash devnet/build.sh "$BUILD" v2 --negative
+python3 readiness/election_trial.py "$EVIDENCE" --run "$BUILD" "$CLI" "$STOCK"
+python3 readiness/v2_activation.py "$ACTIVATION" --run "$BUILD/honest" "$CLI" --stock "$STOCK" --suite "$EVIDENCE/suite.json"
+python3 readiness/v2_activation.py "$ACTIVATION" --suite "$EVIDENCE/suite.json"
+python3 readiness/v2_activation.py "$CONTROL" --run "$STOCK" "$CLI"
+```
+
+* The `early` fixture adds the commitment to Babbage. The candidate must reject the first block and remain at origin.
+* The stock producer retains the ten-field form after the boundary. The candidate must accept the Babbage prefix and reject the first Conway block.
+* The `incompatible` fixture hashes the forecast root again. The candidate must reject its first Conway block despite a present field of the correct size.
+
+Each case requires an exact header hash, a matching commitment error, the selected parent and the full accepted prefix. The positive trial separately records the last observed tip of a legacy relay. A stalled legacy peer is an interoperability observation. It says nothing about chain settlement. The [workflow](../.github/workflows/candidate.yml) runs the rehearsal with the private suite's validator, plan and CLI and checks downloaded evidence against the same manifest.
+
+The [lifecycle checker](../devnet/lifecycle/Main.hs) additionally compares a direct chain tick from genesis to an epoch-two slot with the sequential path to that same slot in the private suite. It records any history horizon failure or the two ledger epochs. It requires a cold cache for a returned gap state. This is a diagnostic for the skipped-epoch assumption. No block is offered for adoption on the direct path.
+
+## What the offline reader checks
+
+Pass `--vectors` when reading the trial to export public block examples and single-pool stake amounts. The [example checker](../readiness/activation_vectors.py) can verify the four first blocks, the link between the final Babbage block and first Conway block, both payments and the three signed negative controls without retaining an entire chain. These samples cannot establish the intermediate ancestry, ledger derivation of the supplied amounts, snapshot restore or observed rejection by another process. The workflow retains the full archive for 14 days.
+
+The reader checks parent hashes, block numbers, candidate slots, era tags, issuer keys, operational certificate signatures and counters, KES periods and signatures, canonical fixture headers and the 34-byte expansion. It verifies the transaction IDs from the original Conway and Dijkstra body bytes and confirms the source, value and delegated output. It checks every signed commitment, two independent proof implementations at each active boundary, the exact relay prefix and snapshot point, and forecast promotion.
+
+Babbage and Conway bind four separately encoded body components. The pinned [Dijkstra codec](https://github.com/IntersectMBO/cardano-ledger/blob/526942ec923cff341ade0560740e5f2834e582ee/eras/dijkstra/impl/src/Cardano/Ledger/Dijkstra/BlockBody/Internal.hs#L119-L121) hashes one memoized body. Its [encoding](https://github.com/IntersectMBO/cardano-ledger/blob/526942ec923cff341ade0560740e5f2834e582ee/eras/dijkstra/impl/src/Cardano/Ledger/Dijkstra/BlockBody/Internal.hs#L184-L204) contains top-level transactions and optional Leios and Peras certificates. In this fixture, a submitted Dijkstra transaction has three fields and its [in-block encoding](https://github.com/IntersectMBO/cardano-ledger/blob/526942ec923cff341ade0560740e5f2834e582ee/eras/dijkstra/impl/src/Cardano/Ledger/Dijkstra/Tx.hs#L523-L533) has a fourth validity flag. Both use the [body ID](https://github.com/IntersectMBO/cardano-ledger/blob/526942ec923cff341ade0560740e5f2834e582ee/libs/cardano-ledger-core/src/Cardano/Ledger/Core.hs#L671-L672). This trial covers zero or one simple transaction in a successor block. Nested transactions, certificates and script failures require additional interoperability tests. All 377 archived stock headers passed the signature checks. Changing the KES leaf signature or the certificate counter in each of the four epochs caused rejection. The live nodes also check VRF eligibility and apply ledger rules. The archive reader alone cannot authenticate a chain or verify the origin of an event log.
+
+## Deployment boundary
+
+No public network was changed. A public rehearsal needs a dedicated network identity, agreed transition rules, public genesis and configuration hashes, distributed producer and relay operators, controlled key custody, rollback and recovery procedures, and independently retained records. Never reuse the disposable keys or select the format from a peer's advertised version. Keep the [mainnet qualification gates](qualification.md) separate from this rehearsal.

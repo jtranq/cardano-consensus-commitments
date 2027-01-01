@@ -37,6 +37,8 @@ A transaction proof establishes inclusion at a given position. It says nothing a
 
 The [Ledger and Consensus review patches](review/upstream.md) apply directly to the pinned IntersectMBO source trees. They reproduce the private v2 candidate and preserve the disabled mainnet rule. Use `python3 -S upstream/verify.py` with GitHub CLI to check both directions without compiling Haskell.
 
+The [private activation rehearsal](review/activation.md) follows a live chain from Babbage through Conway into Dijkstra. It checks the header format at the first block of each era, snapshot recovery and compatibility with the stock node. These are forced private transitions. No public activation era has been selected.
+
 Run this check from the repository root. It needs only Bash and Python 3.11+.
 
 ```sh

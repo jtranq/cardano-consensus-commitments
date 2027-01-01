@@ -268,7 +268,7 @@ def node(
                     raise
 
 
-def prepare_payments(cli, seed, count):
+def prepare_payments(cli, seed, count, *, dijkstra_from=None):
     """Spend from an enterprise address into an already delegated account."""
     from io import BytesIO
     import cbor2
@@ -297,11 +297,12 @@ def prepare_payments(cli, seed, count):
     body = seed / "tx.body"
     result = []
     for i in range(count):
+        era = "dijkstra" if dijkstra_from is not None and i >= dijkstra_from else "conway"
         balance -= fee + PAYMENT
         path = seed / f"payment-{i}.signed"
         command(
             cli,
-            "conway",
+            era,
             "transaction",
             "build-raw",
             "--tx-in",
@@ -317,7 +318,7 @@ def prepare_payments(cli, seed, count):
         )
         command(
             cli,
-            "conway",
+            era,
             "transaction",
             "sign",
             "--tx-body-file",
@@ -330,8 +331,9 @@ def prepare_payments(cli, seed, count):
         )
         encoded = bytes.fromhex(read(path)["cborHex"])
         raw = BytesIO(encoded)
-        if raw.read(1) != b"\x84":
-            raise ValueError("expected a Conway transaction")
+        # Dijkstra adds the validity flag only when including a transaction in a block.
+        if raw.read(1) != (b"\x83" if era == "dijkstra" else b"\x84"):
+            raise ValueError(f"expected a {era} transaction")
         cbor2.load(raw)
         txid = blake2b(encoded[1 : raw.tell()], digest_size=32).hexdigest()
         txin = txid + "#0"
@@ -355,10 +357,10 @@ def query(cli, log, magic, name, *args):
     )
 
 
-def submit(cli, log, magic, tx):
+def submit(cli, log, magic, tx, *, era="conway"):
     command(
         cli,
-        "conway",
+        era,
         "transaction",
         "submit",
         "--tx-file",

@@ -55,6 +55,7 @@ import qualified Data.ByteString as B
 import qualified Data.ByteString.Builder as Builder
 import qualified Data.ByteString.Lazy.Char8 as Char8
 import Data.Word (Word64)
+import qualified Ouroboros.Consensus.HardFork.History as History
 import PraosOracle (checkPraos)
 #endif
 #ifdef ZERO_STAKE
@@ -353,6 +354,23 @@ electionTest config path = do
         pure normal
   final <- foldM step genesis blocks
   check "missing transitions" (epoch genesis == EpochNo 0 && epoch final == EpochNo 2)
+  -- Compare the normal path with a single tick to the very same slot.
+  -- Never force an extension of the hard-fork history horizon. A tick alone
+  -- is not a successful header, body or chain validation.
+  case reverse blocks of
+    [] -> fail "missing epoch-two probe"
+    blk : _ -> do
+      let slot = blockSlot blk
+          (body, _) = bodyOf blk
+          gap@(nes, cached) = ticked cfg slot genesis
+      outcome <- Ex.try @History.PastHorizonException (Ex.evaluate (nesEL nes))
+      case outcome of
+        Left _ -> putStrLn ("Gap tick outside history horizon at " ++ show slot)
+        Right observed -> do
+          check "gap retained cache" (isNothing cached)
+          _ <- equivalent "gap tick" slot body gap
+          putStrLn ("Gap tick at " ++ show slot ++ " direct " ++ show observed
+                    ++ " sequential " ++ show (epoch final) ++ " cold cache")
   putStrLn ("Checked fresh and restored v2 derivations on " ++ show (length blocks) ++ " blocks")
 #endif
 

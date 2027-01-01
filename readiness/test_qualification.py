@@ -39,6 +39,90 @@ from replay_memory import (
 )
 
 
+class Activation(unittest.TestCase):
+    def setUp(self):
+        self.folder = DATA.parent / "qualification/activation-stock"
+        self.record = read_cbor(self.folder, "network")
+
+    def test_real_upstream_headers(self):
+        import v2_activation as a
+        import activation_vectors
+
+        result = a.report(self.folder)
+        self.assertEqual(result, a.read(self.folder / "summary.json"))
+        self.assertFalse(result["signed"])
+        epochs = result["positive"]["epochs"]
+        self.assertEqual([e["version"] for e in epochs], [[12, 0]] * 4)
+        self.assertEqual([e["fields"] for e in epochs], [10] * 4)
+        self.assertEqual([e["era"] for e in epochs], list(a.ERAS))
+        samples = list(a.vectors(self.folder, result))
+        self.assertEqual(len(samples), 7)
+        self.assertEqual(samples[4]["block"], self.record["chain"][epochs[1]["height"]-1].hex())
+        self.assertEqual(samples[5]["block"], self.record["chain"][result["positive"]["paymentHeight"]].hex())
+        self.assertEqual(samples[6]["block"], self.record["chain"][result["positive"]["successorHeight"]].hex())
+        activation_vectors.check(result, samples)
+        for index, key, value in ((1, "stake", [1, 2]), (2, "case", "first3"),
+                                  (4, "block", samples[0]["block"]), (5, "block", samples[1]["block"]),
+                                  (6, "block", samples[2]["block"])):
+            wrong = deepcopy(samples)
+            wrong[index][key] = value
+            with self.assertRaises(ValueError):
+                activation_vectors.check(result, wrong)
+        # A single header version spans the boundary. Requesting signed
+        # activation must not allow a ten-field Conway block.
+        with self.assertRaisesRegex(ValueError, "wrong signed header layout"):
+            a.check_valid(self.record, True)
+
+    def test_header_and_body_changes_across_eras(self):
+        import v2_activation as a
+
+        chain = self.record["chain"]
+        for e, tip in enumerate(self.record["tips"]):
+            raw = chain[tip["block"]]
+            for invalid in (raw[:1] + b"\x05" + raw[2:], raw + b"\x00", raw[:-1]):
+                with self.assertRaises(ValueError):
+                    a.decode(invalid, e, False)
+            with self.assertRaises(ValueError):
+                a.decode(raw, e, True)
+            with self.assertRaises(ValueError):
+                a.decode(raw, (e+1) % 4, False)
+
+    def test_issuer_signatures_cover_each_era(self):
+        import v2_activation as a
+
+        for epoch, tip in enumerate(self.record["tips"]):
+            raw = self.record["chain"][tip["block"]]
+            header, signature = a.cbor2.loads(raw)[1][0]
+            encoded = a.cbor2.dumps([header, signature])
+            body = raw[3 + len(encoded):]
+            bad = bytes([signature[0] ^ 1]) + signature[1:]
+            with self.assertRaisesRegex(ValueError, "KES leaf"):
+                a.decode(raw[:3] + a.cbor2.dumps([header, bad]) + body, epoch, False)
+            header[8][1] += 1
+            with self.assertRaisesRegex(ValueError, "OCert signature"):
+                a.decode(raw[:3] + a.cbor2.dumps([header, signature]) + body, epoch, False)
+
+    def test_wrong_transition_restore_or_promotion(self):
+        import v2_activation as a
+
+        for key in ("restored", "received", "tips", "payment", "views", "finalView"):
+            data = deepcopy(self.record)
+            if key == "restored":
+                data[key]["tip"] = "ReplayStart (origin)"
+            elif key == "received":
+                data[key].pop()
+            elif key == "tips":
+                data[key][1]["era"] = "Babbage"
+            elif key == "payment":
+                data[key] = "0"*64
+            elif key == "views":
+                data[key][2] = data[key][1]
+            else:
+                data[key] = data["views"][2]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                a.check_valid(data, False)
+
+
 class RelayWorkload(unittest.TestCase):
     def test_full_size_fork_and_all_controls_share_the_candidate(self):
         from hashlib import sha256
