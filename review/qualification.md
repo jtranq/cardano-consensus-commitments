@@ -14,7 +14,7 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 | Checkpoint behavior | The [checkpoint tests](praos.md#rejection-and-fork-tests) cover stale keys, rollback and stopping at the last authenticated distribution. |
 | Private relay and fork recovery | [The archived trial](#rechecking-a-private-suite) checked a common tip, relay catch-up and a separate 75-block rollback across two boundaries on the same build. |
 | Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
-| Sustained multi-node load and faults | Open. The [private trials](#four-epochs-with-a-relay-outage) cover signed negative controls, a switch between competing Plutus branches, two delayed relays, rollback and restart. The trials do not cover sustained mainnet-scale UTxOs and scripts with faults. |
+| Sustained multi-node load and faults | Open. [Two nodes at full UTxO count](#two-nodes-at-full-utxo-count) recovered from a relay outage. The [smaller trials](#four-epochs-with-a-relay-outage) cover signed negative controls, competing Plutus branches and rollback. Sustained load with all faults remains outstanding. |
 | Performance | Open. Require strict one-sided 95% upper bounds on the median paired increase over upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
 ## Independent comparison
@@ -361,6 +361,20 @@ The release producer and CLI report node revision `206291115de9cc2c6661827e60748
 
 ## Two nodes at full UTxO count
 
+The [v2 run at bf592a5](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53158967925/job/164614955374) matched all 1,033 blocks through slot 54,291 in both databases. The relay reported height 95 before stopping. It missed the first boundary at height 342. Its socket reopened at producer height 662 and it reached height 1,034. The audit stops at height 1,032, the last scheduled observation. The [job record](../results/qualification/full-size-pair.json) binds the validator to the same executable, build plan and CLI as the three-node trial and the separate 62-block rollback in this job.
+
+| Private epoch | Blocks | Transactions | Plutus V2 spends | Delegated deposits |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 342 | 3,477 | 869 | 305 |
+| 1 | 325 | 2,529 | 633 | 274 |
+| 2 | 168 | 1,379 | 344 | 144 |
+| 3, partial | 198 | 1,534 | 384 | 163 |
+| Total | 1,033 | 8,919 | 2,230 | 886 |
+
+The 305 epoch-zero deposits added 30,500 ADA to the active stake in epoch two. Reconstructing the deposits by delegation matched every promoted pool weight. Two implementations agreed on 23,000 pool openings and rejected 161,000 mutations across the four first blocks. They checked all 8,919 transaction paths and rejected five mutations per path. The producer rejected the incorrect Plutus redeemer. This test did not send it a signed false forecast.
+
+The [upstream run](../results/qualification/stock-pair/summary.json) independently matched 1,033 ten-field blocks through slot 54,199. Its relay stopped after reporting height 94 and reached 1,034 after restart. The two runs used different machines, keys, slot assignments and inclusion schedules. Process peaks in KiB were 6,166,688 for the v2 producer and 5,092,032 then 6,097,440 for its relay. Upstream recorded 6,049,996 and 5,212,588 then 6,001,552 respectively. Both trials ran on loopback, used accelerated epochs and repeatedly evaluated one script. Most outputs stayed dormant. These observations cannot estimate paired overhead or establish sustained production capacity. They provide no reason to change the 34-byte encoding.
+
 The [two-process trial](../readiness/v2_pair.py) runs a producer and a validating relay with separate databases. Each receives the same 10,734,520 initial outputs, 2,875 private registrations, two runtime capabilities and a 6,000 MiB heap limit. The producer submits the same 1,024 demand rows as the [single-node preflight](#full-size-upstream-fixture) and checks rejection of the incorrect redeemer. A TCP proxy targets 90.84 ms round-trip latency. The driver stops the relay at producer height 96. The producer keeps accepting payments and Plutus spends. Once epoch one starts, the driver launches the relay in a separate thread so that rebuilding its ledger does not suspend transaction submission.
 
 Check the producer heights just after shutdown and just before restart against the first block of epoch one. Require identical block bytes in both databases over the observed prefix. Reconstruct both genesis files and all initial delegated balances, check every transaction ID and script position and reconstruct the promoted balances from the actual deposits. On v2, also verify the signed field at every block and compare every pool opening and seven mutations at the first observed block of each epoch. The checker reads both public chains from the compressed archive. A stock run requires the pinned ten-field release. It contributes no signed v2 evidence.
@@ -374,6 +388,17 @@ python3 readiness/v2_pair.py "$PAIR" --suite "$EVIDENCE/suite.json" --run "$BUIL
 python3 readiness/v2_pair.py "$PAIR" --suite "$EVIDENCE/suite.json"
 python3 readiness/v2_pair.py "$CONTROL" --stock --run "$STOCK" "$CLI"
 python3 readiness/v2_pair.py "$CONTROL" --stock
+python3 readiness/v2_pair.py results/qualification/stock-pair --stock
+```
+
+The job downloaded both artifacts into fresh directories and reproduced both reports. The workspace could download the job log via GitHub CLI but received HTTP 403 on the artifact download. The [record](../results/qualification/full-size-pair.json) retains both artifact digests, the suite manifest and the complete pair summary. The GitHub artifacts expire on 15 January 2027. While retained, the following commands recheck the v2 result. The upstream archive is included in this repository.
+
+```sh
+gh run download 53158967925 -n v2-public-evidence -D "$EVIDENCE"
+gh run download 53158967925 -n v2-full-size-pair -D "$PAIR"
+echo "b4a81662366a0a5d122a01363f2ce770df89fd6537df3ef1d44323922f3e6d10  $EVIDENCE/suite.json" | sha256sum -c -
+echo "7eac439d167563042afbe2531cf873894e4681b0c722c3e8d110dee06523f254  $PAIR/network.cbor.gz" | sha256sum -c -
+python3 readiness/v2_pair.py "$PAIR" --suite "$EVIDENCE/suite.json"
 ```
 
 The [candidate workflow](../.github/workflows/candidate.yml) enables this trial with the `full_size` dispatch input or a `[full-size]` push on main. The v2 job reuses the just-tested executable and requires the same node, Cabal plan and CLI hashes. It downloads and rechecks `v2-full-size-pair` after upload. Keep its summary and digest outside the temporary artifact store. The trial covers a relay outage and rejoin. It still needs competing branches, signed negative controls, a broader script and UTxO mix and longer runs under production conditions. A process peak or a sum of peaks cannot serve as an upstream comparison.

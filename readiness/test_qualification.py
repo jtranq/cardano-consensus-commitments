@@ -40,6 +40,45 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_full_size_stock_chain(self):
+        import v2_pair as pair
+
+        folder = DATA.parent / "qualification/stock-pair"
+        live = read_cbor(folder, "network")
+        summary = pair.audit_chain(live, signed=False, heap=pair.HEAP, lead=pair.LEAD)
+        summary.update(pair.check_peer(live, summary["perEpoch"]),
+                       archive=pair.digest(folder / "network.cbor.gz"), plan=None)
+        self.assertEqual(summary, pair.read(folder / "summary.json"))
+        self.assertEqual(summary["binary"], pair.NODE_SHA256)
+        self.assertFalse(summary["signedCommitments"])
+        with self.assertRaises(ValueError):
+            pair.report(folder, signed=True)
+
+    def test_full_size_candidate_receipt(self):
+        from hashlib import sha256
+        import v2_pair as pair
+
+        result = pair.read(DATA.parent / "qualification/full-size-pair.json")
+        manifest = result["manifest"]
+        for name, digest in (("manifest", result["pin"]), ("fork", manifest["fork"]),
+                             ("relays", manifest["relays"])):
+            encoded = (json.dumps(result[name], indent=2) + "\n").encode()
+            self.assertEqual(sha256(encoded).hexdigest(), digest)
+        trial = result["fullSize"]
+        self.assertIs(trial["signedCommitments"], True)
+        self.assertEqual({k: trial[k] for k in ("binary", "plan")},
+                         manifest["tools"]["build"]["candidate"])
+        self.assertEqual(trial["cli"], manifest["tools"]["cli"])
+        self.assertEqual(trial["outputs"], pair.MAINNET_OUTPUTS)
+        rows = trial["perEpoch"]
+        for field in ("blocks", "transactions", "scripts"):
+            self.assertEqual(sum(row[field] for row in rows), trial[field])
+        self.assertEqual(len(trial["roots"]), len(rows) + 1)
+        for e, (_, proof) in enumerate(zip(rows, trial["boundaryProofs"], strict=True)):
+            self.assertEqual(proof["roots"], trial["roots"][e:e+2])
+            self.assertEqual(proof["valid"], 2 * trial["pools"])
+            self.assertEqual(proof["rejected"], 7 * proof["valid"])
+
     def test_full_size_relay_evidence(self):
         import v2_pair as pair
 
