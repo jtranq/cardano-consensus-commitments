@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-from hashlib import file_digest, sha256
+from hashlib import blake2b, file_digest, sha256
 import json
 import os
 from pathlib import Path
@@ -97,6 +97,12 @@ def checked_replay(folder, chain, magic, *, signed, previous):
 
 def compare(stream, chain, magic, *, signed, snapshots=None):
     """Read each source once. The caller supplies independently decoded blocks."""
+    def finish():
+        row.update(rootSequenceSha256=sequence.hexdigest(), issuerSha256=issuer_order.hexdigest(),
+                   issuerPools=len(issuers), poolsWithoutBlocks=active.size - len(issuers))
+        if not signed:
+            row["orderSha256"] = epoch_order.hexdigest()
+
     epochs = []
     order = sha256()
     previous = None
@@ -112,15 +118,14 @@ def compare(stream, chain, magic, *, signed, snapshots=None):
         require(len(header) == (11 if signed else 10), "unexpected wire version")
         previous, last, height = key, slot, header[0]
         if not epochs or epoch != row["epoch"]:
+            if epochs:
+                finish()
             active, current_rows = distribution(stream)
             future, next_rows = distribution(stream)
             if epochs:
                 require(epoch == row["epoch"] + 1 and active.root.hex() == row["forecast"],
                         "forecast failed to promote")
-                row["rootSequenceSha256"] = sequence.hexdigest()
-                if not signed:
-                    row["orderSha256"] = epoch_order.hexdigest()
-            sequence, epoch_order = sha256(), sha256()
+            sequence, epoch_order, issuer_order, issuers = sha256(), sha256(), sha256(), set()
             pair = other.elections(epoch, active.root, future.root)
             require(pair == consensus(epoch, active.root, future.root), "state disagreement")
             row = dict(epoch=epoch, firstSlot=slot, blocks=0, transactions=0, blockBytes=0,
@@ -137,6 +142,14 @@ def compare(stream, chain, magic, *, signed, snapshots=None):
                 info["proofs"] = pools(derived, context, other.transactions(ids)[0])
                 row["ledger"] = info
             epochs.append(row)
+        # Issuer coverage describes the full map comparison above. It must
+        # never determine which pool rows get checked at the boundary.
+        pool = blake2b(other.width(header[3]), digest_size=28).digest()
+        vrf = blake2b(other.width(header[4]), digest_size=32).digest()
+        require(pool in current_rows and current_rows[pool][0] > 0 and current_rows[pool][1] == vrf,
+                f"wrong active issuer at {slot}")
+        issuers.add(pool)
+        issuer_order.update(pool + vrf)
         tx, _ = other.transactions(ids)
         expected = other.commitment(magic, slot, epoch, tx, pair)
         require(root == expected == combine(magic, slot, epoch, tx, pair),
@@ -152,9 +165,7 @@ def compare(stream, chain, magic, *, signed, snapshots=None):
         row.update(tip=key.hex(), lastSlot=slot)
     require(epochs and not stream.read(1), "missing blocks or extra transcript")
     require(snapshots is None or not snapshots.read(1), "extra ledger snapshot")
-    row["rootSequenceSha256"] = sequence.hexdigest()
-    if not signed:
-        row["orderSha256"] = epoch_order.hexdigest()
+    finish()
     return dict(epochs=epochs, order=order.hexdigest(), signed=signed)
 
 
@@ -175,9 +186,9 @@ def check_reconstruction(rows, tables, blocks):
     for e, row, table, block in zip(range(FIRST, END), rows, tables, blocks[2:], strict=True):
         require(e == row["epoch"] == table["epoch"] == block["epoch"],
                 "reordered historical evidence")
-        require(all(row[k] == table[k] for k in ("current", "forecast")),
+        require(all(row[k] == table[k] for k in ("current", "forecast", "pools", "issuerPools", "issuerSha256")),
                 f"reconstructed distribution differs at {e}")
-        require(all(row[k] == block[k] for k in ("orderSha256", "rootSequenceSha256")),
+        require(all(row[k] == block[k] for k in ("orderSha256", "rootSequenceSha256", "issuerSha256")),
                 f"historical sequence differs at {e}")
 
 
@@ -189,6 +200,12 @@ def check_mainnet(report):
             "incomplete historical window")
     require(all(a["forecast"] == b["current"] for a, b in zip(rows, rows[1:])),
             "disconnected report")
+    for r in rows:
+        proof = r["ledger"]["proofs"]
+        require(r["issuerPools"] + r["poolsWithoutBlocks"] == r["pools"]
+                and proof["roots"] == [r["current"], r["forecast"]]
+                and proof["valid"] == r["pools"] + r["forecastPools"]
+                and proof["rejected"] == 7 * proof["valid"], "incomplete pool coverage")
     evidence = RESULTS.parent / "qualification"
     check_reconstruction(rows, json.loads((evidence / "distributions.json").read_bytes()),
                          json.loads((evidence / "blocks.json").read_bytes()))
@@ -281,25 +298,65 @@ def check_restored_snapshots(out, last):
             "different resumed ledger snapshots")
 
 
-def private(binary, root, out, chain, magic, length):
+PRIVATE_FILES = (
+    "private.json", "roots.bin", "roots.bin.ledger", "ledger.csv",
+    "resume/roots.bin", "resume/roots.bin.ledger", "resume/ledger.csv",
+    "prepare/native.json", "prepare/prepare.log",
+)
+
+
+def private_prefix(chain, length):
+    from election_trial import decode_block
+
+    entries = []
+    for raw in chain:
+        header, key, ids = decode_block(raw)
+        entries.append((header[1] // length, header, key, ids, len(raw)))
+        if header[1] >= length:
+            break
+    require(len(entries) >= 2 and entries[0][0] == 0 and entries[-1][0] == 1,
+            "missing private boundary")
+    return entries
+
+
+def recheck_private(path, chain, magic, length, analyser):
+    """Check retained native inputs against the signed prefix after either workload."""
+    entries = private_prefix(chain, length)
+    receipt = json.loads((path / "private.json").read_bytes())
+    result = checked_replay(path, entries, magic, signed=True, previous=None)
+    with (path / "resume/ledger.csv").open(newline="") as stream:
+        list(observations(stream, entries[-1:], entries[-2][1][1]))
+    require(receipt["result"] == result
+            and receipt["native"] == json.loads((path / "prepare/native.json").read_bytes())
+            and receipt["native"]["slot"] == entries[-2][1][1]
+            and receipt["native"]["logSha256"] == digest(path / "prepare/prepare.log")
+            and receipt["native"]["analyserSha256"] == analyser,
+            "wrong private replay")
+    for arm, directory in (("run", path), ("resumed", path / "resume")):
+        r = receipt[arm]
+        require(r["traceSha256"] == digest(directory / "roots.bin")
+                and r["snapshotsSha256"] == digest(directory / "roots.bin.ledger")
+                and r["ledgerCsvSha256"] == digest(directory / "ledger.csv")
+                and r["analyserSha256"] == analyser
+                and r["configSha256"] == receipt["native"]["configSha256"]
+                and r["exit"] == 0 and r["networkMagic"] == magic, "wrong analyser")
+    row = result["epochs"][-1]
+    check_restored_snapshots(path, row)
+    size = BLOCK.size + 2 * TABLE.size + ROW.size * (row["pools"] + row["forecastPools"])
+    require((path / "resume/roots.bin").read_bytes() == (path / "roots.bin").read_bytes()[-size:],
+            "different resumed boundary")
+    return result
+
+
+def private(binary, root, out, chain, magic, length, *, node="long"):
     """Use only the immutable prefix. No volatile data or previous ledger snapshots."""
     db = root / "fresh"
     db.mkdir()
-    shutil.copytree(root / "long/db/immutable", db / "immutable")
+    shutil.copytree(root / node / "db/immutable", db / "immutable")
     for part in ("ledger", "volatile"):
         (db / part).mkdir()
 
-    def prefix():
-        from election_trial import decode_block
-
-        for raw in chain:
-            header, key, ids = decode_block(raw)
-            yield header[1] // length, header, key, ids, len(raw)
-            if header[1] >= length:
-                return
-
-    entries = list(prefix())
-    require(entries[0][0] == 0 and entries[-1][0] == 1, "missing private boundary")
+    entries = private_prefix(chain, length)
     run = analyse(binary, db, root / "config.json", out, magic, len(entries))
     record = checked_replay(out, entries, magic, signed=True, previous=None)
     # Restart exactly at the last epoch-zero block. Compare the first
@@ -307,7 +364,7 @@ def private(binary, root, out, chain, magic, length):
     slot = entries[-2][1][1]
     native_db = root / "native"
     native_db.mkdir()
-    shutil.copytree(root / "long/db/immutable", native_db / "immutable")
+    shutil.copytree(root / node / "db/immutable", native_db / "immutable")
     (native_db / "volatile").mkdir()
     prepared = prepare(binary, native_db, root / "config.json", out / "prepare", slot)
     resumed = analyse(binary, native_db, root / "config.json", out / "resume", magic, 1, slot)
@@ -323,7 +380,7 @@ def private(binary, root, out, chain, magic, length):
     (out / "private.json").write_text(json.dumps(payload, indent=2) + "\n")
     print("Full private ledger replay", len(entries), "signed blocks through epoch 1", flush=True)
     rows = [r["ledger"] for r in record["epochs"]]
-    print("Independent replay", json.dumps(rows, separators=(",", ":")), flush=True)
+    print("Independent replay", node, json.dumps(rows, separators=(",", ":")), flush=True)
     return len(entries)
 
 

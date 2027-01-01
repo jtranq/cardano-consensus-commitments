@@ -6,6 +6,7 @@ from fractions import Fraction
 import gzip
 from hashlib import blake2b
 from io import BytesIO
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -39,6 +40,8 @@ from sites_report import initial_weights
 MAGIC = 20261228
 K = 15
 LENGTH = K * 20
+GENESIS = {era + "GenesisFile": era.lower() + "-genesis.json"
+           for era in ("Byron", "Shelley", "Alonzo", "Conway", "Dijkstra")}
 
 
 def require(condition, message):
@@ -118,10 +121,32 @@ def negative(binary, peer, cli, seed, root):
         hash=rejection["block"]["hash"],
         error=str(rejection["error"]),
         adopted=0,
+        inputs={name: (root / name).read_bytes() for name in ("config.json", *GENESIS.values())
+                if (root / name).is_file()},
     )
 
 
+def replay_negative(rejection, oracle):
+    """Run on the retained public genesis files and the exact rejected block."""
+    files = rejection["inputs"]
+    cfg = json.loads(files["config.json"])
+    paths = {k: v for k, v in cfg.items() if k.endswith("GenesisFile")}
+    require("ShelleyGenesisFile" in paths and all(k in GENESIS and GENESIS[k] == v for k, v in paths.items())
+            and set(files) == {"config.json", *paths.values()}, "wrong replay inputs")
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name, data in files.items():
+            (root / name).write_bytes(data)
+        chain = root / "rejected.cbor"
+        chain.write_bytes(cbor2.dumps([rejection["block"]]))
+        result = subprocess.run([oracle, "--reject", root / "config.json", chain],
+                                check=True, timeout=90, text=True, stdout=subprocess.PIPE)
+    return [line for line in result.stdout.splitlines() if " InvalidCommitment " in line]
+
+
 def run(build, cli, stock):
+    from v2_replay import PRIVATE_FILES, private
+
     with TemporaryDirectory(dir="/tmp") as tmp:
         work = Path(tmp)
         seed = work / "seed"
@@ -139,6 +164,10 @@ def run(build, cli, stock):
             paths.append(path)
         subprocess.run([build / "check-lifecycle", "--activation", *paths], check=True, timeout=90)
         trial = live(binary, cli, seed, work / "accepted")
+        replay = work / "transfer"
+        private(build / "v2-analyser", work / "accepted", replay, trial["chain"], MAGIC, LENGTH,
+                node="relay")
+        trial["transfer"] = {name: (replay / name).read_bytes() for name in PRIVATE_FILES}
         chain = work / "chain.cbor"
         chain.write_bytes(cbor2.dumps(trial["chain"]))
         subprocess.run(
@@ -148,6 +177,8 @@ def run(build, cli, stock):
         )
         for label, peer in (("missing", stock), ("incorrect", build / "incompatible")):
             trial[label] = negative(binary, peer, cli, seed, work / label)
+            trial[label]["reapplication"] = replay_negative(trial[label], build / "check-lifecycle")
+            print("Signed rejection replay", label, trial[label]["reapplication"], flush=True)
         return trial
 
 
@@ -323,6 +354,11 @@ def check_network(trial):
                 body[10] == expected(h(initial.root)) and body[10].hex() in reason,
                 "wrong forecast control",
             )
+        if "reapplication" in rejection:
+            values = expected(initial.root).hex(), "missing" if missing else body[10].hex()
+            require(rejection["reapplication"] == [
+                " ".join((state, "InvalidCommitment", *values)) for state in ("initial", "restored")
+            ], "inconsistent rejection on reapplication")
         rejected[label] = key.hex()
     return (
         dict(

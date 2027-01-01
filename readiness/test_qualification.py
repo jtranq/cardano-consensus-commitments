@@ -40,20 +40,65 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_signed_rejection_records(self):
+        import re
+        import election_trial as v
+
+        archive = read_cbor(v.ROOT / "results/readiness/v2", "network")
+        for name in ("missing", "incorrect"):
+            case = archive[name]
+            roots = re.findall(r'"([a-f0-9]{64})"', case["error"])
+            if name == "missing":
+                roots.append("missing")
+            case["reapplication"] = [" ".join([s, "InvalidCommitment", *roots])
+                                     for s in ("initial", "restored")]
+            v.check_network(archive)
+            for bad in ([], case["reapplication"][::-1], case["reapplication"][:1],
+                        [line.replace(roots[0], "0"*64) for line in case["reapplication"]]):
+                with patch.dict(case, reapplication=bad), self.assertRaisesRegex(ValueError, "reapplication"):
+                    v.check_network(archive)
+            case["inputs"] = {"config.json": b'{"ShelleyGenesisFile":"../outside"}', "../outside": b""}
+            with self.assertRaisesRegex(ValueError, "replay inputs"):
+                v.replay_negative(case, Path("unused"))
+
+    def test_transfer_requires_distinct_forecast_and_signed_promotion(self):
+        import v2_suite as v
+
+        archived = dict(transfer=dict.fromkeys(v.PRIVATE_FILES, b"x"), chain=[])
+        network = dict(transitions=[dict(root="a"), dict(root="b")])
+        initial = dict(current="a", forecast="a")
+        changed = dict(current="a", forecast="b", activeStake=10, forecastStake=10+v.PAYMENT)
+        results = dict(epochs=[initial, changed])
+        with patch.object(v, "recheck_private", return_value=results):
+            self.assertEqual(v.transfer(archived, network, "analyser"), results)
+            for delta in (dict(forecast="a"), dict(forecast="c"), dict(forecastStake=11),
+                          dict(current="b")):
+                with patch.dict(changed, delta), self.assertRaises(ValueError):
+                    v.transfer(archived, network, "analyser")
+            with patch.dict(archived, transfer={}), self.assertRaises(ValueError):
+                v.transfer(archived, network, "analyser")
+
     def test_suite_digest_and_tool_mixing(self):
         from hashlib import sha256
         import v2_suite as v
 
         path = Path("suite")
-        tools = dict(build=dict(candidate=dict(binary="1"*64, plan="2"*64)), cli="3"*64)
+        tools = dict(build=dict(candidate=dict(binary="1"*64, plan="2"*64), analyser="4"*64), cli="3"*64)
         relay = dict(candidate=tools["build"]["candidate"], cli=tools["cli"])
+        trial = {name: dict(inputs={}, reapplication=["initial", "restored"])
+                 for name in ("missing", "incorrect")}
         with patch.object(v, "digest", return_value=v.PIN), \
-                patch.object(v, "read_cbor", return_value={}), \
+                patch.object(v, "read_cbor", return_value=trial), \
                 patch.object(v, "check_network", return_value=({}, {})), \
+                patch.object(v, "transfer", return_value={}), \
                 patch.object(v, "signed", return_value={}), \
                 patch.object(v, "fork_record", return_value=tools), \
                 patch.object(v, "relay_record", return_value=relay):
             report = v.evidence(path, tools)
+            with patch.dict(trial, missing={}), self.assertRaisesRegex(ValueError, "missing rejection"):
+                v.evidence(path, tools)
+            with patch.object(v, "replay_negative", return_value=[]), self.assertRaisesRegex(ValueError, "changed rejection"):
+                v.evidence(path, tools, path)
             raw = json.dumps(report).encode()
             pin = sha256(raw).hexdigest()
             with patch.object(Path, "read_bytes", return_value=raw):
@@ -85,9 +130,10 @@ class RelayWorkload(unittest.TestCase):
         snapshots = {0: snap(55, 55), 1: snap(55, end), 2: snap(end, end)}
         roots = v.linked_roots(snapshots, keys)
         parent, chain, txs = None, [], []
-        for i in range(3):
-            bodies = [{0: j} for j in range(13)] if i == 0 else []
-            witnesses = [{5: {}} if j % 4 == 1 else {} for j in range(len(bodies))]
+        for i, count in enumerate((13, 5, 11)):
+            indices = range(len(txs), len(txs) + count)
+            bodies = [{0: j} for j in indices]
+            witnesses = [{5: {}} if j % 4 == 1 else {} for j in indices]
             fields = [bodies, witnesses, {}, []]
             terms = list(map(cbor2.dumps, fields))
             ids = [h(cbor2.dumps(b)) for b in bodies]
@@ -105,17 +151,23 @@ class RelayWorkload(unittest.TestCase):
         record = dict(snapshots=snapshots, registrations=keys, outputs=100,
                       probes=dict.fromkeys(v.ROLES, markers), length=1, chain=chain,
                       relays=dict.fromkeys(v.ROLES[1:], snapshots[2]), traffic=v.digest(v.TRAFFIC),
-                      batches=[txs], rejection="PlutusV2 evaluation failed",
+                      batches=[txs[:13], txs[13:18], [], txs[18:20], txs[20:]],
+                      rejection="PlutusV2 evaluation failed",
                       candidate=dict(binary="a"*64, plan="b"*64), cli="c"*64,
                       genesisHash="d"*64, slotMs=1,
-                      outage=dict(before=1, offline=2, after=3), links=links)
+                      outage=dict(before=0, stopped=0, offline=1, after=2), links=links)
         with patch.object(v, "read", return_value=[55, 0]):
             summary = v.check(record)
-            self.assertEqual(summary["scripts"], 3)
+            self.assertEqual(summary["scriptsByEpoch"], [3, 2, 2])
+            self.assertEqual(summary["transactionsByEpoch"], [13, 5, 11])
+            self.assertEqual(summary["scripts"], 7)
             self.assertEqual(summary["proofs"], dict(pool=12, rejectedPool=84,
-                                                     transaction=13, rejectedTransaction=65))
-            for change in (dict(chain=chain[:-1]), dict(batches=[txs[::-1]]),
-                           dict(outage=dict(before=1, offline=1, after=2)),
+                                                     transaction=29, rejectedTransaction=145))
+            gap = record["outage"]
+            for change in (dict(chain=chain[:-1]), dict(batches=record["batches"][::-1]),
+                           dict(outage=gap | dict(stopped=1, offline=2)),
+                           dict(outage=gap | dict(offline=0)),
+                           dict(outage=gap | dict(after=1)),
                            dict(snapshots={**snapshots, 1: snap(55, 55)}),
                            dict(relays=dict.fromkeys(v.ROLES[1:], snapshots[0])),
                            dict(registrations={pool: keys[pool]}),
@@ -157,7 +209,7 @@ class History(unittest.TestCase):
         blocks = json.loads((folder / "blocks.json").read_bytes())
         rows = [table | block for table, block in zip(tables, blocks[2:], strict=True)]
         check_reconstruction(rows, tables, blocks)
-        for field in ("current", "forecast", "rootSequenceSha256", "orderSha256"):
+        for field in ("current", "forecast", "rootSequenceSha256", "orderSha256", "issuerSha256", "issuerPools"):
             bad = deepcopy(rows)
             bad[11][field] = "00" * 32
             with self.assertRaises(ValueError):
@@ -670,8 +722,10 @@ class NativeSnapshots(unittest.TestCase):
         from independent_ledger import snapshot
         import v2_replay as v
 
-        p, idle, excluded = (bytes([n])*28 for n in (1, 2, 3))
-        key, replacement = bytes(32), b"k"*32
+        from hashlib import blake2b
+        cold, vrf = b"a"*32, b"b"*32
+        p, idle, excluded = blake2b(cold, digest_size=28).digest(), b"\xff"*28, b"\x03"*28
+        key, replacement = blake2b(vrf, digest_size=32).digest(), b"k"*32
         credentials = [([0, p], [8, p]), ([1, p], [3, p])]
 
         def entry(n, amount, vrf=key):
@@ -706,7 +760,7 @@ class NativeSnapshots(unittest.TestCase):
 
         digest = v.other.commitment(42, 9, 0, v.other.transactions([])[0], v.other.elections(
             0, v.other.Tree(expected).root, v.other.Tree({**expected, p: (11, replacement)}).root))
-        header = [0, 9, None] + [None]*7 + [digest]
+        header = [0, 9, None, cold, vrf] + [None]*5 + [digest]
         def replay(ledger, k=replacement):
             trace = v.BLOCK.pack(9, 0, digest) + table(key) + table(k)
             return v.compare(BytesIO(trace), [(0, header, key, [], 100)], 42,
@@ -716,6 +770,13 @@ class NativeSnapshots(unittest.TestCase):
         result = replay(evidence)["epochs"][0]
         self.assertEqual(result["ledger"]["proofs"]["valid"], 4)
         self.assertEqual(result["ledger"]["proofs"]["rejected"], 28)
+        self.assertEqual((result["issuerPools"], result["poolsWithoutBlocks"]), (1, 1))
+        for index in (3, 4):
+            original = header[index]
+            header[index] = bytes(32)
+            with self.assertRaisesRegex(ValueError, "wrong active issuer"):
+                replay(evidence)
+            header[index] = original
         for damaged in (view(future, active), view(active, active), evidence[:-1], evidence+b"x",
                         bytes(16)+evidence[16:]):
             with self.assertRaises(ValueError):

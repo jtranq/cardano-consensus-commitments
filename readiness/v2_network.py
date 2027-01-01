@@ -80,7 +80,9 @@ def check(record):
     expected = [tx for batch in batches for tx in batch]
     deposits = {batch[0] for batch in batches if batch}
     observed, counts = [], [0] * len(stakes)
-    initial = scripts = 0
+    initial = 0
+    script_counts = [0] * len(stakes)
+    tx_counts = [0] * len(stakes)
     openings = dict(pool=0, rejectedPool=0, transaction=0, rejectedTransaction=0)
     transcript = sha256()
     previous, last = None, -1
@@ -112,23 +114,29 @@ def check(record):
             openings["rejectedTransaction"] += result["rejected"]
         _, _, witnesses, _, invalid = cbor2.loads(raw)[1]
         require(not invalid and len(witnesses) == len(ids), "invalid script or missing witness")
-        scripts += sum(5 in w for w in witnesses)
+        script_counts[epoch] += sum(5 in w for w in witnesses)
+        tx_counts[epoch] += len(ids)
         if epoch == 0:
             initial += sum(tx in deposits for tx in ids)
         observed.extend(ids)
     require(all(counts) and observed == expected and len(set(observed)) == len(observed),
             "missing epoch or transaction order changed")
-    require(scripts == (len(expected) + 2) // 4 and scripts > 0
+    scripts = sum(script_counts)
+    require(scripts == (len(expected) + 2) // 4 and all(script_counts[:3])
             and record["rejection"] == "PlutusV2 evaluation failed", "script controls")
     change = stakes[2]["total"]["stakeSet"] - stakes[0]["total"]["stakeSet"]
     require(change == initial * PAYMENT > 0, "stake movement did not match deposits")
     outage = record["outage"]
-    require(0 <= outage["before"] < outage["offline"] <= outage["after"], "no relay catch-up")
+    # The producing node's height after shutdown and immediately before
+    # relaunch must bracket a signed boundary on this very chain.
+    require(0 <= outage["before"] <= outage["stopped"] < counts[0] <= outage["offline"]
+            < len(record["chain"]) <= outage["after"] + 1, "no relay catch-up across epoch")
     for role, delay in zip(ROLES[1:], (90.84, 209.39), strict=True):
         link_stats = record["links"][role]
         require(link_stats["bytes"] > 0 and link_stats["targetRttMs"] == delay,
                 "inactive or misconfigured link")
-    return dict(blocksByEpoch=counts, pools=len(weights), transactions=len(observed),
+    return dict(blocksByEpoch=counts, scriptsByEpoch=script_counts, transactionsByEpoch=tx_counts,
+                pools=len(weights), transactions=len(observed),
                 proofs=openings, poolTranscript=transcript.hexdigest(),
                 scripts=scripts, roots=[x.hex() for x in roots], outputs=record["outputs"],
                 links={k: v["bytes"] for k, v in record["links"].items()}, outage=outage,
@@ -192,10 +200,11 @@ def trial(build, cli, work, *, outputs, batches, k, slot_ms, heap, lead):
                 epoch = end // record["length"]
                 if epoch not in record["snapshots"]:
                     record["snapshots"][epoch] = snapshot(producer)
-                if cursor == batches // 4:
+                if cursor == batches // 8:
                     record["outage"]["before"] = wait_for(lambda: height(edge), 90, "edge tip")
                     endpoint.close()
-                if cursor == batches // 2:
+                    record["outage"]["stopped"] = height(producer)
+                if epoch >= 1 and "stopped" in record["outage"] and "offline" not in record["outage"]:
                     record["outage"]["offline"] = height(producer)
                     edge = endpoint.enter_context(launch("edge", [far]))
                 if cursor < batches:
@@ -237,7 +246,7 @@ def exercise(build, cli, output, *, scale=False):
     output.mkdir(parents=True)
     parameters = (dict(outputs=MAINNET_OUTPUTS, batches=1024, k=700, slot_ms=100,
                        heap=16384, lead=1200) if scale else
-                  dict(outputs=50000, batches=96, k=160, slot_ms=10, heap=768, lead=10))
+                  dict(outputs=50000, batches=224, k=160, slot_ms=10, heap=768, lead=10))
     with TemporaryDirectory() as tmp:
         try:
             record = trial(build, cli, Path(tmp), **parameters)

@@ -8,14 +8,14 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 
-from election_trial import check_network, require
+from election_trial import LENGTH, MAGIC, PAYMENT, check_network, replay_negative, require
 from check_independent import signed
 from election_fork import identity, recheck as fork_record
 from linux_trial import digest
 from long_sync import read_cbor
 from native_history import CORPUS, RESULT
 from v2_network import recheck as relay_record
-from v2_replay import ROOT, PIN
+from v2_replay import ROOT, PIN, PRIVATE_FILES, recheck_private
 
 
 def tools(build, cli, stock):
@@ -24,12 +24,41 @@ def tools(build, cli, stock):
                 incompatible=digest(build / "incompatible"))
 
 
+def transfer(archive, network, analyser):
+    """Require a real stake change on the replayed boundary and its signed promotion."""
+    files = archive["transfer"]
+    require(set(files) == set(PRIVATE_FILES), "wrong transfer replay files")
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp)
+        for name in PRIVATE_FILES:
+            item = path / name
+            item.parent.mkdir(parents=True, exist_ok=True)
+            item.write_bytes(files[name])
+        result = recheck_private(path, archive["chain"], MAGIC, LENGTH, analyser)
+    initial, promoted = result["epochs"]
+    first, second = network["transitions"]
+    require(initial["current"] == initial["forecast"] == promoted["current"] == first["root"]
+            and promoted["forecast"] == second["root"] != first["root"]
+            and promoted["forecastStake"] - promoted["activeStake"] == PAYMENT,
+            "replayed forecast did not reflect the transfer")
+    return result
+
+
 def evidence(folder, binaries, build=None):
     require(digest(ROOT / "devnet/v2/Commitment.hs") == PIN, "different commitment code")
     fork = folder / "fork"
     relays = folder / "relays"
     archive = read_cbor(folder, "network")
     network, _ = check_network(archive)
+    decisions = {}
+    for label in ("missing", "incorrect"):
+        case = archive[label]
+        require("inputs" in case and "reapplication" in case, "missing rejection replay")
+        decisions[label] = case["reapplication"]
+        if build is not None:
+            require(replay_negative(case, build / "check-lifecycle") == decisions[label],
+                    "changed rejection replay")
+    moved = transfer(archive, network, binaries["build"]["analyser"])
     independent = signed(archive)
     branches = fork_record(fork, build)
     relay = relay_record(relays)
@@ -39,7 +68,7 @@ def evidence(folder, binaries, build=None):
     return dict(source=PIN, observer=digest(ROOT / "readiness/v2-replay.patch"),
                 samples=digest(CORPUS), claims=digest(RESULT), tools=binaries,
                 signed=digest(folder / "network.cbor.gz"), network=network,
-                independent=independent, fork=digest(fork / "summary.json"),
+                independent=independent, reapplication=decisions, transfer=moved, fork=digest(fork / "summary.json"),
                 relays=digest(relays / "summary.json"))
 
 

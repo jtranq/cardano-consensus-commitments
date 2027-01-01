@@ -48,7 +48,7 @@ class Distribution:
         self.root = h(b"\x12" + self.meta + word(max(1, self.total)) + b"".join(level))
 
     def opening(self, pool, role):
-        if role not in (0, 1) or pool not in self.index:
+        if type(role) is not int or role not in (0, 1) or pool not in self.index:
             raise ValueError("no such pool or epoch")
         i = self.index[pool]
         path = bytearray(bytes([role]) + self.meta + word(i))

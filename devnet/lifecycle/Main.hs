@@ -49,7 +49,11 @@ import Cardano.Ledger.BaseTypes (natVersion)
 import Cardano.Ledger.Binary (decodeFull)
 import Cardano.Ledger.State (PoolDistr)
 import Codec.CBOR.Decoding (decodeWord64)
+import qualified Control.Exception as Ex
+import qualified Control.State.Transition.Extended as STS
 import qualified Data.ByteString as B
+import qualified Data.ByteString.Builder as Builder
+import qualified Data.ByteString.Lazy.Char8 as Char8
 import Data.Word (Word64)
 import PraosOracle (checkPraos)
 #endif
@@ -207,6 +211,7 @@ main = do
   case args of
 #ifdef ELECTIONS
     ["--praos"] -> checkPraos
+    ["--reject", path, chain] -> rejectionTest path chain
     ["--history", path, samples] -> historyTest path samples
     ["--elections", path, chain] -> electionTest path chain
     ["--activation", path, successor] -> do
@@ -222,6 +227,45 @@ main = do
     _ -> fail "expected two branches and their fixture configurations"
 
 #ifdef ELECTIONS
+-- A signed bad block must fail even when ledger rule validation is skipped.
+-- Test the typed error before the hard fork wrapper drops the reason. Its
+-- public reapply API assumes an already validated block on this very parent.
+rejectionTest :: FilePath -> FilePath -> IO ()
+rejectionTest config path = do
+  (cfg, genesis) <- load config
+  [blk] <- readBlocks cfg path
+  recovered <- restore cfg genesis
+  let slot = blockSlot blk
+      (body, supplied) = bodyOf blk
+      ledger = configLedger cfg
+      exercise :: String -> State -> IO ()
+      exercise label before = do
+        check "missing initial forecast" (ready before)
+        expected <- equivalent label slot body (ticked cfg slot before)
+        check "negative control has correct commitment" (supplied /= expected)
+        let tick = applyChainTick OmitLedgerEvents ledger slot (forgetLedgerTables before)
+            input = applyDiffForKeys before (getBlockKeySets blk) tick
+            verifyError :: CardanoLedgerError StandardCrypto -> IO ()
+            verifyError (LedgerErrorConway (S.InvalidCommitment a b)) =
+              check "wrong commitment error" (a == expected && b == supplied)
+            verifyError other = fail ("unexpected ledger rejection " ++ show other)
+        either verifyError (const (fail "applied invalid block")) $
+          runExcept (tickThenApply OmitLedgerEvents ledger blk before)
+        either verifyError (const (fail "ignored invalid root under ValidateNone")) $
+          runExcept (applyBlockLedgerResultWithValidation STS.ValidateNone OmitLedgerEvents ledger blk input)
+        let replayed = applyDiffs before (tickThenReapply OmitLedgerEvents ledger blk before)
+        result <- Ex.try @Ex.ErrorCall (Ex.evaluate (ready replayed))
+        case result of
+          Left err -> check "unexpected reapply exception"
+            (takeWhile (/= '\n') (Ex.displayException err) == "reapplyBlockLedgerResult: can't be from other era")
+          Right _ -> fail "reapplied invalid block"
+        putStrLn (unwords [label, "InvalidCommitment", render expected, render supplied])
+  exercise "initial" genesis
+  exercise "restored" recovered
+ where
+  render :: Maybe C.Root -> String
+  render = maybe "missing" (Char8.unpack . Builder.toLazyByteString . Builder.byteStringHex . Crypto.hashToBytes)
+
 -- Historical distribution pairs under the private activation domain. The
 -- bodies come from mainnet and the surrounding ledger is a private fixture.
 -- Neither a chain tick nor a ledger transition is being simulated here.

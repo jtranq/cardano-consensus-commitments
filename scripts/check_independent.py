@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+from fractions import Fraction
 import gzip
 from hashlib import sha256
 from io import BytesIO
@@ -12,7 +13,7 @@ from pathlib import Path
 import cbor2
 
 import independent_v2 as second
-from election import Distribution, combine, consensus, h
+from election import Distribution, combine, consensus, h, word
 from pair_input import trie
 from review_vectors import transaction_case
 from transactions import transactions
@@ -215,6 +216,65 @@ def rehashed_controls():
     return len(cases)
 
 
+def pool_controls():
+    """Opening syntax at u64 limits. Use synthetic sibling digests, never a huge map."""
+    pool, key = h(b"pool")[:28], h(b"VRF")
+    tx, other = h(b"transactions"), h(b"other distribution")
+    maximum = 2**64 - 1
+    counts = Counter()
+
+    def trial(label, size, index, role, amount, total, *, valid=False,
+              target=None, claimed=None, extra=b"", denominator=None, pad=False):
+        # Build the putative anchor even for impossible amounts and positions.
+        # A correct comparison against this digest cannot validate the syntax.
+        node = h(b"\x10" + word(index) + pool + word(amount) + key)
+        width, pos = size, index
+        siblings = []
+        while width > 1:
+            if pos % 2 or pos + 1 < width or pad:
+                peer = h(b"sibling" + word(width))
+                siblings.append(peer)
+                node = h(b"\x11" + (peer + node if pos % 2 else node + peer))
+            width, pos = (width + 1) // 2, pos // 2
+        meta = word(size) + word(total)
+        denom = max(1, total) if denominator is None else denominator
+        opened = h(b"\x12" + meta + word(denom) + node)
+        pair = consensus(9, other, opened) if role else consensus(9, opened, other)
+        context = 42, 1, 9, combine(42, 1, 9, tx, pair)
+        anchor = Anchor(*context[:3], context[3].hex())
+        blob = bytes([role]) + meta + word(index) + b"".join(siblings) + extra
+        proof = dict(txRoot=tx.hex(), otherRoot=other.hex(), opening=blob.hex())
+        epoch = 9 + role if target is None else target
+        declared = total if claimed is None else claimed
+        calls = [(verify_pool, anchor, epoch, pool.hex(), key.hex(), amount, declared, proof),
+                 (second.verify, context, epoch, pool, key, amount, declared, tx, other, blob)]
+        for fn, *args in calls:
+            if valid:
+                require(fn(*args) == Fraction(amount, max(1, total)), label)
+            else:
+                require(rejected(fn, *args), label)
+        counts["valid" if valid else "rejected"] += 1
+        return len(blob)
+
+    for role in (0, 1):
+        trial("all zero", 1, 0, role, 0, 0, valid=True)
+        trial("odd carry", 2**63 + 1, 2**63, role, 1, 1, valid=True)
+        length = trial("64 siblings", maximum, 0, role, maximum, maximum, valid=True)
+        require(length == 2073, "maximum opening size")
+        trial("last position", maximum, maximum - 1, role, 1, 2, valid=True)
+        trial("empty", 0, 0, role, 0, 0)
+        trial("index at count", maximum, maximum, role, 1, 2)
+        trial("amount above total", 1, 0, role, 1, 0)
+        trial("declared total", 1, 0, role, 1, 1, claimed=2)
+        trial("wrong epoch", 1, 0, role, 1, 1, target=10 - role)
+        trial("zero denominator", 1, 0, role, 0, 0, denominator=0)
+        trial("padded carry", 5, 4, role, 1, 2, pad=True)
+        trial("one byte over limit", maximum, 0, role, 1, 2, extra=b"\0")
+    trial("unknown role", 1, 0, 2, 1, 1)
+    trial("high role", 1, 0, 255, 1, 1)
+    return dict(counts)
+
+
 def wire_cost(headers, rows):
     sizes = Counter()
     for raw in headers:
@@ -243,6 +303,7 @@ if __name__ == "__main__":
     cli.add_argument("--state", type=Path, help="exact 639 state file, also verify raw derivation")
     args = cli.parse_args()
     print("Rejected rehashed malformed transaction proofs:", rehashed_controls())
+    print("Pool opening limits", pool_controls())
     recorded = json.loads(RESULT.read_text())
     mainnet = read("mainnet")
     with (CORPUS.parent / "0-on.csv").open() as f:

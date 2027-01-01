@@ -50,6 +50,9 @@ class Elections(unittest.TestCase):
         self.assertEqual(empty.root, h(b"\x12" + bytes(23) + b"\x01"))
         with self.assertRaises(ValueError):
             empty.opening(POOL, 0)
+        for role in (True, False, 1.0):
+            with self.assertRaises(ValueError):
+                self.active.opening(POOL, role)
 
     def test_issuer_bound_to_snapshot_key(self):
         self.assertEqual(

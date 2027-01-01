@@ -1,6 +1,6 @@
 # V2 release qualification
 
-**Keep v2 experimental.** This report tracks [CIP revision 26c37f6](https://github.com/jtranq/CIPs/blob/26c37f632f3a3dfa7603d92e3478ca5e2be4ab85/CIP-consensus-commitments/README.md#acceptance-criteria). The subject is the full-node reference implementation. Praos client timings cannot satisfy full-node acceptance limits. The CIP's stake adoption and activation requirement is a separate ecosystem decision.
+**Keep v2 experimental.** This report tracks [CIP revision c94cc2c](https://github.com/jtranq/CIPs/blob/c94cc2cb3f04ece726448f1cd6c7baefdd6e8dcc/CIP-consensus-commitments/README.md#acceptance-criteria). The subject is the full-node reference implementation. Praos client timings cannot satisfy full-node acceptance limits. The CIP's stake adoption and activation requirement is a separate ecosystem decision.
 
 ## Candidate identity
 
@@ -8,10 +8,14 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 
 | Technical criterion | Evidence and remaining work |
 | --- | --- |
-| Roots, openings and rejection | [Independent comparison](../results/qualification/independent.json) below, [signed private trial](../results/readiness/v2/summary.json) and [checkpoint checks](praos.md). See also [historical promotions](#historical-promotions). Agreement is limited to these corpora. |
+| Signed validation and recovery | The [private trial](../results/readiness/v2/summary.json) covers 130 headers, two epoch transitions, snapshot restore and two signed negative controls. |
+| Independent distributions, proofs and rejections | [Independent comparison](#independent-comparison) and [historical promotions](#historical-promotions) cover 11 states, 62,223 pool openings and two VRF key rotations. The [epoch 674 fixture](#mainnet-epoch-674) adds a later snapshot codec. |
+| Historical issuers and transactions | The forecast matched [every epoch 640 issuer](../results/benchmarks.md#historical-issuer-check). Both implementations checked [5,570,192 transaction paths](#historical-transaction-and-commitment-scan) over 30 epochs. |
+| Checkpoint behavior | The [checkpoint tests](praos.md#rejection-and-fork-tests) cover stale keys, rollback and stopping at the last authenticated distribution. |
+| Private relay and fork recovery | [The archived trial](#rechecking-a-private-suite) checked a common tip, relay catch-up and a separate 75-block rollback across two boundaries on the same build. |
 | Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
 | Sustained multi-node load and faults | Open. The [private trials](#observed-private-result) cover signed negative controls, a switch between competing Plutus branches, two delayed relays, rollback and restart. The trials do not cover sustained mainnet-scale UTxOs and scripts with faults. |
-| Performance | Open. Require strict one-sided 95% upper bounds against upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
+| Performance | Open. Require strict one-sided 95% upper bounds on the median paired increase over upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
 ## Independent comparison
 
@@ -170,6 +174,20 @@ The dedicated VM attempt ended before transferring mainnet data because its assi
 
 The [comparison script](../scripts/check_independent.py) also gives each of 14 malformed transaction paths its own correctly rehashed anchor. This prevents a root mismatch from hiding a parser error. Both verifiers reject nonminimal and indefinite CBOR, surplus bytes, bad widths and nibbles, unary or malformed branches, empty extensions and extensions leading to leaves or other extensions. Positive syntax controls cover all unsigned CBOR width changes through the maximum 64-bit index. These are isolated path tests, with no claim that a block contains that many transactions.
 
+Run `python3 scripts/check_independent.py` to check eight valid and 18 invalid synthetic pool openings too. These use both roles with opaque sibling hashes, including a zero total, 63 consecutive unpaired carries, the final in-range index and a 64-sibling path of 2,073 bytes. The tests can represent the maximum unsigned count without allocating a full map. They reject empty maps with a purported member, out-of-range indices, excessive stake, inconsistent totals, wrong epochs, unknown roles, a zero denominator, padded carries and a surplus byte. Both verifiers check these cases against digests built for the proposed paths. This tests membership syntax. It cannot prove the existence of the other leaves. The low-level reference builder now rejects Boolean and floating-point roles just like the independent builder. The top-level builder already checked the type.
+
+## Rejection on reapplication
+
+The CIP requires the same commitment check when reapplying a block. The pinned [Shelley ledger implementation](https://github.com/jtranq/ouroboros-consensus/blob/0321b5ae88ea871e315998efb657fd3ceed42585/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs#L634-L726) compares expected and supplied roots after the body transition succeeds. The [reapply helper](https://github.com/jtranq/ouroboros-consensus/blob/0321b5ae88ea871e315998efb657fd3ceed42585/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/Ledger/Abstract.hs#L126-L172) skips ordinary ledger checks with `ValidateNone`. Its contract assumes the block already passed on the very same parent. The [hard-fork wrapper](https://github.com/jtranq/ouroboros-consensus/blob/0321b5ae88ea871e315998efb657fd3ceed42585/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/HardFork/Combinator/Ledger.hs#L269-L279) replaces every error on that path with the same wrong-era diagnostic.
+
+The [lifecycle checker](../devnet/lifecycle/Main.hs) gains a `--reject` probe for the signed first block from each incompatible producer. The [private suite](#rechecking-a-private-suite) keeps the missing-field and false-forecast blocks with their original public genesis files. For each case the probe constructs the initial state, repeats from a disk round trip and requires these outcomes on each parent.
+
+1. Full application and application with `ValidateNone` both return `InvalidCommitment` with exactly the freshly derived root and the observed field, including absence.
+2. Forcing the public reapplication result stops with the pinned wrapper's specific invariant error. An arbitrary exception or a returned state fails the test.
+3. The independent checker rejects the signed claim. The Python reference checks the probe's exact roots and the live validator's reason.
+
+The second step deliberately violates a trusted-input precondition in an isolated test process. It does not model peer submission. Keep validation of untrusted blocks and replay of previously validated blocks distinct in the CIP. Require both paths to prevent a ledger update with a mismatched root. Retaining the original error in trusted replay diagnostics would help operators distinguish a bad commitment from an era mismatch. This requires no header change.
+
 ## Integrated private result
 
 The tested revision is [9c2aca1](https://github.com/jtranq/cardano-consensus-commitments/commit/9c2aca1c64dda6e5bb0adc613e6fb6123131295a). [Python review](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644392), [Haskell conformance](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644467) and [all four lifecycle jobs](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644422) passed together. The [retained v2 result](../results/qualification/private.json) copies the machine-readable notice from [job 164235799314](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53039644422/job/164235799314). The probe used the same honest binary for both branches. It checks state recovery after chain selection and makes no claim about settlement.
@@ -256,16 +274,16 @@ Keep `initial.cbor.gz`, `fork.cbor.gz` and `summary.json` together. The first tw
 
 ## Three-node script and relay trial
 
-The [v2 workload](../readiness/v2_network.py) assigns the 2,875 archived epoch 640 weights to private pool IDs. One pool signs. The producer sends blocks to two validating relays over separate loopback TCP proxies targeting 90.84 and 209.39 ms round-trip delay. The driver submits dependent payments and Plutus V2 spends following the pinned [traffic sample](../results/readiness/traffic.csv). It submits a wrong script answer before the first correct script spend, stops the distant relay one quarter of the way through the schedule and restarts it halfway through.
+The [v2 workload](../readiness/v2_network.py) assigns the 2,875 archived epoch 640 weights to private pool IDs. One pool signs. The producer sends blocks to two validating relays over separate loopback TCP proxies targeting 90.84 and 209.39 ms round-trip delay. The driver submits dependent payments and Plutus V2 spends following the pinned [traffic sample](../results/readiness/traffic.csv). It submits a wrong script answer before the first correct script spend, stops the distant relay after one eighth of the schedule and restarts it once the producer reaches epoch one. The recorded heights after shutdown and before restart must straddle the first boundary. At least one script spend must be included in each of epochs zero, one and two. The earlier 96-row trials below used a quarter-schedule stop and halfway restart and did not enforce these coverage checks.
 
 The checker requires identical block bytes through a common endpoint on all three nodes, the scheduled transaction IDs in order, no script-invalid indices, a specific phase-two rejection and a relay that fell behind and caught up. Both Python commitment implementations check every signed field against the observed epoch snapshots. The implementations compare every pool opening at each epoch's first block and every transaction path at its containing block. Each proof is bound to that block's signed field. They must agree on seven invalid cases per pool opening and five per transaction path. Every forecast must become the next active root. The first active stake change must match the deposits actually included in epoch zero. Final snapshots must match at both relays. These checks assume static pool registrations and use the ledger views from the live trial.
 
 | Configuration | Genesis outputs | Demand rows | Slot length | Epoch length |
 | --- | ---: | ---: | ---: | ---: |
-| CI | 50,000 | 96 | 10 ms | 3,200 slots |
+| CI | 50,000 | 224 | 10 ms | 3,200 slots |
 | Larger exercise | 10,734,520 | 1,024 | 100 ms | 14,000 slots |
 
-Use a new output directory for each trial. The second command checks the compressed archive offline. The larger configuration streams dormant initial funds, gives the nodes 1,200 seconds of lead time and sets a 16 GiB heap ceiling per process. Plan disk space for all three local databases and memory for all processes and their non-heap allocations. Keep the larger exercise separate from CI.
+The 224 demand rows specify 2,317 transactions including 579 Plutus V2 spends. The larger schedule specifies 8,919 transactions including 2,230 script spends. Use a new output directory for each trial. The second command checks the compressed archive offline. The larger configuration streams dormant initial funds, gives the nodes 1,200 seconds of lead time and sets a 16 GiB heap ceiling per process. Plan disk space for all three local databases and memory for all processes and their non-heap allocations. Keep the larger exercise separate from CI.
 
 ```sh
 python3 readiness/v2_network.py "$SMALL" --run "$BUILD" "$CLI"
@@ -312,7 +330,7 @@ gh run download "$RUN" --repo "$REPO" -n v2-public-evidence -D "$EVIDENCE"
 python3 readiness/v2_suite.py "$EVIDENCE" "$PIN" --test-corruption
 ```
 
-For a local run use the fresh output directory of `readiness/election_trial.py --run` and the suite digest printed by that command. Add `--tools "$BUILD" "$CLI" "$STOCK"` to rehash the original executables and plans. The [offline checker](../readiness/v2_suite.py) verifies the manifest, compares the independent calculations and reruns the branch, boundary and relay checks. It also binds the source, observer patch and historical input files. It cannot establish which process ran, reconstruct the private network interaction, or independently authenticate the logs or the digest's publisher. The signed block controls test validation. Adoption and restart test recovery of the selected chain. These checks do not establish settlement.
+For a local run use the fresh output directory of `readiness/election_trial.py --run` and the suite digest printed by that command. Add `--tools "$BUILD" "$CLI" "$STOCK"` to rehash the original executables and plans. For suites containing the [reapplication probe](#rejection-on-reapplication) this also reruns both signed controls from the retained public inputs. The [offline checker](../readiness/v2_suite.py) verifies the manifest, compares the independent calculations and reruns the branch, boundary and relay checks. It also binds the source, observer patch and historical input files. It cannot establish which process ran, reconstruct the private network interaction, or independently authenticate the logs or the digest's publisher. The signed block controls test validation. Adoption and restart test recovery of the selected chain. These checks do not establish settlement.
 
 ## Independent ledger inputs
 
@@ -321,6 +339,14 @@ The [replay observer](../readiness/v2-replay.patch) extracts a second transcript
 The [independent reader](../scripts/independent_ledger.py) decodes the two original credential maps. It rejects duplicate credentials and pool IDs, sums positive balances by delegation, uses each registration's own VRF hash and includes pools with delegators even if every balance is zero. It cross-checks the aggregate amounts and fractions against the snapshot summaries. The [pinned codec](https://github.com/jtranq/cardano-ledger/blob/3dda9d90611784ff3db012c375a184f548c2d898/libs/cardano-ledger-core/src/Cardano/Ledger/State/SnapShots.hs#L281-L339) has eleven pool fields and omits the derived total. The checker derives the denominator, compares every pool with the separately observed `nesPd` and mark distribution, and checks both proof algorithms against the observer digest and, on private networks, the signed field. Each opening gets seven negative controls. Both implementations still depend on the same underlying ledger transition and registration count. This comparison cannot detect a ledger bug that consistently corrupts all its source data.
 
 The additional file `roots.bin.ledger` has one record per observed epoch. Each record contains a big-endian 64-bit slot and epoch followed by set and mark, each preceded by a big-endian 64-bit byte length. A resumed boundary must reproduce the entire record byte for byte. The checker rejects trailing records, wrong slots, swapped roles, truncated snapshots and inconsistent stake or registration data. It limits each diagnostic snapshot to 1 GiB. This is an offline reader limit. Budget for two snapshots per epoch plus framing, in addition to the database and ordinary transcript. Using the epoch 674 pair size for all 30 epochs would require about 5.33 GB of extra disk. These files stay out of the header and peer protocol.
+
+### Private credential replay
+
+The [first live observer run](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53150977522/job/164589846797) at `c170631` validated 365 immutable blocks on the winning branch through the first block of epoch one. It reconstructed three active and three forecast pool entries from 20 credentials per snapshot at each observation. The two implementations agreed on 12 openings and 84 rejections across the two observations. The restored boundary matched the cold run byte for byte. The [retained results](../results/qualification/private-credentials.json) include the two observer records, node and plan hashes, signed-header manifest, branch and relay summaries, artifact digest and six detected changes. The producer and both relays agreed on 158 blocks. The competing fork rolled back 68 blocks. Separate validators rejected both signed controls. The honest payment trial had 108 observed blocks.
+
+Recheck with `RUN=53150977522`, `JOB=164589846797` and the [suite instructions](#rechecking-a-private-suite) at `c170631` while GitHub retains the archive. The job downloaded its own published archive before rechecking. To reproduce the report from the run logs, compare the two records after `Independent replay` with `ledger` in the retained results. The rechecked manifest follows `Checked private evidence`. Its SHA-256 and those of the two notice reports use UTF-8 JSON with two-space indentation, original key order and one final newline. This compact report does not replace the raw files.
+
+**Coverage gap.** All four snapshots on that branch were byte-identical. The winning transactions returned funds to the enterprise wallet, so swapping roles would have been invisible on this particular history. The suite now also replays the payment trial from the relay's own immutable files, checks the change in forecast stake against the transfer of 100,000,000 lovelace and compares the changed forecast with the signed epoch-two active root. The second diagnostic replay ends on the first block of epoch one. The rest of the signed chain establishes promotion. Its cold and resumed inputs are retained in the `transfer` entry of `network.cbor.gz`. This change affects the test harness only.
 
 ### Mainnet epoch 674
 
@@ -347,6 +373,10 @@ python3 readiness/v2_ledger_fixture.py "$work/ledger/205977556/state" "$work/dow
 ```
 
 ## Full validation replay
+
+The [revised CIP](https://github.com/jtranq/CIPs/blob/c94cc2cb3f04ece726448f1cd6c7baefdd6e8dcc/CIP-consensus-commitments/README.md#acceptance-criteria) explicitly includes pools that produced no blocks. Across 30 [reconstructed maps](../results/qualification/distributions.json), the sum of `pools` is 84,992 and the sum of `issuerPools` is 28,139. The difference is 56,853 entries, ranging from 1,873 to 1,944 per epoch. A pool active in two epochs counts twice. These counts come from the historical scan.
+
+For a native run, first reconstruct **all** entries of both distributions from ledger data and compare the two complete maps, including VRF hashes. For every block check that its cold key identifies a positive stake pool with the matching active VRF hash. Compare the ordered issuer digest and distinct issuer count against the historical inputs and report `poolsWithoutBlocks` for each epoch. Require a valid opening and seven rejected mutations per entry in each map. Private runs may cover a partial epoch, so their counts describe just the observed blocks.
 
 [The replay driver](../readiness/v2_replay.py) uses the pinned DB Analyser with a [diagnostic observer](../readiness/v2-replay.patch). The build links the honest node before applying the diagnostic patch. It restores the consensus checkout on exit. Only the separate analyser writes the transcript. Its observer runs after successful header and ledger application and receives the original block and its ticked pre-application ledger view. The analyser refuses reapplication mode. The ordinary activation predicate still rejects extra fields on mainnet. The observer computes a hypothetical digest in the supplied network domain without feeding it to chain selection.
 

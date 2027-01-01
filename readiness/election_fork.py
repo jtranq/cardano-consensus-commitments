@@ -127,7 +127,7 @@ def identity(build):
 
 def recheck(output, build):
     """Reconstruct both branch commitments and the cold and restarted replay boundary."""
-    from v2_replay import BLOCK, ROW, TABLE, checked_replay, check_restored_snapshots, observations
+    from v2_replay import recheck_private
     from pair_input import h
 
     report = read(output / "summary.json")
@@ -179,36 +179,9 @@ def recheck(output, build):
             and report["discardedStakeRoot"] != report["recoveredStakeRoot"]
             and report["recoveredStakeRoot"] == start.hex()
             and report["matchedAfterRestart"] is True, "wrong rollback point")
-    path = output / "replay"
-    receipt = read(path / "private.json")
-    entries = []
-    for raw in long:
-        header, key, ids = decode_block(raw)
-        entries.append((header[1] // length, header, key, ids, len(raw)))
-        if header[1] >= length:
-            break
-    result = checked_replay(path, entries, checker.magic, signed=True, previous=None)
-    with (path / "resume/ledger.csv").open(newline="") as stream:
-        list(observations(stream, entries[-1:], entries[-2][1][1]))
-    require(receipt["result"] == result and len(entries) == report["immutableBlocks"]
-            and receipt["native"] == read(path / "prepare/native.json")
-            and receipt["native"]["slot"] == entries[-2][1][1]
-            and receipt["native"]["logSha256"] == digest(path / "prepare/prepare.log")
-            and receipt["native"]["analyserSha256"] == report["build"]["analyser"],
-            "wrong private replay")
-    for arm, directory in (("run", path), ("resumed", path / "resume")):
-        r = receipt[arm]
-        require(r["traceSha256"] == digest(directory / "roots.bin")
-                and r["snapshotsSha256"] == digest(directory / "roots.bin.ledger")
-                and r["ledgerCsvSha256"] == digest(directory / "ledger.csv")
-                and r["analyserSha256"] == report["build"]["analyser"]
-                and r["configSha256"] == receipt["native"]["configSha256"]
-                and r["exit"] == 0 and r["networkMagic"] == checker.magic, "wrong analyser")
-    row = result["epochs"][-1]
-    check_restored_snapshots(path, row)
-    size = BLOCK.size + 2 * TABLE.size + ROW.size * (row["pools"] + row["forecastPools"])
-    require((path / "resume/roots.bin").read_bytes() == (path / "roots.bin").read_bytes()[-size:],
-            "different resumed boundary")
+    result = recheck_private(output / "replay", long, checker.magic, length, report["build"]["analyser"])
+    require(sum(r["blocks"] for r in result["epochs"]) == report["immutableBlocks"],
+            "wrong immutable prefix length")
     return report
 
 

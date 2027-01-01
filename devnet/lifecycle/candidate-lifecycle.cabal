@@ -41,7 +41,8 @@ executable check-lifecycle
     build-depends:
       cardano-crypto-class,
       cardano-ledger-binary,
-      ouroboros-consensus:protocol
+      ouroboros-consensus:protocol,
+      small-steps
   if flag(resume)
     cpp-options: -DRESUME
   if flag(zero-stake)
