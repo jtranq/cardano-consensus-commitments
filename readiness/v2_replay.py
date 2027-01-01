@@ -72,9 +72,12 @@ def observations(stream, chain, previous):
         # The last heading stands for tx count, serialized tx bytes and execution steps.
         require(len(row) == 19, "missing or extra ledger data")
         fields = list(map(int, row))
-        gap = 0 if previous is None else slot - previous
-        require(fields[:2] == [slot, gap] and fields[15:17] == [width, len(ids)],
-                f"ledger CSV does not describe block at {slot}")
+        # DBAnalyser.slotCount returns the slot itself at Origin.
+        gap = slot if previous is None else slot - previous
+        observed = fields[:2] + fields[15:17]
+        expected = [slot, gap, width, len(ids)]
+        require(observed == expected,
+                f"ledger CSV slot, gap, bytes and transactions {observed} differ from {expected}")
         require(fields[17] >= len(ids) and fields[18] >= 0
                 and (ids or fields[17:] == [0, 0]), "invalid Conway statistics")
         previous = slot

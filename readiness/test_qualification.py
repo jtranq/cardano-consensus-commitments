@@ -668,7 +668,7 @@ class V2Replay(unittest.TestCase):
 
         chain = [(0, [0, 21], b"a", [], 895), (1, [1, 37], b"b", [b"t"], 981)]
         header = "\t".join(v.COLUMNS)
-        rows = [[21, 0] + [1] * 13 + [895, 0, 0, 0],
+        rows = [[21, 21] + [1] * 13 + [895, 0, 0, 0],
                 [37, 16] + [2] * 13 + [981, 1, 80, 100]]
 
         def join(data, blocks=chain, prior=None, first=header):
@@ -676,6 +676,10 @@ class V2Replay(unittest.TestCase):
             return list(v.observations(StringIO("\n".join([first, *lines])), blocks, prior))
 
         self.assertEqual(join(rows), chain)
+        bad_origin = deepcopy(rows)
+        bad_origin[0][1] = 0
+        with self.assertRaises(ValueError):
+            join(bad_origin)
         self.assertEqual(join(rows[1:], chain[1:], 21), chain[1:])
         for changed in (rows[:1], rows + rows[:1], rows[::-1], [rows[0][:-1], rows[1]]):
             with self.assertRaises(ValueError):
