@@ -70,6 +70,7 @@ The [manifest](../review/manifest.json) pins the source revisions for each build
 | --- | --- | --- | --- |
 | Next issuer and stake | `v2` | [Two private transitions](#forecasting-the-next-issuer) and 21,444 historical issuer checks. Historical roots are hypothetical. | `v2-election` |
 | Praos header checks | `v2` | [Continuous verification](#continuous-praos-verification) across two private boundaries and from the epoch 639 checkpoint. Later forecasts remain conditional. | `v2-praos` |
+| Historical transaction proofs | `v2` | [5,570,192 openings and altered IDs](../review/qualification.md#historical-transaction-and-commitment-scan) on hypothetical v2 roots. | `v2-blocks` |
 | Historical election reconstruction | `v2` | [30 distributions and 638,103 issuer positions](../review/qualification.md#registration-and-weight-reconstruction) using archived weights. | `v2-history` |
 | Compact proofs | `conformance` | Demonstrated on [v1 vectors](../specification/v1.md#cross-language-check). Both languages agreed on 76 requests. | `vectors` |
 | Private epoch boundary | `original` | [Both headers](#check-two-headers-without-running-a-node) matched the test anchors. This check does not verify KES signatures or settlement. | `boundary` |

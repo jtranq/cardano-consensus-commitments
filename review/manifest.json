@@ -721,6 +721,16 @@
       "artifact": "results/qualification/distributions.json",
       "limitation": "Uses archived ledger amounts and synthetic forecasts. The offline index is checked against stored header transcripts. No native ledger replay or signature check.",
       "verify": "python3 readiness/v2_history.py"
+    },
+    "v2-blocks": {
+      "profiles": [
+        "v2"
+      ],
+      "claim": "Two Python transaction tries, proof checks and combined digest transcripts for 638,103 historical blocks.",
+      "status": "demonstrated",
+      "artifact": "results/qualification/blocks.json",
+      "limitation": "The offline checker audits summaries. Fresh scans use historical weights and hypothetical v2 roots. The pinned native full-ledger replay remains open.",
+      "verify": "python3 readiness/v2_receipts.py"
     }
   },
   "v2": {

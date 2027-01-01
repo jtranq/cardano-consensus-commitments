@@ -65,6 +65,10 @@
   {
     "issuerPools": 943,
     "issuerSha256": "b8429227e46bc857b1e907bade72cf5851a4c081668ee2ac124c7d81170a688e",
+    "earlyReplacement": {
+      "pool": "b5dccc08f2117bcb5236d14e47207aeee0af5c6253d93700ca6d4c84",
+      "root": "f816b068840f056aa31993e935ff720d77f086a2bc72a83eda3b70800ceaa232"
+    },
     "epoch": 647,
     "current": "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917",
     "pools": 2844,
@@ -94,6 +98,10 @@
   {
     "issuerPools": 945,
     "issuerSha256": "58eebcaad60c136b81ab25d8c8d15ddc21794fdf4e6ba341a6d0a3c5eb221180",
+    "earlyReplacement": {
+      "pool": "0ac4b2cb44acb291581564a22f3bb5bd4aab2ff6ce1088640cc1d2fd",
+      "root": "1d49b03f8a4305efce12189aa6f44ca84716bf372219bd8fb777f22caad2983d"
+    },
     "epoch": 650,
     "current": "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124",
     "pools": 2830,
@@ -150,6 +158,10 @@
   {
     "issuerPools": 937,
     "issuerSha256": "75f72b90b74ce80ea10ac41a02df05a9eb7d5e6d1da9cef7d9a8e7707b6efaf7",
+    "earlyReplacement": {
+      "pool": "a50d1fd3cda9b9452cb149474a601d24332a870a6fe32b60add3a98b",
+      "root": "22d2938b1d471817f7bc86c176fbcce91b58ee3864026064979764735e2af781"
+    },
     "epoch": 656,
     "current": "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04",
     "pools": 2826,
@@ -269,6 +281,10 @@
   {
     "issuerPools": 940,
     "issuerSha256": "de99d447f66bcd02de2cdcb73c55917374d231fdb3453288b51cb4aa1d34fe69",
+    "earlyReplacement": {
+      "pool": "30b950b3afb549a467966978c67e2b8c0e03f7e2776e9a7a84a265ac",
+      "root": "cccb752598b5a7fb715b7959fad684f6280ebad7d8858df04a76030eec65bb9a"
+    },
     "epoch": 669,
     "current": "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a",
     "pools": 2815,

@@ -9,7 +9,7 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 | Technical criterion | Evidence and remaining work |
 | --- | --- |
 | Roots, openings and rejection | [Independent comparison](../results/qualification/independent.json) below, [signed private trial](../results/readiness/v2/summary.json) and [checkpoint checks](praos.md). See also [historical promotions](#historical-promotions). Agreement is limited to these corpora. |
-| Full ledger, epochs 640–669 | Open. The older 638,103-block v1 measurement used a different node and omitted forecast derivation. Header-only replay is insufficient. |
+| Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
 | Sustained multi-node load and faults | Open. The private v2 trial covers signed negative controls and a live switch between competing Plutus branches, including rollback and restart. It does not cover sustained mainnet-scale UTxOs and scripts with faults. |
 | Performance | Open. Require strict one-sided 95% upper bounds against upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
@@ -88,6 +88,61 @@ python3 readiness/v2_history.py --state "$DB/ledger/191116786/state"
 
 The first command checks the archived rows and issuer index. The second also checks the 65 extra entries against the complete SHA-256-pinned predecessor state. Use the credential-level comparison above to check the initial 2,875 entries. Recheck the registration and issuer transcripts against original block bytes before relying on an export.
 
+### A wrong root can pass every issuer check
+
+The negative control in [the reconstruction](../readiness/v2_history.py) applies replacements as early as initial registrations. That changes one VRF hash in each of four distributions. The affected pools produced zero blocks during those four disputed epochs. Even the deliberately wrong tables reproduce **all 638,103 issuer pairs**. Comparing only issuers would miss the error. The complete roots expose it.
+
+| Disputed current epoch | Pool prefix | Independent snapshot comparison |
+| ---: | --- | --- |
+| 647 | `b5dccc08f211` | Current in 647 |
+| 650 | `0ac4b2cb44ac` | Forecast in 649 |
+| 656 | `a50d1fd3cda9` | None available |
+| 669 | `30b950b3afb5` | Current in 669 and forecast in 668 |
+
+See the four `earlyReplacement` entries in the [distribution records](../results/qualification/distributions.json). Including the preceding forecasts would make 169,886 block positions in eight epochs depend on the disputed roots. This is a sensitivity count. Only full ledger validation can adjudicate all the intervening state transitions. Include a non-producing pool that rotates its VRF key in the CIP interoperability vectors. Require complete map comparisons even on epochs with no block from the changed pool. Preserve the existing digest and 34-byte extension.
+
+## Historical transaction and commitment scan
+
+Across epochs 640–669, both Python trie builders agreed on all 638,103 transaction roots. Both verifiers accepted all 5,570,192 transaction proofs and rejected a one-bit change to each claimed transaction ID. There were 85,980 empty blocks. Each verifier checked the same paths against synthetic v2 digests. The negative cases count claims, with each claim tested in both implementations. Proofs use original transaction body bytes including transactions marked script-invalid. No transaction ID comes from re-encoding a decoded body.
+
+| Payload | Observations | Minimum | Median | p99 | Maximum | Total bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original signed header | 638,103 | 857 | 859 | 863 | 865 | 548,415,181 |
+| Transaction proof | 5,570,192 | 71 | 621 | 1,564 | 1,564 | 3,947,760,564 |
+
+The proof includes the 32-byte election digest and the raw CBOR nodes along one path. It excludes the header, transaction ID, index, framing and transport. The total assumes one independent request for every transaction without sharing nodes. Percentiles use nearest rank over the entire population. The scan round-tripped every original signed header exactly and inserted the computed digest before measuring the extra bytes. **Every header grew by 34 bytes.** The historical signatures do not cover these hypothetical bytes.
+
+The [block scanner](../readiness/v2_blocks.py) reads 640 immutable archives in 32 groups. The first 40 chunks supply two preparation epochs for registration changes. Each group is pinned by the SHA-256 of the concatenated binary SHA-256 file digests in chunk order. The last 600 chunk hashes come from [the mainnet manifest](../readiness/inputs.sha256). The first two group hashes are retained with the registration records. The archive service transports test bytes only. No aggregator signature or certificate is an input.
+
+Checks include index offsets and CRCs, header hashes, four-part body digests, linked block numbers and hashes, and epoch tips. For each target epoch, the ordered SHA-256 over issuer pairs matches the independently scanned header index. The registration stream matches all 472 recorded events across 32 epochs. The v1 SHA-256 over slot and combined root matches the archived Haskell run in every target epoch. This checks transaction extraction against older evidence. The two v2 combiners use the reconstructed current and forecast inputs described above. Both depend on the same block extraction and stored weight archive.
+
+[Per-epoch results](../results/qualification/blocks.json) retain the hash of each ordered stream of raw v2 roots and the hash of the ordered big-endian slot, epoch and transaction count records. The [native replay checker](../readiness/v2_replay.py) now compares both transcripts and both election roots for every epoch, including the gaps between independently archived snapshots. A disagreement requires investigation of both the fixture and the native run. Agreement on these synthetic digests cannot establish script validity, ledger state correctness, chain selection or settlement.
+
+### Reproduction
+
+With the repository requirements installed, the first command checks the archived records offline. The second fetches and verifies the original archives. For repeated runs use `--downloads "$CACHE"` in place of `--fetch` to keep the archives. Allow several gigabytes of transfer. The third command performs a fresh measured scan on Linux and checks its deterministic results against every archived epoch. It requires a new output path.
+
+```sh
+python3 readiness/v2_receipts.py
+python3 readiness/v2_receipts.py --fetch --jobs 12
+python3 readiness/v2_profile.py /tmp/v2-profile.json --jobs 12
+```
+
+### Measurement conditions
+
+The first completed pass took 1,194.71 seconds with 12 worker processes on a shared Xeon E5-2673 v4 host. This wall clock includes downloads, decompression, both positive and negative proof checks and reporting. We discarded a launch after identifying nondeterministic certificate ordering in CBOR sets, then a partial run when the provider truncated output lines at 500 characters. The completed export used shorter segments. Both completed runs required at most one registration per transaction and checked the registration transcript. The offline archive check reads retained summaries. Only a fresh scan reruns every proof.
+
+A second 12-worker pass on a Ryzen 9 3900X took 479.01 seconds and reproduced the SHA-256 of all 32 epoch records, including both preparation epochs. The two runs used Python 3.12.16, cbor2 5.6.5 and zstandard 0.25.0. The [measured pass](../results/qualification/profile.json) started the largest epoch first. The [measurement script](../readiness/v2_profile.py) clocks each successful Python proof verification with `perf_counter_ns`. The measurement excludes constructing the proof, preparing verifier arguments and checking the altered claim. It includes the verifier's own decoding. The reference accepts hexadecimal fields and the second verifier uses bytes. The different hosts, schedules and instrumentation preclude a throughput comparison.
+
+| Verifier | Successful checks | Mean per check | Range of epoch medians | Range of epoch p99s |
+| --- | ---: | ---: | ---: | ---: |
+| Reference | 5,570,192 | 30.65 µs | 23.16–43.00 µs | 36.54–52.45 µs |
+| Independent | 5,570,192 | 51.59 µs | 41.45–69.62 µs | 65.94–85.11 µs |
+
+Epoch 660 accounted for 1,780,896 transactions and the largest worker high-water mark of 331,920 KiB (324.14 MiB). Linux `ru_maxrss` includes archive processing, Python and retained samples in that worker. It can include earlier tasks in the same process. It cannot measure aggregate peak memory or incremental node RSS. The mean divides total positive verification nanoseconds by the total check count. The p99 range reports separate epoch order statistics. These timings have no paired upstream control or confidence bound and cannot qualify full-node performance.
+
+The dedicated VM attempt ended before transferring mainnet data because its assigned SSH endpoint refused connections. Both successful scans ran as disposable container jobs. Neither passed through the dedicated Linux qualification runner.
+
 ## Adversarial encoding
 
 The [comparison script](../scripts/check_independent.py) also gives each of 14 malformed transaction paths its own correctly rehashed anchor. This prevents a root mismatch from hiding a parser error. Both verifiers reject nonminimal and indefinite CBOR, surplus bytes, bad widths and nibbles, unary or malformed branches, empty extensions and extensions leading to leaves or other extensions. Positive syntax controls cover all unsigned CBOR width changes through the maximum 64-bit index. These are isolated path tests, with no claim that a block contains that many transactions.
@@ -128,7 +183,7 @@ with open("results/qualification/private.json") as f:
 
 The [wire measurements](../results/qualification/independent.json) re-encode all 21,444 epoch 640 headers byte for byte, then append a fixed-size placeholder digest to each original header body. Original lengths range from 857 to 865 bytes. Every extended encoding adds 34 bytes. Over the epoch that adds 729,096 bytes to 18,429,135 bytes of raw headers, or 3.96%. The signatures on the original headers would not authenticate the altered bytes.
 
-Across the 638,103 blocks in the [historical window](../results/readiness/0-on.csv), one additional field per block projects to 21,695,502 bytes, or 0.385% of 5,637,384,934 original block bytes. Network protocols can transfer headers more than once. The projection excludes framing, retransmissions, forks, index growth and proof requests. It cannot establish the 1% synchronization limit.
+Across the 638,103 blocks in the [historical window](../results/readiness/0-on.csv), the measured increase is 21,695,502 bytes, or 0.385% of 5,637,384,934 original block bytes. Network protocols can transfer headers more than once. The byte count excludes framing, retransmissions, forks, index growth and proof requests. It cannot establish the 1% synchronization limit.
 
 ## Era boundaries
 
@@ -157,6 +212,12 @@ Keep `initial.cbor.gz`, `fork.cbor.gz` and `summary.json` together. The first tw
 [The replay driver](../readiness/v2_replay.py) uses the pinned DB Analyser with a [diagnostic observer](../readiness/v2-replay.patch). The build links the honest node before applying the diagnostic patch. It restores the consensus checkout on exit. Only the separate analyser writes the transcript. Its observer runs after successful header and ledger application and receives the original block and its ticked pre-application ledger view. The analyser refuses reapplication mode. The ordinary activation predicate still rejects extra fields on mainnet. The observer computes a hypothetical digest in the supplied network domain without feeding it to chain selection.
 
 Each binary record starts with the big-endian 64-bit slot and epoch and 32-byte digest. The first record of each epoch additionally carries current then forecast, each encoded as a 64-bit count and denominator followed by sorted 28-byte pool IDs, 64-bit amounts and 32-byte VRF hashes. At a boundary, recompute from cold state and compare with the promoted cache. Independently reconstruct transaction IDs from original body bytes, rebuild both trees, require forecast continuity and match every digest. The historical check also pins the predecessor, all 30 epoch tips, slot and transaction-count transcript, total block counts and the independently reconstructed epoch 640 root. The epoch 670 snapshot independently checks the final forecast, even though full replay stops after epoch 669.
+
+### Predecessor codec experiment
+
+The earlier [four-field consensus decoder](https://github.com/jtranq/ouroboros-consensus/blob/720ed9293cd3ebbc492c1de3488817c3ae55f910/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Ledger.hs) ends with `shelleyLedgerLatestPerasCertRound`. In the pinned 613,899,670-byte state that field is an empty optional value. The epoch 639 tip decodes to block 13,610,157 and the expected hash. The final 106,422 bytes are the HeaderState.
+
+Run `python3 readiness/v2_history.py --state "$DB/ledger/191116786/state"` to repeat a byte-level check in memory. After checking the original SHA-256, the probe hashes a hypothetical envelope with byte 251 changed from `84` to `83` and byte 613,793,247 (`80`) omitted, using zero-based offsets. The resulting SHA-256 is `332b211d0a45ebf68127e87c3a78d885ac5405e1f92d6397a3dcfc69e384fe2a`. No snapshot is written. The pinned analyser has not decoded this trial. Nested ledger codecs, tables, metadata and restoration equivalence remain unverified. Test those separately against a native restore before considering an import utility. Retain native preparation for release qualification.
 
 ### Run on an admitted replay host
 

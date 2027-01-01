@@ -40,7 +40,7 @@ def read_weights(stream, epoch, reference):
     return dict(pairs)
 
 
-def activation(initial, events):
+def activation(initial, events, *, early=False):
     """Fixture-specific key changes. Membership comes from the ledger weight archive."""
     known = set(initial)
     previous = (-1, -1)
@@ -55,7 +55,7 @@ def activation(initial, events):
         value = other.width(bytes.fromhex(vrf))
         # New registrations can enter mark immediately at the next boundary.
         # A replacement first waits for the pending parameters to become current.
-        target = epoch + (3 if key in known else 2)
+        target = epoch + (3 if key in known and not early else 2)
         known.add(key)
         if target > FIRST:
             updates[target][key] = value
@@ -78,6 +78,23 @@ def issuer_stream(stream, table, count):
     return dict(issuerPools=len(seen), issuerSha256=digest.hexdigest())
 
 
+def layout_probe(data):
+    """Check one versioned envelope in memory only. Never write a ChainDB snapshot."""
+    require(sha256(data).hexdigest() == other.STATE, "wrong state")
+    end = len(data) - 106422
+    require(data[249:252] == bytes.fromhex("820284")
+            and data[end-5:end] == bytes.fromhex("f619324180"), "unexpected Shelley envelope")
+    require(cbor2.loads(data[252:298]) == [[191116786, 13610157, bytes.fromhex(
+        "dc0ddf012ab72b81a89f2a4c2f8047e4bb829b2e49ad61e00eca10ff446c4f55")]],
+        "wrong predecessor")
+    # A possible three-field layout differs only in the list length and absent Peras round.
+    trial = sha256()
+    for part in (memoryview(data)[:251], b"\x83", memoryview(data)[252:end-1], data[end:]):
+        trial.update(part)
+    require(trial.hexdigest() == "332b211d0a45ebf68127e87c3a78d885ac5405e1f92d6397a3dcfc69e384fe2a",
+            "changed envelope experiment")
+
+
 def extra_keys(data):
     require(sha256(data).hexdigest() == other.STATE, "wrong state")
     end, _, _ = other._delegations(data, 251228680)
@@ -93,6 +110,10 @@ def reconstruct(inputs, weights, issuers, initial, reference, handoffs):
         keys[k] = other.width(bytes.fromhex(v))
     require(len(keys) == 2940, "incomplete registration map")
     updates = activation(keys, inputs["registrations"])
+    # Negative control. Treat pending replacements as immediate registrations.
+    naive = keys.copy()
+    immediate = activation(naive, inputs["registrations"], early=True)
+    differences = []
     result = []
     before = {}
     for e in range(FIRST, END):
@@ -109,10 +130,23 @@ def reconstruct(inputs, weights, issuers, initial, reference, handoffs):
             require(tree.prove(k, 0).hex() == ref.opening(k, 0), "pool proof mismatch")
         rotations = sorted(k.hex() for k in table.keys() & before.keys()
                            if table[k][1] != before[k][1])
-        record = issuer_stream(issuers, table, int(reference[e]["blocks"]))
+        count = int(reference[e]["blocks"])
+        start = issuers.tell()
+        record = issuer_stream(issuers, table, count)
+        naive.update(immediate[e])
+        changed = [k for k in table if keys[k] != naive[k]]
+        if changed:
+            differences.append(e)
+            wrong = {k: (n, naive[k]) for k, n in amounts.items()}
+            altered = other.Tree(wrong)
+            require(len(changed) == 1 and altered.root != tree.root, "ineffective mutation")
+            issuers.seek(start)
+            require(issuer_stream(issuers, wrong, count) == record, "early key visible to issuers")
+            record["earlyReplacement"] = dict(pool=changed[0].hex(), root=altered.root.hex())
         record.update(epoch=e, current=tree.root.hex(), pools=len(table), rotations=rotations)
         result.append(record)
         before = table
+    require(differences == [647, 650, 656, 669], "changed replacement control")
     require(not weights.read(1) and not issuers.read(1), "trailing evidence")
     for a, b in zip(result, result[1:]):
         a["forecast"] = b["current"]
@@ -129,7 +163,10 @@ def reconstruct(inputs, weights, issuers, initial, reference, handoffs):
 def history(state=None):
     inputs = json.loads((DATA / "registrations.json").read_bytes())
     if state:
-        require(extra_keys(state.read_bytes()) == inputs["inactive"], "inactive registrations")
+        data = state.read_bytes()
+        layout_probe(data)
+        require(extra_keys(data) == inputs["inactive"], "inactive registrations")
+        del data
     initial = cbor2.loads(gzip.decompress((BASE / "v2/mainnet.cbor.gz").read_bytes()))["records"][640]
     initial = {k: (a, v) for k, (a, v) in initial.items()}
     handoffs = {r["epoch"]: r["proofs"]["roots"]

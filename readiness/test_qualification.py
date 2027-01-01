@@ -40,6 +40,71 @@ from replay_memory import (
 
 
 class History(unittest.TestCase):
+    def test_historical_transcript(self):
+        from v2_replay import check_reconstruction, RESULTS
+
+        folder = RESULTS.parent / "qualification"
+        tables = json.loads((folder / "distributions.json").read_bytes())
+        blocks = json.loads((folder / "blocks.json").read_bytes())
+        rows = [table | block for table, block in zip(tables, blocks[2:], strict=True)]
+        check_reconstruction(rows, tables, blocks)
+        for field in ("current", "forecast", "rootSequenceSha256", "orderSha256"):
+            bad = deepcopy(rows)
+            bad[11][field] = "00" * 32
+            with self.assertRaises(ValueError):
+                check_reconstruction(bad, tables, blocks)
+        for bad in (blocks[1:], blocks[::-1], blocks + blocks[-1:]):
+            with self.assertRaises(ValueError):
+                check_reconstruction(rows, tables, bad)
+
+    def test_registration_order_and_script_validity(self):
+        import cbor2
+        from v2_blocks import registrations
+
+        def encode(certs, invalid):
+            parts = [[{4: certs}], [{}], {}, invalid]
+            return b"".join(map(cbor2.dumps, parts))
+
+        a = [3, bytes(28), bytes(32)] + [0] * 7
+        b = [3, b"x" * 28, bytes(32)] + [0] * 7
+        body = encode(cbor2.CBORTag(258, [[4, bytes(28), 672], a]), [])
+        self.assertEqual(list(registrations(body, 10)), [[10, 0, a[1].hex(), a[2].hex()]])
+        self.assertEqual(list(registrations(encode([a], [0]), 10)), [])
+        for bad in (encode([a, b], []), encode([a], [1]), body + b"x"):
+            with self.assertRaises(ValueError):
+                list(registrations(bad, 10))
+
+    @unittest.skipUnless(os.name == "posix", "requires POSIX resource accounting")
+    def test_positive_proof_clock(self):
+        from v2_profile import describe, timed
+
+        samples = []
+        check = timed(int, samples)
+        self.assertEqual(check("21"), 21)
+        with self.assertRaises(ValueError):
+            check("altered")
+        self.assertEqual(len(samples), 1)
+        self.assertEqual(describe([2, 1, 3, 100], 4)["medianNs"], 2)
+        self.assertEqual(describe(list(range(1, 101)), 100)["p99Ns"], 99)
+        with self.assertRaises(ValueError):
+            describe([1], 2)
+
+    def test_historical_proof_sizes(self):
+        from collections import Counter
+        import independent_v2 as second
+        from v2_blocks import proofs
+        from v2_receipts import check_bins
+
+        ids = [bytes(32)]
+        tx, paths = second.transactions(ids)
+        root = second.commitment(1, 2, 3, tx, bytes(32))
+        counts = Counter()
+        proofs(ids, paths, (1, 2, 3, root), bytes(32), counts)
+        self.assertEqual(counts, {71: 1})
+        for bad in ([], [[71, 0]], [[71, 1], [71, 1]]):
+            with self.assertRaises(ValueError):
+                check_bins(Counter(), bad, 1)
+
     def test_first_registration_and_replacement(self):
         from v2_history import activation
 

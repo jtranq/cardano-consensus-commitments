@@ -78,7 +78,9 @@ def compare(stream, chain, magic, *, signed):
                 require(epoch == row["epoch"] + 1 and active.root.hex() == row["forecast"],
                         "forecast failed to promote")
                 row["rootSequenceSha256"] = sequence.hexdigest()
-            sequence = sha256()
+                if not signed:
+                    row["orderSha256"] = epoch_order.hexdigest()
+            sequence, epoch_order = sha256(), sha256()
             pair = other.elections(epoch, active.root, future.root)
             require(pair == consensus(epoch, active.root, future.root), "state disagreement")
             row = dict(epoch=epoch, firstSlot=slot, blocks=0, transactions=0, blockBytes=0,
@@ -92,13 +94,17 @@ def compare(stream, chain, magic, *, signed):
                 f"v2 digest mismatch at {slot}")
         require(not signed or root == header[10], "private signed root differs")
         sequence.update(root)
-        order.update(RECORD.pack(slot, epoch, len(ids)))
+        position = RECORD.pack(slot, epoch, len(ids))
+        order.update(position)
+        epoch_order.update(position)
         row["blocks"] += 1
         row["transactions"] += len(ids)
         row["blockBytes"] += width
         row.update(tip=key.hex(), lastSlot=slot)
     require(epochs and not stream.read(1), "missing blocks or extra transcript")
     row["rootSequenceSha256"] = sequence.hexdigest()
+    if not signed:
+        row["orderSha256"] = epoch_order.hexdigest()
     return dict(epochs=epochs, order=order.hexdigest(), signed=signed)
 
 
@@ -112,6 +118,19 @@ def historical(db):
                 yield epoch, *record
 
 
+def check_reconstruction(rows, tables, blocks):
+    """Compare native observer output with the separate historical block scan."""
+    require([b["epoch"] for b in blocks] == list(range(FIRST - 2, END)),
+            "incomplete registration and block window")
+    for e, row, table, block in zip(range(FIRST, END), rows, tables, blocks[2:], strict=True):
+        require(e == row["epoch"] == table["epoch"] == block["epoch"],
+                "reordered historical evidence")
+        require(all(row[k] == table[k] for k in ("current", "forecast")),
+                f"reconstructed distribution differs at {e}")
+        require(all(row[k] == block[k] for k in ("orderSha256", "rootSequenceSha256")),
+                f"historical sequence differs at {e}")
+
+
 def check_mainnet(report):
     require(not report["signed"] and report["order"] == ORDER, "wrong historical input order")
     rows = report["epochs"]
@@ -120,6 +139,9 @@ def check_mainnet(report):
             "incomplete historical window")
     require(all(a["forecast"] == b["current"] for a, b in zip(rows, rows[1:])),
             "disconnected report")
+    evidence = RESULTS.parent / "qualification"
+    check_reconstruction(rows, json.loads((evidence / "distributions.json").read_bytes()),
+                         json.loads((evidence / "blocks.json").read_bytes()))
     data = json.loads((RESULTS / "v2/summary.json").read_text())
     require(rows[0]["current"] == data["mainnet"]["distributions"]["640"]["root"],
             "first distribution differs from credential audit")
