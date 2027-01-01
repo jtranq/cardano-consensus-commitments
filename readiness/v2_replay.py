@@ -55,6 +55,37 @@ def distribution(stream):
     return tree
 
 
+COLUMNS = [
+    "slot", "slotGap", "totalTime", "mut", "gc", "tableReadTime", "mut_tableRead",
+    "majGcCount", "minGcCount", "allocatedBytes", "mut_forecast", "mut_headerTick",
+    "mut_headerApply", "mut_blockTick", "mut_blockApply", "blockBytes", "...era-specific stats",
+]
+
+
+def observations(stream, chain, previous):
+    """Join the pinned analyser's tab-separated Conway output to original disk blocks."""
+    reader = csv.reader(stream, delimiter="\t")
+    require(next(reader, None) == COLUMNS, "unexpected ledger CSV columns")
+    for row, item in zip(reader, chain, strict=True):
+        _, header, _, ids, width = item
+        slot = header[1]
+        # The last heading stands for tx count, serialized tx bytes and execution steps.
+        require(len(row) == 19, "missing or extra ledger data")
+        fields = list(map(int, row))
+        gap = 0 if previous is None else slot - previous
+        require(fields[:2] == [slot, gap] and fields[15:17] == [width, len(ids)],
+                f"ledger CSV does not describe block at {slot}")
+        require(fields[17] >= len(ids) and fields[18] >= 0
+                and (ids or fields[17:] == [0, 0]), "invalid Conway statistics")
+        previous = slot
+        yield item
+
+
+def checked_replay(folder, chain, magic, *, signed, previous):
+    with (folder / "ledger.csv").open(newline="") as ledger, (folder / "roots.bin").open("rb") as f:
+        return compare(f, observations(ledger, chain, previous), magic, signed=signed)
+
+
 def compare(stream, chain, magic, *, signed):
     """Read each source once. The caller supplies independently decoded blocks."""
     epochs = []
@@ -240,8 +271,7 @@ def private(binary, root, out, chain, magic, length):
     entries = list(prefix())
     require(entries[0][0] == 0 and entries[-1][0] == 1, "missing private boundary")
     run = analyse(binary, db, root / "config.json", out, magic, len(entries))
-    with (out / "roots.bin").open("rb") as f:
-        record = compare(f, entries, magic, signed=True)
+    record = checked_replay(out, entries, magic, signed=True, previous=None)
     # Restart exactly at the last epoch-zero block. Compare the first
     # epoch-one record including both full distributions to the cold run.
     slot = entries[-2][1][1]
@@ -251,6 +281,8 @@ def private(binary, root, out, chain, magic, length):
     (native_db / "volatile").mkdir()
     prepared = prepare(binary, native_db, root / "config.json", out / "prepare", slot)
     resumed = analyse(binary, native_db, root / "config.json", out / "resume", magic, 1, slot)
+    with (out / "resume/ledger.csv").open(newline="") as f:
+        require(list(observations(f, entries[-1:], slot)) == entries[-1:], "wrong resumed row")
     last = record["epochs"][-1]
     size = BLOCK.size + TABLE.size * 2 + ROW.size * (last["pools"] + last["forecastPools"])
     tail = (out / "resume/roots.bin").read_bytes()
@@ -322,8 +354,7 @@ def verify_mainnet(output, db, record):
             and record["analyserSha256"] == record["build"]["v2-analyser"]
             and record["traceSha256"] == digest(folder / "roots.bin")
             and record["ledgerCsvSha256"] == digest(folder / "ledger.csv"), "changed run")
-    with (folder / "roots.bin").open("rb") as f:
-        result = compare(f, historical(db), MAGIC, signed=False)
+    result = checked_replay(folder, historical(db), MAGIC, signed=False, previous=START)
     check_mainnet(result)
     result.update(host=host, runSha256=digest(output / "run.json"),
                   monitorSha256=digest(output / "monitor.jsonl"))

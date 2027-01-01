@@ -126,12 +126,13 @@ def identity(build):
 
 def recheck(output, build):
     """Reconstruct both branch commitments and the cold and restarted replay boundary."""
-    from v2_replay import BLOCK, ROW, TABLE, compare
+    from v2_replay import BLOCK, ROW, TABLE, checked_replay, observations
     from pair_input import h
 
     report = read(output / "summary.json")
-    require(report["build"] == identity(build) and report["files"] == files(output),
-            "changed fork build or files")
+    if build is not None:
+        require(report["build"] == identity(build), "changed fork build")
+    require(report["files"] == files(output), "changed fork files")
     data = read_cbor(output, "fork")
     genesis = read_cbor(output, "initial")
     length = genesis["epochLength"]
@@ -185,8 +186,9 @@ def recheck(output, build):
         entries.append((header[1] // length, header, key, ids, len(raw)))
         if header[1] >= length:
             break
-    with (path / "roots.bin").open("rb") as stream:
-        result = compare(stream, entries, checker.magic, signed=True)
+    result = checked_replay(path, entries, checker.magic, signed=True, previous=None)
+    with (path / "resume/ledger.csv").open(newline="") as stream:
+        list(observations(stream, entries[-1:], entries[-2][1][1]))
     require(receipt["result"] == result and len(entries) == report["immutableBlocks"]
             and receipt["native"] == read(path / "prepare/native.json")
             and receipt["native"]["slot"] == entries[-2][1][1]

@@ -40,6 +40,33 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_suite_digest_and_tool_mixing(self):
+        from hashlib import sha256
+        import v2_suite as v
+
+        path = Path("suite")
+        tools = dict(build=dict(candidate=dict(binary="1"*64, plan="2"*64)), cli="3"*64)
+        relay = dict(candidate=tools["build"]["candidate"], cli=tools["cli"])
+        with patch.object(v, "digest", return_value=v.PIN), \
+                patch.object(v, "read_cbor", return_value={}), \
+                patch.object(v, "check_network", return_value=({}, {})), \
+                patch.object(v, "signed", return_value={}), \
+                patch.object(v, "fork_record", return_value=tools), \
+                patch.object(v, "relay_record", return_value=relay):
+            report = v.evidence(path, tools)
+            raw = json.dumps(report).encode()
+            pin = sha256(raw).hexdigest()
+            with patch.object(Path, "read_bytes", return_value=raw):
+                self.assertEqual(v.verify(path, pin), report)
+                with self.assertRaises(ValueError):
+                    v.verify(path, "0"*64)
+                with patch.dict(relay, cli="9"*64), self.assertRaises(ValueError):
+                    v.verify(path, pin)
+                with patch.object(v, "signed", return_value={"extra": True}), self.assertRaises(ValueError):
+                    v.verify(path, pin)
+                with patch.object(v, "tools", return_value={}), self.assertRaises(ValueError):
+                    v.verify(path, pin, (path, path, path))
+
     def test_relay_record_and_faults(self):
         import cbor2
         import v2_network as v
@@ -635,6 +662,34 @@ process_seconds=5
 
 
 class V2Replay(unittest.TestCase):
+    def test_ledger_csv_and_disk_order(self):
+        from io import StringIO
+        import v2_replay as v
+
+        chain = [(0, [0, 21], b"a", [], 895), (1, [1, 37], b"b", [b"t"], 981)]
+        header = "\t".join(v.COLUMNS)
+        rows = [[21, 0] + [1] * 13 + [895, 0, 0, 0],
+                [37, 16] + [2] * 13 + [981, 1, 80, 100]]
+
+        def join(data, blocks=chain, prior=None, first=header):
+            lines = ["\t".join(map(str, row)) for row in data]
+            return list(v.observations(StringIO("\n".join([first, *lines])), blocks, prior))
+
+        self.assertEqual(join(rows), chain)
+        self.assertEqual(join(rows[1:], chain[1:], 21), chain[1:])
+        for changed in (rows[:1], rows + rows[:1], rows[::-1], [rows[0][:-1], rows[1]]):
+            with self.assertRaises(ValueError):
+                join(changed)
+        for index in (0, 1, 15, 16, 17, 18):
+            changed = deepcopy(rows)
+            changed[0][index] += 1
+            with self.assertRaises(ValueError):
+                join(changed)
+        with self.assertRaises(ValueError):
+            join(rows[1:], chain[1:], 20)
+        with self.assertRaises(ValueError):
+            join(rows, first=header.replace("slotGap", "epoch"))
+
     def test_signed_archive_and_broken_transcripts(self):
         from io import BytesIO
         from check_independent import read

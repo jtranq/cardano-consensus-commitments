@@ -10,7 +10,7 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 | --- | --- |
 | Roots, openings and rejection | [Independent comparison](../results/qualification/independent.json) below, [signed private trial](../results/readiness/v2/summary.json) and [checkpoint checks](praos.md). See also [historical promotions](#historical-promotions). Agreement is limited to these corpora. |
 | Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
-| Sustained multi-node load and faults | Open. The private v2 trial covers signed negative controls and a live switch between competing Plutus branches, including rollback and restart. It does not cover sustained mainnet-scale UTxOs and scripts with faults. |
+| Sustained multi-node load and faults | Open. The [private trials](#observed-private-result) cover signed negative controls, a switch between competing Plutus branches, two delayed relays, rollback and restart. It does not cover sustained mainnet-scale UTxOs and scripts with faults. |
 | Performance | Open. Require strict one-sided 95% upper bounds against upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
 ## Independent comparison
@@ -189,7 +189,7 @@ The tested revision is [9c2aca1](https://github.com/jtranq/cardano-consensus-com
 
 The restored tip and full pool snapshot matched the winning branch. The analyser also rebuilt a native checkpoint at the last epoch-zero block. Its resumed digest and both distributions matched the fresh run byte for byte. Babbage to Conway and Conway to Dijkstra translation checks passed on the same build. The notice retains both sets of roots, tip hashes and the removed transaction ID. It does not contain the ephemeral chains, optimized build plans or hardware observations needed for production qualification. To retain those chains, run the [fork trial](#competing-forecasts) locally. New test keys change the exact slots, hashes and depth.
 
-The build emitted a redundant-import warning and two non-exhaustive-pattern warnings. GitHub's check annotations identify only `.github` for the latter two. Their source and reachability remain unconfirmed. Resolve these warnings from full compiler logs before release. The cache action also emitted a Node.js runtime deprecation notice.
+The [compiler log analysis](#compiler-warnings-and-era-scope) locates the same warnings in the later v2 run.
 
 To compare the archived result with the original notice while GitHub retains it, run the following from the repository root with GitHub CLI and Python.
 
@@ -200,6 +200,30 @@ gh api repos/jtranq/cardano-consensus-commitments/check-runs/164235799314/annota
 with open("results/qualification/private.json") as f:
     if json.load(f)["report"] != json.load(sys.stdin):
         raise SystemExit("different private trial")'
+```
+
+### Compiler warnings and era scope
+
+The [full v2 build log](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53137458500/job/164547449891) identifies three warnings. The diagnostic patch introduced one unused import in `DBAnalyser/Block/Cardano.hs`. The current patch drops that import. The two incomplete matches are in `cardano-rpc-11.5.0.0`, built alongside `cardano-api-11.12.0.0`.
+
+| Conversion in the pinned RPC package | Missing pattern | Later upstream handling |
+| --- | --- | --- |
+| [Simple script to UTxO RPC](https://github.com/IntersectMBO/cardano-api/blob/30e6ca3fb0a94d1f7308434d964a5a6fc1b85e41/cardano-rpc/src/Cardano/Rpc/Server/Internal/UtxoRpc/Type/Script.hs#L51) | `RequireGuard` | [Empty message](https://github.com/IntersectMBO/cardano-api/blob/7798830994c26c79ae5f983756afd8653e864f1d/cardano-rpc/src/Cardano/Rpc/Server/Internal/UtxoRpc/Type/Script.hs#L68) |
+| [Witness index to purpose](https://github.com/IntersectMBO/cardano-api/blob/30e6ca3fb0a94d1f7308434d964a5a6fc1b85e41/cardano-rpc/src/Cardano/Rpc/Server/Internal/UtxoRpc/Type/TxEval.hs#L110) | `ScriptWitnessIndexGuarding` | [Guarding purpose with unspecified RPC encoding](https://github.com/IntersectMBO/cardano-api/blob/7798830994c26c79ae5f983756afd8653e864f1d/cardano-rpc/src/Cardano/Rpc/Server/Internal/UtxoRpc/Type/TxEval.hs#L117-L130) |
+
+The later source is [11.6.0.1](https://github.com/IntersectMBO/cardano-haskell-packages/blob/12877c0bd5ef48a53bb28456f123707b8055a78a/_sources/cardano-rpc/11.6.0.1/meta.toml). The [node dependency range](https://github.com/IntersectMBO/cardano-node/blob/206291115de9cc2c6661827e60748468062f421b/cardano-node/cardano-node.cabal#L145) excludes it. The Conway commitment path does not call these RPC conversions. The era translation probes do not exercise them either. Guard semantics remain an [upstream RPC issue](https://github.com/IntersectMBO/cardano-api/issues/1263). Before qualifying a Dijkstra deployment, test the actual RPC conversion paths on a compatible upstream set and repeat qualification on that build. The findings give no reason to change the commitment encoding. The workflow also reported a Node.js runtime deprecation for its cache action.
+
+While the logs are retained, inspect the matching warning lines with the GitHub CLI.
+
+```sh
+gh api repos/jtranq/cardano-consensus-commitments/actions/runs/53137458500/logs |
+  python3 -c 'import io, sys, zipfile
+logs = zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))
+path, = [p for p in logs.namelist() if "/" not in p and "(v2)" in p]
+lines = logs.read(path).decode().splitlines()
+for i, line in enumerate(lines):
+    if "warning: " in line and ".hs:" in line:
+        print("\n".join(lines[i:i+5]))'
 ```
 
 ## Encoded header cost
@@ -251,13 +275,48 @@ python3 readiness/v2_network.py "$LARGE" --run "$BUILD" "$CLI" --scale
 
 The [paired study audit](statistics.md) can recheck both private trials and compare their binary and Cabal plan digests with the performance candidate. Keep the full build directory, fork and relay output directories together. For the fork the offline checker reconstructs both histories, the common prefix and rollback depth, the winning branch's immutable transcript and the exact resumed boundary. Actual adoption and restart are live observations.
 
-The live run retains public registration data, block bytes, transaction order, snapshots, output probes and link counters in `network.cbor.gz` plus a digest in `summary.json`. Ephemeral signing keys stay in the temporary node directories. The offline check cannot independently observe the live processes, network delay, actual outage or rejected submission. CI records a notice and discards the temporary files. A dormant output count and a single script shape cannot establish sustained production load. The [competing fork trial](#competing-forecasts) still runs separately. Do not combine those runs into a production-scale pass.
+The live run retains public registration data, block bytes, transaction order, snapshots, output probes and link counters in `network.cbor.gz` plus a digest in `summary.json`. Ephemeral signing keys stay in the temporary node directories. The offline check cannot independently observe the live processes, network delay, actual outage or rejected submission. The [suite archive](#rechecking-a-private-suite) supports offline reproduction. A dormant output count and a single script shape cannot establish sustained production load. The [competing fork trial](#competing-forecasts) still runs separately. Do not combine those runs into a production-scale pass.
+
+### Observed private result
+
+The [v2 job at 13e38b4](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53139340979/job/164553294973) passed on the same commit as [Python review](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53139340920) and [Haskell conformance](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53139340919). The [retained notices](../results/qualification/relay-trial.json) identify the same node executable, Cabal plan and CLI in the relay and fork trials. The node SHA-256 begins `4c57ca914be66565` and the plan SHA-256 begins `d87038913c0d313a`. These are identities for this build only.
+
+| Observation | Measured result |
+| --- | ---: |
+| Blocks in epochs 0, 1 and 2 | 69, 62 and 1 |
+| Initial UTxOs and pool registrations | 50,000 and 2,875 |
+| Transactions and Plutus V2 spends | 1,377 and 344 |
+| Valid pool openings and rejected mutations | 17,250 and 120,750 |
+| Valid transaction paths and rejected mutations | 1,377 and 6,885 |
+| Distant relay height before stop and after catch-up | 23 and 131 |
+| Producer height at restart request | 48 |
+| Near and distant proxy bytes, both directions | 1,324,911 and 1,321,984 |
+
+All three nodes agreed through block 131. The trial observed one epoch-two block, enough to check promotion but insufficient to measure sustained performance after promotion. Link counters include protocol traffic and catch-up. They do not isolate incremental bandwidth. The separate fork trial at 1,000 outputs switched from a 62-block branch to a 623-block branch. After 60 blocks of rollback the node matched the winning view on restart. Fresh replay checked the first 316 blocks through the epoch-one boundary. The checks on both frozen branches and the resumed digest passed. This run retained notices only. Repeat runs generate new signing keys and distinct histories.
+
+## Rechecking a private suite
+
+On a successful v2 job from a push to main, the [workflow](../.github/workflows/candidate.yml) requests 14 days of retention for `v2-public-evidence`. The archive includes the original positive and negative blocks, initial public genesis data, both branches, replay rows, boundary traces and the relay workload. The workflow selects these files explicitly. The binary and plan hashes are measurements. The archive omits the executables, private keys and node databases.
+
+Use the checkout matching the job's commit and its pinned Python dependencies. Set `RUN` to the candidate lifecycle run ID and `JOB` to the v2 job ID. Keep the suite digest independently when saving a copy.
+
+```sh
+REPO=jtranq/cardano-consensus-commitments
+PIN=$(gh api "repos/$REPO/check-runs/$JOB/annotations" \
+  --jq '.[] | select(.title == "V2 private suite SHA-256") | .message')
+gh run download "$RUN" --repo "$REPO" -n v2-public-evidence -D "$EVIDENCE"
+python3 readiness/v2_suite.py "$EVIDENCE" "$PIN"
+```
+
+For a local run use the fresh output directory of `readiness/election_trial.py --run` and the suite digest printed by that command. Add `--tools "$BUILD" "$CLI" "$STOCK"` to rehash the original executables and plans. The [offline checker](../readiness/v2_suite.py) verifies the manifest, compares the independent calculations and reruns the branch, boundary and relay checks. It also binds the source, observer patch and historical input files. It cannot establish which process ran, reconstruct the private network interaction, or independently authenticate the logs or the digest's publisher. The signed block controls test validation. Adoption and restart test recovery of the selected chain. These checks do not establish settlement.
 
 ## Full validation replay
 
 [The replay driver](../readiness/v2_replay.py) uses the pinned DB Analyser with a [diagnostic observer](../readiness/v2-replay.patch). The build links the honest node before applying the diagnostic patch. It restores the consensus checkout on exit. Only the separate analyser writes the transcript. Its observer runs after successful header and ledger application and receives the original block and its ticked pre-application ledger view. The analyser refuses reapplication mode. The ordinary activation predicate still rejects extra fields on mainnet. The observer computes a hypothetical digest in the supplied network domain without feeding it to chain selection.
 
-Each binary record starts with the big-endian 64-bit slot and epoch and 32-byte digest. The first record of each epoch additionally carries current then forecast, each encoded as a 64-bit count and denominator followed by sorted 28-byte pool IDs, 64-bit amounts and 32-byte VRF hashes. At a boundary, recompute from cold state and compare with the promoted cache. Independently reconstruct transaction IDs from original body bytes, rebuild both trees, require forecast continuity and match every digest. The historical check also pins the predecessor, all 30 epoch tips, slot and transaction-count transcript, total block counts and the independently reconstructed epoch 640 root. The epoch 670 snapshot independently checks the final forecast, even though full replay stops after epoch 669.
+Each binary record starts with the big-endian 64-bit slot and epoch and 32-byte digest. The first record of each epoch additionally carries current then forecast, each encoded as a 64-bit count and denominator followed by sorted 28-byte pool IDs, 64-bit amounts and 32-byte VRF hashes. At a boundary, recompute from cold state and compare with the promoted cache. Independently reconstruct transaction IDs from original body bytes, rebuild both trees, require forecast continuity and match every digest. The [analyser's file writer](https://github.com/jtranq/ouroboros-consensus/blob/0321b5ae88ea871e315998efb657fd3ceed42585/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser/Analysis/BenchmarkLedgerOps/FileWriting.hs) uses tabs in `ledger.csv`. The final column label covers three Conway statistics. Join the rows one to one with the disk blocks in order. Check the slot, gap from the previous slot, encoded block size and transaction count. For a cold private run, the first gap is zero. For a resumed run the gap starts at the checkpoint. Empty blocks must report zero transaction bytes and execution steps. The CSV omits the ledger application mode, so it cannot demonstrate full validation on its own. The analyser patch refuses reapplication. The [pinned benchmark](https://github.com/jtranq/ouroboros-consensus/blob/0321b5ae88ea871e315998efb657fd3ceed42585/ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser/Analysis.hs#L677-L803) validates the header and applies the block before the observer runs. Its clock excludes the observer and is unsuitable for qualifying production overhead.
+
+The historical check also pins the predecessor, all 30 epoch tips, slot and transaction-count transcript, total block counts and the independently reconstructed epoch 640 root. The epoch 670 snapshot independently checks the final forecast, even though full replay stops after epoch 669.
 
 ### Predecessor codec experiment
 

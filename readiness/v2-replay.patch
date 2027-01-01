@@ -141,14 +141,13 @@
  {-# LANGUAGE FlexibleInstances #-}
  {-# LANGUAGE NamedFieldPuns #-}
  {-# LANGUAGE OverloadedStrings #-}
-@@ -20,6 +21,15 @@
+@@ -20,6 +21,14 @@
    , mkLedgerDBBackend
    ) where
  
 +import qualified Cardano.Ledger.Shelley.API as SLBlock
 +import qualified Data.SOP.Strict as NS
 +import qualified Ouroboros.Consensus.Cardano.Block as V2
-+import qualified Ouroboros.Consensus.HardFork.Combinator.Basics as HF
 +import qualified Ouroboros.Consensus.HardFork.Combinator.Ledger as HF
 +import qualified Ouroboros.Consensus.HardFork.Combinator.State as HF
 +import qualified Ouroboros.Consensus.Shelley.Ledger.Block as V2
@@ -157,7 +156,7 @@
  import qualified Cardano.Chain.Block as Byron.Block
  import qualified Cardano.Chain.Genesis as Byron.Genesis
  import qualified Cardano.Chain.UTxO as Byron.UTxO
-@@ -207,6 +217,17 @@
+@@ -207,6 +216,17 @@
      | otherwise = Right path
  
  instance HasAnalysis (CardanoBlock StandardCrypto) where

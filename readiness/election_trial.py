@@ -349,7 +349,11 @@ if __name__ == "__main__":
     folder = args.folder
     archive = folder / "network.cbor.gz"
     if args.run:
-        trial = run(*(p.resolve() for p in args.run))
+        from v2_suite import retain, tools
+
+        local = tuple(p.resolve() for p in args.run)
+        before = tools(*local)
+        trial = run(*local)
         report, proofs = check_network(trial)
         from check_independent import signed
         from praos_replay import network
@@ -370,7 +374,8 @@ if __name__ == "__main__":
 
         try:
             exercise(args.run[0].resolve(), args.run[1].resolve(), folder / "fork")
-            relay_exercise(args.run[0].resolve(), args.run[1].resolve(), folder / "relays")
+            relay_exercise(*local[:2], folder / "relays")
+            retain(folder, before, *local)
         except Exception as error:
             import os
 
