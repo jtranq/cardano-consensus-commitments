@@ -61,8 +61,11 @@ def link(target, rtt_ms, jitter_ms, mbps=100, *, cpus=None, capture=None):
         maxLateMs=0.0,
     )
     errors = []
+    connections = set()
 
     async def connect(reader, writer):
+        handler = asyncio.current_task()
+        connections.add(handler)
         writers = [writer]
         try:
             peer, out = await asyncio.wait_for(asyncio.open_connection("127.0.0.1", target), 5)
@@ -86,6 +89,7 @@ def link(target, rtt_ms, jitter_ms, mbps=100, *, cpus=None, capture=None):
         except* Exception as exc:
             errors.append(exc)
         finally:
+            connections.discard(handler)
             for stream in writers:
                 stream.close()
 
@@ -95,6 +99,13 @@ def link(target, rtt_ms, jitter_ms, mbps=100, *, cpus=None, capture=None):
         async with server:
             ready.set_result((server.sockets[0].getsockname()[1], asyncio.get_running_loop(), stop))
             await stop.wait()
+            # A partition can end the link while both nodes are still running.
+            # Server.wait_closed() may wait for these clients to disconnect.
+            server.close()
+            clients = list(connections)
+            for handler in clients:
+                handler.cancel()
+            await asyncio.gather(*clients, return_exceptions=True)
 
     def run():
         try:

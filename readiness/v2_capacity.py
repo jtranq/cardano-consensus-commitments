@@ -59,6 +59,22 @@ def trial(binary, cli, work):
     return record
 
 
+def submit_demand(conn, payment, record):
+    """Only a typed mempool time rejection for this exact ID permits one retry."""
+    response = conn.exchange(6, [0, [6, cbor2.CBORTag(24, payment.tx)]])
+    match response:
+        case [1]:
+            return
+        case [2, [[6, [[7, str() as reason]]]]] if (
+                reason.startswith("MempoolTxTooSlow (")
+                and f'SafeHash "{payment.txid.hex()}"' in reason):
+            record.setdefault("slowSubmissions", []).append(dict(tx=payment.txid.hex(), reason=reason))
+            print("Retrying once after explicit rejection", reason, flush=True)
+            conn.submit(payment.tx)
+        case _:
+            raise ValueError(f"transaction rejected {str(response)[:320]}")
+
+
 def drive(cli, seed, details, log, record, lead, observe=None):
     """Submit the fixed schedule at adopted blocks. The observer may manage a relay."""
     model = query(cli, log, MAGIC, "protocol-parameters")["costModels"]["PlutusV2"]
@@ -82,7 +98,7 @@ def drive(cli, seed, details, log, record, lead, observe=None):
                 for payment in schedule[cursor]:
                     if sent == 1:
                         record["rejection"] = reject_wrong_answer(conn, bad)
-                    conn.submit(payment.tx)
+                    submit_demand(conn, payment, record)
                     sent += 1
             if cursor >= BATCHES + 8 and epoch >= 2:
                 break
@@ -222,6 +238,14 @@ def audit_chain(record, *, signed, heap, lead, fault=None):
                 "missing nonempty control or descendant")
         details = dict(control=fault, firstInvalid=failures[0], invalidBlocks=len(failures),
                        expectedSha256=trace.hexdigest(), expectedBoundaryProofs=openings)
+    if "slowSubmissions" in record:
+        slow = record["slowSubmissions"]
+        retried = {s["tx"] for s in slow}
+        require(slow and len(slow) == len(retried) and retried <= {tx.hex() for tx in seen}
+                and all(s["reason"].startswith("MempoolTxTooSlow (")
+                        and f'SafeHash "{s["tx"]}"' in s["reason"] for s in slow),
+                "wrong submission retry")
+        details["slowSubmissions"] = slow
     return dict(tool="control" if fault else ("candidate" if signed else "stock"),
                 signedCommitments=signed and fault is None,
                 networkMagic=MAGIC, heapLimitMiB=heap,

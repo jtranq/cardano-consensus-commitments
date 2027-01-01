@@ -405,6 +405,10 @@ The [candidate workflow](../.github/workflows/candidate.yml) enables this trial 
 
 ## Signed rejection during script traffic
 
+The [first full-size attempt at 180294f](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53169099383/job/164646973517) **failed** during the missing-field workload. After 7,807 submissions at the start of epoch three, a later submission received `MempoolTxTooSlow` with a duration of 5.193143701 seconds. The [job record](../results/qualification/delayed-timeout.json) preserves the transaction ID, exact reason, progress, tool hashes and smaller suite. The driver exited before collecting the validator's decision or starting the false-forecast workload. Neither case counts. The runtime also reported an 8.72 s maximum major GC pause on the producer. The data do not establish a causal link.
+
+Subsequent functional trials allow one resubmission of identical bytes only after that explicit mempool rejection names the exact transaction ID. Every retry goes in the report. A second rejection, any other rejection or an ambiguous connection error stops the case. The checker still requires every scheduled transaction to appear exactly once in order. It checks any recorded retry against those IDs. A retry does not erase the original delay or qualify a performance observation. The workflow attempts both controls separately and still fails if either one fails.
+
 The optional `late_controls` job input or a `[late-controls]` push on main selects two additional private producers. The build links the ordinary candidate first. Each test producer is built separately, with the same activation predicate as the candidate. They follow v2 until the first nonempty block of epoch two. On every nonempty block in that epoch, one omits the commitment and the other uses BLAKE2b-256 of the forecast root in place of the root. All other inputs to the digest stay unchanged. The producer can extend its own branch. The validator always runs the unmodified v2 executable identified by the private suite.
 
 Use a fresh build and suite as described [below](#rechecking-a-private-suite), enabling the extra binaries when building. The two cases run sequentially. Each starts two fresh databases, uses the [same full-size genesis procedure and schedule](#two-nodes-at-full-utxo-count) and leaves the peer connected during both transitions. Each run checks the complete producer schedule separately from the shorter validated prefix.
@@ -420,6 +424,23 @@ done
 ```
 
 The checker requires the exact first offending header hash, the independently expected commitment, the actual supplied value or its absence and an `InvalidCommitment` error. The validator's selected tip must equal the parent of that block, every retained prefix byte must match, and every observed valid candidate must belong to that prefix. The checker only accepts the specified departures from the encoding. Its expected roots after rejection refer to the producer's branch. The live node checks signatures and ledger validity. The offline reader checks the recorded data, including header width and body hashes. Synthetic tests with placeholder signatures only exercise that reader. A rejection on one branch alone cannot demonstrate recovery from a competing valid fork.
+
+## Partition under script traffic
+
+The [partition trial](../readiness/v2_partition.py) starts two private producers on a loopback link with the full output count. After at least five shared blocks it closes the link. Both spend the same initial output. The primary submits 1,024 demand rows and sends payments to a delegated address. The second producer submits the first eight rows and returns payments to an enterprise address. Each branch exercises Plutus V2 and the incorrect redeemer. After observing an epoch-two block, the driver stops the smaller producer and restarts its database as a relay. It requires a new fork switch after restart, a shared prefix, competing descendants, rollback depth within the security parameter and identical winning blocks through the workload cutoff.
+
+The audit follows parent hashes from each selected tip because a volatile database can still contain discarded blocks. It checks branch-specific stake and transaction roots, both recovered distributions, the conflicting spend and the losing branch's script positions. Substituting the winner's view into discarded blocks must change their calculated commitments in epochs one and two. The trial rejects a late socket reopening if no workload transactions remain. The selection event comes from the full node. Header validity alone cannot establish which fork to select or whether a block is settled.
+
+Two upstream attempts informed the design. The initial proxy waited for live connections during shutdown and timed out. The revised proxy closes both ends, with a regression test on a live socket. In the next attempt the split followed height 4 at slot 161. The primary submitted all 8,919 transactions, but the pool with the 701st largest weight did not reach a second boundary within 500 seconds. That run retained no competing tip trace. The revised trial records each observed competing height and gives the smaller producer the 601st largest weight, preserving the 2,875-weight multiset. Neither earlier attempt proves rollback.
+
+Use workflow input `partition` or a `[full-fork]` push on main. The candidate job pins the same CLI, binary and plan used by the other private tests. For a local run use unused output directories.
+
+```sh
+python3 readiness/v2_partition.py "$BRANCH" --suite "$EVIDENCE/suite.json" --run "$BUILD/honest" "$CLI"
+python3 readiness/v2_partition.py "$BRANCH" --suite "$EVIDENCE/suite.json"
+python3 readiness/v2_partition.py "$UPSTREAM_BRANCH" --stock --run "$STOCK" "$CLI"
+python3 readiness/v2_partition.py "$UPSTREAM_BRANCH" --stock
+```
 
 ## Rechecking a private suite
 

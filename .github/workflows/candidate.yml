@@ -13,6 +13,10 @@ on:
         type: boolean
         default: false
         description: Require both signed rejection cases under full-size script traffic
+      partition:
+        type: boolean
+        default: false
+        description: Partition two producers with conflicting transactions and rejoin as a relay
 
 permissions:
   contents: read
@@ -75,6 +79,7 @@ jobs:
           tools/bin/cardano-cli --version
           tools/bin/cardano-node --version
       - name: Reject invalid headers, restart and compare cached and fresh roots
+        id: private
         timeout-minutes: 10
         run: |
           if [[ $PROFILE == v2 ]]; then
@@ -163,13 +168,15 @@ jobs:
         if: env.V2_LATE_CONTROLS == 'true'
         timeout-minutes: 85
         run: |
+          status=0
           for fault in missing incorrect; do
             python3 -u readiness/v2_pair.py "$RUNNER_TEMP/controls/$fault" --fault "$fault" \
               --suite "$RUNNER_TEMP/elections/suite.json" \
-              --run "$RUNNER_TEMP/$PROFILE/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
+              --run "$RUNNER_TEMP/$PROFILE/honest" "$RUNNER_TEMP/tools/bin/cardano-cli" || status=1
           done
+          exit "$status"
       - name: Retain the two public rejection records
-        if: env.V2_LATE_CONTROLS == 'true'
+        if: "!cancelled() && env.V2_LATE_CONTROLS == 'true' && steps.private.outcome == 'success'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-delayed-controls
@@ -193,3 +200,33 @@ jobs:
             python3 readiness/v2_pair.py "$RUNNER_TEMP/controls-copy/$fault" --fault "$fault" \
               --suite "$RUNNER_TEMP/elections/suite.json"
           done
+      - name: Partition the full-size network and follow the winning branch
+        id: fork
+        if: "!cancelled() && matrix.profile == 'v2' && steps.private.outcome == 'success' && (inputs.partition || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-fork]')))"
+        timeout-minutes: 60
+        run: |
+          python3 -u readiness/v2_partition.py "$RUNNER_TEMP/partition" \
+            --suite "$RUNNER_TEMP/elections/suite.json" \
+            --run "$RUNNER_TEMP/$PROFILE/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
+      - name: Retain the partition and selected chains
+        if: "!cancelled() && steps.fork.outcome == 'success'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-partition
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/partition/network.cbor.gz
+            ${{ runner.temp }}/partition/summary.json
+      - name: Download the partition evidence
+        if: "!cancelled() && steps.fork.outcome == 'success'"
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: v2-partition
+          path: ${{ runner.temp }}/partition-copy
+          digest-mismatch: error
+      - name: Reconstruct both sides of the partition
+        if: "!cancelled() && steps.fork.outcome == 'success'"
+        run: |
+          cmp "$RUNNER_TEMP/partition/summary.json" "$RUNNER_TEMP/partition-copy/summary.json"
+          python3 readiness/v2_partition.py "$RUNNER_TEMP/partition-copy" --suite "$RUNNER_TEMP/elections/suite.json"

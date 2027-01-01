@@ -198,7 +198,7 @@ def check_control(record, result):
                 rejectionReason="InvalidCommitment", linkBytes=record["link"]["bytes"])
 
 
-def report(folder, signed, suite=None, fault=None):
+def load_trial(folder, signed, suite, fault):
     raw = (folder / "network.cbor.gz").read_bytes()
     data = cbor2.loads(gzip.decompress(raw))
     require(fault == data.get("control") and (signed or not fault), "wrong trial mode")
@@ -212,42 +212,54 @@ def report(folder, signed, suite=None, fault=None):
         require(signed and data["cli"] == tools["cli"] and tools["build"]["candidate"] ==
                 dict(binary=data["binary"], plan=data["plan"]), "different private suite")
     regenerate(data)
+    return data, sha256(raw).hexdigest()
+
+
+def report(folder, signed, suite=None, fault=None):
+    data, archive = load_trial(folder, signed, suite, fault)
     result = audit_chain(data, signed=signed, heap=HEAP, lead=LEAD, fault=fault)
     peer = check_control(data, result) if fault else check_peer(data, result["perEpoch"])
-    result.update(peer, archive=sha256(raw).hexdigest(), plan=data.get("plan"))
+    result.update(peer, archive=archive, plan=data.get("plan"))
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(branch_trial=None, branch_audit=None, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("output", type=Path)
     parser.add_argument("--run", type=Path, nargs=2, metavar=("NODE", "CLI"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--stock", action="store_true", help="use the ten-field upstream release")
-    mode.add_argument("--fault", choices=("missing", "incorrect"),
-                      help="require rejection of a signed epoch-two negative control")
+    if not branch_trial:
+        mode.add_argument("--fault", choices=("missing", "incorrect"),
+                          help="require rejection of a signed epoch-two negative control")
     parser.add_argument("--suite", type=Path, help="require the candidate and CLI from this suite.json")
     args = parser.parse_args()
     signed = not args.stock
+    fault = getattr(args, "fault", None)
     if args.run:
         args.output.mkdir(parents=True)
         with TemporaryDirectory() as tmp:
             try:
-                data = trial(*(p.resolve() for p in args.run), Path(tmp), signed, args.fault)
+                params = (*(p.resolve() for p in args.run), Path(tmp), signed)
+                data = branch_trial(*params) if branch_trial else trial(*params, fault)
             except Exception:
                 for path in (Path(tmp) / "network").glob("*/stderr"):
                     print(path.parent.name, path.read_text()[-1800:], flush=True)
                 raise
         raw = gzip.compress(cbor2.dumps(data), mtime=0)
         (args.output / "network.cbor.gz").write_bytes(raw)
-    summary = report(args.output, signed, args.suite, args.fault)
+    if branch_audit:
+        data, archive = load_trial(args.output, signed, args.suite, None)
+        summary = branch_audit(data, signed) | dict(archive=archive)
+    else:
+        summary = report(args.output, signed, args.suite, fault)
     target = args.output / "summary.json"
     if args.run:
         write(target, summary)
     require(read(target) == summary, "changed pair result")
     print(json.dumps(summary, indent=2))
     if args.run and signed and os.environ.get("GITHUB_ACTIONS") == "true":
-        label = args.fault or "pair"
+        label = "partition" if branch_trial else (fault or "pair")
         print(f"::notice title=V2 full-size {label}::" + json.dumps(summary, separators=(",", ":")))
 
 

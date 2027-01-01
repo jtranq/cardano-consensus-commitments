@@ -40,6 +40,81 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_only_retry_explicit_slow_rejection_once(self):
+        from unittest.mock import Mock
+        import v2_capacity as v
+        from workload import Payment
+
+        result = json.loads((DATA.parent / "qualification/delayed-timeout.json").read_text())
+        response = result["submissionError"]
+        reason = response[1][0][1][0][1]
+        payment = Payment(b"test", bytes.fromhex(reason.split('"')[1]))
+        conn = Mock()
+        record = {}
+        conn.exchange.return_value = response
+        with patch("builtins.print"):
+            v.submit_demand(conn, payment, record)
+        conn.submit.assert_called_once_with(payment.tx)
+        self.assertEqual(record["slowSubmissions"], [dict(tx=payment.txid.hex(), reason=reason)])
+        for reply in ([1], [2], [2, [[6, [[7, "OtherError"]]]]],
+                      [2, [[6, [[7, reason.replace(payment.txid.hex(), "0"*64)]]]]]):
+            conn = Mock()
+            conn.exchange.return_value = reply
+            if reply == [1]:
+                v.submit_demand(conn, payment, record)
+            else:
+                with self.assertRaises(ValueError):
+                    v.submit_demand(conn, payment, record)
+            conn.submit.assert_not_called()
+        conn.exchange.return_value = response
+        conn.submit.side_effect = ValueError("second rejection")
+        with patch("builtins.print"), self.assertRaisesRegex(ValueError, "second rejection"):
+            v.submit_demand(conn, payment, {})
+        conn.submit.assert_called_once_with(payment.tx)
+
+    def test_partition_closes_both_live_connections(self):
+        from contextlib import ExitStack
+        from links import link
+        import socket
+
+        with ExitStack() as stack:
+            listener = stack.enter_context(socket.socket())
+            listener.settimeout(3)
+            listener.bind(("127.0.0.1", 0))
+            listener.listen()
+            with link(listener.getsockname()[1], 10, 0.1) as (port, stats):
+                client = stack.enter_context(socket.create_connection(("127.0.0.1", port), 3))
+                peer = stack.enter_context(listener.accept()[0])
+                peer.settimeout(3)
+                client.sendall(b"a")
+                self.assertEqual(peer.recv(1), b"a")
+                peer.sendall(b"b")
+                self.assertEqual(client.recv(1), b"b")
+            self.assertEqual(stats["bytes"], 2)
+            self.assertEqual(peer.recv(1), b"")
+            self.assertEqual(client.recv(1), b"")
+
+    def test_partition_needs_a_real_fork_and_selected_tip(self):
+        import v2_partition as v
+
+        chain = read_cbor(DATA / "v2", "network")["chain"]
+        body, key, _ = v.decode_block(chain[-1])
+        tip = dict(block=body[0], slot=body[1], hash=key.hex())
+        rows = v.select(chain, tip, True)
+        self.assertEqual(v.point(rows, tip), len(chain)-1)
+        self.assertEqual(v.intersection(chain, chain[:3] + [b"other"]), 3)
+        for invalid in (chain, chain[:5], [b"other"], chain+[b"extra"]):
+            with self.assertRaises(ValueError):
+                v.intersection(chain, invalid)
+        with self.assertRaises(ValueError):
+            v.intersection([0]+[1]*(v.K+2), [0]+[2]*(v.K+1))
+        for invalid in (tip | dict(hash="0"*64), tip | dict(slot=tip["slot"]+1),
+                        tip | dict(block=-1)):
+            with self.assertRaises(ValueError):
+                v.point(rows, invalid)
+        with self.assertRaises(ValueError):
+            v.select(chain[:4]+chain[5:], tip, True)
+
     def test_full_size_stock_chain(self):
         import v2_pair as pair
 
