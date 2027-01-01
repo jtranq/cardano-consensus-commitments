@@ -14,7 +14,7 @@ The producer and validator use the [v2 sources](https://github.com/jtranq/cardan
 | Checkpoint behavior | The [checkpoint tests](praos.md#rejection-and-fork-tests) cover stale keys, rollback and stopping at the last authenticated distribution. |
 | Private relay and fork recovery | [The archived trial](#rechecking-a-private-suite) checked a common tip, relay catch-up and a separate 75-block rollback across two boundaries on the same build. |
 | Full ledger, epochs 640–669 | Open. The [638,103-block scan](#historical-transaction-and-commitment-scan) reuses archived ledger weights. Header-only replay is insufficient. |
-| Sustained multi-node load and faults | Open. The [private trials](#observed-private-result) cover signed negative controls, a switch between competing Plutus branches, two delayed relays, rollback and restart. The trials do not cover sustained mainnet-scale UTxOs and scripts with faults. |
+| Sustained multi-node load and faults | Open. The [private trials](#four-epochs-with-a-relay-outage) cover signed negative controls, a switch between competing Plutus branches, two delayed relays, rollback and restart. The trials do not cover sustained mainnet-scale UTxOs and scripts with faults. |
 | Performance | Open. Require strict one-sided 95% upper bounds on the median paired increase over upstream for each workload and hardware class. Limits are 1% added sync time, 2% added peak RSS and 1 ms each for forging and validation p99. No v2 production pair has been accepted here. See the [preregistration and statistical method](statistics.md). |
 
 ## Independent comparison
@@ -311,6 +311,53 @@ The [v2 job at 13e38b4](https://github.com/jtranq/cardano-consensus-commitments/
 | Near and distant proxy bytes, both directions | 1,324,911 and 1,321,984 |
 
 All three nodes agreed through block 131. The trial observed one epoch-two block, enough to check promotion but insufficient to measure sustained performance after promotion. Link counters include protocol traffic and catch-up. They do not isolate incremental bandwidth. The separate fork trial at 1,000 outputs switched from a 62-block branch to a 623-block branch. After 60 blocks of rollback the node matched the winning view on restart. Fresh replay checked the first 316 blocks through the epoch-one boundary. The checks on both frozen branches and the resumed digest passed. This run retained notices only. Repeat runs generate new signing keys and distinct histories.
+
+### Four epochs with a relay outage
+
+The [v2 job at bf10710](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53153653413/job/164598289613) passed on the same producer binary and Cabal plan as the [previous private replay](#private-credential-replay). See the [observations and manifest](../results/qualification/private-promotion.json). One producer and two validating relays agreed on 233 blocks with 50,000 initial outputs and 2,875 registered pools. The distant relay reported height 27 before shutdown. The producer was at height 28 after shutdown, passed the first epoch-one block at height 64 and reached height 65 before the relay was restarted. The relay caught up to height 232. This preserved script traffic through both sides of each of three boundaries.
+
+| Epoch | Blocks | Transactions | Plutus V2 spends |
+| --- | ---: | ---: | ---: |
+| 0 | 64 | 781 | 195 |
+| 1 | 65 | 798 | 200 |
+| 2 | 84 | 644 | 161 |
+| 3, partial | 20 | 94 | 23 |
+| Total | 233 | 2,317 | 579 |
+
+Both Python implementations agreed on 23,000 pool proofs, 2,317 transaction proofs and rejection of 161,000 pool mutations and 11,585 transaction mutations. The separate fork run rolled back 84 blocks of an 86-block chain, recovered a 647-block chain and fully replayed 314 immutable blocks through the first boundary.
+
+The payment test covered 129 signed blocks. From the relay's immutable database, the analyser fully validated 65 epoch-zero blocks and the first epoch-one block. The current stake at that boundary was 720,000,000,000,000 lovelace and the forecast was 720,000,100,000,000. The 100 ADA difference matched the one payment. Both maps included three pools and two had produced no blocks in the observed portion of each epoch. The resumed record reproduced the changed credential maps and the next signed boundary promoted the forecast. In both signed negative controls the [typed rejection and reapplication tests](#rejection-on-reapplication) passed on the initial and restored states. CI repeated them on the downloaded archive and detected all six altered copies. To recheck the retained archive use `RUN=53153653413` and `JOB=164598289613` at `bf10710` with the [suite instructions](#rechecking-a-private-suite).
+
+The faults were exercised in separate trials on a single build. Neither the 50,000-output relay workload nor the 1,000-output fork reaches mainnet scale. Sustained faults and competing chains at production load remain open.
+
+## Full-size upstream fixture
+
+One unmodified 11.2.4 Linux producer loaded the large genesis, processed the entire demand file and rejected the deliberately incorrect Plutus redeemer. The [archived observations](../results/qualification/upstream-capacity/summary.json) cover three epoch transitions. Each script spend uses the same Plutus V2 program. The workload has 10,734,520 initial outputs and 2,875 private registrations with the historical weights. Most outputs are dormant enterprise addresses. The test uses private magic 20261228, 10 ms slots, 14,000 slots per epoch, two GHC capabilities and an 11 GiB heap limit. Demand is paced by block adoption. This is a capacity check for one stock node on a 16 GiB Linux workspace.
+
+| Private epoch | Blocks | Transactions | Plutus V2 spends | Deposits |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 299 | 2,973 | 743 | 266 |
+| 1 | 351 | 2,907 | 727 | 298 |
+| 2 | 239 | 2,092 | 523 | 207 |
+| 3, partial | 144 | 947 | 237 | 115 |
+| Total | 1,033 | 8,919 | 2,230 | 886 |
+
+The endpoint was slot 48,145. At the first boundary 2,987 transactions had been submitted and 2,973 had reached the chain. Counting submissions instead of inclusions would therefore use the wrong transaction cutoff. The 266 included deposits moved 26,600 ADA into delegated stake. Using the actual recipient credentials reproduced every epoch-two pool balance. The node's Linux `wait4` high-water mark was 8,076,912 KiB (7.70 GiB) including startup. The 226.67 s from launching the process to checking the three sampled dormant outputs includes waiting for the chosen genesis time. Neither measure estimates incremental overhead.
+
+The [capacity checker](../readiness/v2_capacity.py) reconstructs the full 740,845,964-byte initial funds file and the final Shelley genesis in temporary storage. It compares their digests, counts entries, checks genesis delegations, issued header keys, block linkage and body hashes, verifies the submitted transaction order against inclusion, and checks script witnesses and the ledger's invalid-index list. It reconstructs both election roots per epoch with the two Python implementations and rechecks all 8,919 transaction paths and 44,595 negative cases against hypothetical v2 digests. The stock headers have ten fields and do not sign those digests. The compact archive contains public genesis data, snapshots, demand IDs, block bytes and run observations. It cannot authenticate the host, prove script execution offline or replay consensus and ledger validation by itself.
+
+With the repository requirements installed, run the first command to recheck the retained inputs. The remaining commands start a new single-node trial on Linux. Set `WORK` to an empty work directory and `OUT` to a new path. New keys change the schedule, hashes and measurements.
+
+```sh
+python3 readiness/v2_capacity.py results/qualification/upstream-capacity
+gh release download 11.2.4 --repo IntersectMBO/cardano-node \
+  --pattern cardano-node-11.2.4-linux-amd64.tar.gz -O "$WORK/tools.tgz"
+echo "fb69ec27ecf7ccaa9b44cdc0d4b3cc1e1a97898947b649a451faa9cd48ed5540  $WORK/tools.tgz" | sha256sum -c -
+tar -xzf "$WORK/tools.tgz" -C "$WORK"
+python3 readiness/v2_capacity.py "$OUT" --run "$WORK/bin/cardano-node" "$WORK/bin/cardano-cli"
+```
+
+The release producer and CLI report node revision `206291115de9cc2c6661827e60748468062f421b`. No v2 node, validating peer, competing fork or paired performance comparison participated in this run. A production exercise still needs the full candidate network under sustained load and faults. Do not combine this upstream result with a small v2 run to claim that criterion.
 
 ## Rechecking a private suite
 

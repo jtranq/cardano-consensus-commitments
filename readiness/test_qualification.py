@@ -40,6 +40,19 @@ from replay_memory import (
 
 
 class RelayWorkload(unittest.TestCase):
+    def test_upstream_capacity_archive(self):
+        import v2_capacity as v
+        from hashlib import sha256
+
+        folder = DATA.parent / "qualification/upstream-capacity"
+        record = read_cbor(folder, "capacity")
+        archive = sha256((folder / "capacity.cbor.gz").read_bytes()).hexdigest()
+        self.assertEqual(v.audit(record) | dict(archiveSha256=archive), v.read(folder / "summary.json"))
+        for change in (dict(probes={}), dict(binary="0"*64), dict(traffic="1"*64),
+                       dict(chain=record["chain"][1:]), dict(batches=record["batches"][:-1])):
+            with self.assertRaises(ValueError):
+                v.audit(record | change)
+
     def test_signed_rejection_records(self):
         import re
         import election_trial as v

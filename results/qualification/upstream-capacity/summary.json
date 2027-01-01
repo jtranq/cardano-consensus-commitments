@@ -1,0 +1,68 @@
+{
+  "tool": "stock",
+  "signedCommitments": false,
+  "networkMagic": 20261228,
+  "heapLimitMiB": 11264,
+  "slotMs": 10,
+  "epochLength": 14000,
+  "leadSeconds": 240,
+  "outputs": 10734520,
+  "pools": 2875,
+  "demandRows": 1024,
+  "perEpoch": [
+    {
+      "blocks": 299,
+      "transactions": 2973,
+      "scripts": 743,
+      "deposits": 266
+    },
+    {
+      "blocks": 351,
+      "transactions": 2907,
+      "scripts": 727,
+      "deposits": 298
+    },
+    {
+      "blocks": 239,
+      "transactions": 2092,
+      "scripts": 523,
+      "deposits": 207
+    },
+    {
+      "blocks": 144,
+      "transactions": 947,
+      "scripts": 237,
+      "deposits": 115
+    }
+  ],
+  "transactions": 8919,
+  "scripts": 2230,
+  "blocks": 1033,
+  "tip": "2acb903158a23e1b1aa2395dfb827dfd2cc96028923584331c18cb3f0409551d",
+  "lastSlot": 48145,
+  "firstStakeChange": 26600000000,
+  "hypotheticalSha256": "a4ddc417aa81099c15e589cf6187ed8d425ec45691a898dab1d0807b5a3ac639",
+  "roots": [
+    "173badbc664a2de9a109b4b758fdb487c07bb2e42ee1aaea9c547f7da256aac4",
+    "173badbc664a2de9a109b4b758fdb487c07bb2e42ee1aaea9c547f7da256aac4",
+    "de613492f41e4bda816addc903fb91f8d8d5c780913a3d148a8bdfe5ed556a64",
+    "4c032c8123bf0b63cfd6f561acb09b70e73f52e8a708833acf2cf5de011a22ee",
+    "5b09eb2ecb4e12096f66e05ad442a9ae4ee312c770efc458b21c05016daf3af6"
+  ],
+  "scriptBlake2b256": "85acb0d713b109da6a3c941e1c1f62cf69307d7ea1497c651f97bd87fd4ad353",
+  "binary": "811e12bbc9bb035fa8f840d3fdab205abd53a2a46031a4eb05f434451f189ceb",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "traffic": "f37d4f7fae7f016915f308e1d39b31230c73350e80ef2ba0430e94075813ebbb",
+  "fundsBytes": 740845964,
+  "fundsSha256": "cd192a194c733a098dba2b7e9524914f6371a62f13b9374b6097630f112f94c5",
+  "genesis": "dae664f5a8d09e7574c51e45f24981cee811c93ccc42c2de6ebfe600e1de170c",
+  "probes": {
+    "f930a501e1335e2d371283adb41f80e2c72f6ebf3b8b4968e579f2464ee49be7#0": 2000000,
+    "3eac162d66e5447fa47a445994213f7f9a14181860c53a641d5a1dedeb42792f#0": 2000000,
+    "a2abfd088e890ac3576022ef4acdb79a8af8c7ddd14a6fbe4a601e0188865d07#0": 2000000
+  },
+  "startupToProbesNs": 226674286770,
+  "peakKiB": 8076912,
+  "rejection": "PlutusV2 evaluation failed",
+  "archiveSha256": "474e31daabc89858ba86b57b33e972ffff1e22a14017171f287b1ac1ff34e303"
+}
