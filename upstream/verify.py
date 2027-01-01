@@ -48,6 +48,9 @@ def upstream(tmp, pin):
 def verify(role, pin, tmp, build, export):
     patch = (HERE / (role + ".patch")).read_bytes()
     require(sha256(patch).hexdigest() == pin["sha256"], "patch checksum mismatch")
+    if role == "ledger":
+        overlay = (ROOT / "devnet/v2/ledger.patch").read_bytes()
+        require(sha256(overlay).hexdigest() == pin["overlaySha256"], "codec overlay changed")
     repo = build / role if build else upstream(tmp, pin)
     # Keep the checkout, real index and object store unchanged even on failure.
     objects = tmp / "objects"
@@ -72,6 +75,8 @@ def verify(role, pin, tmp, build, export):
         if role == "consensus":
             blob = run("hash-object", "-w", "--stdin", data=(ROOT / "devnet/v2/Commitment.hs").read_bytes())
             run("update-index", "--cacheinfo", f"100644,{blob},{pin['overlay']}")
+        else:
+            run("apply", "--cached", "--whitespace=error", "-", data=overlay)
         require(run("write-tree") == pin["candidateTree"], "reference plus overlay differs")
         apply(reverse=True)
     else:
@@ -82,6 +87,11 @@ def verify(role, pin, tmp, build, export):
     if role == "consensus":
         expected = run("hash-object", "--stdin", data=(ROOT / "devnet/v2/Commitment.hs").read_bytes())
         require(run("rev-parse", ":" + pin["overlay"]) == expected, "v2 module differs")
+    else:
+        run("apply", "--reverse", "--cached", "--whitespace=error", "-", data=overlay)
+        require(run("write-tree") == pin["referenceTree"], "wrong pre-overlay ledger")
+        run("apply", "--cached", "--whitespace=error", "-", data=overlay)
+        require(run("write-tree") == pin["candidateTree"], "codec overlay differs")
     if export:
         run("checkout-index", "--all", "--prefix=" + str(export / role) + "/")
     apply(reverse=True)

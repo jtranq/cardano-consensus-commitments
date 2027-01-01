@@ -4,7 +4,9 @@
 
 ## Candidate identity
 
-The producer and validator use the [v2 sources](https://github.com/jtranq/cardano-consensus-commitments/tree/e3b8ea3d56f08d137bf6b492fcd2db541cfb070a/devnet). New test executables and the diagnostic analyser are built separately. The [build script](../devnet/build.sh) selects node `206291115de9cc2c6661827e60748468062f421b`, ledger `3dda9d90611784ff3db012c375a184f548c2d898` and consensus `0321b5ae88ea871e315998efb657fd3ceed42585`. The [commitment overlay](../devnet/v2/Commitment.hs) has SHA-256 `f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad`. The signed header still grows by 34 bytes. Activation remains private on magic 20261228. Pin both optimized binaries, Cabal plans, hardware, configuration and raw observations before collecting qualification pairs. A change to the producer or validator invalidates the combined qualification set.
+The current candidate starts from the [earlier v2 sources](https://github.com/jtranq/cardano-consensus-commitments/tree/e3b8ea3d56f08d137bf6b492fcd2db541cfb070a/devnet). New test executables and the diagnostic analyser are built separately. The [build script](../devnet/build.sh) selects node `206291115de9cc2c6661827e60748468062f421b`, ledger `3dda9d90611784ff3db012c375a184f548c2d898` and consensus `0321b5ae88ea871e315998efb657fd3ceed42585`. The [commitment overlay](../devnet/v2/Commitment.hs) has SHA-256 `f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad`. The [v2 codec overlay](../devnet/v2/ledger.patch) pins the commitment field to its prescribed representation. The signed header still grows by 34 bytes. Activation remains private on magic 20261228. Pin both optimized binaries, Cabal plans, hardware, configuration and raw observations before collecting qualification pairs. A change to the producer or validator invalidates the combined qualification set.
+
+The codec change starts a new qualification set. Results on the earlier binary remain useful as controls. Do not count any prior node run toward this candidate's acceptance criteria. The [upstream patches](upstream.md) contain both build overlays. The [cache proof](cache.md) states the ledger assumptions needed for reusing the roots.
 
 | Technical criterion | Evidence and remaining work |
 | --- | --- |
@@ -170,6 +172,14 @@ Epoch 660 accounted for 1,780,896 transactions and the largest worker high-water
 
 The dedicated VM attempt ended before transferring mainnet data because its assigned SSH endpoint refused connections. Both successful scans ran as disposable container jobs. Neither passed through the dedicated Linux qualification runner.
 
+## Canonical commitment field
+
+The [CIP](https://github.com/jtranq/CIPs/blob/c94cc2cb3f04ece726448f1cd6c7baefdd6e8dcc/CIP-consensus-commitments/README.md#header-and-validation) requires exactly `58 20` followed by the 32 digest bytes. The [earlier implementation](https://github.com/jtranq/cardano-consensus-commitments/blob/d7713750b9477cffa86cafc23a6e719c806db446/upstream/ledger.patch#L764-L768) read that field with the general hash decoder. At the pinned revision the [hash instance](https://github.com/IntersectMBO/cardano-ledger/blob/526942ec923cff341ade0560740e5f2834e582ee/libs/cardano-ledger-binary/src/Cardano/Ledger/Binary/Decoding/DecCBOR.hs#L555-L561) delegates to packed bytes, and the [ByteString instance](https://github.com/IntersectMBO/cardano-ledger/blob/526942ec923cff341ade0560740e5f2834e582ee/libs/cardano-ledger-binary/src/Cardano/Ledger/Binary/Decoding/DecCBOR.hs#L416-L418) calls [decodeBytes](https://github.com/IntersectMBO/cardano-ledger/blob/526942ec923cff341ade0560740e5f2834e582ee/libs/cardano-ledger-binary/src/Cardano/Ledger/Binary/Decoding/Decoder.hs#L356-L363). At decoder version 12 that path allows indefinite strings. Digest width alone cannot enforce the CIP encoding.
+
+The [change and executable properties](../devnet/v2/ledger.patch) use `decodeBytesCanonical` followed by the existing typed hash width check for the eleventh field alone. The first ten fields keep the era's decoder. The encoder, KES message, hash domain and activation rule are unchanged. The property tests ordinary hash decoding as a control, accepts legacy and extended producer output, checks the exact 34-byte increase and rejects indefinite, longer length prefixes and wrong digest widths at decoder versions 10 and 12. Reproduce with `bash devnet/build.sh "$BUILD" v2 --negative`. No CIP format change is needed.
+
+A successful build writes `honest.inputs` and, when requested, `v2-analyser.inputs` before restoring source files. Keep both alongside the executables and plans. The [replay checker](../readiness/v2_replay.py) verifies the receipts against the actual binaries and plans, the commitment module above and the compiled Praos source file with SHA-256 `4131957b2b84a669abecb1fdd56250b53cae422851726d82b25844359e6d27a4`. The private suite and paired audit also check the relevant receipts. These records detect accidental mixing. An independent rebuild still needs a trusted source and toolchain.
+
 ## Adversarial encoding
 
 The [comparison script](../scripts/check_independent.py) also gives each of 14 malformed transaction paths its own correctly rehashed anchor. This prevents a root mismatch from hiding a parser error. Both verifiers reject nonminimal and indefinite CBOR, surplus bytes, bad widths and nibbles, unary or malformed branches, empty extensions and extensions leading to leaves or other extensions. Positive syntax controls cover all unsigned CBOR width changes through the maximum 64-bit index. These are isolated path tests, with no claim that a block contains that many transactions.
@@ -252,7 +262,7 @@ Across the 638,103 blocks in the [historical window](../results/readiness/0-on.c
 
 ## Era boundaries
 
-The [lifecycle checker](../devnet/lifecycle/Main.hs) uses hard-fork test configurations to exercise Babbage to Conway and Conway to Dijkstra at slot 2400. Check an absent Babbage cache, a primed translation, fresh versus cached digests on the boundary, the disabled legacy and mainnet domains and a rebuilt Dijkstra cache. These are ledger translation probes against private genesis configurations. Activation still needs an agreed public era, codec and upgrade rehearsal.
+The [lifecycle checker](../devnet/lifecycle/Main.hs) uses hard-fork test configurations to exercise Babbage to Conway and Conway to Dijkstra at slot 2400. Check an absent Babbage cache, a primed translation, fresh versus cached digests on the boundary, the disabled legacy and mainnet domains and a rebuilt Dijkstra cache. The separate [live rehearsal](activation.md) follows a Babbage snapshot, the activation edge, two linked transactions across eras and the Dijkstra successor on an accelerated private network. Activation still needs an agreed public era, codec and upgrade rehearsal.
 
 ## Competing forecasts
 
@@ -361,7 +371,7 @@ The release producer and CLI report node revision `206291115de9cc2c6661827e60748
 
 ## Full-size trials on one build
 
-The private runs below used the same candidate executable, SHA-256 `4c57ca914be6656593ba927ccfa0347b478a7d6c37f534cc17f789befd3f76ad`, and Cabal plan, SHA-256 `d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c`. The [qualification tests](../readiness/test_qualification.py) compare their manifests, CLI, source, binary and plan identities. The two faulty producers are separate fixtures. Each trial uses fresh keys and a new private genesis with 10,734,520 outputs and the same pool weight multiset.
+The private runs below predate the canonical field change and used the same earlier executable, SHA-256 `4c57ca914be6656593ba927ccfa0347b478a7d6c37f534cc17f789befd3f76ad`, and Cabal plan, SHA-256 `d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c`. The [qualification tests](../readiness/test_qualification.py) compare their manifests, CLI, source, binary and plan identities. The two faulty producers are separate fixtures. Each trial uses fresh keys and a new private genesis with 10,734,520 outputs and the same pool weight multiset.
 
 | Exercise | Observation | Evidence |
 | --- | --- | --- |

@@ -670,7 +670,7 @@ index 1fe4465da03e6086276fd5e655fc5fbf82ca8f9d..538f7ec115b0e88e421a1420649d3d29
      cardano-ledger-core:{cardano-ledger-core, testlib},
      cardano-protocol:{cardano-protocol, testlib},
 diff --git a/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs b/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs
-index f0eba9a0a263a77696794e1fc5748883bba1e942..b3568224a3f02ed33b237472d939c7c519abf5fc 100644
+index f0eba9a0a263a77696794e1fc5748883bba1e942..daf7ddda69c8411b1f83a0cbc0d2e5792755bd0f 100644
 --- a/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs
 +++ b/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs
 @@ -29,6 +29,7 @@
@@ -681,17 +681,18 @@ index f0eba9a0a263a77696794e1fc5748883bba1e942..b3568224a3f02ed33b237472d939c7c5
    headerHash,
    headerSize,
  ) where
-@@ -44,7 +45,9 @@ import Cardano.Ledger.Binary (
+@@ -44,7 +45,10 @@ import Cardano.Ledger.Binary (
    Annotator (..),
    DecCBOR (decCBOR),
    EncCBOR (..),
 +  decodeBreakOr,
++  decodeBytesCanonical,
    decodeFixedSized,
 +  decodeListLenOrIndef,
    encodeFixedSized,
    encodeListLen,
    ifDecoderVersionAtLeast,
-@@ -85,6 +88,10 @@ import GHC.Generics (Generic)
+@@ -85,6 +89,10 @@ import GHC.Generics (Generic)
  import Lens.Micro (Lens', lens, to)
  import NoThunks.Class (NoThunks (..))
 
@@ -702,7 +703,7 @@ index f0eba9a0a263a77696794e1fc5748883bba1e942..b3568224a3f02ed33b237472d939c7c5
  -- | The body of the header is the part which gets hashed to form the hash
  -- chain.
  data HeaderBody crypto = HeaderBody
-@@ -108,6 +115,8 @@ data HeaderBody crypto = HeaderBody
+@@ -108,6 +116,8 @@ data HeaderBody crypto = HeaderBody
    -- ^ operational certificate
    , hbProtVer :: !ProtVer
    -- ^ protocol version
@@ -711,7 +712,7 @@ index f0eba9a0a263a77696794e1fc5748883bba1e942..b3568224a3f02ed33b237472d939c7c5
    }
    deriving (Generic)
 
-@@ -191,8 +200,9 @@ instance Crypto crypto => EncCBOR (HeaderBody crypto) where
+@@ -191,8 +201,9 @@ instance Crypto crypto => EncCBOR (HeaderBody crypto) where
        , hbBodyHash
        , hbOCert
        , hbProtVer
@@ -722,7 +723,7 @@ index f0eba9a0a263a77696794e1fc5748883bba1e942..b3568224a3f02ed33b237472d939c7c5
          <> encCBOR hbBlockNo
          <> encCBOR hbSlotNo
          <> encCBOR hbPrev
-@@ -203,36 +213,32 @@ instance Crypto crypto => EncCBOR (HeaderBody crypto) where
+@@ -203,36 +214,36 @@ instance Crypto crypto => EncCBOR (HeaderBody crypto) where
          <> encCBOR hbBodyHash
          <> encCBOR hbOCert
          <> encCBOR hbProtVer
@@ -763,7 +764,11 @@ index f0eba9a0a263a77696794e1fc5748883bba1e942..b3568224a3f02ed33b237472d939c7c5
 +    -- Keep support for the legacy indefinite encoding of ten fields.
 +    commitment <- case size of
 +      Just 10 -> pure (pure Nothing)
-+      Just 11 -> pure (Just <$> decCBOR)
++      -- The extension is exactly 58 20 followed by the 32 digest bytes.
++      -- Other header fields keep the era's ordinary decoding rules.
++      Just 11 -> pure $ do
++        bytes <- decodeBytesCanonical
++        maybe (fail "invalid commitment width") (pure . Just) (Hash.hashFromBytes bytes)
 +      Nothing -> pure $ do
 +        end <- decodeBreakOr
 +        if end then pure Nothing else fail "unexpected field in indefinite HeaderBody"
@@ -784,7 +789,7 @@ index f0eba9a0a263a77696794e1fc5748883bba1e942..b3568224a3f02ed33b237472d939c7c5
  instance Crypto crypto => EncCBOR (HeaderRaw crypto) where
    encCBOR (HeaderRaw body sig) =
 diff --git a/libs/cardano-protocol/test/Main.hs b/libs/cardano-protocol/test/Main.hs
-index 2fc9e8438f315b263d512704839e56385ad21862..35a5accf242e2f4c3001152409cc39e83b94358f 100644
+index 2fc9e8438f315b263d512704839e56385ad21862..b287a8536e5dbafb48d5cd2f19f265671080a970 100644
 --- a/libs/cardano-protocol/test/Main.hs
 +++ b/libs/cardano-protocol/test/Main.hs
 @@ -3,11 +3,17 @@
@@ -801,12 +806,12 @@ index 2fc9e8438f315b263d512704839e56385ad21862..35a5accf242e2f4c3001152409cc39e8
  import qualified Cardano.Protocol.Praos.BlockHeader as Praos
  import qualified Cardano.Protocol.TPraos.BlockHeader as TPraos
 +import qualified Data.ByteString as BS
-+import Data.Either (isLeft)
++import Data.Either (isLeft, isRight)
 +import Data.Proxy (Proxy (..))
  import Test.Cardano.Ledger.Binary (decoderEquivalenceSpec)
  import Test.Cardano.Ledger.Binary.RoundTrip (roundTripCborSpec)
  import Test.Cardano.Ledger.Common
-@@ -18,6 +24,38 @@ import Test.Cardano.Protocol.TPraos.BlockHeader.Arbitrary ()
+@@ -18,6 +24,70 @@ import Test.Cardano.Protocol.TPraos.BlockHeader.Arbitrary ()
  main :: IO ()
  main =
    ledgerTestMain $ do
@@ -827,6 +832,38 @@ index 2fc9e8438f315b263d512704839e56385ad21862..35a5accf242e2f4c3001152409cc39e8
 +                , property (isLeft (decodeBody (BS.snoc prefix 0xf6)))
 +                , property (isLeft (decodeBody (prefix <> BS.pack [0x58, 31] <> BS.replicate 31 0)))
 +                , property (isLeft (decodeBody (BS.cons 0x8c (BS.snoc (BS.tail eleven) 0xf6))))
++                ]
++      it "requires the exact 34-byte commitment field at versions 10 and 12" $
++        property $ \body root ->
++          let legacy = (body :: Praos.HeaderBody StandardCrypto) {Praos.hbCommitment = Nothing}
++              extended = legacy {Praos.hbCommitment = Just root}
++              checkVersion version =
++                let ten = serialize' version legacy
++                    eleven = serialize' version extended
++                    prefix = BS.cons 0x8b (BS.tail ten)
++                    field = serialize' version root
++                    digest = BS.drop 2 field
++                    decodeBody = decodeFull' @(Praos.HeaderBody StandardCrypto) version
++                    rejects bytes = property (isLeft (decodeBody (prefix <> bytes)))
++                 in conjoin
++                      [ BS.length eleven === BS.length ten + 34
++                      , BS.take 2 field === BS.pack [0x58, 0x20]
++                      , eleven === prefix <> field
++                      , property (isRight (decodeBody ten))
++                      , property (isRight (decodeBody eleven))
++                      , rejects (BS.pack [0x59, 0, 32] <> digest)
++                      , rejects (BS.pack [0x5a, 0, 0, 0, 32] <> digest)
++                      , rejects (BS.cons 0x5f (BS.snoc field 0xff))
++                      , rejects (BS.pack [0x58, 31] <> BS.take 31 digest)
++                      , rejects (BS.pack [0x58, 33] <> BS.snoc digest 0)
++                      ]
++              -- A standalone hash uses the ordinary version-12 decoder.
++              -- Keep this control separate from the stricter header field.
++              ordinary = BS.cons 0x5f (BS.snoc (serialize' (natVersion @12) root) 0xff)
++           in conjoin
++                [ checkVersion (natVersion @10)
++                , checkVersion (natVersion @12)
++                , property (either (const False) (== root) (decodeFull' (natVersion @12) ordinary))
 +                ]
 +      it "binds the digest and its presence to the KES signature" $
 +        property $ \body root replacement ->

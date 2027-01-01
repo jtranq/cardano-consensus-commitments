@@ -4,7 +4,7 @@ The [Ledger patch](../upstream/ledger.patch) and [Consensus patch](../upstream/c
 
 | Project | Upstream commit | Changed files | Resulting Git tree |
 | --- | --- | ---: | --- |
-| [Cardano Ledger](https://github.com/IntersectMBO/cardano-ledger/tree/526942ec923cff341ade0560740e5f2834e582ee) | `526942ec` | 8 | `41ef1f44ded671f9712e94906653fe8c252675d9` |
+| [Cardano Ledger](https://github.com/IntersectMBO/cardano-ledger/tree/526942ec923cff341ade0560740e5f2834e582ee) | `526942ec` | 8 | `b301b61895dc07cf6d11155f483c7e0052805d82` |
 | [Ouroboros Consensus](https://github.com/IntersectMBO/ouroboros-consensus/tree/88ae3dbc203891130b77247d9efd0f5606da1533) | `88ae3dbc` | 18 | `313c8dabcc5ae2029cf53bfc0228563ffed8c048` |
 
 ## Verify without a compiler
@@ -15,7 +15,7 @@ Use Bash, Git, GitHub CLI and Python 3.12 or newer. Run from the reference repos
 python3 -S upstream/verify.py --export "$EXPORT"
 ```
 
-The [checker](../upstream/verify.py) fetches the pinned archives with GitHub CLI and reconstructs their complete Git trees in temporary directories. It verifies the base trees before applying either patch. For each patch, it checks the resulting tree, number of changed files and reverse application. It compares the Consensus module against [the exact v2 source](../devnet/v2/Commitment.hs). Omit `--export` for a disposable check. The optional export contains patched source in `ledger` and `consensus`.
+The [checker](../upstream/verify.py) fetches the pinned archives with GitHub CLI and reconstructs their complete Git trees in temporary directories. It verifies the base trees before applying either patch. For each patch, it checks the resulting tree, number of changed files and reverse application. It checks the Consensus module against [the exact v2 source](../devnet/v2/Commitment.hs). It also reverses the [codec change](../devnet/v2/ledger.patch) to the complete reference Ledger tree and reapplies it. Omit `--export` for a disposable check. The optional export contains patched source in `ledger` and `consensus`.
 
 For an existing [v2 build](qualification.md#candidate-identity), start from the opposite side of the comparison. No download is needed.
 
@@ -23,9 +23,9 @@ For an existing [v2 build](qualification.md#candidate-identity), start from the 
 python3 -S upstream/verify.py --build "$BUILD"
 ```
 
-This mode reads the pinned reference commits by object ID, applies the same module substitution as the build in a temporary Git index, reverses each patch to the upstream tree, then reapplies and reverses it. It leaves the checkout and its real index unchanged. It checks committed sources. A modified worktree or a substituted executable needs separate provenance checks. The [full-size trial records](qualification.md#full-size-trials-on-one-build) bind the measured executable and Cabal plan.
+This mode reads the pinned reference commits by object ID, applies the codec change and module substitution used by the build in a temporary Git index, reverses each patch to the upstream tree, then reapplies and reverses it. It leaves the checkout and its real index unchanged. It checks committed sources. A modified worktree or a substituted executable needs separate provenance checks. The [full-size trial records](qualification.md#full-size-trials-on-one-build) bind the measured executable and Cabal plan.
 
-Both upstream archives matched the complete Git trees on 1 January 2027. The Ledger result matched the pinned reference checkout directly. The Consensus result matched the pinned fork after substituting the one module. Comparing the recursive upstream and reference trees found exactly the 26 paths in the patches. No comparison of the default branches or newer releases is implied.
+Both upstream archives matched the complete Git trees on 1 January 2027. The Ledger result matched the pinned reference checkout after the [canonical field change](qualification.md#canonical-commitment-field). The Consensus result matched the pinned fork after substituting the one module. Comparing the recursive upstream and reference trees found exactly the 26 paths in the patches. No comparison of the default branches or newer releases is implied.
 
 ## Review boundaries
 

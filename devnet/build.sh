@@ -250,9 +250,17 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
   fi
   if [[ $mode == v2 ]]; then
     module=ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
-    trap 'git -C consensus restore -- "$module"' EXIT
+    codec=libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs
+    files=("$module")
+    restore_v2_sources() {
+      git -C consensus restore -- "${files[@]}"
+      git -C ledger restore -- "$codec" libs/cardano-protocol/test/Main.hs
+    }
+    trap restore_v2_sources EXIT
+    git -C ledger apply --whitespace=error "$here/v2/ledger.patch"
     cp "$here/v2/Commitment.hs" "consensus/$module"
     build_node honest
+    sha256sum "ledger/$codec" "consensus/$module" honest honest.plan.json >honest.inputs
     codec_tests
     build_lifecycle
     if [[ $inspect == --negative ]]; then
@@ -291,7 +299,6 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
       # Keep the on-chain activation rule and full validation path intact.
       tools=ouroboros-consensus-cardano/src/unstable-cardano-tools/Cardano/Tools/DBAnalyser
       files=("$module" "$tools"/{Analysis,HasAnalysis,Block/Cardano,Run}.hs)
-      trap 'git -C consensus restore -- "${files[@]}"' EXIT
       cp "$here/v2/Commitment.hs" "consensus/$module"
       git -C consensus apply "$here/../readiness/v2-replay.patch"
       if ! cabal build -j"${JOBS:-4}" exe:db-analyser "${opts[@]}" 2>&1 | tee observer-build.log; then
@@ -302,6 +309,7 @@ if [[ $mode == upstream || $mode == integrated || $mode == primed || $mode == re
       fi
       cp "$(cabal list-bin exe:db-analyser "${opts[@]}")" v2-analyser
       cp dist-newstyle/cache/plan.json v2-analyser.plan.json
+      sha256sum "ledger/$codec" "consensus/$module" v2-analyser v2-analyser.plan.json >v2-analyser.inputs
     fi
     exit 0
   fi

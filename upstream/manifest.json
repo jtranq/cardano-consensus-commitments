@@ -7,9 +7,10 @@
       "baseTree": "58ec2f2a9738b88e75efba1adf91556d047f6515",
       "reference": "3dda9d90611784ff3db012c375a184f548c2d898",
       "referenceTree": "41ef1f44ded671f9712e94906653fe8c252675d9",
-      "candidateTree": "41ef1f44ded671f9712e94906653fe8c252675d9",
+      "candidateTree": "b301b61895dc07cf6d11155f483c7e0052805d82",
       "changes": 8,
-      "sha256": "c33138f62724cdace1e01fbd880e889da821c4e5d414ff77ab35b4cc6c3ef4ba"
+      "sha256": "3c7a8bb89f48dd9ed8904b12314ad18297d8150e3a46ce47347346ecf710f888",
+      "overlaySha256": "35bc73d6eebbb005c599bfef9e67d2a02ca960a3289117f5a6f865e3dd81d926"
     },
     "consensus": {
       "upstream": "IntersectMBO/ouroboros-consensus",

@@ -15,12 +15,12 @@ from linux_trial import digest
 from long_sync import read_cbor
 from native_history import CORPUS, RESULT
 from v2_network import recheck as relay_record
-from v2_replay import ROOT, PIN, PRIVATE_FILES, recheck_private
+from v2_replay import ROOT, PIN, PRIVATE_FILES, build_inputs, recheck_private
 
 
 def tools(build, cli, stock):
     # Called on both sides of the entire suite, including the negative controls.
-    return dict(build=identity(build), cli=digest(cli), stock=digest(stock),
+    return dict(build=identity(build), inputs=build_inputs(build), cli=digest(cli), stock=digest(stock),
                 incompatible=digest(build / "incompatible"))
 
 

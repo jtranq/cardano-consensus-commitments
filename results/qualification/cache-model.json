@@ -1,0 +1,34 @@
+{
+  "solver": "4.13.4",
+  "sources": {
+    "formal/cache.py": "043b37b9a006a044daaa9d9def2166e4c31276c938c04152f949252af9e6c559",
+    "devnet/v2/Commitment.hs": "f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad",
+    "upstream/ledger.patch": "3c7a8bb89f48dd9ed8904b12314ad18297d8150e3a46ce47347346ecf710f888",
+    "upstream/consensus.patch": "ef1a283dc820af258a93c7e1abfbae6e3dca9cf9bff78251c0ab80b2eaa3f749"
+  },
+  "unsatNegations": [
+    "cold-start-or-discard",
+    "snapshot-or-translation-prime",
+    "rollback-ancestor-or-discard",
+    "same-epoch",
+    "direct-promotion",
+    "gap-recompute",
+    "no-wrap",
+    "wrong-source-never-promoted",
+    "stale-epoch-read",
+    "all-ticks",
+    "forge-equals-cold",
+    "apply-and-reapply-decision",
+    "successful-step",
+    "early",
+    "missing",
+    "unequal",
+    "rejection-preserves-parent"
+  ],
+  "satControls": [
+    "reuse-removed-tip",
+    "promote-across-gap",
+    "break-adjacent-ledger-law",
+    "accept-absent-after-activation"
+  ]
+}

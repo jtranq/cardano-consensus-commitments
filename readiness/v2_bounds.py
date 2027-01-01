@@ -15,7 +15,7 @@ from allocation import build_info
 from pilot_timings import upper_median
 from qualification import check_plans
 from qualification_host import check_coverage
-from v2_replay import PIN, ROOT, digest
+from v2_replay import PIN, build_inputs, digest
 
 LIMITS = dict(syncPercent=1, rssPercent=2, forgeNs=1_000_000, validationNs=1_000_000)
 ARMS = ("stock", "candidate")
@@ -181,7 +181,7 @@ def evaluate(plan, records):
 
 
 def bind_builds(plan, stock, candidate):
-    require(digest(ROOT / "devnet/v2/Commitment.hs") == PIN, "changed v2 source")
+    inputs = build_inputs(candidate, analyser=False)
     builds = dict(stock=stock, candidate=candidate)
     plans = {}
     for arm, directory in builds.items():
@@ -190,6 +190,7 @@ def bind_builds(plan, stock, candidate):
         require(plan["builds"][arm] == identity, "changed executable or build plan")
         plans[arm] = build_info(path)
     check_plans(plans, historical=False)
+    return inputs
 
 
 def link_replay(build, candidate, output, db, prep, config):
@@ -203,7 +204,7 @@ def link_replay(build, candidate, output, db, prep, config):
             and native["configSha256"] == digest(config), "different replay preparation")
     files = ("honest", "honest.plan.json", "v2-analyser", "v2-analyser.plan.json")
     identities = {name: digest(candidate / name) for name in files}
-    require(receipt["build"] == identities
+    require(receipt["build"] == identities and receipt["inputs"] == build_inputs(candidate)
             and build == dict(binary=identities["honest"], plan=identities["honest.plan.json"]),
             "replay and paired study used different candidates")
     summary = (output / "summary.json").read_bytes()
@@ -244,10 +245,10 @@ def main():
             print(json.dumps(key))
         return
     stock, candidate, records = args.audit
-    bind_builds(plan, stock, candidate)
+    inputs = bind_builds(plan, stock, candidate)
     with gzip.open(records, "rt") as stream:
         result = evaluate(plan, (json.loads(line, object_pairs_hook=fields) for line in stream))
-    result.update(plan=args.sha256, raw=digest(records), linkedReplay=None, linkedPrivate=None)
+    result.update(plan=args.sha256, raw=digest(records), inputs=inputs, linkedReplay=None, linkedPrivate=None)
     if args.private:
         result["linkedPrivate"] = link_private(plan["builds"]["candidate"], candidate, *args.private)
     if args.replay:

@@ -32,6 +32,10 @@ jobs:
         run: python3 -S -m unittest discover -s scripts -p test_examples.py -v
       - name: Check v2 issuer keys, epoch continuity and proof rejection
         run: python3 -S -m unittest discover -s scripts -p test_v2.py -v
+      - name: Check cache equivalence, nonvacuous premises and negative controls
+        run: |
+          python3 -m pip install -r formal/requirements.txt
+          python3 formal/cache.py --check results/qualification/cache-model.json
       - name: Install the review dependencies
         run: python3 -m pip install -r requirements.txt
       - name: Regenerate the Python vectors and verify the corpus

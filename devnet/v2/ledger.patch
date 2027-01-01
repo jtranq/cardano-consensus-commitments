@@ -1,0 +1,77 @@
+diff --git a/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs b/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs
+index b3568224a3f02ed33b237472d939c7c519abf5fc..daf7ddda69c8411b1f83a0cbc0d2e5792755bd0f 100644
+--- a/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs
++++ b/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs
+@@ -46,6 +46,7 @@ import Cardano.Ledger.Binary (
+   DecCBOR (decCBOR),
+   EncCBOR (..),
+   decodeBreakOr,
++  decodeBytesCanonical,
+   decodeFixedSized,
+   decodeListLenOrIndef,
+   encodeFixedSized,
+@@ -222,7 +223,11 @@ instance Crypto crypto => DecCBOR (HeaderBody crypto) where
+     -- Keep support for the legacy indefinite encoding of ten fields.
+     commitment <- case size of
+       Just 10 -> pure (pure Nothing)
+-      Just 11 -> pure (Just <$> decCBOR)
++      -- The extension is exactly 58 20 followed by the 32 digest bytes.
++      -- Other header fields keep the era's ordinary decoding rules.
++      Just 11 -> pure $ do
++        bytes <- decodeBytesCanonical
++        maybe (fail "invalid commitment width") (pure . Just) (Hash.hashFromBytes bytes)
+       Nothing -> pure $ do
+         end <- decodeBreakOr
+         if end then pure Nothing else fail "unexpected field in indefinite HeaderBody"
+diff --git a/libs/cardano-protocol/test/Main.hs b/libs/cardano-protocol/test/Main.hs
+index 35a5accf242e2f4c3001152409cc39e83b94358f..b287a8536e5dbafb48d5cd2f19f265671080a970 100644
+--- a/libs/cardano-protocol/test/Main.hs
++++ b/libs/cardano-protocol/test/Main.hs
+@@ -12,7 +12,7 @@ import qualified Cardano.Protocol.Leios.BlockHeader as Leios
+ import qualified Cardano.Protocol.Praos.BlockHeader as Praos
+ import qualified Cardano.Protocol.TPraos.BlockHeader as TPraos
+ import qualified Data.ByteString as BS
+-import Data.Either (isLeft)
++import Data.Either (isLeft, isRight)
+ import Data.Proxy (Proxy (..))
+ import Test.Cardano.Ledger.Binary (decoderEquivalenceSpec)
+ import Test.Cardano.Ledger.Binary.RoundTrip (roundTripCborSpec)
+@@ -42,6 +42,38 @@ main =
+                 , property (isLeft (decodeBody (prefix <> BS.pack [0x58, 31] <> BS.replicate 31 0)))
+                 , property (isLeft (decodeBody (BS.cons 0x8c (BS.snoc (BS.tail eleven) 0xf6))))
+                 ]
++      it "requires the exact 34-byte commitment field at versions 10 and 12" $
++        property $ \body root ->
++          let legacy = (body :: Praos.HeaderBody StandardCrypto) {Praos.hbCommitment = Nothing}
++              extended = legacy {Praos.hbCommitment = Just root}
++              checkVersion version =
++                let ten = serialize' version legacy
++                    eleven = serialize' version extended
++                    prefix = BS.cons 0x8b (BS.tail ten)
++                    field = serialize' version root
++                    digest = BS.drop 2 field
++                    decodeBody = decodeFull' @(Praos.HeaderBody StandardCrypto) version
++                    rejects bytes = property (isLeft (decodeBody (prefix <> bytes)))
++                 in conjoin
++                      [ BS.length eleven === BS.length ten + 34
++                      , BS.take 2 field === BS.pack [0x58, 0x20]
++                      , eleven === prefix <> field
++                      , property (isRight (decodeBody ten))
++                      , property (isRight (decodeBody eleven))
++                      , rejects (BS.pack [0x59, 0, 32] <> digest)
++                      , rejects (BS.pack [0x5a, 0, 0, 0, 32] <> digest)
++                      , rejects (BS.cons 0x5f (BS.snoc field 0xff))
++                      , rejects (BS.pack [0x58, 31] <> BS.take 31 digest)
++                      , rejects (BS.pack [0x58, 33] <> BS.snoc digest 0)
++                      ]
++              -- A standalone hash uses the ordinary version-12 decoder.
++              -- Keep this control separate from the stricter header field.
++              ordinary = BS.cons 0x5f (BS.snoc (serialize' (natVersion @12) root) 0xff)
++           in conjoin
++                [ checkVersion (natVersion @10)
++                , checkVersion (natVersion @12)
++                , property (either (const False) (== root) (decodeFull' (natVersion @12) ordinary))
++                ]
+       it "binds the digest and its presence to the KES signature" $
+         property $ \body root replacement ->
+           let original = (body :: Praos.HeaderBody StandardCrypto) {Praos.hbCommitment = Just root}

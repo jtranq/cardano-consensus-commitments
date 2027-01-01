@@ -27,11 +27,39 @@ ROW = Struct(">28sQ32s")
 COUNT = 638103
 ORDER = "91afd4df5bcb302e90922c71b8a130aa5d7902b868388fc31c6e4097a50a5c3e"
 PIN = "f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad"
+CODEC = "4131957b2b84a669abecb1fdd56250b53cae422851726d82b25844359e6d27a4"
+CODEC_PATH = "ledger/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs"
+MODULE_PATH = ("consensus/ouroboros-consensus-cardano/src/shelley/"
+               "Ouroboros/Consensus/Shelley/Ledger/Commitment.hs")
 
 
 def digest(path):
     with path.open("rb") as f:
         return file_digest(f, "sha256").hexdigest()
+
+
+def input_record(identities, *, analyser=True):
+    receipts = {}
+    for name in (("honest", "v2-analyser") if analyser else ("honest",)):
+        plan = name + ".plan.json"
+        expected = [(CODEC, CODEC_PATH), (PIN, MODULE_PATH),
+                    (identities[name], name), (identities[plan], plan)]
+        data = "".join(f"{key}  {path}\n" for key, path in expected).encode()
+        receipts[name] = sha256(data).hexdigest()
+    return dict(codec=CODEC, commitment=PIN, receipts=receipts)
+
+
+def build_inputs(build, *, analyser=True):
+    """Check source identities recorded at link time, before the build restores its overlays."""
+    require(digest(ROOT / "devnet/v2/Commitment.hs") == PIN, "changed commitment module")
+    tools = ("honest", "v2-analyser") if analyser else ("honest",)
+    ids = {name + suffix: digest(build / (name + suffix))
+           for name in tools for suffix in ("", ".plan.json")}
+    report = input_record(ids, analyser=analyser)
+    for name in tools:
+        require(digest(build / (name + ".inputs")) == report["receipts"][name],
+                "different decoder, commitment, executable or plan")
+    return report
 
 
 def unpack(stream, layout):
@@ -404,7 +432,7 @@ def validate_commands(record):
 
 def run_mainnet(build, db, config, prep, output):
     verify([boundary()], replay=True)
-    require(digest(ROOT / "devnet/v2/Commitment.hs") == PIN, "changed candidate")
+    inputs = build_inputs(build)
     predecessor(db)
     native = json.loads((prep / "native.json").read_text())
     require(native["slot"] == START and native["files"] == native_files(db, START)
@@ -419,7 +447,8 @@ def run_mainnet(build, db, config, prep, output):
     record = analyse(build / "v2-analyser", db, config, output / "analysis", MAGIC, COUNT, START)
     after = boundary()
     require(all(digest(build / p) == h for p, h in identities.items()), "changed executable or plan")
-    record.update(before=before, after=after, build=identities, native=native, source=PIN,
+    require(build_inputs(build) == inputs, "changed build inputs")
+    record.update(before=before, after=after, build=identities, native=native, source=PIN, inputs=inputs,
                   observer=digest(ROOT / "readiness/v2-replay.patch"),
                   analysisLogSha256=digest(output / "analysis/analyser.log"))
     validate_commands(record)
@@ -435,6 +464,7 @@ def verify_mainnet(output, db, record):
     folder = output / "analysis"
     require(type(record["exit"]) is int and record["exit"] == 0 and record["networkMagic"] == MAGIC
             and record["source"] == PIN == digest(ROOT / "devnet/v2/Commitment.hs")
+            and record["inputs"] == input_record(record["build"])
             and record["analysisLogSha256"] == digest(folder / "analyser.log")
             and record["observer"] == digest(ROOT / "readiness/v2-replay.patch")
             and record["native"]["slot"] == START
@@ -472,6 +502,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.prepare:
         build, config = args.prepare
+        build_inputs(build)
         predecessor(args.db)
         prepare(build.resolve() / "v2-analyser", args.db.resolve(), config.resolve(),
                 args.output.resolve(), START)

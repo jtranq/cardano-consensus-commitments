@@ -1203,6 +1203,29 @@ class NativeSnapshots(unittest.TestCase):
 
 
 class V2Replay(unittest.TestCase):
+    def test_link_time_codec_and_module(self):
+        import v2_replay as v
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for tool in ("honest", "v2-analyser"):
+                plan = tool + ".plan.json"
+                (root / tool).write_bytes(tool.encode())
+                (root / plan).write_bytes(plan.encode())
+                (root / (tool + ".inputs")).write_text(
+                    f"{v.CODEC}  {v.CODEC_PATH}\n{v.PIN}  {v.MODULE_PATH}\n"
+                    f"{v.digest(root / tool)}  {tool}\n{v.digest(root / plan)}  {plan}\n")
+            full = v.build_inputs(root)
+            self.assertEqual(full["codec"], v.CODEC)
+            self.assertEqual(set(v.build_inputs(root, analyser=False)["receipts"]), {"honest"})
+            for path in root.iterdir():
+                original = path.read_bytes()
+                path.write_bytes(original.replace(v.CODEC.encode(), b"0"*64)
+                                 if path.suffix == ".inputs" else original + b"!")
+                with self.subTest(path=path.name), self.assertRaisesRegex(ValueError, "decoder"):
+                    v.build_inputs(root)
+                path.write_bytes(original)
+
     def test_ledger_csv_and_disk_order(self):
         from io import StringIO
         import v2_replay as v
@@ -1319,7 +1342,7 @@ class V2Bounds(unittest.TestCase):
 
         native = dict(logSha256=digest(prep / "prepare.log"), configSha256=digest(config))
         identities = {p.name: digest(p) for p in files if p.parent == build}
-        record = dict(native=native, build=identities)
+        record = dict(native=native, build=identities, inputs=replay.input_record(identities))
         files[prep / "native.json"] = json.dumps(native).encode()
         files[output / "run.json"] = json.dumps(record).encode()
         candidate = dict(binary=identities["honest"], plan=identities["honest.plan.json"])
@@ -1329,9 +1352,12 @@ class V2Bounds(unittest.TestCase):
 
         with patch.object(Path, "read_bytes", lambda p: files[p]), \
                 patch.object(audit, "digest", digest), \
+                patch.object(audit, "build_inputs", return_value=record["inputs"]), \
                 patch.object(replay, "verify_mainnet", return_value=b"ok") as verify:
             self.assertEqual(link(), digest(output / "summary.json"))
             verify.assert_called_once_with(output, db, record)
+            with patch.object(audit, "build_inputs", return_value={}), self.assertRaises(ValueError):
+                link()
             for path in (prep / "prepare.log", config, output / "summary.json",
                          *(build / name for name in identities)):
                 with self.subTest(path=path), patch.dict(files, {path: b"changed"}):

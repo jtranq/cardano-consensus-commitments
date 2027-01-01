@@ -55,6 +55,7 @@ import qualified Data.ByteString as B
 import qualified Data.ByteString.Builder as Builder
 import qualified Data.ByteString.Lazy.Char8 as Char8
 import Data.Word (Word64)
+import Cardano.Slotting.EpochInfo (epochInfoEpoch)
 import qualified Ouroboros.Consensus.HardFork.History as History
 import PraosOracle (checkPraos)
 #endif
@@ -362,11 +363,18 @@ electionTest config path = do
     blk : _ -> do
       let slot = blockSlot blk
           (body, _) = bodyOf blk
-          gap@(nes, cached) = ticked cfg slot genesis
-      outcome <- Ex.try @History.PastHorizonException (Ex.evaluate (nesEL nes))
-      case outcome of
-        Left _ -> putStrLn ("Gap tick outside history horizon at " ++ show slot)
-        Right observed -> do
+          lookupEpoch :: State -> Either History.PastHorizonException EpochNo
+          lookupEpoch st = runExcept $
+            epochInfoEpoch (HF.epochInfoLedger (configLedger cfg)
+              (HF.hardForkLedgerStatePerEra (forgetLedgerTables st))) slot
+      check "sequential epoch outside history" (either (const False) (== epoch final) (lookupEpoch final))
+      case lookupEpoch genesis of
+        Left _ -> putStrLn ("Gap tick outside history horizon at " ++ show slot
+                            ++ " sequential " ++ show (epoch final))
+        Right target -> do
+          let gap@(nes, cached) = ticked cfg slot genesis
+              observed = nesEL nes
+          check "gap ledger epoch differs from history" (target == epoch final && observed == target)
           check "gap retained cache" (isNothing cached)
           _ <- equivalent "gap tick" slot body gap
           putStrLn ("Gap tick at " ++ show slot ++ " direct " ++ show observed
