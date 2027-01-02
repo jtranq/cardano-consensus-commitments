@@ -1361,6 +1361,96 @@ class V2Replay(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare(broken)
 
+        # Reuse the known transcript but supply the anchor separately, as on mainnet.
+        initial = "13" * 32
+        unsigned = [(e, h[:10], key, ids, width) for e, h, key, ids, width in chain]
+        unsigned[0][1][2] = bytes.fromhex(initial)
+        result = v.compare(BytesIO(stream), unsigned, genesis["networkMagic"],
+                           signed=False, parent=initial, check_paths=True)
+        total = sum(len(entry[3]) for entry in unsigned)
+        self.assertGreater(total, 0)
+        for field, expected in (("valid", total), ("rejected", 5 * total)):
+            self.assertEqual(sum(r["paths"][field] for r in result["epochs"]), expected)
+        with self.assertRaisesRegex(ValueError, "disconnected"):
+            v.compare(BytesIO(stream), unsigned, genesis["networkMagic"], signed=False)
+
+    def test_native_window_provenance(self):
+        import v2_window as w
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in w.FILES.values():
+                (root / name).write_text(name)
+            log = root / "analyser.log"
+            log.write_text("[11s] Started BenchmarkLedgerOps LedgerApply\n[45s] Done\n")
+            tools = dict(build=dict(analyser="a" * 64))
+            native = dict(networkMagic=w.MAGIC, exit=0, analyserSha256="a" * 64,
+                          configSha256=w.pins()["config/mainnet-config.json"],
+                          command=["v2-analyser", "--config", "mainnet-config.json", "--db", "db",
+                                   "--in-mem", "--num-blocks-to-process", "55547",
+                                   "--benchmark-ledger-ops", "--out-file", "ledger.csv",
+                                   "--analyse-from", "205977556", "+RTS", "-N1", "-T", "-s",
+                                   "-A32m", "-M11000m", "-RTS"])
+            native.update({k: w.digest(root / name) for k, name in w.FILES.items()})
+            w.validate(native, root, tools)
+            for field in ("exit", "networkMagic", "analyserSha256", "configSha256", *w.FILES):
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    w.validate({**native, field: "changed"}, root, tools)
+            for index, arg in ((7, "55546"), (8, "--reapply"), (12, "205977555")):
+                wrong = deepcopy(native)
+                wrong["command"][index] = arg
+                with self.assertRaises(ValueError):
+                    w.validate(wrong, root, tools)
+            log.write_text(" LedgerReapply\n[45s] Done\n")
+            native.update(logSha256=w.digest(log))
+            with self.assertRaisesRegex(ValueError, "full validation"):
+                w.validate(native, root, tools)
+
+    def test_window_stock_statistics(self):
+        import v2_window as w
+        with TemporaryDirectory() as tmp:
+            csv = Path(tmp) / "ledger.csv"
+            row = [21, 21] + [1] * 13 + [895, 1, 83, 402]
+
+            def stats(data):
+                csv.write_text("fields\n" + "\t".join(map(str, data)) + "\n")
+                return w.ledger_stats(csv)
+            expected = stats(row)
+            for index in range(19):
+                changed = row.copy()
+                changed[index] += 1
+                self.assertEqual(stats(changed) == expected, 2 <= index < 15)
+
+    def test_window_requires_complete_promotion(self):
+        import v2_window as w
+        reference = json.loads(w.SCAN.read_bytes())
+        checkpoint = json.loads(w.RESULT.read_bytes())
+        roots = checkpoint["proofs"]["roots"] + ["a", "b", "c"]
+        rows = []
+        for i, (epoch, original) in enumerate(reference.items()):
+            txs = original["transactions"]
+            pair = roots[i:i+2]
+            ledger = dict(current=checkpoint["current"] if i == 0 else rows[-1]["ledger"]["forecast"],
+                          forecast=checkpoint["forecast"] if i == 0 else {"sha256": str(i)},
+                          proofs=checkpoint["proofs"] if i == 0 else
+                          dict(roots=pair, valid=5616, rejected=7 * 5616))
+            rows.append(dict(**original, epoch=int(epoch), firstSlot=original["first"][1],
+                             lastSlot=original["last"][1], tip=original["last"][2],
+                             ledger=ledger, current=pair[0], forecast=pair[1],
+                             pools=2809, forecastPools=2807,
+                             poolsWithoutBlocks=2809 - original["issuerPools"],
+                             paths=dict(valid=txs, rejected=5 * txs)))
+        w.compare_window(rows, reference, checkpoint)
+        for bad in (rows[:-1], rows[::-1], rows + rows[-1:]):
+            with self.assertRaises(ValueError):
+                w.compare_window(bad, reference, checkpoint)
+        for target, change in ((rows[2], dict(issuerSha256="wrong")),
+                               (rows[1]["ledger"], dict(current={"sha256": "wrong"})),
+                               (rows[1]["ledger"]["proofs"], dict(valid=5615)),
+                               (rows[3]["paths"], dict(rejected=0)),
+                               (rows[2], dict(poolsWithoutBlocks=0))):
+            with patch.dict(target, change), self.assertRaises(ValueError):
+                w.compare_window(rows, reference, checkpoint)
+
 
 class V2Bounds(unittest.TestCase):
     def test_same_candidate_for_both_private_trials(self):

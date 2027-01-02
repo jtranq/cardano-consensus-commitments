@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      mainnet_window:
+        type: boolean
+        default: false
+        description: Validate 55,547 original mainnet blocks and check every v2 path
       full_size:
         type: boolean
         default: false
@@ -165,6 +169,38 @@ jobs:
         run: |
           cmp "$RUNNER_TEMP/activation/summary.json" "$RUNNER_TEMP/activation-copy/summary.json"
           python3 readiness/v2_activation.py "$RUNNER_TEMP/activation-copy" --suite "$RUNNER_TEMP/elections/suite.json" --vectors
+      - name: Replay mainnet through two complete epochs and three transitions
+        id: window
+        if: matrix.profile == 'v2' && (inputs.mainnet_window || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mainnet-window]')))
+        timeout-minutes: 90
+        run: |
+          free -h
+          df -h "$RUNNER_TEMP"
+          python3 -u readiness/v2_window.py "$RUNNER_TEMP/window" --run \
+            --suite "$RUNNER_TEMP/elections/suite.json" --build "$RUNNER_TEMP/v2"
+      - name: Retain mainnet traces and credential snapshots
+        if: steps.window.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-mainnet-window
+          path: ${{ runner.temp }}/window/report/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+      - name: Download the mainnet diagnostic
+        if: steps.window.outcome == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: v2-mainnet-window
+          path: ${{ runner.temp }}/window-copy
+          digest-mismatch: error
+      - name: Reconstruct all distributions and paths from the downloaded diagnostic
+        if: steps.window.outcome == 'success'
+        timeout-minutes: 45
+        run: |
+          pin=$(sha256sum "$RUNNER_TEMP/window/report/window.json" | cut -d ' ' -f 1)
+          python3 -u readiness/v2_window.py "$RUNNER_TEMP/window" --recheck "$RUNNER_TEMP/window-copy" \
+            --pin "$pin" --suite "$RUNNER_TEMP/elections/suite.json" --build "$RUNNER_TEMP/v2"
       - name: Run the full-size producer and relay with the same build
         id: large
         if: matrix.profile == 'v2' && (inputs.full_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-size]')))

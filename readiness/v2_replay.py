@@ -11,7 +11,7 @@ from struct import Struct
 import subprocess
 
 from archive import FIRST, END, RECORD, blocks, decode, first_chunk
-from check_independent import pools, require
+from check_independent import pools, require, tx_cases
 from independent_ledger import boundary as derive_ledger
 from election import Distribution, combine, consensus
 import independent_v2 as other
@@ -116,17 +116,17 @@ def observations(stream, chain, previous):
         yield item
 
 
-def checked_replay(folder, chain, magic, *, signed, previous):
+def checked_replay(folder, chain, magic, *, signed, previous, parent=INITIAL, check_paths=False):
     with (
         (folder / "ledger.csv").open(newline="") as ledger,
         (folder / "roots.bin").open("rb") as f,
         (folder / "roots.bin.ledger").open("rb") as snapshots,
     ):
         return compare(f, observations(ledger, chain, previous), magic,
-                       signed=signed, snapshots=snapshots)
+                       signed=signed, snapshots=snapshots, parent=parent, check_paths=check_paths)
 
 
-def compare(stream, chain, magic, *, signed, snapshots=None):
+def compare(stream, chain, magic, *, signed, snapshots=None, parent=INITIAL, check_paths=False):
     """Read each source once. The caller supplies independently decoded blocks."""
     def finish():
         row.update(rootSequenceSha256=sequence.hexdigest(), issuerSha256=issuer_order.hexdigest(),
@@ -136,11 +136,12 @@ def compare(stream, chain, magic, *, signed, snapshots=None):
 
     epochs = []
     order = sha256()
+    transaction_roots = sha256()
     previous = None
     last = -1
     height = None
     if not signed:
-        previous = bytes.fromhex(INITIAL)
+        previous = bytes.fromhex(parent)
     for e, header, key, ids, width in chain:
         slot, epoch, root = unpack(stream, BLOCK)
         require(slot > last and (slot, epoch) == (header[1], e), "observer slot or epoch")
@@ -181,7 +182,15 @@ def compare(stream, chain, magic, *, signed, snapshots=None):
                 f"wrong active issuer at {slot}")
         issuers.add(pool)
         issuer_order.update(pool + vrf)
-        tx, _ = other.transactions(ids)
+        if check_paths:
+            proofs = tx_cases(ids, context=(magic, slot, epoch, root), state=pair)
+            tx = bytes.fromhex(proofs["root"])
+            transaction_roots.update(tx)
+            counts = row.setdefault("paths", dict(valid=0, rejected=0))
+            for name in counts:
+                counts[name] += proofs[name]
+        else:
+            tx, _ = other.transactions(ids)
         expected = other.commitment(magic, slot, epoch, tx, pair)
         require(root == expected == combine(magic, slot, epoch, tx, pair),
                 f"v2 digest mismatch at {slot}")
@@ -197,7 +206,10 @@ def compare(stream, chain, magic, *, signed, snapshots=None):
     require(epochs and not stream.read(1), "missing blocks or extra transcript")
     require(snapshots is None or not snapshots.read(1), "extra ledger snapshot")
     finish()
-    return dict(epochs=epochs, order=order.hexdigest(), signed=signed)
+    result = dict(epochs=epochs, order=order.hexdigest(), signed=signed)
+    if check_paths:
+        result["transactionRootsSha256"] = transaction_roots.hexdigest()
+    return result
 
 
 def historical(db):
@@ -297,7 +309,7 @@ def prepare(binary, db, config, out, slot):
     return record
 
 
-def analyse(binary, db, config, out, magic, count, start=None):
+def analyse(binary, db, config, out, magic, count, start=None, *, rts=()):
     out.mkdir()
     trace = out / "roots.bin"
     args = [str(binary), "--config", str(config), "--db", str(db), "--in-mem",
@@ -305,7 +317,7 @@ def analyse(binary, db, config, out, magic, count, start=None):
             "--out-file", str(out / "ledger.csv")]
     if start is not None:
         args += ["--analyse-from", str(start)]
-    args += ["+RTS", "-N1", "-T", "-s", "-RTS"]
+    args += ["+RTS", "-N1", "-T", "-s", *rts, "-RTS"]
     env = dict(os.environ, V2_TRACE=str(trace), V2_DOMAIN=str(magic))
     with (out / "analyser.log").open("xb") as log:
         status = subprocess.run(args, env=env, stdout=log, stderr=subprocess.STDOUT)

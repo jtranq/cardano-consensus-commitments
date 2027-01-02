@@ -1,0 +1,74 @@
+{
+  "version": "11.2.4",
+  "releaseTarSha256": "fb69ec27ecf7ccaa9b44cdc0d4b3cc1e1a97898947b649a451faa9cd48ed5540",
+  "analyserSha256": "1b9d2446c4f0184d5a8d5bae8985d19a623f6eb48f642c35421e72aaaa045447",
+  "host": {
+    "model": "Intel Xeon Platinum 8573C",
+    "memoryLimitBytes": 17179869184,
+    "cpuQuota": 4
+  },
+  "checkpoint": 205977556,
+  "stateSha256": "e153b0ff526a1f4bc51b442cb1452dac3db0819563f8de1f1f0a633629ae39f8",
+  "blockScanSha256": "47503f01e622e0ced55a37b9f73513aa0815565f7adfe2e60ed7cd92921cdb16",
+  "preliminary": {
+    "lastSlot": 206246905,
+    "tip": "851c07d3a926a2d56404a80eba34e33fa85b277626422fe63562956faad16f93",
+    "ledgerCsvSha256": "b71b9dc04c44f00f174a81b431939b3261a567ff4e1e4922823ff6f449bd6312",
+    "logSha256": "bf1445cc7366590ad0e6acddf40141c8186581b8c68cc1917670cc59d17f8bae",
+    "heapResidencyBytes": 4381061040,
+    "ledgerStats": {
+      "blocks": 13535,
+      "executionSteps": 11293017364653,
+      "transactionBytes": 69222147,
+      "observationsSha256": "e03402511685a8a41e8d717d230f7e477dc102555a38bf6562c529b6b7a75a47"
+    },
+    "seconds": 226.45,
+    "rssKiB": 9805024
+  },
+  "lastSlot": 207100820,
+  "tip": "5d43c1ca1e14ddebda9d164168e8140901a923381a569d79f63f043ba3124416",
+  "ledgerCsvSha256": "7236c07e8e4bb8c800fc92f879b56dc9c7484dfac0c951a8947c8b345bbf1071",
+  "logSha256": "0ee2eb13a626bf30df6653c447b2cf0d5f8cfeffe2df6fa51bae70e4ac8fbcb8",
+  "heapResidencyBytes": 4445450688,
+  "ledgerStats": {
+    "blocks": 55547,
+    "executionSteps": 53915740208741,
+    "transactionBytes": 324137530,
+    "observationsSha256": "74da93ee9ff0586a68a88786dcae4c7c64d4cc6777693b97a9236c2081d91c62"
+  },
+  "run": {
+    "exit": 0,
+    "seconds": 635.531,
+    "rssKiB": 9803544,
+    "system": 22.390888,
+    "user": 614.112056,
+    "command": [
+      "../upstream/bin/db-analyser",
+      "--config",
+      "config/mainnet-config.json",
+      "--db",
+      "stock/db",
+      "--in-mem",
+      "--num-blocks-to-process",
+      "55547",
+      "--benchmark-ledger-ops",
+      "--out-file",
+      "stock/full/ledger.csv",
+      "--analyse-from",
+      "205977556",
+      "+RTS",
+      "-N1",
+      "-T",
+      "-s",
+      "-A32m",
+      "-M11000m",
+      "-RTS"
+    ]
+  },
+  "paths": {
+    "blocks": 55547,
+    "valid": 316534,
+    "rejected": 1582670,
+    "transactionRootsSha256": "b55c8d743cfe59d43332733db0dc0fcbee28ddde4c3459b7d8ccc907711cf519"
+  }
+}

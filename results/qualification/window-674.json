@@ -1,0 +1,74 @@
+{
+  "674": {
+    "first": [
+      14342238,
+      205977601,
+      "10a9a5defe04b95741964ee036b367d4e418cfd423e6f37f77b928848ccd5876"
+    ],
+    "blocks": 13023,
+    "transactions": 63569,
+    "blockBytes": 76850089,
+    "last": [
+      14355260,
+      206236747,
+      "f5e49e02a651518b96277ff3b17ebd27b94b09df25a7f98f641e7952abe827bc"
+    ],
+    "issuerPools": 866,
+    "orderSha256": "ca2132ba6f4d480bfa69ffc0c15eec398edbe8ad67acc1e06dc26f266442277a",
+    "issuerSha256": "acdde41b862d360034dbc078f091041fb7f912e47b12b191e15da8e4c81b2a94"
+  },
+  "675": {
+    "first": [
+      14355261,
+      206236815,
+      "fbbad5a9b15b0d416043b808af36c744ac19861786525d1afee690dc2b0fa5b7"
+    ],
+    "blocks": 21336,
+    "transactions": 142463,
+    "blockBytes": 160466593,
+    "last": [
+      14376596,
+      206668787,
+      "2e675e205e3f23c21620ee931a65bebb1e8340440325d5448b3e94dfdf40aab4"
+    ],
+    "issuerPools": 937,
+    "orderSha256": "0964bde7dd5940bbca1b1b5f22093df1b34124396a45564a1062c1591782f548",
+    "issuerSha256": "56078dae5e67e8be52fc55ca3120b3d5b4ce936a863396578ff1949d40fbc4e9"
+  },
+  "676": {
+    "first": [
+      14376597,
+      206668831,
+      "82eacfd3d820d7e08658701a35e9faf6e56766b47ceaeaafcc61bb98a10a5cd0"
+    ],
+    "blocks": 21187,
+    "transactions": 110491,
+    "blockBytes": 134459172,
+    "last": [
+      14397783,
+      207100797,
+      "ee1ef83c759b56b6ef6172f8238c04bffc73015f3a42d58c54446049290d9e00"
+    ],
+    "issuerPools": 922,
+    "orderSha256": "da81f5100340df8d168317c69d908ee04cca8233c31fc882c51c55ea8df88027",
+    "issuerSha256": "5f4039eaff9f4c330dde33fa3c7e4458a59a4007e395c5e585c974b13c6e8d73"
+  },
+  "677": {
+    "first": [
+      14397784,
+      207100820,
+      "5d43c1ca1e14ddebda9d164168e8140901a923381a569d79f63f043ba3124416"
+    ],
+    "blocks": 1,
+    "transactions": 11,
+    "blockBytes": 5003,
+    "last": [
+      14397784,
+      207100820,
+      "5d43c1ca1e14ddebda9d164168e8140901a923381a569d79f63f043ba3124416"
+    ],
+    "issuerPools": 1,
+    "orderSha256": "9a2c01b9027b7c9e742999766424963531d5f0af042c48db36fdbb4a38efff68",
+    "issuerSha256": "da44c2b46f4e89003b0a9e7ce243c676b383c950f1c0e3cb3583b4dac032e8b0"
+  }
+}
