@@ -2210,3 +2210,67 @@ class NodeClocks(unittest.TestCase):
             self.assertLess(max(p["utcFromLeader"] for p in results[k]["firstAfterComparison"]), 2_100_000)
         unexplained = results["700"]["slowestLeaderInterval"]
         self.assertEqual((unexplained["height"], unexplained["ns"]["utcFromLeader"]), (398, 137202700))
+
+
+class ForecastCost(unittest.TestCase):
+    def test_frozen_reference_and_single_parent_change(self):
+        import forecast_cost as f
+        compiled = f.sources()["Reference.hs"]
+        start = compiled.index(b"distribution ::")
+        end = compiled.index(b"concatOnly ::")
+        reference = compiled[start:end].rstrip()
+        self.assertIn(reference, f.BASE.read_bytes())
+        parent = br'C.hashBytes ("\x11" <> l <> r)'
+        better = br'C.hashBytes (B.concat ["\x11", l, r])'
+        self.assertEqual(reference.count(parent), 1)
+        self.assertEqual(compiled[end:].rstrip(), reference.replace(parent, better)
+                         .replace(b"distribution", b"concatOnly"))
+        with patch.object(f, "PIN", "0"*64), self.assertRaises(ValueError):
+            f.sources()
+
+    def test_every_order_on_every_distribution(self):
+        import forecast_cost as f
+        plan = list(f.schedule())
+        self.assertEqual(len(plan), 19200)
+        orders = [[] for _ in f.EPOCHS]
+        for offset in range(0, len(plan), len(f.NAMES)):
+            group = plan[offset:offset+len(f.NAMES)]
+            index, = {i for i, _ in group}
+            orders[index].append(tuple(j for _, j in group))
+        for row in orders:
+            self.assertEqual(sorted(row), list(permutations(range(5))))
+
+    def test_generated_odd_tails_and_sentinel(self):
+        import forecast_cost as f
+        cases = {}
+        for raw, expected in f.generated():
+            pools, denominator = f.cbor2.loads(raw)
+            amounts = [n for _, n, _ in pools.values()]
+            self.assertEqual(denominator, max(1, sum(amounts)))
+            cases[len(pools)] = sum(amounts), expected
+        self.assertEqual(len(cases), 146)
+        self.assertEqual([cases[n][0] for n in (0, 1, 19)], [0, 1, 0])
+        self.assertNotEqual(cases[0][1], cases[19][1])
+        self.assertTrue({4095, 4096, 4097}.issubset(cases))
+
+    def test_reject_bad_measurements(self):
+        import forecast_cost as f
+        roots = [bytes(32)]
+        plan = [(0, arm) for arm in range(5)]
+        rows = [[0, arm, 500-arm, 1000, int(arm == 4), 0, int(arm == 4)*100, roots[0]]
+                for _, arm in plan]
+
+        def summary(data):
+            return f.summarize(b"".join(f.RECORD.pack(*r) for r in data), roots, plan)
+        correct = summary(rows)
+        self.assertEqual(correct["packed"]["epochMedianDeltaNs"], [-4])
+        self.assertIsNone(correct["packed"]["noCollectionNs"])
+        self.assertEqual(correct["carry"]["noCollectionNs"]["p99"], 498)
+        for i, val in enumerate([1, 2, 0, 0, 0, 1, 1, b"x"*32]):
+            altered = deepcopy(rows)
+            altered[4 if i == 4 else 0][i] = val
+            with self.subTest(i=i), self.assertRaises(ValueError):
+                summary(altered)
+        for changed in (rows[:-1], rows + [rows[0]], rows[::-1]):
+            with self.assertRaises(ValueError):
+                summary(changed)

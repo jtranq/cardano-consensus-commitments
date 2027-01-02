@@ -25,6 +25,10 @@ on:
         type: boolean
         default: false
         description: Compare UTC trace proxies with separate monotonic diagnostic builds
+      forecast_cost:
+        type: boolean
+        default: false
+        description: Measure native pool roots on identical historical maps
       extended:
         type: boolean
         default: false
@@ -59,6 +63,7 @@ jobs:
     name: Full node, codecs and private network (${{ matrix.profile }})
     env:
       PROFILE: ${{ matrix.profile }}
+      V2_FORECAST_COST: ${{ matrix.profile == 'v2' && (inputs.forecast_cost || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-cost]'))) }}
       V2_CLOCKS: ${{ matrix.profile == 'v2' && (inputs.clocks || (github.event_name == 'push' && contains(github.event.head_commit.message, '[node-clocks]'))) }}
       V2_BURST: ${{ matrix.profile == 'v2' && (inputs.burst_faults || (github.event_name == 'push' && contains(github.event.head_commit.message, '[burst-faults]'))) }}
       V2_SUSTAINED: ${{ matrix.profile == 'v2' && (inputs.sustained || (github.event_name == 'push' && contains(github.event.head_commit.message, '[sustained]'))) }}
@@ -109,7 +114,7 @@ jobs:
       - name: Build the pinned node, run codec tests and compile the lifecycle checker
         run: |
           # Reproduce the combined run's build sequence before linking the observer.
-          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_EXTENDED == true || $V2_BURST == true || $V2_CLOCKS == true ]]; then
+          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_EXTENDED == true || $V2_BURST == true || $V2_CLOCKS == true || $V2_FORECAST_COST == true ]]; then
             export V2_LATE_CONTROLS=true
           fi
           bash devnet/build.sh "$RUNNER_TEMP/$PROFILE" "$PROFILE" --negative
@@ -217,6 +222,33 @@ jobs:
         run: |
           cmp "$RUNNER_TEMP/activation/summary.json" "$RUNNER_TEMP/activation-copy/summary.json"
           python3 readiness/v2_activation.py "$RUNNER_TEMP/activation-copy" --suite "$RUNNER_TEMP/elections/suite.json" --vectors
+      - name: Compare native forecast implementations on identical pool maps
+        if: env.V2_FORECAST_COST == 'true'
+        timeout-minutes: 15
+        run: |
+          bash readiness/forecast/build.sh "$RUNNER_TEMP/v2"
+          python3 -u readiness/forecast_cost.py "$RUNNER_TEMP/forecast" --run "$RUNNER_TEMP/v2"
+      - name: Retain native forecast measurements
+        if: env.V2_FORECAST_COST == 'true'
+        id: forecast_zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-forecast-cost
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/forecast/timings.bin.zst
+            ${{ runner.temp }}/forecast/summary.json
+      - name: Rebuild the forecast corpus and check downloaded measurements
+        if: env.V2_FORECAST_COST == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.forecast_zip.outputs.artifact-id }}" \
+            "${{ steps.forecast_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/forecast-copy"
+          cmp "$RUNNER_TEMP/forecast/summary.json" "$RUNNER_TEMP/forecast-copy/summary.json"
+          cmp "$RUNNER_TEMP/forecast/timings.bin.zst" "$RUNNER_TEMP/forecast-copy/timings.bin.zst"
+          python3 readiness/forecast_cost.py "$RUNNER_TEMP/forecast-copy"
       - name: Sustain contiguous mainnet demand on a full-size private pair
         id: sustained
         if: env.V2_SUSTAINED == 'true'

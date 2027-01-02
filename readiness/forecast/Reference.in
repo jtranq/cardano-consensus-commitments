@@ -1,0 +1,12 @@
+{-# LANGUAGE OverloadedStrings #-}
+module Reference (distribution, concatOnly) where
+
+import Cardano.Crypto.Hash (hashToBytes)
+import Cardano.Ledger.BaseTypes.NonZero (unNonZero)
+import Cardano.Ledger.Coin (unCoin, unCompactCoin)
+import qualified Cardano.Ledger.Commitment as C
+import Cardano.Ledger.Hashes (unVRFVerKeyHash)
+import Cardano.Ledger.Keys (KeyHash (..))
+import Cardano.Ledger.State (IndividualPoolStake (..), PoolDistr (..))
+import qualified Data.ByteString as B
+import qualified Data.Map.Strict as Map
