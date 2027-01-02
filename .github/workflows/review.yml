@@ -14,8 +14,8 @@ concurrency:
 
 jobs:
   retain:
-    name: Verify both public workload archives on a fresh runner
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-archive]')
+    name: Verify public workload archives on a fresh runner
+    if: github.event_name == 'push' && (contains(github.event.head_commit.message, '[forecast-archive]') || contains(github.event.head_commit.message, '[fixed-input]'))
     permissions:
       contents: read
       actions: read
@@ -30,9 +30,15 @@ jobs:
           python-version: '3.11'
       - run: python3 -m pip install -r requirements.txt
       - name: Recompute both reports from the original ZIP and preserve public CBOR
+        if: contains(github.event.head_commit.message, '[forecast-archive]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -u readiness/forecast_archive.py --restore "$RUNNER_TEMP/mixed" --emit
+      - name: Recover the combined full-size network and check the original report
+        if: contains(github.event.head_commit.message, '[fixed-input]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u readiness/fixed_inputs.py --retrieve "$RUNNER_TEMP/full" --emit
   forecast:
     name: Check tree equivalence and peak count for every list length
     runs-on: ubuntu-24.04

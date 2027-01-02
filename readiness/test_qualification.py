@@ -2369,3 +2369,31 @@ class StreamingInterop(unittest.TestCase):
                         {"boundaryProofs":r["load"]["honest"]["boundaryProofs"]}):
             with patch.dict(r["load"]["stream"], changes), self.assertRaises(ValueError):
                 t.workload(r["load"], r["tools"])
+
+
+class FixedInputs(unittest.TestCase):
+    def test_frozen_networks_and_slot_order(self):
+        import fixed_inputs as f
+        for name in (*f.SMALL, f.STOCK):
+            record = f.unpack(name)
+            points, info = f.identify(name, record)
+            self.assertEqual(points[-1][1], info["tip"])
+            self.assertEqual(len(record["snapshots"][3]["pools"]), 2875)
+            self.assertEqual(sum(p[0] < 14000 for p in points),
+                             f.metadata(name)["perEpoch"][0]["blocks"])
+            with patch.dict(record, chain=record["chain"][1:]), self.assertRaisesRegex(ValueError, "broken input"):
+                f.identify(name, record)
+
+    def test_common_genesis_except_for_byron(self):
+        import fixed_inputs as f
+        name = f.SMALL[0]
+        record = f.unpack(name)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)/"restored"
+            f.prepare(name, record, folder)
+            actual = f.read(folder/"config.json")
+            saved = record["settings"]
+            self.assertEqual({k for k in actual if actual[k] != saved[k]}, {"ByronGenesisHash", "TraceOptions"})
+            self.assertEqual(actual["ShelleyGenesisHash"], record["genesis"])
+            with patch.dict(saved, AlonzoGenesisHash="0"*64), self.assertRaisesRegex(ValueError, "Alonzo"):
+                f.prepare(name, record, Path(tmp)/"other")

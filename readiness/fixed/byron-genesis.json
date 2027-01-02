@@ -1,0 +1,45 @@
+{
+  "bootStakeholders": {
+    "4f0796e729f15825aa4b9447808e7e9f2d40e8847c56afa69b4030ee": 1
+  },
+  "heavyDelegation": {
+    "4f0796e729f15825aa4b9447808e7e9f2d40e8847c56afa69b4030ee": {
+      "omega": 0,
+      "issuerPk": "Dd+8P2wwUE/tGq31O0OppXaOC4w5vy/5YCHMZMctPfeHXEsE2oKNKgWKJRIVsoAo+tsk6h8LBYaYlr2Or2Ul8A==",
+      "delegatePk": "uBqTRboNoULXuLtxqamUGfv7cdVuzXDf2u5vcsoXLHw42vePpdj2fZKwE7sfrKltF5u7R6dhgOgUDevCYhd1/w==",
+      "cert": "1f0fc067d0b7f0cfe7e6083ab89e7b09f4884027765bc42e9dcbcee752143f029f27bfa801b3d1d6e9ca8d964a73da1dd0509fc8770228587fb045f51d8af009"
+    }
+  },
+  "startTime": 1798817652,
+  "nonAvvmBalances": {
+    "2cWKMJemoBahDiHRiryG8qux8UGgpEiJE4gxJv81SvZ1cxKwyG5VNXdttdzySNv3M6hS9": "3000000000"
+  },
+  "blockVersionData": {
+    "scriptVersion": 0,
+    "slotDuration": "10",
+    "maxBlockSize": "2000000",
+    "maxHeaderSize": "2000000",
+    "maxTxSize": "4096",
+    "maxProposalSize": "700",
+    "mpcThd": "20000000000000",
+    "heavyDelThd": "300000000000",
+    "updateVoteThd": "1000000000000",
+    "updateProposalThd": "100000000000000",
+    "updateImplicit": "10000",
+    "softforkRule": {
+      "initThd": "900000000000000",
+      "minThd": "600000000000000",
+      "thdDecrement": "50000000000000"
+    },
+    "txFeePolicy": {
+      "summand": "155381000000000",
+      "multiplier": "43946000000"
+    },
+    "unlockStakeEpoch": "18446744073709551615"
+  },
+  "protocolConsts": {
+    "k": 700,
+    "protocolMagic": 20261228
+  },
+  "avvmDistr": {}
+}
