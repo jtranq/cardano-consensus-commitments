@@ -210,7 +210,7 @@ FILES = {"traceSha256": "roots.bin", "snapshotsSha256": "roots.bin.ledger",
          "ledgerCsvSha256": "ledger.csv", "logSha256": "analyser.log"}
 
 
-def validate(native, out, tools, *, count=COUNT, start=SLOT):
+def validate_command(native, tools, *, count=COUNT, start=SLOT):
     cmd = native["command"]
     require(len(cmd) == 20 and Path(cmd[0]).name == "v2-analyser"
             and cmd[1] == "--config" and Path(cmd[2]).name == "mainnet-config.json"
@@ -223,6 +223,10 @@ def validate(native, out, tools, *, count=COUNT, start=SLOT):
     require(native["networkMagic"] == MAGIC and native["exit"] == 0
             and native["configSha256"] == pins()["config/mainnet-config.json"]
             and native["analyserSha256"] == tools["build"]["analyser"], "wrong analyser run")
+
+
+def validate(native, out, tools, *, count=COUNT, start=SLOT):
+    validate_command(native, tools, count=count, start=start)
     require(all(digest(out / name) == native[k] for k, name in FILES.items()), "changed native files")
     log = (out / "analyser.log").read_text()
     require(" LedgerApply" in log and "LedgerReapply" not in log and "] Done" in log,

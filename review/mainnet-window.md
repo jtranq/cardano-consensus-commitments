@@ -34,6 +34,8 @@ The [first attempt](https://github.com/jtranq/cardano-consensus-commitments/acti
 
 That attempt omitted the two delayed fault builds before linking the analyser. The retry builds them in the same order as the combined job and prints both link receipts. The reason for the binary difference is unproven. The identity check still requires exact equality. The first attempt contributes no mainnet candidate observations.
 
+The [retry](replay-evidence.md) recovered the exact earlier node and analyser. It validated all 55,547 blocks, reproduced the stock observation hash, checked 22,456 pool openings and 316,534 transaction paths, then repeated the independent checks after downloading the archive. The first two exported credential snapshots also matched the byte hashes of the separate checkpoint audit.
+
 ## Reproduction
 
 Use Linux with Python 3.11, the [Python dependencies](../requirements.txt), zstd, curl and GNU tar. Use a new work directory for each restore. The [original pins](../fixtures.sha256) and [additional 34 chunk pins](../readiness/window-674.sha256) cover the six configuration files, the ancillary archive and all 54 immutable archives. Only the selected ledger directory is extracted from the ancillary archive. The incomplete chunk in that archive is excluded.

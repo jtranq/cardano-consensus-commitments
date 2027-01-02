@@ -1,0 +1,1868 @@
+{
+  "commit": "79c93b365ebac8790082180158e6f74f0b69158b",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53239807256/job/164872164549",
+  "started": "2027-01-02T03:06:27Z",
+  "completed": "2027-01-02T05:45:06Z",
+  "conclusion": "success",
+  "suiteSha256": "fbfa9d541d5727dc63500940a86df589f86d9ab60121bfa4f9934bdbd07ddfb8",
+  "archives": [
+    {
+      "digest": "sha256:fef02308bab64c80507c465f64fee7b771b4338f0171dfdc7f143d15afd842d0",
+      "expires_at": "2027-01-16T03:35:17Z",
+      "id": 18443241577,
+      "name": "v2-public-evidence",
+      "size_in_bytes": 2010814
+    },
+    {
+      "digest": "sha256:574242f7c4f248fc93e702547cfedc4aaac7ab5cc927684d94789dd1338de636",
+      "expires_at": "2027-01-16T03:37:30Z",
+      "id": 18442762709,
+      "name": "v2-activation",
+      "size_in_bytes": 384528
+    },
+    {
+      "digest": "sha256:f6a3e5fdddb28d72931893d2fb5384951edbaf7f6ff2f432c3ee5fad9617912d",
+      "expires_at": "2027-01-09T03:49:40Z",
+      "id": 18443692498,
+      "name": "v2-mainnet-window",
+      "size_in_bytes": 463272193
+    },
+    {
+      "digest": "sha256:0da1959e287599dbebb8903c7e897f5048e1f892ce2400978e4973de316612ff",
+      "expires_at": "2027-01-05T05:36:39Z",
+      "id": 18448206685,
+      "name": "v2-import-replay",
+      "size_in_bytes": 3323501794
+    }
+  ],
+  "reports": {
+    "window": "00c9d931d9f1bb0ff260f3caec60f8db4b69f474a80bbca78b07943d06818839",
+    "history": "83f6a7fb9faa1d2265384b22e8f4cecdb85661e877f8c6b7839f9139a371c0c5"
+  },
+  "window": {
+    "checkpoint": 205977556,
+    "stateSha256": "e153b0ff526a1f4bc51b442cb1452dac3db0819563f8de1f1f0a633629ae39f8",
+    "tools": {
+      "build": {
+        "candidate": {
+          "binary": "63f72fd8d985b9715e25df1820f61bef9cbd94af2bb9b97d5e4dda6eee71ccfd",
+          "plan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+        },
+        "oracle": "ccd45f05f70bdbdd0f7a99521f37321f1bc040a97523af6d4f970f921e3fc1ed",
+        "analyser": "ebc365685afd6d2a5b85211d78e52f9586711ae21260daa8dc00a4e90309a699",
+        "analyserPlan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+      },
+      "inputs": {
+        "codec": "4131957b2b84a669abecb1fdd56250b53cae422851726d82b25844359e6d27a4",
+        "commitment": "f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad",
+        "observerModule": "e6cfca861f76a5c8c8a8f982458e5a06a0187a4fa09beb25137c7d20dfcae878",
+        "receipts": {
+          "honest": "52e816c7e64ebd9aa8d2ba8fda7649d10305a879fe2ccf05d842a287e748b285",
+          "v2-analyser": "c1f8659e6d4ec593b422f2cf885e26a2de8c665e0a54077861033980ce096a78"
+        }
+      },
+      "suiteSha256": "fbfa9d541d5727dc63500940a86df589f86d9ab60121bfa4f9934bdbd07ddfb8"
+    },
+    "native": {
+      "command": [
+        "/home/runner/work/_temp/v2/v2-analyser",
+        "--config",
+        "/home/runner/work/_temp/window/config/mainnet-config.json",
+        "--db",
+        "/home/runner/work/_temp/window/db",
+        "--in-mem",
+        "--num-blocks-to-process",
+        "55547",
+        "--benchmark-ledger-ops",
+        "--out-file",
+        "/home/runner/work/_temp/window/report/ledger.csv",
+        "--analyse-from",
+        "205977556",
+        "+RTS",
+        "-N1",
+        "-T",
+        "-s",
+        "-A32m",
+        "-M11000m",
+        "-RTS"
+      ],
+      "networkMagic": 764824073,
+      "exit": 0,
+      "traceSha256": "bd0dddf3af2693ec7fd8977065d4596fdb99b4823a75065784169f18d68f62db",
+      "configSha256": "f642ac21626cfa44d53e3c2620f0cf080509ecf4002b0eacdea886c6c45c9174",
+      "snapshotsSha256": "ede6be059bb6ebffb0123889e5b62e8b1cb86b654935ee7c13cccdfdd98dfc6c",
+      "analyserSha256": "ebc365685afd6d2a5b85211d78e52f9586711ae21260daa8dc00a4e90309a699",
+      "ledgerCsvSha256": "0f3b6431d9a3f0f25fa2f80a9315c4c113d3fb118274c58ce48cf745796b504e",
+      "secondsIncludingHashes": 505.684,
+      "childPeakKiB": 10199180,
+      "logSha256": "cd700c666b7b1a6341d4428f582ea6242030ec7e9295ed17453b2a7b8e652570"
+    },
+    "independent": {
+      "epochs": [
+        {
+          "epoch": 674,
+          "firstSlot": 205977601,
+          "blocks": 13023,
+          "transactions": 63569,
+          "blockBytes": 76850089,
+          "pools": 2809,
+          "activeStake": 21501579609117111,
+          "current": "5b433452acdb650e42cdcbc5da8591f227e24b47094eeddde5bdc232a065f1fc",
+          "forecast": "a601883cc095ea2937ed8eec98db0ec636f5a8d2920a772913610da8cf2b5de5",
+          "forecastPools": 2807,
+          "forecastStake": 21453228727117140,
+          "ledger": {
+            "current": {
+              "credentials": 1291811,
+              "registrations": 2878,
+              "included": 2809,
+              "zero": 150,
+              "stake": 21501579609117111,
+              "bytes": 88847134,
+              "sha256": "f80dbf3210ef1e7bec147dc1c1ffe143c2cdcadbaced2a440b011ed28ff6be3a"
+            },
+            "forecast": {
+              "credentials": 1291180,
+              "registrations": 2876,
+              "included": 2807,
+              "zero": 148,
+              "stake": 21453228727117140,
+              "bytes": 88803240,
+              "sha256": "97043e77e0afaf243737704274769b4a61856b7ddab2edaa102d41ce4ab58af9"
+            },
+            "proofs": {
+              "roots": [
+                "5b433452acdb650e42cdcbc5da8591f227e24b47094eeddde5bdc232a065f1fc",
+                "a601883cc095ea2937ed8eec98db0ec636f5a8d2920a772913610da8cf2b5de5"
+              ],
+              "valid": 5616,
+              "rejected": 39312,
+              "transcript": "fb34a45bce9460c3ae09576ebebdb937fc89f99d86b7002ac63bd1c5ec8d1568"
+            }
+          },
+          "paths": {
+            "valid": 63569,
+            "rejected": 317845
+          },
+          "tip": "f5e49e02a651518b96277ff3b17ebd27b94b09df25a7f98f641e7952abe827bc",
+          "lastSlot": 206236747,
+          "rootSequenceSha256": "3fc892664595f16db3d7a72935537a0fb3d4ed912bf1a07ac99bd328f60f8fc8",
+          "issuerSha256": "acdde41b862d360034dbc078f091041fb7f912e47b12b191e15da8e4c81b2a94",
+          "issuerPools": 866,
+          "poolsWithoutBlocks": 1943,
+          "orderSha256": "ca2132ba6f4d480bfa69ffc0c15eec398edbe8ad67acc1e06dc26f266442277a"
+        },
+        {
+          "epoch": 675,
+          "firstSlot": 206236815,
+          "blocks": 21336,
+          "transactions": 142463,
+          "blockBytes": 160466593,
+          "pools": 2807,
+          "activeStake": 21453228727117140,
+          "current": "a601883cc095ea2937ed8eec98db0ec636f5a8d2920a772913610da8cf2b5de5",
+          "forecast": "7d3708af29aee7b67aa4c95535d9bcce50c3433e1ad610c6baa43c5ec26c97bf",
+          "forecastPools": 2809,
+          "forecastStake": 21473564533167053,
+          "ledger": {
+            "current": {
+              "credentials": 1291180,
+              "registrations": 2876,
+              "included": 2807,
+              "zero": 148,
+              "stake": 21453228727117140,
+              "bytes": 88803240,
+              "sha256": "97043e77e0afaf243737704274769b4a61856b7ddab2edaa102d41ce4ab58af9"
+            },
+            "forecast": {
+              "credentials": 1291051,
+              "registrations": 2878,
+              "included": 2809,
+              "zero": 149,
+              "stake": 21473564533167053,
+              "bytes": 88794996,
+              "sha256": "4681be5210fdaebb8ad3c419336835c281c6b0b9c8e9c2ca7f5028da3b8ac2c9"
+            },
+            "proofs": {
+              "roots": [
+                "a601883cc095ea2937ed8eec98db0ec636f5a8d2920a772913610da8cf2b5de5",
+                "7d3708af29aee7b67aa4c95535d9bcce50c3433e1ad610c6baa43c5ec26c97bf"
+              ],
+              "valid": 5616,
+              "rejected": 39312,
+              "transcript": "a3d09f4cfe889823350c3672302be067070277d0dabff2caa5679da79dee0dec"
+            }
+          },
+          "paths": {
+            "valid": 142463,
+            "rejected": 712315
+          },
+          "tip": "2e675e205e3f23c21620ee931a65bebb1e8340440325d5448b3e94dfdf40aab4",
+          "lastSlot": 206668787,
+          "rootSequenceSha256": "4a0f56d9027ccb7d54f50393de32d60a74e5cdf51b341be0e57509ae153b9dd1",
+          "issuerSha256": "56078dae5e67e8be52fc55ca3120b3d5b4ce936a863396578ff1949d40fbc4e9",
+          "issuerPools": 937,
+          "poolsWithoutBlocks": 1870,
+          "orderSha256": "0964bde7dd5940bbca1b1b5f22093df1b34124396a45564a1062c1591782f548"
+        },
+        {
+          "epoch": 676,
+          "firstSlot": 206668831,
+          "blocks": 21187,
+          "transactions": 110491,
+          "blockBytes": 134459172,
+          "pools": 2809,
+          "activeStake": 21473564533167053,
+          "current": "7d3708af29aee7b67aa4c95535d9bcce50c3433e1ad610c6baa43c5ec26c97bf",
+          "forecast": "fbd9bd0d3078f93bd600869dd9d8e7eca5574821a51992ed418047a033f84346",
+          "forecastPools": 2805,
+          "forecastStake": 21446490649455844,
+          "ledger": {
+            "current": {
+              "credentials": 1291051,
+              "registrations": 2878,
+              "included": 2809,
+              "zero": 149,
+              "stake": 21473564533167053,
+              "bytes": 88794996,
+              "sha256": "4681be5210fdaebb8ad3c419336835c281c6b0b9c8e9c2ca7f5028da3b8ac2c9"
+            },
+            "forecast": {
+              "credentials": 1290828,
+              "registrations": 2874,
+              "included": 2805,
+              "zero": 148,
+              "stake": 21446490649455844,
+              "bytes": 88777918,
+              "sha256": "1c7efbd7525b6b3e73b722287d082b3fd514b7559347934c15c37b3b6ae6e494"
+            },
+            "proofs": {
+              "roots": [
+                "7d3708af29aee7b67aa4c95535d9bcce50c3433e1ad610c6baa43c5ec26c97bf",
+                "fbd9bd0d3078f93bd600869dd9d8e7eca5574821a51992ed418047a033f84346"
+              ],
+              "valid": 5614,
+              "rejected": 39298,
+              "transcript": "a1a5c9b9ea9840adf8b0f78c79edf468d2dffac91bdadcbbb7ba56a68ef2c808"
+            }
+          },
+          "paths": {
+            "valid": 110491,
+            "rejected": 552455
+          },
+          "tip": "ee1ef83c759b56b6ef6172f8238c04bffc73015f3a42d58c54446049290d9e00",
+          "lastSlot": 207100797,
+          "rootSequenceSha256": "4c84dfb21022e9cfc9ff07f7488ac34ce6f551bf2a3ea4a0ae84b2839703b277",
+          "issuerSha256": "5f4039eaff9f4c330dde33fa3c7e4458a59a4007e395c5e585c974b13c6e8d73",
+          "issuerPools": 922,
+          "poolsWithoutBlocks": 1887,
+          "orderSha256": "da81f5100340df8d168317c69d908ee04cca8233c31fc882c51c55ea8df88027"
+        },
+        {
+          "epoch": 677,
+          "firstSlot": 207100820,
+          "blocks": 1,
+          "transactions": 11,
+          "blockBytes": 5003,
+          "pools": 2805,
+          "activeStake": 21446490649455844,
+          "current": "fbd9bd0d3078f93bd600869dd9d8e7eca5574821a51992ed418047a033f84346",
+          "forecast": "31ea6a851a045da4a815be654d1d5c68d2d77e5317d4f0e9e0c0055ae16d71c0",
+          "forecastPools": 2805,
+          "forecastStake": 21525224262785421,
+          "ledger": {
+            "current": {
+              "credentials": 1290828,
+              "registrations": 2874,
+              "included": 2805,
+              "zero": 148,
+              "stake": 21446490649455844,
+              "bytes": 88777918,
+              "sha256": "1c7efbd7525b6b3e73b722287d082b3fd514b7559347934c15c37b3b6ae6e494"
+            },
+            "forecast": {
+              "credentials": 1290557,
+              "registrations": 2874,
+              "included": 2805,
+              "zero": 148,
+              "stake": 21525224262785421,
+              "bytes": 88759467,
+              "sha256": "aa8e73bb097d71156eb3d0d19272e6f0dff629e402bdf232b0fc2d4c1651336b"
+            },
+            "proofs": {
+              "roots": [
+                "fbd9bd0d3078f93bd600869dd9d8e7eca5574821a51992ed418047a033f84346",
+                "31ea6a851a045da4a815be654d1d5c68d2d77e5317d4f0e9e0c0055ae16d71c0"
+              ],
+              "valid": 5610,
+              "rejected": 39270,
+              "transcript": "164b2cb8b53f1c374201c62fba9092a623bb4f774e83f36ee63c9ef63b878ff9"
+            }
+          },
+          "paths": {
+            "valid": 11,
+            "rejected": 55
+          },
+          "tip": "5d43c1ca1e14ddebda9d164168e8140901a923381a569d79f63f043ba3124416",
+          "lastSlot": 207100820,
+          "rootSequenceSha256": "76e48e4a81795036420c4f31840a5a64c6c152ba1b663001760225c1e016891d",
+          "issuerSha256": "da44c2b46f4e89003b0a9e7ce243c676b383c950f1c0e3cb3583b4dac032e8b0",
+          "issuerPools": 1,
+          "poolsWithoutBlocks": 2804,
+          "orderSha256": "9a2c01b9027b7c9e742999766424963531d5f0af042c48db36fdbb4a38efff68"
+        }
+      ],
+      "order": "cc8587ed9e6fd3d503f1f4a5eb68b1508f61bf3ad7d729d21ccb06274b34cef4",
+      "signed": false,
+      "transactionRootsSha256": "b55c8d743cfe59d43332733db0dc0fcbee28ddde4c3459b7d8ccc907711cf519",
+      "ledgerStats": {
+        "blocks": 55547,
+        "executionSteps": 53915740208741,
+        "transactionBytes": 324137530,
+        "observationsSha256": "74da93ee9ff0586a68a88786dcae4c7c64d4cc6777693b97a9236c2081d91c62"
+      }
+    }
+  },
+  "history": {
+    "source": "converted-639",
+    "checkpoint": 191116786,
+    "predecessorSha256": "09e4c0cbd5aa50fdde286a896517a5583874ace6969879fd622b9ec3a80d1c58",
+    "tools": {
+      "build": {
+        "candidate": {
+          "binary": "63f72fd8d985b9715e25df1820f61bef9cbd94af2bb9b97d5e4dda6eee71ccfd",
+          "plan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+        },
+        "oracle": "ccd45f05f70bdbdd0f7a99521f37321f1bc040a97523af6d4f970f921e3fc1ed",
+        "analyser": "ebc365685afd6d2a5b85211d78e52f9586711ae21260daa8dc00a4e90309a699",
+        "analyserPlan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+      },
+      "inputs": {
+        "codec": "4131957b2b84a669abecb1fdd56250b53cae422851726d82b25844359e6d27a4",
+        "commitment": "f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad",
+        "observerModule": "e6cfca861f76a5c8c8a8f982458e5a06a0187a4fa09beb25137c7d20dfcae878",
+        "receipts": {
+          "honest": "52e816c7e64ebd9aa8d2ba8fda7649d10305a879fe2ccf05d842a287e748b285",
+          "v2-analyser": "c1f8659e6d4ec593b422f2cf885e26a2de8c665e0a54077861033980ce096a78"
+        }
+      },
+      "suiteSha256": "fbfa9d541d5727dc63500940a86df589f86d9ab60121bfa4f9934bdbd07ddfb8"
+    },
+    "native": {
+      "command": [
+        "/home/runner/work/_temp/v2/v2-analyser",
+        "--config",
+        "/home/runner/work/_temp/v2/node/configuration/cardano/mainnet-config.json",
+        "--db",
+        "/home/runner/work/_temp/history/db",
+        "--in-mem",
+        "--num-blocks-to-process",
+        "638103",
+        "--benchmark-ledger-ops",
+        "--out-file",
+        "/home/runner/work/_temp/history/report/ledger.csv",
+        "--analyse-from",
+        "191116786",
+        "+RTS",
+        "-N1",
+        "-T",
+        "-s",
+        "-A32m",
+        "-M11000m",
+        "-RTS"
+      ],
+      "networkMagic": 764824073,
+      "exit": 0,
+      "traceSha256": "a40a54f565169223a2992393e979c1edca6d805003c16224d2d536b595a7ccfe",
+      "configSha256": "f642ac21626cfa44d53e3c2620f0cf080509ecf4002b0eacdea886c6c45c9174",
+      "snapshotsSha256": "a6180fb0694a2381e554906f4763cde4ebf2cca06f8c5ed3ccde749919440dfc",
+      "analyserSha256": "ebc365685afd6d2a5b85211d78e52f9586711ae21260daa8dc00a4e90309a699",
+      "ledgerCsvSha256": "f33c0ed5088d5a160c170c0d139b48afe910df206f017750885abf25db0834b2",
+      "secondsIncludingHashes": 5609.623,
+      "childPeakKiB": 10644840,
+      "logSha256": "940bcc72f8af9a0d57ede2d89134894f8ba1c911951580d0320d1a77de92a225"
+    },
+    "independent": {
+      "epochs": [
+        {
+          "epoch": 640,
+          "firstSlot": 191116802,
+          "blocks": 21444,
+          "transactions": 119647,
+          "blockBytes": 247962646,
+          "pools": 2875,
+          "activeStake": 21428692770431788,
+          "current": "1d4577555cf890a90a8a09b69c44eecdbd984a9bbe90f1e290009940d432ca83",
+          "forecast": "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93",
+          "forecastPools": 2873,
+          "forecastStake": 21355264392381818,
+          "ledger": {
+            "current": {
+              "credentials": 1318158,
+              "registrations": 2940,
+              "included": 2875,
+              "zero": 152,
+              "stake": 21428692770431788,
+              "bytes": 90695566,
+              "sha256": "ea743d572b0831a9be842a6bd1de80baa19558507036babfb935a06f0cd7f298"
+            },
+            "forecast": {
+              "credentials": 1318267,
+              "registrations": 2940,
+              "included": 2873,
+              "zero": 152,
+              "stake": 21355264392381818,
+              "bytes": 90700135,
+              "sha256": "48f98b6fea3f7d1d91ae1f67d66b40a81de15ceab60021f34e5c068fc994a145"
+            },
+            "proofs": {
+              "roots": [
+                "1d4577555cf890a90a8a09b69c44eecdbd984a9bbe90f1e290009940d432ca83",
+                "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93"
+              ],
+              "valid": 5748,
+              "rejected": 40236,
+              "transcript": "64bddca4e9cd49c1e22705b65346ba920e2deed22909394205b072ea60c174d2"
+            }
+          },
+          "tip": "db0ea0c3a66fbe8ca68bc6dcbe28c431b5c08ce06bdacd2bc32ea85e83a78b0d",
+          "lastSlot": 191548722,
+          "rootSequenceSha256": "6be2aad2229b86125ff13ba59e115d9131599e72de4cbbe31c6972de912e27a0",
+          "issuerSha256": "a20dce9c564e4c9151a13eae027d843012f693a0c474a374d9eaf0a81e1a1077",
+          "issuerPools": 964,
+          "poolsWithoutBlocks": 1911,
+          "orderSha256": "cb4a09d3a638ed7eb50b41d2490ce1eab51b8ee76d4c148d1161c0ce9ec910ae"
+        },
+        {
+          "epoch": 641,
+          "firstSlot": 191548800,
+          "blocks": 21478,
+          "transactions": 117477,
+          "blockBytes": 205770894,
+          "pools": 2873,
+          "activeStake": 21355264392381818,
+          "current": "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93",
+          "forecast": "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6",
+          "forecastPools": 2872,
+          "forecastStake": 21392411062586100,
+          "ledger": {
+            "current": {
+              "credentials": 1318267,
+              "registrations": 2940,
+              "included": 2873,
+              "zero": 152,
+              "stake": 21355264392381818,
+              "bytes": 90700135,
+              "sha256": "48f98b6fea3f7d1d91ae1f67d66b40a81de15ceab60021f34e5c068fc994a145"
+            },
+            "forecast": {
+              "credentials": 1316936,
+              "registrations": 2939,
+              "included": 2872,
+              "zero": 151,
+              "stake": 21392411062586100,
+              "bytes": 90607563,
+              "sha256": "8108d561309c25c2bbc0b45e2e4e0574419c1e0d3aa30472d7d7015d0a7cb397"
+            },
+            "proofs": {
+              "roots": [
+                "549dfe69841a2b06275bc50aa54f0caf623e26042d989c1b3c8474fa1fc74f93",
+                "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6"
+              ],
+              "valid": 5745,
+              "rejected": 40215,
+              "transcript": "f7a101b005184a8cb73f344dfba91e675c901dafee58f6c598c4525e98d75bc5"
+            }
+          },
+          "tip": "5e650ddb8efb4cabd71fe4eb93d90786453e7afdd4d8e1200b806953fabd43d1",
+          "lastSlot": 191980799,
+          "rootSequenceSha256": "a9d6a7db875b36b1077f5dcb0585ec11a5630a37cb48f31b1316e7716098e881",
+          "issuerSha256": "bbaa7e598119f44a1ff4fffc8f87139aff3a4d741620b1e4a076658e243e2a2b",
+          "issuerPools": 969,
+          "poolsWithoutBlocks": 1904,
+          "orderSha256": "0684799c6d32e5da4c86959c1d97c74e3c18ba384feec75034aa6e4544f86d50"
+        },
+        {
+          "epoch": 642,
+          "firstSlot": 191980825,
+          "blocks": 21455,
+          "transactions": 103496,
+          "blockBytes": 152024452,
+          "pools": 2872,
+          "activeStake": 21392411062586100,
+          "current": "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6",
+          "forecast": "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec",
+          "forecastPools": 2851,
+          "forecastStake": 21414554420836569,
+          "ledger": {
+            "current": {
+              "credentials": 1316936,
+              "registrations": 2939,
+              "included": 2872,
+              "zero": 151,
+              "stake": 21392411062586100,
+              "bytes": 90607563,
+              "sha256": "8108d561309c25c2bbc0b45e2e4e0574419c1e0d3aa30472d7d7015d0a7cb397"
+            },
+            "forecast": {
+              "credentials": 1316210,
+              "registrations": 2918,
+              "included": 2851,
+              "zero": 151,
+              "stake": 21414554420836569,
+              "bytes": 90554230,
+              "sha256": "ac13227f75c983b980fc1f78d02d6a13500dc4c9051dcc5d3c0c9742379cb3d6"
+            },
+            "proofs": {
+              "roots": [
+                "7a189b6f7aa5aac9702478231c85ddd1dc495821c321c3db7c51fdaf136749f6",
+                "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec"
+              ],
+              "valid": 5723,
+              "rejected": 40061,
+              "transcript": "8d4a10da9b1781d56a0470679b3c8740b2447593f6c1902471426bcf8875f13c"
+            }
+          },
+          "tip": "569bb60f95fca012f3678f96da261c6f08a0bbe1a142d7d660ed9d0fc53ebd9f",
+          "lastSlot": 192412795,
+          "rootSequenceSha256": "ac139c2d76f3db2a75e0cfc05857073efa779e5779cbf24aa742dfe47de26659",
+          "issuerSha256": "fb6cee6c5460d00ab4a7fc2bd0eec4014d4013c0f0afd5de12124a329a83527a",
+          "issuerPools": 943,
+          "poolsWithoutBlocks": 1929,
+          "orderSha256": "15150c47d789bd576211201a7b83c444cc9742375354207958529ba3a3487892"
+        },
+        {
+          "epoch": 643,
+          "firstSlot": 192412817,
+          "blocks": 21224,
+          "transactions": 101556,
+          "blockBytes": 136034272,
+          "pools": 2851,
+          "activeStake": 21414554420836569,
+          "current": "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec",
+          "forecast": "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057",
+          "forecastPools": 2847,
+          "forecastStake": 21396043261846696,
+          "ledger": {
+            "current": {
+              "credentials": 1316210,
+              "registrations": 2918,
+              "included": 2851,
+              "zero": 151,
+              "stake": 21414554420836569,
+              "bytes": 90554230,
+              "sha256": "ac13227f75c983b980fc1f78d02d6a13500dc4c9051dcc5d3c0c9742379cb3d6"
+            },
+            "forecast": {
+              "credentials": 1316272,
+              "registrations": 2914,
+              "included": 2847,
+              "zero": 149,
+              "stake": 21396043261846696,
+              "bytes": 90557299,
+              "sha256": "c78866fc785a08e31c36fe17e39fd0066b5c875fec495e2d30424f170148e9ab"
+            },
+            "proofs": {
+              "roots": [
+                "c9ab7e9f576fc96bed847b0b4c7236ffbf62a50cb45161ad826c81e37bfeebec",
+                "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057"
+              ],
+              "valid": 5698,
+              "rejected": 39886,
+              "transcript": "a03d5a5e48d58a781f73f2df5eaf2debf7b718d21c6693607c8359eae5bd5392"
+            }
+          },
+          "tip": "6570fc6e9212fa8aafa3bf664f1ecbff36901b841b993fdf0b8bb251cfbf4b4b",
+          "lastSlot": 192844727,
+          "rootSequenceSha256": "115c8b13bb124f3ee153ee5401fec87e29fabb85d3bcd423acfaec0ede7e93b8",
+          "issuerSha256": "4d867354dfa5ba7163021121755bc75a09fb5d776ccfc7e83d8eaaf8f8f6a2b8",
+          "issuerPools": 972,
+          "poolsWithoutBlocks": 1879,
+          "orderSha256": "23b7c06f0bba0ac2830f0a137c620299368cbf34443c38281a2eb8a8ddd84c52"
+        },
+        {
+          "epoch": 644,
+          "firstSlot": 192845302,
+          "blocks": 20817,
+          "transactions": 162816,
+          "blockBytes": 219686602,
+          "pools": 2847,
+          "activeStake": 21396043261846696,
+          "current": "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057",
+          "forecast": "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21",
+          "forecastPools": 2845,
+          "forecastStake": 21369326656204281,
+          "ledger": {
+            "current": {
+              "credentials": 1316272,
+              "registrations": 2914,
+              "included": 2847,
+              "zero": 149,
+              "stake": 21396043261846696,
+              "bytes": 90557299,
+              "sha256": "c78866fc785a08e31c36fe17e39fd0066b5c875fec495e2d30424f170148e9ab"
+            },
+            "forecast": {
+              "credentials": 1316602,
+              "registrations": 2913,
+              "included": 2845,
+              "zero": 149,
+              "stake": 21369326656204281,
+              "bytes": 90579425,
+              "sha256": "ea512462b387273388d2263b574963be58ba9bbc9433507d9c9fa1d8131add57"
+            },
+            "proofs": {
+              "roots": [
+                "8f0a4f5d2bd6967cea0baca07d8061c4af163d963f02c16deb6841cb110f6057",
+                "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21"
+              ],
+              "valid": 5692,
+              "rejected": 39844,
+              "transcript": "6eb43986e27967694c8b2380cb6e068ed0c1826d990757a3baf404892d0b2df9"
+            }
+          },
+          "tip": "a2d99f003c7bc316d0e3c95abe1529fa2180cf0f835875cdf9b5b636e64e0e2d",
+          "lastSlot": 193276767,
+          "rootSequenceSha256": "edae0b3792ea5a776b0e0e26b2b60f04f130c4610fd1db42311ce05411d489ca",
+          "issuerSha256": "bcc654f21a780b49156fd6b560373f68c4eed5e1dc39faa08a0bb42dde31425a",
+          "issuerPools": 903,
+          "poolsWithoutBlocks": 1944,
+          "orderSha256": "0855bf3a321aa15dbc721700d1f9e913541cba4d92d0b0000bb938a228f9f93e"
+        },
+        {
+          "epoch": 645,
+          "firstSlot": 193276807,
+          "blocks": 21103,
+          "transactions": 90444,
+          "blockBytes": 118121396,
+          "pools": 2845,
+          "activeStake": 21369326656204281,
+          "current": "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21",
+          "forecast": "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0",
+          "forecastPools": 2843,
+          "forecastStake": 21399489281177386,
+          "ledger": {
+            "current": {
+              "credentials": 1316602,
+              "registrations": 2913,
+              "included": 2845,
+              "zero": 149,
+              "stake": 21369326656204281,
+              "bytes": 90579425,
+              "sha256": "ea512462b387273388d2263b574963be58ba9bbc9433507d9c9fa1d8131add57"
+            },
+            "forecast": {
+              "credentials": 1316080,
+              "registrations": 2911,
+              "included": 2843,
+              "zero": 148,
+              "stake": 21399489281177386,
+              "bytes": 90543050,
+              "sha256": "523f42068115ef8fcfa0ad634a09c3bea1e072f080972f3e330d928cffaf432b"
+            },
+            "proofs": {
+              "roots": [
+                "a87ce7bbddd5a93132d1c367f082f2bac26d7a85c9edb55e1b8725f9e52b5c21",
+                "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0"
+              ],
+              "valid": 5688,
+              "rejected": 39816,
+              "transcript": "bbfdc22ab60f26b7854b55ebd403063db5d892a19e64b0f2846c30877876b428"
+            }
+          },
+          "tip": "27d8ea3162a8ca7a2405094a219d0055d978cfb2050f797dddadd69af7b52352",
+          "lastSlot": 193708790,
+          "rootSequenceSha256": "8210ed1b1f40eb5b743f16cb9200eb529587157ac18dfb11a6a8a1aac42632c0",
+          "issuerSha256": "29db5746128925340fac79672e5104ce4966b1e3580e9368f12aee7f030249cf",
+          "issuerPools": 904,
+          "poolsWithoutBlocks": 1941,
+          "orderSha256": "e7d6824772429519e010beeccbc72f4f959979275e589b305790dd528168698d"
+        },
+        {
+          "epoch": 646,
+          "firstSlot": 193708804,
+          "blocks": 20888,
+          "transactions": 98579,
+          "blockBytes": 123025776,
+          "pools": 2843,
+          "activeStake": 21399489281177386,
+          "current": "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0",
+          "forecast": "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917",
+          "forecastPools": 2844,
+          "forecastStake": 21428560878223742,
+          "ledger": {
+            "current": {
+              "credentials": 1316080,
+              "registrations": 2911,
+              "included": 2843,
+              "zero": 148,
+              "stake": 21399489281177386,
+              "bytes": 90543050,
+              "sha256": "523f42068115ef8fcfa0ad634a09c3bea1e072f080972f3e330d928cffaf432b"
+            },
+            "forecast": {
+              "credentials": 1316373,
+              "registrations": 2912,
+              "included": 2844,
+              "zero": 148,
+              "stake": 21428560878223742,
+              "bytes": 90563003,
+              "sha256": "82f776b059b8f5f262dd99c7c30056eea368dc28d9f79293303c22008b695fc0"
+            },
+            "proofs": {
+              "roots": [
+                "6be57a3249607e127127f57eb08a42c10d0b15e85d3138680935d77149c9dde0",
+                "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917"
+              ],
+              "valid": 5687,
+              "rejected": 39809,
+              "transcript": "900e7eb131c19074e5936eabefc74b46beb64f815bb76f9ce6096567a590cd12"
+            }
+          },
+          "tip": "7edd4c3c21646ce5910be41d79705e7647d87935ceeba0ab90ef5d7d017b75ca",
+          "lastSlot": 194140785,
+          "rootSequenceSha256": "bba3f0b62586418d28f5a6f0c696c51e5c12ca97e3e591d1434287d0e4a8a2b9",
+          "issuerSha256": "309ca01aad7fae3295d02b11e934725055befad8abf758bf586bb77f59a9f805",
+          "issuerPools": 931,
+          "poolsWithoutBlocks": 1912,
+          "orderSha256": "e6f02ed92cefea1d488f2e3d87176ce8fbac3280ee6f463f253ef9964d2ed655"
+        },
+        {
+          "epoch": 647,
+          "firstSlot": 194140800,
+          "blocks": 21353,
+          "transactions": 93706,
+          "blockBytes": 119540300,
+          "pools": 2844,
+          "activeStake": 21428560878223742,
+          "current": "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917",
+          "forecast": "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d",
+          "forecastPools": 2843,
+          "forecastStake": 21457054346007020,
+          "ledger": {
+            "current": {
+              "credentials": 1316373,
+              "registrations": 2912,
+              "included": 2844,
+              "zero": 148,
+              "stake": 21428560878223742,
+              "bytes": 90563003,
+              "sha256": "82f776b059b8f5f262dd99c7c30056eea368dc28d9f79293303c22008b695fc0"
+            },
+            "forecast": {
+              "credentials": 1316510,
+              "registrations": 2912,
+              "included": 2843,
+              "zero": 150,
+              "stake": 21457054346007020,
+              "bytes": 90571260,
+              "sha256": "656286a0d24eb582c1ed958e1a364213213be71f7c8341ae405acaea835e8b67"
+            },
+            "proofs": {
+              "roots": [
+                "d8c8cc9c714e060f563401f6d6f6814c2faeda5a4b31b97cef70183b22f99917",
+                "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d"
+              ],
+              "valid": 5687,
+              "rejected": 39809,
+              "transcript": "6955d824883f1544969a5a88dc07992d5f103b34b7b66278329670a334296abf"
+            }
+          },
+          "tip": "6d52064d81374dcf21f24c79e60a2a013b018e773c49f53118952e030e84c2d0",
+          "lastSlot": 194572778,
+          "rootSequenceSha256": "f1887ffabcb7b4f212de9758fbc578941526aa5924c601ead9c804b4960bf7ac",
+          "issuerSha256": "b8429227e46bc857b1e907bade72cf5851a4c081668ee2ac124c7d81170a688e",
+          "issuerPools": 943,
+          "poolsWithoutBlocks": 1901,
+          "orderSha256": "6094faaf1a1c69ad117cfe4bb0b76247a121b521f722e0fd1a25df9f5151bbc0"
+        },
+        {
+          "epoch": 648,
+          "firstSlot": 194572802,
+          "blocks": 20988,
+          "transactions": 77380,
+          "blockBytes": 96894227,
+          "pools": 2843,
+          "activeStake": 21457054346007020,
+          "current": "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d",
+          "forecast": "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df",
+          "forecastPools": 2843,
+          "forecastStake": 21524581596934898,
+          "ledger": {
+            "current": {
+              "credentials": 1316510,
+              "registrations": 2912,
+              "included": 2843,
+              "zero": 150,
+              "stake": 21457054346007020,
+              "bytes": 90571260,
+              "sha256": "656286a0d24eb582c1ed958e1a364213213be71f7c8341ae405acaea835e8b67"
+            },
+            "forecast": {
+              "credentials": 1316691,
+              "registrations": 2912,
+              "included": 2843,
+              "zero": 150,
+              "stake": 21524581596934898,
+              "bytes": 90583450,
+              "sha256": "bab0cbc03db70a012d64a7649cdad17eace59d5b5380db25f3623487fbdb92f3"
+            },
+            "proofs": {
+              "roots": [
+                "34b6120c4ab9c46abb8836f5bb5162c7a0dcf2458ab51b4c1891cf6627e3a84d",
+                "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df"
+              ],
+              "valid": 5686,
+              "rejected": 39802,
+              "transcript": "9d6e2744cfc4e55e5de78a474d3c2c4d34a2170968e5f89e34c5ac92e45112c6"
+            }
+          },
+          "tip": "786868fc343bc5d196e8cb03ead374365e368ce90d536d015772eb1d6788a7cb",
+          "lastSlot": 195004781,
+          "rootSequenceSha256": "f87b1c0f60e93c6059583745ea4b4bee5df7c44484fe5e2414cc7c4a3f97a9ae",
+          "issuerSha256": "9fa6e6179eb62325a3a687ca52fe8b524566655ab97833a7784af528fad11802",
+          "issuerPools": 932,
+          "poolsWithoutBlocks": 1911,
+          "orderSha256": "50ef3b3129f78f5fb261cdb0a00d54f2aac701971c3c279212cde515e0da9ec6"
+        },
+        {
+          "epoch": 649,
+          "firstSlot": 195004880,
+          "blocks": 21238,
+          "transactions": 73632,
+          "blockBytes": 93141052,
+          "pools": 2843,
+          "activeStake": 21524581596934898,
+          "current": "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df",
+          "forecast": "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124",
+          "forecastPools": 2830,
+          "forecastStake": 21511857227960853,
+          "ledger": {
+            "current": {
+              "credentials": 1316691,
+              "registrations": 2912,
+              "included": 2843,
+              "zero": 150,
+              "stake": 21524581596934898,
+              "bytes": 90583450,
+              "sha256": "bab0cbc03db70a012d64a7649cdad17eace59d5b5380db25f3623487fbdb92f3"
+            },
+            "forecast": {
+              "credentials": 1316719,
+              "registrations": 2899,
+              "included": 2830,
+              "zero": 150,
+              "stake": 21511857227960853,
+              "bytes": 90582598,
+              "sha256": "c5746ee6d74ab4c7ca5a5f637975b652a455256707ba75382f7c71620bd310f3"
+            },
+            "proofs": {
+              "roots": [
+                "292f09eb626a820cc6c929280e13f100f21bd3c0a369ec9bb4ac8ca9280874df",
+                "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124"
+              ],
+              "valid": 5673,
+              "rejected": 39711,
+              "transcript": "9c10d0102a656b4a5f9c2b3a4f24692b6d6ed031c162d92f82acb5650c1f7d40"
+            }
+          },
+          "tip": "7ea0fe8109eef4c2b93263d5387b860ce5dcfa954c345470dec6c5648c58f7d6",
+          "lastSlot": 195436790,
+          "rootSequenceSha256": "0b92647d78b416d1b30591453db3e3067651a7a145abb2ec00a944589904e438",
+          "issuerSha256": "f93dc87f42179aadc34577d1c9892b076f38ad45059142c20d2c51181771588c",
+          "issuerPools": 928,
+          "poolsWithoutBlocks": 1915,
+          "orderSha256": "95f4aed67452b6fdf920a9b398ee71e0fcda25817fbdb94af6807d7f6be2415b"
+        },
+        {
+          "epoch": 650,
+          "firstSlot": 195436800,
+          "blocks": 21443,
+          "transactions": 151564,
+          "blockBytes": 167782453,
+          "pools": 2830,
+          "activeStake": 21511857227960853,
+          "current": "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124",
+          "forecast": "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe",
+          "forecastPools": 2828,
+          "forecastStake": 21567679743115899,
+          "ledger": {
+            "current": {
+              "credentials": 1316719,
+              "registrations": 2899,
+              "included": 2830,
+              "zero": 150,
+              "stake": 21511857227960853,
+              "bytes": 90582598,
+              "sha256": "c5746ee6d74ab4c7ca5a5f637975b652a455256707ba75382f7c71620bd310f3"
+            },
+            "forecast": {
+              "credentials": 1316881,
+              "registrations": 2897,
+              "included": 2828,
+              "zero": 150,
+              "stake": 21567679743115899,
+              "bytes": 90592836,
+              "sha256": "904fa73f88e2f2ce791cc0791188e0b373d9aaa137771ad5f2f04c00dc0a5479"
+            },
+            "proofs": {
+              "roots": [
+                "874d107cf0531e22a7533d725e674cd138440e87f8c7bef80017fc081afe0124",
+                "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe"
+              ],
+              "valid": 5658,
+              "rejected": 39606,
+              "transcript": "ea332d0c004acfae7ec85686136e069b07d8928079147990d2842226d7cbad8a"
+            }
+          },
+          "tip": "b64f1290398e13f549f5e14e2a66e5721644bac61e934f0703fd782df9d32401",
+          "lastSlot": 195868793,
+          "rootSequenceSha256": "566f2e0dfd9f8e008a934eb497a7656ed1658fa27d26f829b0a51c1c0fe7f7aa",
+          "issuerSha256": "58eebcaad60c136b81ab25d8c8d15ddc21794fdf4e6ba341a6d0a3c5eb221180",
+          "issuerPools": 945,
+          "poolsWithoutBlocks": 1885,
+          "orderSha256": "34d57e5fa010e382001cadb01bea8f2b00f055283e7d5d85bf6256dc7b7f8d08"
+        },
+        {
+          "epoch": 651,
+          "firstSlot": 195868813,
+          "blocks": 20997,
+          "transactions": 143328,
+          "blockBytes": 158664347,
+          "pools": 2828,
+          "activeStake": 21567679743115899,
+          "current": "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe",
+          "forecast": "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6",
+          "forecastPools": 2827,
+          "forecastStake": 21419162225033822,
+          "ledger": {
+            "current": {
+              "credentials": 1316881,
+              "registrations": 2897,
+              "included": 2828,
+              "zero": 150,
+              "stake": 21567679743115899,
+              "bytes": 90592836,
+              "sha256": "904fa73f88e2f2ce791cc0791188e0b373d9aaa137771ad5f2f04c00dc0a5479"
+            },
+            "forecast": {
+              "credentials": 1312799,
+              "registrations": 2896,
+              "included": 2827,
+              "zero": 150,
+              "stake": 21419162225033822,
+              "bytes": 90307478,
+              "sha256": "4b197527ec7025366f9c861301b7fc86d6c24cc3ca509d9d233a7c4233070825"
+            },
+            "proofs": {
+              "roots": [
+                "1c70513d6dd36e0214e5e65f8bee4268ea76ed7a7177c2cc40cc0c56ba3476fe",
+                "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6"
+              ],
+              "valid": 5655,
+              "rejected": 39585,
+              "transcript": "a06ffbba743eba25b070811bd59b6f5d950e5585d5ef2ffdde89a1f512fa6b8b"
+            }
+          },
+          "tip": "4fa3fe50e6795745c077ec1ae8d28b159d79fa7cc0d0eab6ac6211da7278f315",
+          "lastSlot": 196300788,
+          "rootSequenceSha256": "5df109b2f4eb2396ebb0331120f8de31df128f0105de553493463e6dfde21a5c",
+          "issuerSha256": "81f7c550bd428ff07af75888ffab3531b467a2fc0f5a4cf03b5793c57e7d4ade",
+          "issuerPools": 939,
+          "poolsWithoutBlocks": 1889,
+          "orderSha256": "7538ad777e466ff8777a4a29862d86879c5c3cfde33c9f375bb9c9d01d9b3849"
+        },
+        {
+          "epoch": 652,
+          "firstSlot": 196300819,
+          "blocks": 21250,
+          "transactions": 106162,
+          "blockBytes": 110551008,
+          "pools": 2827,
+          "activeStake": 21419162225033822,
+          "current": "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6",
+          "forecast": "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd",
+          "forecastPools": 2827,
+          "forecastStake": 21373519201621108,
+          "ledger": {
+            "current": {
+              "credentials": 1312799,
+              "registrations": 2896,
+              "included": 2827,
+              "zero": 150,
+              "stake": 21419162225033822,
+              "bytes": 90307478,
+              "sha256": "4b197527ec7025366f9c861301b7fc86d6c24cc3ca509d9d233a7c4233070825"
+            },
+            "forecast": {
+              "credentials": 1310585,
+              "registrations": 2896,
+              "included": 2827,
+              "zero": 151,
+              "stake": 21373519201621108,
+              "bytes": 90152604,
+              "sha256": "828d97a613c0276f2f56830ee4ad201c304d234ec20ef4be4e5f93c46df661b8"
+            },
+            "proofs": {
+              "roots": [
+                "dcd31c6ffe5f1ccb58819cf3ac707afc3543a3290379562dbf98d43d3c2bc8f6",
+                "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd"
+              ],
+              "valid": 5654,
+              "rejected": 39578,
+              "transcript": "02b7046894a03435af2503bf500acd18fc9f4509b84095a309d9596a3a1f53dc"
+            }
+          },
+          "tip": "02d1b7208d7bb36f71dd230c4bb788b5c82e0ca20c9c1aebef5cbaa625d1af8b",
+          "lastSlot": 196732787,
+          "rootSequenceSha256": "6522659bd3b18e8bc88435e9f43ac63f7f0294c1b2091695b665e0d3e8d79c8c",
+          "issuerSha256": "bbbb199c7b256e41b4af9bf7cb57f11a081f93e14b153b18fbe31c61033df683",
+          "issuerPools": 944,
+          "poolsWithoutBlocks": 1883,
+          "orderSha256": "5fbb2eb18ebcf33b777d309c92a0a76fa2ddb1bbeb0ef815f6aed077e7b0ea0e"
+        },
+        {
+          "epoch": 653,
+          "firstSlot": 196732814,
+          "blocks": 21595,
+          "transactions": 107090,
+          "blockBytes": 139075664,
+          "pools": 2827,
+          "activeStake": 21373519201621108,
+          "current": "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd",
+          "forecast": "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311",
+          "forecastPools": 2826,
+          "forecastStake": 21391325252789667,
+          "ledger": {
+            "current": {
+              "credentials": 1310585,
+              "registrations": 2896,
+              "included": 2827,
+              "zero": 151,
+              "stake": 21373519201621108,
+              "bytes": 90152604,
+              "sha256": "828d97a613c0276f2f56830ee4ad201c304d234ec20ef4be4e5f93c46df661b8"
+            },
+            "forecast": {
+              "credentials": 1309350,
+              "registrations": 2895,
+              "included": 2826,
+              "zero": 150,
+              "stake": 21391325252789667,
+              "bytes": 90065996,
+              "sha256": "71123ee4b1c8df970c56c1864fda5c023c271886999b5c762494cb9a9c3344cc"
+            },
+            "proofs": {
+              "roots": [
+                "5c008ee7b7e7059af4da19c3ef29f81ab177611708c934ceb258121cda4bd1dd",
+                "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311"
+              ],
+              "valid": 5653,
+              "rejected": 39571,
+              "transcript": "86af61d50b0a7e67da3f4a30dd3a0a163aade6f4667109012d3f513a4a737694"
+            }
+          },
+          "tip": "bf51afb1e8d95e4cdad12eb75c3ad3faed3c6a13d0f395c835e656ea3b008a21",
+          "lastSlot": 197164788,
+          "rootSequenceSha256": "b7b90e0604f9cd0e551f008e315d15e500df3b82e7e78311c9b944c91dedadcc",
+          "issuerSha256": "9e7d687b36ba4ba5d5e059aa87f16799bb40773481b2505b83cb537e3862bb1c",
+          "issuerPools": 921,
+          "poolsWithoutBlocks": 1906,
+          "orderSha256": "5824f93b0059e48e08ece0559222655b61a5df66dac084f8dc2ebd14077f6fbd"
+        },
+        {
+          "epoch": 654,
+          "firstSlot": 197164803,
+          "blocks": 21272,
+          "transactions": 108500,
+          "blockBytes": 134864304,
+          "pools": 2826,
+          "activeStake": 21391325252789667,
+          "current": "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311",
+          "forecast": "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9",
+          "forecastPools": 2827,
+          "forecastStake": 21386263525299978,
+          "ledger": {
+            "current": {
+              "credentials": 1309350,
+              "registrations": 2895,
+              "included": 2826,
+              "zero": 150,
+              "stake": 21391325252789667,
+              "bytes": 90065996,
+              "sha256": "71123ee4b1c8df970c56c1864fda5c023c271886999b5c762494cb9a9c3344cc"
+            },
+            "forecast": {
+              "credentials": 1308410,
+              "registrations": 2895,
+              "included": 2827,
+              "zero": 150,
+              "stake": 21386263525299978,
+              "bytes": 90000037,
+              "sha256": "3d63f3038c95369b145e888b83686bd8b8add4bb3201e89e5f7ecbefa1c5c686"
+            },
+            "proofs": {
+              "roots": [
+                "b86f161601922edbb20868d128aad1364155647367a9fb7e591a07df07fdf311",
+                "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9"
+              ],
+              "valid": 5653,
+              "rejected": 39571,
+              "transcript": "88725ff2292ad83d7d9aaf5c611f723049977e37c54e88d2b43630602fb5e0c8"
+            }
+          },
+          "tip": "220168a42572797615c9bcde1f25d964deedfcef0d5c9b1543be2a78370ac64e",
+          "lastSlot": 197596780,
+          "rootSequenceSha256": "5da4aa2697478b60b6427aec34ed2fafdcd8e415f8676d0d2254af8fe215515e",
+          "issuerSha256": "700c4b3de0856496ffba27d892de22565d34ead6c6a2b2d86fa267876609bd01",
+          "issuerPools": 953,
+          "poolsWithoutBlocks": 1873,
+          "orderSha256": "f26866ecf464c4991fd2976a831f8ca1c9fc4188bdabe6553de9c353c30387e0"
+        },
+        {
+          "epoch": 655,
+          "firstSlot": 197596812,
+          "blocks": 21140,
+          "transactions": 89353,
+          "blockBytes": 109229263,
+          "pools": 2827,
+          "activeStake": 21386263525299978,
+          "current": "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9",
+          "forecast": "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04",
+          "forecastPools": 2826,
+          "forecastStake": 21370797071255004,
+          "ledger": {
+            "current": {
+              "credentials": 1308410,
+              "registrations": 2895,
+              "included": 2827,
+              "zero": 150,
+              "stake": 21386263525299978,
+              "bytes": 90000037,
+              "sha256": "3d63f3038c95369b145e888b83686bd8b8add4bb3201e89e5f7ecbefa1c5c686"
+            },
+            "forecast": {
+              "credentials": 1307419,
+              "registrations": 2894,
+              "included": 2826,
+              "zero": 151,
+              "stake": 21370797071255004,
+              "bytes": 89930737,
+              "sha256": "c0798f61ddf9db1bc47fd6de94c8deda4a86a727c6b96b51c108a7e37860c0cd"
+            },
+            "proofs": {
+              "roots": [
+                "1fb86fef00871baa1ccdc6341a5657165ffd3f01eb3b982e31393471f5268ba9",
+                "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04"
+              ],
+              "valid": 5653,
+              "rejected": 39571,
+              "transcript": "afc351f6c4017298f5af6211053544f5b88b5294d91ad6dca27947bf549b68a5"
+            }
+          },
+          "tip": "18c1730dbaeae126d3e6ccc08be451729c2f8a5623dcca778b0b073ce6721482",
+          "lastSlot": 198028794,
+          "rootSequenceSha256": "6c593ae1c8c0111feb8e6e4cfebfffb3ecc018ae4112bfa7a13c6bacdc63a7d4",
+          "issuerSha256": "1c582ef9d651e3719a05dba91b07e50abd33536ac8315d2fff42285bad8ac0f4",
+          "issuerPools": 935,
+          "poolsWithoutBlocks": 1892,
+          "orderSha256": "5f00cdb1e4cb5fd9a1e26886bac76ef15f29299fab31f3dd4f3284fd5cb6b9b3"
+        },
+        {
+          "epoch": 656,
+          "firstSlot": 198028861,
+          "blocks": 21215,
+          "transactions": 127132,
+          "blockBytes": 202507056,
+          "pools": 2826,
+          "activeStake": 21370797071255004,
+          "current": "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04",
+          "forecast": "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4",
+          "forecastPools": 2828,
+          "forecastStake": 21357778069987000,
+          "ledger": {
+            "current": {
+              "credentials": 1307419,
+              "registrations": 2894,
+              "included": 2826,
+              "zero": 151,
+              "stake": 21370797071255004,
+              "bytes": 89930737,
+              "sha256": "c0798f61ddf9db1bc47fd6de94c8deda4a86a727c6b96b51c108a7e37860c0cd"
+            },
+            "forecast": {
+              "credentials": 1306828,
+              "registrations": 2896,
+              "included": 2828,
+              "zero": 152,
+              "stake": 21357778069987000,
+              "bytes": 89889570,
+              "sha256": "edf6a81095dcaa141b4ee03c92608abb7e8a08ac501639e6bd5e5d4e6565dd96"
+            },
+            "proofs": {
+              "roots": [
+                "c0ba2ebd188f5dfd150391b0cdb1ce85df0574825bb934ae7216899b873deb04",
+                "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4"
+              ],
+              "valid": 5654,
+              "rejected": 39578,
+              "transcript": "e0738cd676d2a700e0fddce15531df42863bbfdd0a6a11beb4d6b818b4101945"
+            }
+          },
+          "tip": "8c93a4a4464c50dd7e9ec8af95cc3ce16918e9283f87ebf53ebdb00c0ab97dcb",
+          "lastSlot": 198460760,
+          "rootSequenceSha256": "62dad8f9a822800d9eb4b45199a06900fdf801b34d49768833e353826af60da0",
+          "issuerSha256": "75f72b90b74ce80ea10ac41a02df05a9eb7d5e6d1da9cef7d9a8e7707b6efaf7",
+          "issuerPools": 937,
+          "poolsWithoutBlocks": 1889,
+          "orderSha256": "a93ae3ad37a9a098216275abfdde2e9d80ab6af1b349f97bba849f8bb77f771e"
+        },
+        {
+          "epoch": 657,
+          "firstSlot": 198460831,
+          "blocks": 21169,
+          "transactions": 130442,
+          "blockBytes": 167386223,
+          "pools": 2828,
+          "activeStake": 21357778069987000,
+          "current": "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4",
+          "forecast": "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8",
+          "forecastPools": 2826,
+          "forecastStake": 21320779780311110,
+          "ledger": {
+            "current": {
+              "credentials": 1306828,
+              "registrations": 2896,
+              "included": 2828,
+              "zero": 152,
+              "stake": 21357778069987000,
+              "bytes": 89889570,
+              "sha256": "edf6a81095dcaa141b4ee03c92608abb7e8a08ac501639e6bd5e5d4e6565dd96"
+            },
+            "forecast": {
+              "credentials": 1305858,
+              "registrations": 2893,
+              "included": 2826,
+              "zero": 152,
+              "stake": 21320779780311110,
+              "bytes": 89821039,
+              "sha256": "66e3fec6dfd734f2d825dcf977d1cbb6534329284666fbfba652c59f277fa714"
+            },
+            "proofs": {
+              "roots": [
+                "cc65c1a5c82084a589ae82b57d31c44d82c1986fe0c6cf2423478438d7383ff4",
+                "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8"
+              ],
+              "valid": 5654,
+              "rejected": 39578,
+              "transcript": "0d1f952cc1a41987882bca2fa291d12f64fcb09ce90388a6d97c967d163f30ea"
+            }
+          },
+          "tip": "ee9ae41267d75ed69cab4a22733b5c3b7a665b7084273682f3c3865983df388e",
+          "lastSlot": 198892784,
+          "rootSequenceSha256": "79950cf52e6672579c96b6a86b5e683edf16f52c6bc184e335818822b09a7a58",
+          "issuerSha256": "b929c5608740c36b88fd87e96c2869a9f31b7a7f12e0d3a68d6c66bccf99b25d",
+          "issuerPools": 921,
+          "poolsWithoutBlocks": 1907,
+          "orderSha256": "911f3a426c6deb388d548e31e51360632ec6a733f197b02740cb2d28480d8f0a"
+        },
+        {
+          "epoch": 658,
+          "firstSlot": 198892843,
+          "blocks": 21383,
+          "transactions": 159916,
+          "blockBytes": 217086374,
+          "pools": 2826,
+          "activeStake": 21320779780311110,
+          "current": "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8",
+          "forecast": "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4",
+          "forecastPools": 2823,
+          "forecastStake": 21315316318668356,
+          "ledger": {
+            "current": {
+              "credentials": 1305858,
+              "registrations": 2893,
+              "included": 2826,
+              "zero": 152,
+              "stake": 21320779780311110,
+              "bytes": 89821039,
+              "sha256": "66e3fec6dfd734f2d825dcf977d1cbb6534329284666fbfba652c59f277fa714"
+            },
+            "forecast": {
+              "credentials": 1304668,
+              "registrations": 2890,
+              "included": 2823,
+              "zero": 151,
+              "stake": 21315316318668356,
+              "bytes": 89738194,
+              "sha256": "760da98941ca02c471588a6b51b3c925a41fe39e1e7886d1d9a2641b86c79f53"
+            },
+            "proofs": {
+              "roots": [
+                "52b9d46e5c93aeb8c622c89d6b58e6b90bba5aa24ac7a1a1ca0de4cdb6b736d8",
+                "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4"
+              ],
+              "valid": 5649,
+              "rejected": 39543,
+              "transcript": "7db1d7e68c2f495ddae1b3ff79f93f216a542e5a671af7fb18e2922acb83f4d6"
+            }
+          },
+          "tip": "726e03ad38059817b1555d77b838d24dc6f344885781784b05f69dc9b7c86597",
+          "lastSlot": 199324798,
+          "rootSequenceSha256": "5028269c82b3a273a602d5efe0287e513cedaea0f134cf98a5d1b90cf78a9dac",
+          "issuerSha256": "913af7a09708e75f52b07f4234acd3ab9a301b55dcf75aa6a2a3daa5ee17fb2a",
+          "issuerPools": 952,
+          "poolsWithoutBlocks": 1874,
+          "orderSha256": "63a123b7f3fd8c9f0a43a0dadb72c6949ad2df2a82e1c403ca72df047ba8e805"
+        },
+        {
+          "epoch": 659,
+          "firstSlot": 199324807,
+          "blocks": 21207,
+          "transactions": 158011,
+          "blockBytes": 187747682,
+          "pools": 2823,
+          "activeStake": 21315316318668356,
+          "current": "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4",
+          "forecast": "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f",
+          "forecastPools": 2824,
+          "forecastStake": 21266994047499493,
+          "ledger": {
+            "current": {
+              "credentials": 1304668,
+              "registrations": 2890,
+              "included": 2823,
+              "zero": 151,
+              "stake": 21315316318668356,
+              "bytes": 89738194,
+              "sha256": "760da98941ca02c471588a6b51b3c925a41fe39e1e7886d1d9a2641b86c79f53"
+            },
+            "forecast": {
+              "credentials": 1304104,
+              "registrations": 2891,
+              "included": 2824,
+              "zero": 151,
+              "stake": 21266994047499493,
+              "bytes": 89698811,
+              "sha256": "866dda19396022aa9b5775be2af448e145b79656e0df8629f6830cac4a4b4c13"
+            },
+            "proofs": {
+              "roots": [
+                "8407b06ba29ef71b256d8472908f4464da932de1ff9d312ae85c1d5063d1a9a4",
+                "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f"
+              ],
+              "valid": 5647,
+              "rejected": 39529,
+              "transcript": "2653c059f5433bd2badbe6d7c539317e47b263c14a207d7133e6e718891d99a6"
+            }
+          },
+          "tip": "f97bb754140f610d9c0bf728a72d3d44729b91e842ff355284f09318b62970a0",
+          "lastSlot": 199756797,
+          "rootSequenceSha256": "71aba494629f9bee9dbeb063ee867111d6e0e8930507c31cbc76572e078ecc95",
+          "issuerSha256": "a96dbe66e33ff89c48fc0edaff6d2a1578fab53600d3f41e61834b64aeeb15d1",
+          "issuerPools": 933,
+          "poolsWithoutBlocks": 1890,
+          "orderSha256": "90678763cb10ed5c6cc6d7baee8085aab4e311313e78acb5cf296a2bd623ca11"
+        },
+        {
+          "epoch": 660,
+          "firstSlot": 199756854,
+          "blocks": 21243,
+          "transactions": 1780896,
+          "blockBytes": 884869191,
+          "pools": 2824,
+          "activeStake": 21266994047499493,
+          "current": "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f",
+          "forecast": "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394",
+          "forecastPools": 2822,
+          "forecastStake": 21263950332941467,
+          "ledger": {
+            "current": {
+              "credentials": 1304104,
+              "registrations": 2891,
+              "included": 2824,
+              "zero": 151,
+              "stake": 21266994047499493,
+              "bytes": 89698811,
+              "sha256": "866dda19396022aa9b5775be2af448e145b79656e0df8629f6830cac4a4b4c13"
+            },
+            "forecast": {
+              "credentials": 1303540,
+              "registrations": 2890,
+              "included": 2822,
+              "zero": 151,
+              "stake": 21263950332941467,
+              "bytes": 89658354,
+              "sha256": "749d4c2ebe075f0838e7354034ec7c059e8beea17e751cf89e228d458f45fcbb"
+            },
+            "proofs": {
+              "roots": [
+                "50968bef71c2dfb2a334e08cac8f5a28bce9413d36bf59c5871448aafed5199f",
+                "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394"
+              ],
+              "valid": 5646,
+              "rejected": 39522,
+              "transcript": "9fcecebab67be9b957c53cb43a6c5956cc43b5bb175da749724716bb4ebb725a"
+            }
+          },
+          "tip": "f98f42b04703b492c8be8d47af4638094983c99397ca2be34bab2d1ed8a0be05",
+          "lastSlot": 200188795,
+          "rootSequenceSha256": "3723d789790ca0dc75809c5a2525db7879041cdca1e172887cd5560ce7e6285c",
+          "issuerSha256": "50868faacd53e145328e5ba109727d1dfd1394046a63a41c79291a680c9d2599",
+          "issuerPools": 944,
+          "poolsWithoutBlocks": 1880,
+          "orderSha256": "98cb423cef5fc169f4f3b3c9911def73ecd1112fb74bd99ad5f0b2ba78b05af8"
+        },
+        {
+          "epoch": 661,
+          "firstSlot": 200188812,
+          "blocks": 21385,
+          "transactions": 253314,
+          "blockBytes": 240653761,
+          "pools": 2822,
+          "activeStake": 21263950332941467,
+          "current": "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394",
+          "forecast": "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a",
+          "forecastPools": 2821,
+          "forecastStake": 21391921928368480,
+          "ledger": {
+            "current": {
+              "credentials": 1303540,
+              "registrations": 2890,
+              "included": 2822,
+              "zero": 151,
+              "stake": 21263950332941467,
+              "bytes": 89658354,
+              "sha256": "749d4c2ebe075f0838e7354034ec7c059e8beea17e751cf89e228d458f45fcbb"
+            },
+            "forecast": {
+              "credentials": 1303186,
+              "registrations": 2888,
+              "included": 2821,
+              "zero": 151,
+              "stake": 21391921928368480,
+              "bytes": 89632576,
+              "sha256": "5f4efe6dbbb111e2ac2e0c2ab03d902114fd8ba06190dc8f57592e323369a6d0"
+            },
+            "proofs": {
+              "roots": [
+                "eef758f73a58fe5b596548701156fe1f8e0121a610b489c0f8e6793c5490a394",
+                "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a"
+              ],
+              "valid": 5643,
+              "rejected": 39501,
+              "transcript": "b569e4b18a68b461ffd1456348ed45ec5910b014ef13d1d80a0dd95e3bd933ac"
+            }
+          },
+          "tip": "75e31e6f595b3432db960fa286b8054a8d6aeaa5323e8f9c7af6663e45cfb057",
+          "lastSlot": 200620786,
+          "rootSequenceSha256": "1c7ffe92f51bcb87f136ee3b2ee7138daebfb25e234dacd51910fd45c09952ce",
+          "issuerSha256": "084071e53095b36253bb56c47b2094cd924c284a715ac6be4b530a4411d30d22",
+          "issuerPools": 931,
+          "poolsWithoutBlocks": 1891,
+          "orderSha256": "5db6cc387c69d0474c069d4dad75f9f7cb097c1c01e3cee1d07467420f52d788"
+        },
+        {
+          "epoch": 662,
+          "firstSlot": 200620811,
+          "blocks": 21268,
+          "transactions": 156063,
+          "blockBytes": 210495955,
+          "pools": 2821,
+          "activeStake": 21391921928368480,
+          "current": "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a",
+          "forecast": "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c",
+          "forecastPools": 2819,
+          "forecastStake": 21496414657189389,
+          "ledger": {
+            "current": {
+              "credentials": 1303186,
+              "registrations": 2888,
+              "included": 2821,
+              "zero": 151,
+              "stake": 21391921928368480,
+              "bytes": 89632576,
+              "sha256": "5f4efe6dbbb111e2ac2e0c2ab03d902114fd8ba06190dc8f57592e323369a6d0"
+            },
+            "forecast": {
+              "credentials": 1302832,
+              "registrations": 2887,
+              "included": 2819,
+              "zero": 150,
+              "stake": 21496414657189389,
+              "bytes": 89608006,
+              "sha256": "30a714037ff97a2f82f3c2577e72dd1125cfe8208c4836658f3d92827036e8c0"
+            },
+            "proofs": {
+              "roots": [
+                "eb92318cd2857ddcc256fe950ff67d51d6b8030634dcd02c67ddcbc899c0058a",
+                "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c"
+              ],
+              "valid": 5640,
+              "rejected": 39480,
+              "transcript": "d1eb406155db0a878d8efa52fad658778a944e9ad2d2b4164eb3fc95389e8993"
+            }
+          },
+          "tip": "c20ba7684d93d09c20bafe548eac0f9133206ebc1f6ce995acf240bd38e376f3",
+          "lastSlot": 201052729,
+          "rootSequenceSha256": "d5c279dc97c61d654cabb0af32d8c385f0a37daf42943fdd2b714d147dfff0cd",
+          "issuerSha256": "84b9de11a25008f21559ef4975899db02827ab9457faba020a8228e337fc7001",
+          "issuerPools": 937,
+          "poolsWithoutBlocks": 1884,
+          "orderSha256": "302b67224fbcc0ac87129bcedfb824a4cae12323425c70f5b2ce2089299934d3"
+        },
+        {
+          "epoch": 663,
+          "firstSlot": 201052824,
+          "blocks": 21471,
+          "transactions": 126711,
+          "blockBytes": 153725524,
+          "pools": 2819,
+          "activeStake": 21496414657189389,
+          "current": "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c",
+          "forecast": "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f",
+          "forecastPools": 2818,
+          "forecastStake": 21505325462034222,
+          "ledger": {
+            "current": {
+              "credentials": 1302832,
+              "registrations": 2887,
+              "included": 2819,
+              "zero": 150,
+              "stake": 21496414657189389,
+              "bytes": 89608006,
+              "sha256": "30a714037ff97a2f82f3c2577e72dd1125cfe8208c4836658f3d92827036e8c0"
+            },
+            "forecast": {
+              "credentials": 1302627,
+              "registrations": 2888,
+              "included": 2818,
+              "zero": 150,
+              "stake": 21505325462034222,
+              "bytes": 89593257,
+              "sha256": "6b82c7ebc727b4c7b1ea2bdee4611815d807806776a200a2ff49524dfb20ae6b"
+            },
+            "proofs": {
+              "roots": [
+                "884ca8fdc5cbebaf26ab142d25e41d19d11d608d6c9430c9b935ad9b39152f2c",
+                "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f"
+              ],
+              "valid": 5637,
+              "rejected": 39459,
+              "transcript": "b85427ee93a9153c1bf59da2b1b55e06f96dd785fdd8d7eba0e8853daee5ffd4"
+            }
+          },
+          "tip": "64b4410a523ed770dc36a220e400f5d61f65edaad163a9e027f67b4591271162",
+          "lastSlot": 201484758,
+          "rootSequenceSha256": "ffcaa2b5be8988af5d6b468fa857e21aa535d577721f9dad3706d9fd88899470",
+          "issuerSha256": "13d9af4001b9e784bda8cb8ed73877e208ede22d84833c073d99a1367e6f00b1",
+          "issuerPools": 932,
+          "poolsWithoutBlocks": 1887,
+          "orderSha256": "cf41e368a4ca8f1eb89faab45069dcfcf8a1df47c3521f2596486de41cc8dd60"
+        },
+        {
+          "epoch": 664,
+          "firstSlot": 201484837,
+          "blocks": 21225,
+          "transactions": 138147,
+          "blockBytes": 151541552,
+          "pools": 2818,
+          "activeStake": 21505325462034222,
+          "current": "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f",
+          "forecast": "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14",
+          "forecastPools": 2818,
+          "forecastStake": 21540456674380057,
+          "ledger": {
+            "current": {
+              "credentials": 1302627,
+              "registrations": 2888,
+              "included": 2818,
+              "zero": 150,
+              "stake": 21505325462034222,
+              "bytes": 89593257,
+              "sha256": "6b82c7ebc727b4c7b1ea2bdee4611815d807806776a200a2ff49524dfb20ae6b"
+            },
+            "forecast": {
+              "credentials": 1302001,
+              "registrations": 2886,
+              "included": 2818,
+              "zero": 149,
+              "stake": 21540456674380057,
+              "bytes": 89550462,
+              "sha256": "40d1059227bf86358e20d815a2e47742dda207d2b13b172a0d7f5139631ea1bd"
+            },
+            "proofs": {
+              "roots": [
+                "d2feb38ce097e0cb93863c8a4a26cd56f9d8e7a6686835f290c4153f524bde8f",
+                "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14"
+              ],
+              "valid": 5636,
+              "rejected": 39452,
+              "transcript": "5615c2e2c548264ee97c30182c3c61fa4ba3ef04288596338900b5a76320da10"
+            }
+          },
+          "tip": "69bdf82718df550d6667f680ff7d2df7b02d24b5126146a78ccbe91afbe73e83",
+          "lastSlot": 201916794,
+          "rootSequenceSha256": "0f5a5ca4ea6d826443be35d9db7c60e320e1f921c8c060938a5b7eb89075204e",
+          "issuerSha256": "10ee907e5c0154405a6b7261078931663503a7f9cb19d40f8c8753eabd2515cb",
+          "issuerPools": 933,
+          "poolsWithoutBlocks": 1885,
+          "orderSha256": "cfaa8272d23fcd9f1d4a2a0d233a3cbd24828e9e417b9475a17e92546e7fba51"
+        },
+        {
+          "epoch": 665,
+          "firstSlot": 201916803,
+          "blocks": 21565,
+          "transactions": 142991,
+          "blockBytes": 155995559,
+          "pools": 2818,
+          "activeStake": 21540456674380057,
+          "current": "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14",
+          "forecast": "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be",
+          "forecastPools": 2818,
+          "forecastStake": 21327334991838362,
+          "ledger": {
+            "current": {
+              "credentials": 1302001,
+              "registrations": 2886,
+              "included": 2818,
+              "zero": 149,
+              "stake": 21540456674380057,
+              "bytes": 89550462,
+              "sha256": "40d1059227bf86358e20d815a2e47742dda207d2b13b172a0d7f5139631ea1bd"
+            },
+            "forecast": {
+              "credentials": 1301591,
+              "registrations": 2886,
+              "included": 2818,
+              "zero": 149,
+              "stake": 21327334991838362,
+              "bytes": 89521317,
+              "sha256": "f82feab42ef1e4933ad7448d99e2cde88d48deb4a114acab6df401a49773dbb9"
+            },
+            "proofs": {
+              "roots": [
+                "00f29696e27cd821e4b04efb2f69771068e608db9a66ff30c67e3c416497ce14",
+                "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be"
+              ],
+              "valid": 5636,
+              "rejected": 39452,
+              "transcript": "8bfbf4c87c4675b4a938ee08826db2fc0da11c278568da4b993483dde231a1a1"
+            }
+          },
+          "tip": "7c1a6b8d4f43ff46cf71332cdd2967f3e7943bbb85686269be20f91cbe633438",
+          "lastSlot": 202348794,
+          "rootSequenceSha256": "a6464d3b985f0741c5226b396e8afffde9fb432ba38e0e34a4be747c4ac8d952",
+          "issuerSha256": "e4bb1f21271959e4d4dd9b3b9cd7e2fd9b8966fdcc482d69a900625a618432f5",
+          "issuerPools": 939,
+          "poolsWithoutBlocks": 1879,
+          "orderSha256": "8f3773b748b5ef5c66b98f21c90b4215cf287c574fb215dc6af3ee85a5f28f34"
+        },
+        {
+          "epoch": 666,
+          "firstSlot": 202348807,
+          "blocks": 21161,
+          "transactions": 253993,
+          "blockBytes": 201192375,
+          "pools": 2818,
+          "activeStake": 21327334991838362,
+          "current": "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be",
+          "forecast": "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f",
+          "forecastPools": 2817,
+          "forecastStake": 21513866539443887,
+          "ledger": {
+            "current": {
+              "credentials": 1301591,
+              "registrations": 2886,
+              "included": 2818,
+              "zero": 149,
+              "stake": 21327334991838362,
+              "bytes": 89521317,
+              "sha256": "f82feab42ef1e4933ad7448d99e2cde88d48deb4a114acab6df401a49773dbb9"
+            },
+            "forecast": {
+              "credentials": 1295675,
+              "registrations": 2885,
+              "included": 2817,
+              "zero": 149,
+              "stake": 21513866539443887,
+              "bytes": 89117726,
+              "sha256": "fa9fd3c77929363d41b28c97a91145c949e8afd47df71a619d8d3e128f05a659"
+            },
+            "proofs": {
+              "roots": [
+                "8d83d3c826afbd94544462883e54ac0ac0962a43566a0f844a83069dcbf407be",
+                "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f"
+              ],
+              "valid": 5635,
+              "rejected": 39445,
+              "transcript": "5f2081e471c00b15aeb2a941c0e0c70ebab380ce36ac4d178de9c1d7ae58bd3a"
+            }
+          },
+          "tip": "cb4bb446e8ae3e21d81a1951330c5c98eff308d79b87e874c0f244729bf08f0d",
+          "lastSlot": 202780792,
+          "rootSequenceSha256": "8601f0307cca1dae651f42c3a1ea6fcce267e40e09474636384cb4a488623acf",
+          "issuerSha256": "1f23bf116d4e0e0a8118c8dee31944c49c7e2dac46361434a2abc38dfa3a627e",
+          "issuerPools": 942,
+          "poolsWithoutBlocks": 1876,
+          "orderSha256": "c64c86c9d370770e5b1c765626501c37a0f0c3afe879942e6b35be4bc1b3a252"
+        },
+        {
+          "epoch": 667,
+          "firstSlot": 202780827,
+          "blocks": 21517,
+          "transactions": 144274,
+          "blockBytes": 176507327,
+          "pools": 2817,
+          "activeStake": 21513866539443887,
+          "current": "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f",
+          "forecast": "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3",
+          "forecastPools": 2816,
+          "forecastStake": 21493865594180608,
+          "ledger": {
+            "current": {
+              "credentials": 1295675,
+              "registrations": 2885,
+              "included": 2817,
+              "zero": 149,
+              "stake": 21513866539443887,
+              "bytes": 89117726,
+              "sha256": "fa9fd3c77929363d41b28c97a91145c949e8afd47df71a619d8d3e128f05a659"
+            },
+            "forecast": {
+              "credentials": 1294480,
+              "registrations": 2884,
+              "included": 2816,
+              "zero": 150,
+              "stake": 21493865594180608,
+              "bytes": 89034935,
+              "sha256": "1b7c618e936ff922ef72173b6e1b1e51239b500a2c43a5613dcadce3dd73e969"
+            },
+            "proofs": {
+              "roots": [
+                "28d30e02c7d6b37ccfb49dea2ab87503d18b2a61fc5e45951c5133457a26235f",
+                "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3"
+              ],
+              "valid": 5633,
+              "rejected": 39431,
+              "transcript": "9e5e04453f2d8174b9b31dc191732175e86b7b1c7a1ba7fdc968223059e877e9"
+            }
+          },
+          "tip": "878ba6b1738ceccfd322405cf44e6468c7925b4471922ff5a9ef734e28c157fc",
+          "lastSlot": 203212779,
+          "rootSequenceSha256": "a0688bc2f4e6c81aac744f9493d761853ac90641229e57e8ae72f74018dce7cf",
+          "issuerSha256": "5c27a557d6e24b9cdced905b4b9a2569be4007a082226b4eae66bfe937f9feea",
+          "issuerPools": 939,
+          "poolsWithoutBlocks": 1878,
+          "orderSha256": "af2df75c3e03b6ae73c9772a1d5e4f0960b7a894bf49af2207de9d3a9d23932a"
+        },
+        {
+          "epoch": 668,
+          "firstSlot": 203212812,
+          "blocks": 21093,
+          "transactions": 137728,
+          "blockBytes": 204130407,
+          "pools": 2816,
+          "activeStake": 21493865594180608,
+          "current": "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3",
+          "forecast": "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a",
+          "forecastPools": 2815,
+          "forecastStake": 21495937909689689,
+          "ledger": {
+            "current": {
+              "credentials": 1294480,
+              "registrations": 2884,
+              "included": 2816,
+              "zero": 150,
+              "stake": 21493865594180608,
+              "bytes": 89034935,
+              "sha256": "1b7c618e936ff922ef72173b6e1b1e51239b500a2c43a5613dcadce3dd73e969"
+            },
+            "forecast": {
+              "credentials": 1294717,
+              "registrations": 2883,
+              "included": 2815,
+              "zero": 149,
+              "stake": 21495937909689689,
+              "bytes": 89050653,
+              "sha256": "701b6ff8421a0ea640e4454164d7c403efdfc776b8d71abf5c8f6722752ce842"
+            },
+            "proofs": {
+              "roots": [
+                "932f253ee1e91078f52b919f6382066738563e694f042341d80259e469e444d3",
+                "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a"
+              ],
+              "valid": 5631,
+              "rejected": 39417,
+              "transcript": "f412b459826797596c06d793db0a1011460713e628d424a31730bce36f94729e"
+            }
+          },
+          "tip": "98f494e0b51f65335e23160205a96e946ee3f4aa3ae9f4276638f9b09d54cf1b",
+          "lastSlot": 203644787,
+          "rootSequenceSha256": "0fc104e9411fb63c86a9f210dd01c3d19380a8704abf8b09a20f56183d871f22",
+          "issuerSha256": "3a80941c85a6b879043be991c43a13ed6b81cc5a5a7a311e71a5c62f54a418c0",
+          "issuerPools": 933,
+          "poolsWithoutBlocks": 1883,
+          "orderSha256": "5a03b8fbd4ff8473c7f7168e089dbd015986a68060c6a5a63fe0f9336aa9f9a2"
+        },
+        {
+          "epoch": 669,
+          "firstSlot": 203644852,
+          "blocks": 21516,
+          "transactions": 115844,
+          "blockBytes": 151177292,
+          "pools": 2815,
+          "activeStake": 21495937909689689,
+          "current": "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a",
+          "forecast": "cbaf458c506a007531e625bf85b7843182a25d3c295826dd763b2d194a3ecd4f",
+          "forecastPools": 2815,
+          "forecastStake": 21521508322956582,
+          "ledger": {
+            "current": {
+              "credentials": 1294717,
+              "registrations": 2883,
+              "included": 2815,
+              "zero": 149,
+              "stake": 21495937909689689,
+              "bytes": 89050653,
+              "sha256": "701b6ff8421a0ea640e4454164d7c403efdfc776b8d71abf5c8f6722752ce842"
+            },
+            "forecast": {
+              "credentials": 1294054,
+              "registrations": 2883,
+              "included": 2815,
+              "zero": 150,
+              "stake": 21521508322956582,
+              "bytes": 89003996,
+              "sha256": "3b21f42270c3f8f61c9ecd093057f511477f3c82d4aee7ee2af658cdfaad47a6"
+            },
+            "proofs": {
+              "roots": [
+                "16a184b69ae573bbb5243133b8b8134bf5cd0dde58499142d8660f8a3e0d2b9a",
+                "cbaf458c506a007531e625bf85b7843182a25d3c295826dd763b2d194a3ecd4f"
+              ],
+              "valid": 5630,
+              "rejected": 39410,
+              "transcript": "f56e85b723ed9bb924e1971681332d9e47254caebb09ef45ddf46dd8146eb05a"
+            }
+          },
+          "tip": "005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e",
+          "lastSlot": 204076791,
+          "rootSequenceSha256": "0bc9075b043dbdd5783ac0cce8c729764fb91a1093ec704d5ecdb7daad265bbe",
+          "issuerSha256": "de99d447f66bcd02de2cdcb73c55917374d231fdb3453288b51cb4aa1d34fe69",
+          "issuerPools": 940,
+          "poolsWithoutBlocks": 1875,
+          "orderSha256": "0e2f06789b8c1d155d136d98f2b37f65f5331c48dd02ecacda03506bc2db7647"
+        }
+      ],
+      "order": "91afd4df5bcb302e90922c71b8a130aa5d7902b868388fc31c6e4097a50a5c3e",
+      "signed": false,
+      "ledgerStats": {
+        "blocks": 638103,
+        "executionSteps": 601094529623419,
+        "transactionBytes": 5093139576,
+        "observationsSha256": "043aeea93aa9d01ba1f79ec088f1b2f3c814afc8520153a1b71330861132997e"
+      }
+    }
+  }
+}

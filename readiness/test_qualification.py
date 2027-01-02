@@ -1249,6 +1249,48 @@ class NativeSnapshots(unittest.TestCase):
 
 
 class V2Replay(unittest.TestCase):
+    def test_two_historical_replays_use_the_combined_candidate(self):
+        from hashlib import sha256
+        import v2_replay_evidence as evidence
+
+        original = json.loads(evidence.RECORD.read_bytes())
+        evidence.check(original)
+        for change in ("archive", "node", "observer", "checkpoint", "terminal", "promotion",
+                       "unsigned", "command", "control", "toolchain", "receipt"):
+            data = deepcopy(original)
+            history = data["history"]
+            trial = history["independent"]
+            if change == "archive":
+                data["archives"].pop()
+            elif change in ("node", "observer"):
+                for label in ("window", "history"):
+                    build = data[label]["tools"]["build"]
+                    if change == "node":
+                        build["candidate"]["binary"] = "0" * 64
+                    else:
+                        build["analyser"] = "0" * 64
+            elif change == "checkpoint":
+                history["source"] = "native"
+            elif change == "terminal":
+                trial["epochs"][-1]["tip"] = "0" * 64
+            elif change == "promotion":
+                trial["epochs"][13]["ledger"]["forecast"]["sha256"] = "0" * 64
+            elif change == "unsigned":
+                trial["signed"] = True
+            elif change == "command":
+                history["native"]["command"][7] = "638102"
+            elif change == "control":
+                data["window"]["independent"]["ledgerStats"]["transactionBytes"] += 1
+            elif change == "toolchain":
+                history["tools"]["suiteSha256"] = "0" * 64
+            elif change == "receipt":
+                history["native"]["traceSha256"] = "0" * 64
+            if change != "receipt":
+                for name in ("window", "history"):
+                    data["reports"][name] = sha256(evidence.candidate.encoded(data[name])).hexdigest()
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                evidence.check(data)
+
     def test_fixed_predecessor_and_pool_shape(self):
         from io import BytesIO
         import cbor2

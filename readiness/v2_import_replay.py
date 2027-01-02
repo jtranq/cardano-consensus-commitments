@@ -20,15 +20,7 @@ def reference():
     return json.loads(RESULT.read_bytes())
 
 
-def prepare(work, cache):
-    work.mkdir()
-    original = inputs(work, cache)
-    db = work / "db"
-    snap = db / "ledger" / str(START)
-    converted = stage(original, snap)
-    require(converted == reference()["projected"], "different import")
-    require(check_views((original / "state").read_bytes(), (snap / "state").read_bytes())
-            == reference()["views"], "different distributions after import")
+def prepare_chunks(db, cache):
     (db / "immutable").mkdir()
 
     def fetch(n):
@@ -40,6 +32,18 @@ def prepare(work, cache):
             if i % 100 == 0 or i == len(chunks):
                 print("Verified immutable archives", i, "/", len(chunks), flush=True)
     predecessor(db)
+
+
+def prepare(work, cache):
+    work.mkdir()
+    original = inputs(work, cache)
+    db = work / "db"
+    snap = db / "ledger" / str(START)
+    converted = stage(original, snap)
+    require(converted == reference()["projected"], "different import")
+    require(check_views((original / "state").read_bytes(), (snap / "state").read_bytes())
+            == reference()["views"], "different distributions after import")
+    prepare_chunks(db, cache)
 
 
 def check_source(db):
