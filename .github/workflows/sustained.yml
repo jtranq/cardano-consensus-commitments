@@ -4,7 +4,7 @@ on:
     inputs:
       workload:
         type: choice
-        options: [sustained, burst, extended]
+        options: [sustained, burst, extended, clocks]
         default: sustained
   push:
     branches: [main]
@@ -12,6 +12,7 @@ on:
       - 'results/qualification/sustained/evidence.json'
       - 'results/qualification/burst/evidence.json'
       - 'results/qualification/sustained/evidence-extended.json'
+      - 'results/qualification/clocks/evidence.json'
 
 permissions:
   actions: read
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      - name: Verify both pinned archives and recompute activity on both chains
+      - name: Verify pinned uploads and reproduce the observations from the original chains
         env:
           GH_TOKEN: ${{ github.token }}
           WORKLOAD: ${{ inputs.workload }}
@@ -39,11 +40,13 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$GITHUB_SHA" --jq '.files[].filename' > "$RUNNER_TEMP/changed"
           fi
           checked=0
-          for workload in sustained burst extended; do
+          for workload in sustained burst extended clocks; do
+            script=readiness/sustained_evidence.py
             case "$workload" in
               sustained) file=results/qualification/sustained/evidence.json; flags=() ;;
               burst) file=results/qualification/burst/evidence.json; flags=(--burst) ;;
               extended) file=results/qualification/sustained/evidence-extended.json; flags=(--extended) ;;
+              clocks) file=results/qualification/clocks/evidence.json; flags=(); script=readiness/clock_analysis.py ;;
             esac
             if [[ "$GITHUB_EVENT_NAME" == push ]]; then
               grep -Fxq "$file" "$RUNNER_TEMP/changed" || continue
@@ -51,8 +54,8 @@ jobs:
               continue
             fi
             copies="$RUNNER_TEMP/$workload-archives"
-            python3 -u readiness/sustained_evidence.py --save-zips "$copies" "${flags[@]}"
-            env -u GH_TOKEN python3 -u readiness/sustained_evidence.py --zips "$copies" "${flags[@]}"
+            python3 -u "$script" --save-zips "$copies" "${flags[@]}"
+            env -u GH_TOKEN python3 -u "$script" --zips "$copies" "${flags[@]}"
             checked=1
           done
           test "$checked" = 1

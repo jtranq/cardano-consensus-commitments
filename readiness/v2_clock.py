@@ -63,10 +63,16 @@ def public_events(folder):
     return dict(log=trace, markers=markers)
 
 
-def trial(binary, cli, seed, details, root):
+def trial(binary, cli, seed, details, root, *, security=capacity.K):
+    require(security in (500, capacity.K), "unregistered clock experiment")
     weights = read(DATA / "weights.json")
-    network(seed, seed, root, MAGIC, k=capacity.K, slot=SLOT_MS / 1000, start=int(time.time())+LEAD)
+    network(seed, seed, root, MAGIC, k=security, slot=SLOT_MS / 1000, start=int(time.time())+LEAD)
     template = read(root / "shelley-genesis.json")
+    if security != capacity.K:
+        # Keep epoch length and snapshot interval fixed in the stock timing control.
+        require(digest(binary) == capacity.NODE_SHA256, "use stock only for the shifted window")
+        template["epochLength"] = EPOCH
+        write(root / "shelley-genesis.json", template)
     genesis = capacity.seed_outputs(root, OUTPUTS, stream=True)
     settings = read(root / "config.json")
     settings["LedgerDB"]["Snapshots"]["SnapshotInterval"] = EPOCH
@@ -246,12 +252,16 @@ def check_builds(builds):
     reference = read(ROOT / "results/qualification/combined.json")["manifest"]["tools"]["build"]
     require(set(builds) == set(ORDER) and len({v["binary"] for v in builds.values()}) == len(ORDER)
             and builds["candidate"] == reference["candidate"]
+            and all(builds[arm]["plan"] == builds[arm+"-clocked"]["plan"]
+                    for arm in ("stock", "candidate"))
             and all(set(v) == {"binary", "plan"} and all(re.fullmatch("[0-9a-f]{64}", h)
                     for h in v.values()) for v in builds.values()), "wrong clock experiment builds")
 
 
-def audit(record, arm):
+def audit(record, arm, *, security=capacity.K):
     signed = arm.startswith("candidate")
+    require(security == capacity.K or (arm == "stock" and security == 500
+            and record["binary"] == capacity.NODE_SHA256), "unregistered clock profile")
     settings = record["settings"]["LedgerDB"]["Snapshots"]
     require(settings == dict(SnapshotInterval=EPOCH, RateLimit=1, NumOfDiskSnapshots=2,
                              MinDelay=0, MaxDelay=0), "different snapshot setting")
@@ -260,7 +270,7 @@ def audit(record, arm):
             and record["peakKiB"] > 0 and record["relayPeakKiB"] > 0, "wrong calibration network")
     capacity.regenerate(record, OUTPUTS)
     summary = capacity.audit_chain(record, signed=signed, heap=HEAP, lead=LEAD,
-                                   slot_ms=SLOT_MS, outputs=OUTPUTS)
+                                   slot_ms=SLOT_MS, outputs=OUTPUTS, k=security)
     blocks = []
     for raw in record["chain"]:
         body, key, ids = decode_block(raw, missing=not signed)

@@ -4,6 +4,8 @@
 
 The [clock calibration](node-clocks.md) checks which parts of block production and ledger application are covered by existing traces and a separate diagnostic overlay.
 
+The [four runs](node-clocks.md#four-live-networks) recorded several differences larger than the target limits. Preserve every block in the primary analysis. Before a qualification study, separately specify the intervals for preparing transactions, assembly through the signed header hash, full ledger application, initial synchronization and branch changes. Include cold starts, epoch transitions, reward timing and naturally distributed traffic. The [clock reader](../readiness/v2_clock.py) is restricted to single-block suffixes on a connected chain. It cannot supply measurements for batched synchronization or fork switching.
+
 ## Study design
 
 Freeze one candidate and one upstream executable, their original Cabal plans, the observer patch, the traffic and fault schedules, the measurement definitions and the analysis plan before evaluation. Compare unmodified upstream with the honest v2 node. Use the same optimized toolchain, RTS options, initial state, isolation, network conditions and workload on both sides of each pair. Record an instrumented control separately to estimate measurement bias. Include both orderings on each independently allocated host.

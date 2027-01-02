@@ -1,0 +1,17 @@
+{
+  "commit": "42087d6d0b691b99083512fb5c94b075174a65f2",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53289997930/job/165032047332",
+  "started": "2027-01-02T11:19:15Z",
+  "completed": "2027-01-02T12:22:46Z",
+  "conclusion": "success",
+  "archives": [
+    {
+      "digest": "sha256:044584f1b0b8869e1538899004fb9f696199d0268b0f253b920a395093413164",
+      "id": 18464374356,
+      "name": "v2-node-clocks",
+      "size_in_bytes": 20770946
+    }
+  ],
+  "summarySha256": "0be7ad1e83538b13688559dbe77984cef1468730937384f5c385ceac39f390b0",
+  "seriesSha256": "fc3b7d5feeead3e609f02ccff50fe3616244ffc9deb6543c6e5b81fe4678da3d"
+}

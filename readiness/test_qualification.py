@@ -2146,3 +2146,67 @@ class NodeClocks(unittest.TestCase):
         self.assertEqual([e["blocks"] for e in result["epochs"]], [325, 346, 323, 39])
         self.assertEqual(result["ns"]["utcFromLeader"]["p99"], 20030011)
         self.assertEqual(result["ns"]["utcForge"]["p99"], 2008142)
+
+    def test_calibration_cannot_mix_clocked_and_original(self):
+        import clock_analysis as analysis
+        c = analysis.c
+        report = c.read(c.RETAINED / "summary.json")
+        series = analysis.load(c.RETAINED / "clocks.cbor.zst")
+        builds = report["builds"]
+        c.check_builds(builds)
+        for swap in ("candidate-clocked", "stock"):
+            changed = dict(builds)
+            changed[swap], changed["candidate"] = changed["candidate"], changed[swap]
+            with self.assertRaisesRegex(ValueError, "wrong clock experiment builds"):
+                c.check_builds(changed)
+        for field, value in (("binary", builds["candidate"]["binary"]), ("demandSha256", "f"*64),
+                             ("fundsSha256", "f"*64), ("tip", "f"*64)):
+            with patch.dict(report["runs"]["candidate-clocked"], {field:value}), self.assertRaises(ValueError):
+                c.checked(report["runs"], series, builds)
+        series["stock-clocked"][50][11] += 1
+        with self.assertRaisesRegex(ValueError, "changed clock rows"):
+            c.checked(report["runs"], series, builds)
+
+    def test_clock_payment_alignment_and_strict_window(self):
+        import clock_analysis as a
+        self.assertEqual([a.window(k) for k in a.CONTROL], [2021, 2829])
+        slots = (0, 5658, 5661, 14000, 19658, 19670, 28018)
+        self.assertEqual(a.crossings([[s] for s in slots], 5658), [2, 5])
+        self.assertEqual(a.crossings([[s] for s in slots], -1), [0, 3, 6])
+        # Equal widths at different transaction positions do not denote the same batch.
+        def make(widths):
+            return [[i, "key", w, 0, 1, 5, 0, 0, 1, 10] for i, w in enumerate(widths)]
+        cases = a.matched(make([2, 0, 1, 3, 2]), make([1, 0, 2, 3, 0, 2]))
+        self.assertEqual((cases["commonNonempty"], cases["transactions"]), (2, 5))
+        with self.assertRaises(ValueError):
+            a.matched(make([2, 1]), make([1, 2]))
+
+    def test_observed_clock_differences(self):
+        import clock_analysis as a
+        results = a.analyze()
+        observed = results["comparison"]["diagnostic"]
+        self.assertEqual(observed["deltaP99Ns"]["forge"], 3329877)
+        self.assertEqual(observed["deltaP99Ns"]["relayValidation"], 1733433)
+        self.assertEqual(observed["matching"]["commonNonempty"], 506)
+        self.assertEqual(observed["matching"]["transactions"], 4536)
+        for arm, run in results["arms"].items():
+            self.assertEqual(run["forceAfter"], 5658)
+            ranks = [v["rankFromSlowest"] for v in run["firstAfterForce"]]
+            self.assertEqual(sorted(r["utcFromLeader"] for r in ranks), [1, 2, 3])
+            if arm.endswith("-clocked"):
+                self.assertEqual(run["forgeTail"], 11)
+                self.assertGreaterEqual(run["minimumPreparationBasisPoints"], 9700)
+                self.assertEqual(sorted(r["relayValidation"] for r in ranks), [1, 2, 3])
+
+    def test_shifted_reward_window_keeps_unexplained_pause(self):
+        import clock_analysis as a
+        results = a.controls(a.c.RETAINED)
+        for k, delays, ranks in (("500", [4075, 4067, 4060], [3, 2, 1]),
+                                 ("700", [5659, 5670, 5675], [4, 3, 2])):
+            force = results[k]["firstAfterForce"]
+            self.assertEqual([point["offset"] for point in force], delays)
+            self.assertEqual([point["rankFromSlowest"]["utcFromLeader"] for point in force], ranks)
+            self.assertGreater(min(p["ns"]["utcFromLeader"] for p in force), 53_000_000)
+            self.assertLess(max(p["utcFromLeader"] for p in results[k]["firstAfterComparison"]), 2_100_000)
+        unexplained = results["700"]["slowestLeaderInterval"]
+        self.assertEqual((unexplained["height"], unexplained["ns"]["utcFromLeader"]), (398, 137202700))
