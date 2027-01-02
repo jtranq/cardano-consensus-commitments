@@ -123,6 +123,52 @@ class Activation(unittest.TestCase):
                 a.check_valid(data, False)
 
 
+class CombinedEvidence(unittest.TestCase):
+    def test_build_and_observation_mixing(self):
+        import v2_candidate as v
+
+        record = json.loads((DATA.parent / "qualification/combined.json").read_bytes())
+        self.assertEqual(v.check(record), record["manifest"]["tools"]["build"]["candidate"])
+        for path, changed in [
+            (("activation", "tools", "binary"), "0" * 64),
+            (("vectors", 1, "stake"), [1, 2]),
+            (("vectors", 6, "block"), record["vectors"][5]["block"]),
+            (("controls", 0, "firstInvalid", "parent"), "0" * 64),
+            (("controls", 1, "plan"), "0" * 64),
+            (("partition", "rollbackBlocks"), 0),
+            (("fullSize", "outage", "after"), 0),
+            (("manifest", "tools", "inputs", "codec"), "0" * 64),
+            (("failedSteps",), ["Run the full-size producer and relay with the same build"]),
+        ]:
+            broken = deepcopy(record)
+            parent = broken
+            for part in path[:-1]:
+                parent = parent[part]
+            parent[path[-1]] = changed
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                v.check(broken)
+
+    def test_archive_bytes_before_extraction(self):
+        import v2_candidate as v
+        from zipfile import ZipFile
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            downloads = root / "archives"
+            downloads.mkdir()
+            path = downloads / "candidate.zip"
+            with ZipFile(path, "w") as archive:
+                archive.writestr("summary.json", b"{}")
+            meta = [dict(name="trial", size_in_bytes=path.stat().st_size,
+                         digest="sha256:" + v.digest(path))]
+            v.unpack(meta, downloads, root / "ok")
+            self.assertEqual((root / "ok/trial/summary.json").read_bytes(), b"{}")
+            path.write_bytes(path.read_bytes() + b"!")
+            with self.assertRaisesRegex(ValueError, "changed archive"):
+                v.unpack(meta, downloads, root / "failed")
+            self.assertFalse((root / "failed").exists())
+
+
 class RelayWorkload(unittest.TestCase):
     def test_full_size_fork_and_all_controls_share_the_candidate(self):
         from hashlib import sha256

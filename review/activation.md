@@ -44,6 +44,21 @@ The [first candidate run](https://github.com/jtranq/cardano-consensus-commitment
 
 The [corrected probe](../devnet/lifecycle/Main.hs) checks the [same epoch information as the hard-fork combinator](https://github.com/IntersectMBO/ouroboros-consensus/blob/88ae3dbc203891130b77247d9efd0f5606da1533/ouroboros-consensus/src/ouroboros-consensus/Ouroboros/Consensus/HardFork/Combinator/Ledger.hs#L202-L207) before ticking. The sequential lookup must succeed. An out-of-range direct lookup is recorded as such. If in range, the ledger epoch must match the slot and the cache must be cold. No block is offered for adoption on the direct path. This diagnostic cannot prove that a live node accepts a skipped epoch.
 
+## Signed candidate
+
+In the [combined trial](combined.md) the upgraded relay restored a Babbage snapshot at slot 1. Both upgraded nodes agreed on 374 blocks. The legacy peer followed exactly 117 blocks and stopped at the Babbage tip. This observation covers one peer and this forced transition only.
+
+| Epoch | Era | First slot | Blocks | Signed body fields |
+| ---: | --- | ---: | ---: | ---: |
+| 0 | Babbage | 1 | 117 | 10 |
+| 1 | Conway | 242 | 124 | 11 |
+| 2 | Dijkstra | 481 | 124 | 11 |
+| 3 | Dijkstra | 720 | 9 | 11 |
+
+The first header of every epoch again carried `[12, 0]`. The signed format followed the parent history. The Conway transfer appeared at height 127. The Dijkstra spend of its change appeared at height 248. Both independent proof implementations agreed. The three negative producers used distinct private chains. The early field was rejected at slot 12 with no accepted block. The missing and incorrect first Conway fields were rejected at slot 240 after 119 and 121 valid Babbage blocks respectively. Run the [offline check](combined.md#recheck-the-record) to verify the ten retained signed examples.
+
+The separate epoch gap probes found slots 621, 4817 and 4816 outside their respective genesis history horizons. All three sequential paths reached epoch two. No direct tick result was available. Preserve the requirement to rebuild on a genuine gap and stop checkpoint verification outside authenticated history. The observations support retaining the current 34-byte encoding and using the authenticated parent history to determine the format.
+
 ## What the offline reader checks
 
 Pass `--vectors` when reading the trial to export public block examples and single-pool stake amounts. The [example checker](../readiness/activation_vectors.py) can verify the four first blocks, the link between the final Babbage block and first Conway block, both payments and the three signed negative controls without retaining an entire chain. These samples cannot establish the intermediate ancestry, ledger derivation of the supplied amounts, snapshot restore or observed rejection by another process. The workflow retains the full archive for 14 days.
