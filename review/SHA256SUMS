@@ -241,13 +241,14 @@ bfe24e2a5f94650c4e2d5f1ae51569df42c48eb190fd56c4d0b05d77536a6b88  ../results/rea
 b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/readiness/wan-long/SHA256SUMS
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
-d832584fa22e7966c3d74cfe3ce93ddfa3dab227d1379d3fc63084022842ed5c  ../review/activation.md
+80a06be6420b78406997034873707d48007826e8752242eea520df8da8b74b47  ../review/activation.md
 13d435ecdf0d4a056052d4f4ee6d45870b7230ba99028a6b99978f80b9cb1714  ../review/cache.md
-1f8c2c4f27cce38b019f57ee3479dfbc37f1082844bdbbe113ccfa997a8daa32  ../review/combined.md
+990e3a77879a4f7cc7fdaff3a03eb27e6628445ef1966b84df0dd9227ec60c1b  ../review/combined.md
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 e4b6921ef4b019e5d74207f4de150e24ccd32ad40bad9f8b8087dbd105e2abe6  ../review/manifest.json
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
-cbdefb4dac0b6d4fd47b97517f32726a4ee4247cd8a65c8d1b9ff7932b605d6c  ../review/qualification.md
+01bc3f08e12c35e843e19ad9c11719eefc637f7ff765ea4781990f1f49c686d8  ../review/public-rehearsal.md
+0a17572236240891631bc1f28760789c2150c90b42d303f8460e3014a56eab82  ../review/qualification.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
 aca57bc40be7a333f69b7c9b8d0be9edb12e54ea02fb099335be439e8111829d  ../review/statistics.md
 81d78fc212c38c6daf02e61ecf40e93f1d84f491e0036c6c8c0260f66643ac60  ../review/upstream.md

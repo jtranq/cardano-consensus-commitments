@@ -69,4 +69,4 @@ Babbage and Conway bind four separately encoded body components. The pinned [Dij
 
 ## Deployment boundary
 
-No public network was changed. A public rehearsal needs a dedicated network identity, agreed transition rules, public genesis and configuration hashes, distributed producer and relay operators, controlled key custody, rollback and recovery procedures, and independently retained records. Never reuse the disposable keys or select the format from a peer's advertised version. Keep the [mainnet qualification gates](qualification.md) separate from this rehearsal.
+No public network was changed. The [public rehearsal plan](public-rehearsal.md) calls for a dedicated network identity, agreed transition rules, public genesis and configuration hashes, distributed producer and relay operators, controlled key custody, rollback and recovery procedures, and independently retained records. Never reuse the disposable keys or select the format from a peer's advertised version. Keep the [mainnet qualification gates](qualification.md) separate from this rehearsal.
