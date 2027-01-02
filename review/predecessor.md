@@ -2,6 +2,8 @@
 
 The [pinned checkpoint](../readiness/inputs.sha256) at slot 191116786 is the final block of epoch 639. The 11.1.0 release restored the original state. The 11.2.4 release restored a [fixture-specific conversion](../readiness/v2_predecessor.py) and validated the same first 1,066 blocks of epoch 640. This experiment changes no node, ledger or network rules.
 
+The [extended control](replay-evidence.md#independent-control-from-the-unmodified-checkpoint) subsequently reproduced all 638,103 observations from the unchanged checkpoint on 11.1.0. The results below cover the initial conversion experiment.
+
 ## Scope of the agreement
 
 Both stock analysers ran `LedgerApply` on all of immutable chunk 08848. They reached slot 191138349 and block 13,611,223, with 5,225 transactions, 5,277,965 transaction bytes and 669,323,655,858 execution steps. We checked slot, gap, block bytes and transaction count against the original disk blocks. All six deterministic fields matched between versions in order, including transaction bytes and execution steps. The older analyser does not report the two table-read timing fields. The reader requires each version's exact column names and widths.

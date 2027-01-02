@@ -27,6 +27,7 @@ on:
         description: Partition two producers with conflicting transactions and rejoin as a relay
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -55,6 +56,15 @@ jobs:
           python-version: '3.11'
       - name: Install the Python reference dependencies
         run: python3 -m pip install -r requirements.txt
+      - name: Recheck the private suite affected by the archive lookup failure
+        if: matrix.profile == 'v2' && github.event_name == 'push' && contains(github.event.head_commit.message, '[recover-private]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py 18449154210 \
+            d14bfe2b32cc4c84a8a226d6055b5e3d281f0e7ab7f195d47645b273d483bbad "$RUNNER_TEMP/previous"
+          python3 readiness/v2_suite.py "$RUNNER_TEMP/previous" \
+            c825543774cf604e7e09a008b72c41f8151f8ab3123d783e835456efc8901b78 --test-corruption
       - name: Install Cardano libsodium with VRF, secp256k1 and blst
         uses: input-output-hk/actions/base@fc5641d3c3a9d5941bbad5a623236d799b521d9f
         with:
@@ -121,6 +131,7 @@ jobs:
           fi
       - name: Retain public v2 inputs and replay records
         if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: private_zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-public-evidence
@@ -145,11 +156,11 @@ jobs:
             ${{ runner.temp }}/elections/fork/replay/prepare/prepare.log
       - name: Download the published v2 archive into a fresh directory
         if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: v2-public-evidence
-          path: ${{ runner.temp }}/retained
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.private_zip.outputs.artifact-id }}" \
+            "${{ steps.private_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/retained"
       - name: Recheck downloaded private trial against the original build and reject altered copies
         if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
@@ -165,6 +176,7 @@ jobs:
             --run "$RUNNER_TEMP/v2/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
       - name: Retain public activation evidence
         if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: activation_zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-activation
@@ -175,11 +187,11 @@ jobs:
             ${{ runner.temp }}/activation/summary.json
       - name: Download activation evidence
         if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: v2-activation
-          path: ${{ runner.temp }}/activation-copy
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.activation_zip.outputs.artifact-id }}" \
+            "${{ steps.activation_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/activation-copy"
       - name: Verify the restored prefix and all three activation controls
         if: matrix.profile == 'v2' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
@@ -196,6 +208,7 @@ jobs:
             --suite "$RUNNER_TEMP/elections/suite.json" --build "$RUNNER_TEMP/v2"
       - name: Retain mainnet traces and credential snapshots
         if: steps.window.outcome == 'success'
+        id: window_zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-mainnet-window
@@ -205,11 +218,11 @@ jobs:
           compression-level: 1
       - name: Download the mainnet diagnostic
         if: steps.window.outcome == 'success'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: v2-mainnet-window
-          path: ${{ runner.temp }}/window-copy
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.window_zip.outputs.artifact-id }}" \
+            "${{ steps.window_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/window-copy"
       - name: Reconstruct all distributions and paths from the downloaded diagnostic
         if: steps.window.outcome == 'success'
         timeout-minutes: 45
@@ -233,6 +246,7 @@ jobs:
           du -h *
       - name: Retain converted-checkpoint replay evidence
         if: steps.historical.outcome == 'success'
+        id: history_zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-import-replay
@@ -242,11 +256,11 @@ jobs:
           compression-level: 0
       - name: Download converted-checkpoint replay evidence
         if: steps.historical.outcome == 'success'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: v2-import-replay
-          path: ${{ runner.temp }}/history-copy
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.history_zip.outputs.artifact-id }}" \
+            "${{ steps.history_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/history-copy"
       - name: Reconstruct all 60 distributions and every block digest from the downloaded replay
         if: steps.historical.outcome == 'success'
         run: |
@@ -265,6 +279,7 @@ jobs:
             --run "$RUNNER_TEMP/$PROFILE/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
       - name: Retain public full-size pair evidence
         if: steps.large.outcome == 'success'
+        id: pair_zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-full-size-pair
@@ -275,11 +290,11 @@ jobs:
             ${{ runner.temp }}/pair/summary.json
       - name: Download the full-size pair evidence
         if: steps.large.outcome == 'success'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: v2-full-size-pair
-          path: ${{ runner.temp }}/pair-copy
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.pair_zip.outputs.artifact-id }}" \
+            "${{ steps.pair_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/pair-copy"
       - name: Check both full-size chains and reconstruct the genesis files
         if: steps.large.outcome == 'success'
         run: |
@@ -298,6 +313,7 @@ jobs:
           exit "$status"
       - name: Retain the two public rejection records
         if: "!cancelled() && env.V2_LATE_CONTROLS == 'true' && steps.private.outcome == 'success'"
+        id: controls_zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-delayed-controls
@@ -308,11 +324,11 @@ jobs:
             ${{ runner.temp }}/controls/*/summary.json
       - name: Download the rejection records
         if: env.V2_LATE_CONTROLS == 'true'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: v2-delayed-controls
-          path: ${{ runner.temp }}/controls-copy
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.controls_zip.outputs.artifact-id }}" \
+            "${{ steps.controls_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/controls-copy"
       - name: Recompute the rejected roots and compare the exact accepted prefixes
         if: env.V2_LATE_CONTROLS == 'true'
         run: |
@@ -331,6 +347,7 @@ jobs:
             --run "$RUNNER_TEMP/$PROFILE/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
       - name: Retain the partition and selected chains
         if: "!cancelled() && steps.fork.outcome == 'success'"
+        id: partition_zip
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v2-partition
@@ -341,11 +358,11 @@ jobs:
             ${{ runner.temp }}/partition/summary.json
       - name: Download the partition evidence
         if: "!cancelled() && steps.fork.outcome == 'success'"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: v2-partition
-          path: ${{ runner.temp }}/partition-copy
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.partition_zip.outputs.artifact-id }}" \
+            "${{ steps.partition_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/partition-copy"
       - name: Reconstruct both sides of the partition
         if: "!cancelled() && steps.fork.outcome == 'success'"
         run: |

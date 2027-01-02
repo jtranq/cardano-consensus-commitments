@@ -30,11 +30,33 @@ Counts include repeated pools and credentials across roles and epochs. The short
 4. At each boundary the [credential reader](../scripts/independent_ledger.py) summed balances and matched all eligible registrations and VRF hashes. The original and independent proof verifiers agreed on every pool proof and seven negative cases per opening. Across the 29 internal handoffs the exported forecast and following active snapshots had identical content hashes and summaries. The epoch 639 forecast matched the first active root. The independent epoch 670 snapshot checked the final forecast.
 5. The four [early replacement differences](qualification.md#a-wrong-root-can-pass-every-issuer-check) are resolved in favor of the ledger-derived roots on this history. A changed pool that produced no block still affects the root. Retain those cases as interoperability tests. No extension change is indicated.
 
-### Limits and reproducibility
+## Independent control from the unmodified checkpoint
+
+A separate [stock run](../results/qualification/stock-history.json) used the 11.1.0 release binary on the original epoch 639 state, tables and metadata. The three hashes were unchanged. Its [runtime log](../results/qualification/stock-history.log) records full ledger application through slot 204076791. Both versions reached the same tip. They reported the same ordered observations for every block, including 5,093,139,576 transaction bytes and 601,094,529,623,419 execution steps. The six-field SHA-256 was `043aeea93aa9d01ba1f79ec088f1b2f3c814afc8520153a1b71330861132997e` on both versions. We also joined the stock CSV to the original blocks and checked each epoch's first and last slots, tip and totals.
+
+The stock run took 7,063.347 seconds with 10,101,900 KiB peak child RSS on the workspace's 16 GiB instance. Its process totals for user and system CPU include input preparation. The candidate ran on a different host with instrumentation. No relative speed or memory inference is valid from these numbers. The matching observations extend the [1,066-block conversion check](predecessor.md) across the full historical window. They cannot prove state equivalence for ledger fields the observations never expose.
+
+The [compressed observation file](../results/qualification/stock-history.bin.zst) preserves the six deterministic columns for all 638,103 rows. Decompress with Zstandard. Each fixed-size record contains six unsigned big-endian 64-bit integers in the order slot, gap, block bytes, transaction count, transaction bytes and execution steps. Hash the uncompressed 30,628,944 bytes with SHA-256. The check below recomputes the hash and all epoch totals from this file. It requires no downloaded archives.
+
+```sh
+python3 readiness/v2_stock_replay.py
+```
+
+To repeat the native run, prepare the [11.1.0 release and configuration](predecessor.md#reproduce-both-stock-controls) and use a fresh directory. The script fetches pinned inputs. To reuse downloads, add `--cache "$CACHE"` with `start.tar.zst` and all 604 original archives under `downloads/`. The second command reads the retained CSV and immutable files again.
+
+```sh
+python3 -u readiness/v2_stock_replay.py "$work/stock" --run \
+  "$work/11.1.0/bin/db-analyser" "$work/11.1.0/config"
+python3 readiness/v2_stock_replay.py "$work/stock" --recheck
+```
+
+## Limits and reproducibility
 
 The [shorter replay](mainnet-window.md) used a natively readable checkpoint and matched stock 11.2.4 over all six deterministic CSV fields. Each historical header has ten fields. The historical signatures authenticate the existing headers only. Neither replay shows a mainnet signature over a v2 commitment, establishes settlement or validates a public activation. The [signed private rehearsal](activation.md) supplies separate evidence about activation.
 
 The first attempt failed the analyser identity check. The successful build repeated the extra fault compilations before linking the observer, then recovered the exact earlier executable. The difference between the two builds has not been isolated. Both archive downloads and both reconstructions succeeded on the source runner. The separate workspace received a forbidden response fetching the shorter zip. We recovered the two JSON reports from the job log and checked their exact SHA-256 values against those printed for the files.
+
+A [second runner](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53256120945/job/164924293881) verified all four original archive digests, checked the signed private suite and activation records, and rebuilt both independent historical reports from fresh input archives. This repeated the reconstruction and the full set of checks against the original analyser outputs. It did not execute the Haskell analyser again.
 
 Run the compact checks without the large artifacts.
 

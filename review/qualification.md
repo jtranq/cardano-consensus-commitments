@@ -587,7 +587,7 @@ python3 readiness/v2_ledger_fixture.py "$work/ledger/205977556/state" "$work/dow
 
 ## Full validation replay
 
-The [completed run](replay-evidence.md) applied all 638,103 blocks from the converted checkpoint in a single process. It compared every observer digest and checked 169,924 pool openings from 78,520,634 credential rows. It remains distinct from the native preparation procedure below.
+The [completed run](replay-evidence.md) applied all 638,103 blocks from the converted checkpoint in a single process. It compared every observer digest and checked 169,924 pool openings from 78,520,634 credential rows. A [second full run](replay-evidence.md#independent-control-from-the-unmodified-checkpoint) from the unmodified predecessor matched all six deterministic fields for every block. Both remain distinct from the native preparation procedure below.
 
 The [revised CIP](https://github.com/jtranq/CIPs/blob/c94cc2cb3f04ece726448f1cd6c7baefdd6e8dcc/CIP-consensus-commitments/README.md#acceptance-criteria) explicitly includes pools that produced no blocks. Across 30 [reconstructed maps](../results/qualification/distributions.json), the sum of `pools` is 84,992 and the sum of `issuerPools` is 28,139. The difference is 56,853 entries, ranging from 1,873 to 1,944 per epoch. A pool active in two epochs counts twice. These counts come from the historical scan.
 

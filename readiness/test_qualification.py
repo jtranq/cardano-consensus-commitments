@@ -1249,6 +1249,65 @@ class NativeSnapshots(unittest.TestCase):
 
 
 class V2Replay(unittest.TestCase):
+    def test_published_archive_retry_is_bound_to_the_upload(self):
+        from hashlib import sha256
+        from io import BytesIO
+        from zipfile import ZipFile
+        import restore_artifact as archive
+
+        data = BytesIO()
+        with ZipFile(data, "w") as output:
+            output.writestr("network/ledger.csv", b"verified")
+        raw = data.getvalue()
+        expected = sha256(raw).hexdigest()
+
+        def response(cmd, *, stdout, stderr):
+            self.assertEqual(cmd, ["gh", "api", "repos/org/repo/actions/artifacts/11/zip"])
+            error = answers.pop(0)
+            stdout.write(raw if not error else b"partial" * 1000)
+            return subprocess.CompletedProcess(cmd, int(bool(error)), stderr=error)
+
+        with TemporaryDirectory() as tmp, patch.object(archive.subprocess, "run", response), \
+                patch.object(archive.time, "sleep") as delay:
+            path = Path(tmp) / "copy"
+            answers = [b"HTTP 403"]
+            with self.assertRaises(RuntimeError):
+                archive.restore("org/repo", "11", expected, path)
+            answers = [b""]
+            with self.assertRaisesRegex(ValueError, "differs"):
+                archive.restore("org/repo", "11", "0" * 64, path)
+            self.assertFalse(path.exists())
+            delay.assert_not_called()
+            answers = [b"gh: Not Found (HTTP 404)", b""]
+            archive.restore("org/repo", "11", "sha256:" + expected, path)
+            delay.assert_called_once_with(5)
+            self.assertEqual((path / "network/ledger.csv").read_bytes(), b"verified")
+            with self.assertRaises(FileExistsError):
+                archive.restore("org/repo", "11", expected, path)
+
+    def test_untouched_checkpoint_control(self):
+        import v2_stock_replay as stock
+        import v2_replay_evidence as evidence
+
+        record = json.loads(stock.RESULT.read_bytes())
+        reports = json.loads(evidence.RECORD.read_bytes())
+        stock.retained(record, reports)
+        for field in ("slot", "tip", "binary", "config"):
+            with patch.dict(record, {field: "other"}), self.assertRaises(ValueError):
+                stock.compare(record, reports)
+        with patch.dict(record["snapshot"], state="wrong"), self.assertRaises(ValueError):
+            stock.compare(record, reports)
+        with patch.dict(record["ledgerStats"], executionSteps=0), self.assertRaises(ValueError):
+            stock.compare(record, reports)
+        with patch.dict(reports["history"]["independent"]["epochs"][0], transactions=0), \
+                self.assertRaisesRegex(ValueError, "epoch differs"):
+            stock.retained(record, reports)
+        for index in (7, 8, 12):
+            wrong = deepcopy(record)
+            wrong["run"]["command"][index] = "changed"
+            with self.assertRaises(ValueError):
+                stock.compare(wrong, reports)
+
     def test_two_historical_replays_use_the_combined_candidate(self):
         from hashlib import sha256
         import v2_replay_evidence as evidence

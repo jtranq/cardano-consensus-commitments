@@ -1,0 +1,49 @@
+{
+  "version": "11.1.0",
+  "binary": "94f3bc9105abe7a96babf0e8760d5688b55662694a0bc53d6576b1c4888036dd",
+  "config": "bcbba073d6acd2abad1c0fcd6e20ffd4c7cf30f990ee8ff60485b37f51c6b4ce",
+  "slot": 191116786,
+  "tip": "005bc32f66e2b81fd7f3e2998ff69de24effcfac9a456165064a0404766a0f4e",
+  "snapshot": {
+    "state": "2f21c4722e88d2f6f22e4003e885c5fb653c93304b514f74213dced5474c6a59",
+    "meta": "76ab22da236bb0a7fb2b5e32d9ad0d7a21ea654a7b514904ecd595b5fe8be7fc",
+    "tables": "f866dc7fadc03ea4ffac981077ba3adc92ef0d84c2f37efc648b01318df6a4b3"
+  },
+  "ledgerCsvSha256": "79febad3c4522591bc77d7e2983de7d9034a89133af421a3fbc80f0ca30d7cfe",
+  "logSha256": "7ad9dbd897d61612751609d7969fd7ded7142220e6c546939b3011d1b3953f75",
+  "run": {
+    "exit": 0,
+    "seconds": 7063.347,
+    "rssKiB": 10101900,
+    "user": 7035.559667,
+    "system": 81.420968,
+    "command": [
+      "../scratch/oldnode/bin/db-analyser",
+      "--config",
+      "../scratch/oldnode/config/mainnet-config.json",
+      "--db",
+      "../scratch/long-control/db",
+      "--in-mem",
+      "--num-blocks-to-process",
+      "638103",
+      "--benchmark-ledger-ops",
+      "--out-file",
+      "../scratch/long-control/ledger.csv",
+      "--analyse-from",
+      "191116786",
+      "+RTS",
+      "-N1",
+      "-T",
+      "-s",
+      "-A32m",
+      "-M11000m",
+      "-RTS"
+    ]
+  },
+  "ledgerStats": {
+    "blocks": 638103,
+    "executionSteps": 601094529623419,
+    "transactionBytes": 5093139576,
+    "observationsSha256": "043aeea93aa9d01ba1f79ec088f1b2f3c814afc8520153a1b71330861132997e"
+  }
+}
