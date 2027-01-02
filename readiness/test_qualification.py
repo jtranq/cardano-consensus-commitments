@@ -2274,3 +2274,19 @@ class ForecastCost(unittest.TestCase):
         for changed in (rows[:-1], rows + [rows[0]], rows[::-1]):
             with self.assertRaises(ValueError):
                 summary(changed)
+
+    def test_comparison_exposes_order_effect(self):
+        import forecast_cost as f
+        # Five equal methods on a simulated host where later calls are slower.
+        def row(arm, pos, index=0):
+            return f.RECORD.pack(index, arm, 100 + pos, 1, 0, 0, 0, bytes(32))
+        raw = b"".join(row(arm, pos) for order in f.ORDERS for pos, arm in enumerate(order))
+        for record in f.comparisons(raw).values():
+            self.assertEqual((record["pairs"], record["faster"]), (120, 60))
+            self.assertLess(record["earlierMedianNs"], 0)
+            self.assertGreater(record["laterMedianNs"], 0)
+            self.assertEqual(record["pairedMedianNs"], 0)
+            self.assertEqual(record["positionMedianDeltaNs"], [0]*5)
+        for invalid in (raw[:-f.RECORD.size], raw[f.RECORD.size*5:], row(0, 0, 1)+raw[f.RECORD.size:]):
+            with self.assertRaises(ValueError):
+                f.comparisons(invalid)

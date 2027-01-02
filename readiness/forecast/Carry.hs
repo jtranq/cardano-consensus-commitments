@@ -18,7 +18,7 @@ import qualified Data.ByteString.Short as S
 import qualified Data.Map.Strict as Map
 import Data.Word (Word64, Word8)
 
-type Leaf = Word64 -> KeyHash 'StakePool -> IndividualPoolStake -> C.Digest
+type Leaf = Word64 -> KeyHash StakePool -> IndividualPoolStake -> C.Digest
 type Parent = C.Digest -> C.Digest -> C.Digest
 
 -- After n entries, one complete subtree per set bit, smallest first.

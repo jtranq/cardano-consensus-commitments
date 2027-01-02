@@ -125,6 +125,35 @@ def summarize(raw, roots, plan=None):
     return summaries
 
 
+def comparisons(raw):
+    """Compare methods on the same epoch in the same round after summarize has checked the data."""
+    rounds = []
+    positions = defaultdict(lambda: defaultdict(list))
+    rows = iter(RECORD.iter_unpack(raw))
+    for group in zip(*[rows]*len(NAMES), strict=True):
+        require(len({r[0] for r in group}) == 1 and sorted(r[1] for r in group) == list(range(len(NAMES))),
+                "unmatched methods")
+        rounds.append({r[1]:(pos, r[2]) for pos, r in enumerate(group)})
+        for pos, r in enumerate(group):
+            positions[r[1]][pos].append(r[2])
+
+    result = {}
+    # Separate traversal, parent and leaf effects as well as each change from baseline.
+    for arm, base in ((1,0), (2,0), (3,0), (4,0), (3,1), (3,2), (4,3)):
+        earlier, later = [], []
+        for group in rounds:
+            i, duration = group[arm]
+            j, control = group[base]
+            (earlier if i < j else later).append(duration - control)
+        require(earlier and len(earlier) == len(later), "unbalanced order")
+        by_position = [median(positions[arm][i])-median(positions[base][i]) for i in range(len(NAMES))]
+        result[NAMES[arm] + " minus " + NAMES[base]] = dict(
+            pairs=len(rounds), faster=sum(d < 0 for d in earlier + later),
+            pairedMedianNs=median(earlier + later), earlierMedianNs=median(earlier),
+            laterMedianNs=median(later), positionMedianDeltaNs=by_position)
+    return result
+
+
 def hashes():
     return {name: sha256(raw).hexdigest() for name, raw in sources().items()}
 
@@ -191,10 +220,18 @@ def check(folder, roots, inputs):
             and summary["build"]["candidate"] == release() and summary["inputs"] == inputs
             and summary["seriesSha256"] == sha256(raw).hexdigest(), "changed experiment")
     require(summary["results"] == summarize(raw, roots), "changed timing result")
+    if folder.resolve() == OUT.resolve():
+        receipt = json.loads((OUT/"evidence.json").read_bytes())
+        require(receipt["conclusion"] == "success"
+                and receipt["summarySha256"] == digest(folder/"summary.json")
+                and receipt["seriesSha256"] == digest(folder/"timings.bin.zst"),
+                "different measurement files")
     print("Forecast receipts", digest(folder/"summary.json"), digest(folder/"timings.bin.zst"))
     for name, r in summary["results"].items():
         print(name, "median ns", r["ns"]["median"], "p99 ns", r["ns"]["p99"],
               "median bytes", r["allocatedBytes"]["median"], "faster maps", r["fasterMaps"])
+    for name, stats in comparisons(raw).items():
+        print(name, json.dumps(stats))
     return summary
 
 

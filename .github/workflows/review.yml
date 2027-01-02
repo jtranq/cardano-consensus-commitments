@@ -13,6 +13,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  forecast:
+    name: Check tree equivalence and peak count for every list length
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y --no-install-recommends coq
+          bash formal/check-forecast.sh
   review:
     name: Snapshot, proof examples and Python corpus
     runs-on: ubuntu-24.04

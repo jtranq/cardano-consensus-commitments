@@ -2,7 +2,7 @@
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 acfda8588cdf3074a7d463523e0c808c048bb0ccc54fed50b094c28f07091152  ../.github/workflows/recheck.yml
 888f691d58f2d0710b69a5a894375830e3488f0a008f92efb125622d7f48d58e  ../.github/workflows/replay-evidence.yml
-6d511ebfffeb164ff7b1b925e8196798235cb0bf51dee309d62a8902f5f11f1b  ../.github/workflows/review.yml
+8c14807bee4d5f72c70eddf5bf3cf508d48a8b83e16fc594cb44f10213ca29cd  ../.github/workflows/review.yml
 6e3abcf4dc13266b6d541149f08666fccbc167d5daf4eaa556df55de255a6d61  ../.github/workflows/sustained.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
@@ -19,7 +19,9 @@ fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/caba
 3c0323d137f7d4ea457a8096deb95b424ee26492c6c80619ab2dfa54be119623  ../devnet/test_measure.py
 f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad  ../devnet/v2/Commitment.hs
 35bc73d6eebbb005c599bfef9e67d2a02ca960a3289117f5a6f865e3dd81d926  ../devnet/v2/ledger.patch
+2fa227665b7cf81d073f7f2163eda1e320cbcd6ee55c7d129a013ceb897477c1  ../formal/Forecast.v
 043b37b9a006a044daaa9d9def2166e4c31276c938c04152f949252af9e6c559  ../formal/cache.py
+7614f9afc7ff49708cdc4a5d3db81ed2d3e9fa4195a5d0afdba7bd4008da7db7  ../formal/check-forecast.sh
 ade954f8657d115039c0c462a51655096fa9fdaa6c867dfcfe95e97ad5ad274d  ../formal/requirements.txt
 be7ee05f80882010307ad62fffdc3267d11136e1e6df21ab7ac96c710fef2e9c  ../readiness/activation_vectors.py
 e50fa8be8c964b4c833d943e038e8063f2e22eea08bb417e9226db15ce3d143e  ../readiness/aggregate_replay.py
@@ -44,12 +46,12 @@ e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/f
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py
 0cbd8882b93d24de1f610a837c13000b2829aab0c6184b06e2b7770eea3d8a84  ../readiness/fetch_trace.py
 087c11396d1cbd32492b3e50006c5ec2e3c95163bc3ff426daab871bab29f899  ../readiness/fixtures.py
-e3c58bd1566b761544c6a8b138b4731c6d71f1d5c65aef8a7996772564ebb0c2  ../readiness/forecast/Carry.hs
+868819439d95e5ff9b5b88807ee440e1a2dbb5f0f9ca0d35165b896c7bda9cda  ../readiness/forecast/Carry.hs
 ebc6f8eeb19f42f46f3a0d703a1788e531156a593ee556aea122e3c41ec1684e  ../readiness/forecast/Main.hs
 979d5e50c915829e4804cf3c0543ad744429d82cb5970ad4969389aa794d5513  ../readiness/forecast/Reference.in
 5d006846c6fd1e44a49a4b9eccbbd27bc0ccd078a1b0f4c3402395c07aba7a48  ../readiness/forecast/build.sh
 8b06747846481b226bb8b3ecb1c2bae73a13889ce7acd1488bfe4ec85d59b1d5  ../readiness/forecast/forecast-cost.cabal
-4a76b752df2321ef6da31e8910fbe7d6388d992c5eb68c6de566697feedc90f0  ../readiness/forecast_cost.py
+b0616f0ff3820ab85292e62508e9483398353fe7c5180e5f81d7f0b28dbc7aa7  ../readiness/forecast_cost.py
 aef1cca9003f8da952f3cba504336a384f8ef2d8154c8c8c61b509e6d16b29c8  ../readiness/forge_replay.py
 c37e49644564021c866bd28c9ecbe7c6b5ce4211fc8742567273cdf0aa38a862  ../readiness/forge_report.py
 6b59d0a516420edb0c2ea68a032ea240df35c6c4295df7e3ee9897026b06f37a  ../readiness/fork_compare.py
@@ -136,7 +138,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-27adde72525217b64b9223e990f205a2056f3a4a499f1a41b6c87f740f9e6d44  ../readiness/test_qualification.py
+7543f2ced23aba223664d5c1a31439d7cabd3844e5b315c86b9a649a16d61ea4  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -319,7 +321,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 2545461baaa30a11f6b23f5673d65af500daa2d560f3c7e2244a43b069e269e3  ../review/burst.md
 13d435ecdf0d4a056052d4f4ee6d45870b7230ba99028a6b99978f80b9cb1714  ../review/cache.md
 83d4c4452f83ddaab383c6a979a9bf25bdc783d0abde970927cc7fd01053d6dc  ../review/combined.md
-d45e7cb95284cbbd3c3cf6c81b9955e0306c0e8c29bc73fefddf09d38866d3ca  ../review/forecast-cost.md
+c17b556bdbb7a841230a0a25a066d387027746b039cbc2bb4f4b1c0e96627b54  ../review/forecast-cost.md
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 6be2367b184b40be083f0318a570c202ad868b0c45e9ccbe684ed80973382d4a  ../review/mainnet-window.md
 e4b6921ef4b019e5d74207f4de150e24ccd32ad40bad9f8b8087dbd105e2abe6  ../review/manifest.json
