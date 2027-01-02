@@ -1249,6 +1249,83 @@ class NativeSnapshots(unittest.TestCase):
 
 
 class V2Replay(unittest.TestCase):
+    def test_fixed_predecessor_and_pool_shape(self):
+        from io import BytesIO
+        import cbor2
+        import v2_predecessor as p
+
+        for offset in (0, 4):
+            cells = list(range(10))
+            cells[offset] = b"v" * 32
+            one = cbor2.dumps(b"p" * 28) + cbor2.dumps(cells)
+            raw = b"\xbf" + one + b"\xff"
+            changes = p.pool_edits(BytesIO(raw), 0, len(raw), 1, offset)
+            updated = raw
+            for pos, old, new in reversed(changes):
+                self.assertEqual(updated[pos:pos + len(old)], old)
+                updated = updated[:pos] + new + updated[pos + len(old):]
+            cells.insert(offset + 1, [])
+            self.assertEqual(cbor2.loads(updated), {b"p" * 28: cells})
+            duplicate = raw[:-1] + one + b"\xff"
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                p.pool_edits(BytesIO(duplicate), 0, len(duplicate), 2, offset)
+            with self.assertRaisesRegex(ValueError, "wrong pool record"):
+                p.pool_edits(BytesIO(updated), 0, len(updated), 1, offset)
+            with self.assertRaisesRegex(ValueError, "wrong end"):
+                p.pool_edits(BytesIO(raw), 0, len(raw) + 1, 1, offset)
+        for variant in p.EXPECTED:
+            with self.assertRaisesRegex(ValueError, "wrong predecessor"):
+                p.project(raw, variant)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "tables").write_bytes(b"wrong")
+            with self.assertRaisesRegex(ValueError, "tables"):
+                p.stage(folder, folder / "copy")
+            self.assertFalse((folder / "copy").exists())
+
+    def test_predecessor_results_and_provenance(self):
+        import v2_import_replay as replay
+        import v2_predecessor as p
+
+        data = replay.reference()
+        self.assertEqual(data["projected"]["stateSha256"], p.PROJECTED)
+        self.assertEqual(data["projected"]["tablesSha256"], p.TABLES)
+        self.assertEqual(data["tools"], p.TOOLS)
+        self.assertEqual({k: [v["position"], v["error"]] for k, v in data["controls"].items()}, p.ERRORS)
+        expected = json.loads(p.RESULT.with_name("distributions.json").read_bytes())[0]
+        self.assertEqual(data["views"]["forecast"]["root"], expected["current"])
+        raw = p.RESULT.parent / "predecessor"
+        for name, (position, error) in p.ERRORS.items():
+            self.assertIn(f'DeserialiseFailure {position} "{error}', (raw / (name + ".log")).read_text())
+        for version in ("11.1.0", "11.2.4"):
+            self.assertEqual(p.ledger_stats(raw / (version + ".tsv")), data["matched"]["stats"])
+            log = (raw / (version + ".log")).read_text()
+            self.assertIn(" LedgerApply", log)
+            self.assertIn("] Done", log)
+            self.assertIn(data["matched"]["tip"], log)
+        record = dict(source="converted-639", checkpoint=p.START, tools={"id": "candidate"},
+                      predecessorSha256=p.digest(p.RESULT), native={})
+        with patch.object(replay, "validate") as check:
+            replay.check_record(record, ".", record["tools"])
+            check.assert_called_once_with({}, ".", record["tools"], count=638103, start=191116786)
+            for field, bad in (("source", "native"), ("checkpoint", 191116785),
+                               ("tools", {}), ("predecessorSha256", "0" * 64)):
+                with self.assertRaises(ValueError):
+                    replay.check_record({**record, field: bad}, ".", record["tools"])
+
+    def test_legacy_csv_version_is_explicit(self):
+        from io import StringIO
+        import v2_replay as v
+
+        old = v.COLUMNS[:5] + v.COLUMNS[7:]
+        chain = [(640, [1, 6], b"k", [b"id"], 502)]
+        data = "\t".join(old) + "\n" + "\t".join(map(str, [6, 2] + [0] * 11 + [502, 1, 120, 3]))
+        self.assertEqual(list(v.observations(StringIO(data), chain, 4, columns=old)), chain)
+        with self.assertRaisesRegex(ValueError, "CSV columns"):
+            list(v.observations(StringIO(data), chain, 4))
+        with self.assertRaisesRegex(ValueError, "missing or extra"):
+            list(v.observations(StringIO(data + "\t0"), chain, 4, columns=old))
+
     def test_link_time_codec_and_module(self):
         import v2_replay as v
 

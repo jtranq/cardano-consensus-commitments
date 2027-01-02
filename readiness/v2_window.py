@@ -130,10 +130,10 @@ def ledger_stats(path):
         next(rows)
         for row in rows:
             fields = list(map(int, row))
-            trace.update(layout.pack(*fields[:2], *fields[15:19]))
+            trace.update(layout.pack(*fields[:2], *fields[-4:]))
             count += 1
-            steps += fields[18]
-            tx_bytes += fields[17]
+            steps += fields[-1]
+            tx_bytes += fields[-2]
     return dict(blocks=count, executionSteps=steps, transactionBytes=tx_bytes,
                 observationsSha256=trace.hexdigest())
 
@@ -210,15 +210,15 @@ FILES = {"traceSha256": "roots.bin", "snapshotsSha256": "roots.bin.ledger",
          "ledgerCsvSha256": "ledger.csv", "logSha256": "analyser.log"}
 
 
-def validate(native, out, tools):
+def validate(native, out, tools, *, count=COUNT, start=SLOT):
     cmd = native["command"]
     require(len(cmd) == 20 and Path(cmd[0]).name == "v2-analyser"
             and cmd[1] == "--config" and Path(cmd[2]).name == "mainnet-config.json"
             and cmd[3] == "--db" and Path(cmd[4]).name == "db"
-            and cmd[5:10] == ["--in-mem", "--num-blocks-to-process", str(COUNT),
+            and cmd[5:10] == ["--in-mem", "--num-blocks-to-process", str(count),
                                "--benchmark-ledger-ops", "--out-file"]
             and Path(cmd[10]).name == "ledger.csv"
-            and cmd[11:] == ["--analyse-from", str(SLOT), "+RTS", "-N1", "-T", "-s", *RTS, "-RTS"],
+            and cmd[11:] == ["--analyse-from", str(start), "+RTS", "-N1", "-T", "-s", *RTS, "-RTS"],
             "wrong window or validation mode")
     require(native["networkMagic"] == MAGIC and native["exit"] == 0
             and native["configSha256"] == pins()["config/mainnet-config.json"]
@@ -229,18 +229,24 @@ def validate(native, out, tools):
             "full validation did not finish")
 
 
+def execute(work, build, config, tools, count, slot):
+    out = work / "report"
+    started = time.monotonic()
+    native = analyse(build / "v2-analyser", work / "db", config, out, MAGIC, count, slot, rts=RTS)
+    native.update(secondsIncludingHashes=round(time.monotonic() - started, 3),
+                  childPeakKiB=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+                  logSha256=digest(out / "analyser.log"))
+    validate(native, out, tools, count=count, start=slot)
+    return native
+
+
 def run(work, build, suite, config):
     out = work / "report"
     tools = evidence(build, suite)
     db = work / "db"
     scan(db)
     print("Original mainnet window verified. Starting LedgerApply.", flush=True)
-    started = time.monotonic()
-    native = analyse(build / "v2-analyser", db, config, out, MAGIC, COUNT, SLOT, rts=RTS)
-    native.update(secondsIncludingHashes=round(time.monotonic() - started, 3),
-                  childPeakKiB=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
-                  logSha256=digest(out / "analyser.log"))
-    validate(native, out, tools)
+    native = execute(work, build, config, tools, COUNT, SLOT)
     print("Full validation finished. Checking all paths and ledger inputs.", flush=True)
     check = independent(db, out)
     require(tools == evidence(build, suite), "build changed during replay")

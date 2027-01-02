@@ -1,0 +1,65 @@
+{
+  "tools": {
+    "11.1.0": "94f3bc9105abe7a96babf0e8760d5688b55662694a0bc53d6576b1c4888036dd",
+    "11.2.4": "1b9d2446c4f0184d5a8d5bae8985d19a623f6eb48f642c35421e72aaaa045447",
+    "converter": "d6c95197711fee098392a5f732463cb4866797618032fc387e032f6796ee1b53"
+  },
+  "checkpoint": 191116786,
+  "controls": {
+    "original": {
+      "position": 252,
+      "error": "Size mismatch when decoding ShelleyLedgerState.",
+      "stateSha256": "2f21c4722e88d2f6f22e4003e885c5fb653c93304b514f74213dced5474c6a59"
+    },
+    "envelope": {
+      "position": 2720037,
+      "error": "Size mismatch when decoding Record RecD.",
+      "stateSha256": "332b211d0a45ebf68127e87c3a78d885ac5405e1f92d6397a3dcfc69e384fe2a"
+    },
+    "no-go-wrapper": {
+      "position": 432632069,
+      "error": "expected list len",
+      "stateSha256": "baf5b71e70d40052dcc66b873697ee1038285de570bd95dbabe7cc1c5c13d5cd"
+    }
+  },
+  "projected": {
+    "stateSha256": "0b526575f45f24eaf8d6801c23bce61fbf960e48005b77cff7320c92f3eabd78",
+    "tablesSha256": "f866dc7fadc03ea4ffac981077ba3adc92ef0d84c2f37efc648b01318df6a4b3",
+    "bytes": 613911425,
+    "checksum": 1014499185
+  },
+  "views": {
+    "current": {
+      "credentials": 1318231,
+      "registrations": 2940,
+      "included": 2873,
+      "zero": 152,
+      "stake": 21649084080832161,
+      "bytes": 90704875,
+      "sha256": "7ce0efbb917c9a810242d42cf241f62ceeefe95949a05705448fa12830adae9b",
+      "root": "8af98ecb66cf8a89cf4b406215e46b69317a29793323da95d978e94d20def050"
+    },
+    "forecast": {
+      "credentials": 1318158,
+      "registrations": 2940,
+      "included": 2875,
+      "zero": 152,
+      "stake": 21428692770431788,
+      "bytes": 90695566,
+      "sha256": "ea743d572b0831a9be842a6bd1de80baa19558507036babfb935a06f0cd7f298",
+      "root": "1d4577555cf890a90a8a09b69c44eecdbd984a9bbe90f1e290009940d432ca83"
+    }
+  },
+  "matched": {
+    "firstSlot": 191116802,
+    "lastSlot": 191138349,
+    "tip": "4ad9a3dd1cbb9835cba41f8aaa8059bf659d48f9bb587c84f8db509feaf7ea92",
+    "transactions": 5225,
+    "stats": {
+      "blocks": 1066,
+      "executionSteps": 669323655858,
+      "transactionBytes": 5277965,
+      "observationsSha256": "dba77186ad69e4ae04f75cdd454d381bc5de4e02ee33b52446292cdc47996889"
+    }
+  }
+}

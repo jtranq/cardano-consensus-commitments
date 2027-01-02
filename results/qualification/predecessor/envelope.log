@@ -1,0 +1,1 @@
+Reading ledger state from 191116786...Couldn't deserialize the snapshot. Are you running the same node version that created the snapshot? InitFailureRead (ReadSnapshotFailed (ReadFailed (DecoderErrorDeserialiseFailure "" (DeserialiseFailure 2720037 "Size mismatch when decoding Record RecD.\nExpected 10, but found 11."))))

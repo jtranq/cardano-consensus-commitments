@@ -28,6 +28,12 @@ The [candidate workflow](../.github/workflows/candidate.yml) accepts the optiona
 * For every block, match its issuer and VRF key to positive active stake. Compute the transaction trie and verify all transaction paths with both Python implementations under that block's calculated digest. Compare the complete digest against the Haskell observer.
 * Check seven invalid cases per pool opening and five per transaction path. Counts are cases per verifier. Every case must fail in both verifiers.
 
+## First hosted attempt
+
+The [first attempt](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53237240484/job/164863999811) at `2df1963` completed the private trial and activation steps. It failed the cross-run identity check before calling the analyser on mainnet. The node, both plans, oracle, codec and commitment module hashes matched the combined trial. The analyser SHA-256 was `ea948d5e645aecaf9c75d8ac386220a44c75e10e94834c66c47a187c1271cd32`, while the combined trial recorded `ebc365685afd6d2a5b85211d78e52f9586711ae21260daa8dc00a4e90309a699`. The analyser link receipt changed accordingly.
+
+That attempt omitted the two delayed fault builds before linking the analyser. The retry builds them in the same order as the combined job and prints both link receipts. The reason for the binary difference is unproven. The identity check still requires exact equality. The first attempt contributes no mainnet candidate observations.
+
 ## Reproduction
 
 Use Linux with Python 3.11, the [Python dependencies](../requirements.txt), zstd, curl and GNU tar. Use a new work directory for each restore. The [original pins](../fixtures.sha256) and [additional 34 chunk pins](../readiness/window-674.sha256) cover the six configuration files, the ancillary archive and all 54 immutable archives. Only the selected ledger directory is extracted from the ancillary archive. The incomplete chunk in that archive is excluded.
@@ -54,7 +60,7 @@ python3 readiness/v2_window.py "$work/input" --paths
 
 The `--paths` pass checks both Python verifiers with an artificial test domain, independent of any ledger. Both verifiers checked 316,534 openings and rejected 1,582,670 changed cases each. The comparison hashes the ordered 32-byte transaction roots, including the root of every empty block. The candidate repeats the path checks with each block's mainnet magic, slot, epoch and computed election root.
 
-With a cache, use its `config/mainnet-config.json` in the analyser command. For the candidate use the [private build procedure](activation.md#candidate-and-negative-controls) to produce `$BUILD` and `$SUITE` (the path to its `suite.json`). The diagnostic uses a new directory. Preserve the printed SHA-256 independently as `$PIN`. To check a downloaded copy, set `$COPY` to the directory containing `window.json`, `analyser.log`, `ledger.csv`, `roots.bin` and `roots.bin.ledger`.
+With a cache, use its `config/mainnet-config.json` in the analyser command. For the candidate set `V2_LATE_CONTROLS=true` for the build command in the [private build procedure](activation.md#candidate-and-negative-controls) to produce `$BUILD` and `$SUITE` (the path to its `suite.json`). The diagnostic uses a new directory. Preserve the printed SHA-256 independently as `$PIN`. To check a downloaded copy, set `$COPY` to the directory containing `window.json`, `analyser.log`, `ledger.csv`, `roots.bin` and `roots.bin.ledger`.
 
 ```sh
 python3 -u readiness/v2_window.py "$work/trial" --run --build "$BUILD" --suite "$SUITE"

@@ -1,0 +1,46 @@
+[1.846566s] TraceImmutableDBEvent (ChunkValidationEvent (StartedValidatingChunk 8848 8848))
+[2.189411s] TraceImmutableDBEvent (ChunkValidationEvent (ValidatedChunk 8848 8848))
+[2.192623s] TraceImmutableDBEvent (ValidatedLastLocation 8848 (Tip {tipSlotNo = SlotNo 191138349, tipIsEBB = IsNotEBB, tipBlockNo = BlockNo 13611223, tipHash = 4ad9a3dd1cbb9835cba41f8aaa8059bf659d48f9bb587c84f8db509feaf7ea92}))
+[2.198177s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkMiss 8847 0))
+[2.200508s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkHit 8847 1))
+[108.870032s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[108.871885s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[108.872289s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkHit 8847 1))
+[108.872428s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkHit 8847 1))
+[108.873376s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkHit 8847 1))
+[108.873536s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[108.874727s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[108.879606s] Started BenchmarkLedgerOps (Just "run-original/ledger.csv") LedgerApply
+[108.880717s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[108.880860s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[108.880982s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkHit 8847 1))
+[108.881092s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkHit 8847 1))
+[108.881280s] TraceImmutableDBEvent (TraceCacheEvent (TracePastChunkHit 8847 1))
+[108.881408s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[108.881638s] TraceImmutableDBEvent (TraceCacheEvent (TraceCurrentChunkHit 8848 1))
+[124.597166s] Done
+[124.598678s] TraceImmutableDBEvent DBClosed
+ImmutableDB tip: Point (At (Block {blockPointSlot = SlotNo 191138349, blockPointHash = 4ad9a3dd1cbb9835cba41f8aaa8059bf659d48f9bb587c84f8db509feaf7ea92}))
+ 108,542,192,432 bytes allocated in the heap
+  27,363,125,056 bytes copied during GC
+   4,681,979,648 bytes maximum residency (24 sample(s))
+     115,128,576 bytes maximum slop
+            9817 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      3118 colls,     0 par   18.303s  18.352s     0.0059s    0.1814s
+  Gen  1        24 colls,     0 par   37.630s  37.685s     1.5702s    13.4485s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.005s  (  0.005s elapsed)
+  MUT     time   71.913s  ( 71.648s elapsed)
+  GC      time   55.932s  ( 56.037s elapsed)
+  EXIT    time    0.002s  (  0.011s elapsed)
+  Total   time  127.852s  (127.701s elapsed)
+
+  Alloc rate    1,509,362,163 bytes per MUT second
+
+  Productivity  56.2% of total user, 56.1% of total elapsed

@@ -94,24 +94,24 @@ COLUMNS = [
 ]
 
 
-def observations(stream, chain, previous):
+def observations(stream, chain, previous, *, columns=COLUMNS):
     """Join the pinned analyser's tab-separated Conway output to original disk blocks."""
     reader = csv.reader(stream, delimiter="\t")
-    require(next(reader, None) == COLUMNS, "unexpected ledger CSV columns")
+    require(next(reader, None) == columns, "unexpected ledger CSV columns")
     for row, item in zip(reader, chain, strict=True):
         _, header, _, ids, width = item
         slot = header[1]
         # The last heading stands for tx count, serialized tx bytes and execution steps.
-        require(len(row) == 19, "missing or extra ledger data")
+        require(len(row) == len(columns) + 2, "missing or extra ledger data")
         fields = list(map(int, row))
         # DBAnalyser.slotCount returns the slot itself at Origin.
         gap = slot if previous is None else slot - previous
-        observed = fields[:2] + fields[15:17]
+        observed = fields[:2] + fields[-4:-2]
         expected = [slot, gap, width, len(ids)]
         require(observed == expected,
                 f"ledger CSV slot, gap, bytes and transactions {observed} differ from {expected}")
-        require(fields[17] >= len(ids) and fields[18] >= 0
-                and (ids or fields[17:] == [0, 0]), "invalid Conway statistics")
+        require(fields[-2] >= len(ids) and fields[-1] >= 0
+                and (ids or fields[-2:] == [0, 0]), "invalid Conway statistics")
         previous = slot
         yield item
 
