@@ -1905,3 +1905,54 @@ class Sustained(unittest.TestCase):
                          dict(peak=12557, afterDemand=11937, afterEightMore=11690, extraBlocks=0))
         with self.assertRaisesRegex(ValueError, "incomplete"):
             s.backlog(s.window()[0], observed[:-1])
+
+    def test_retained_adoption_series(self):
+        import sustained_evidence as e
+        import zstandard
+        manifest = e.run.read(e.ROOT / "evidence.json")
+        runs = e.check(manifest)
+        self.assertEqual(runs["pilot"]["workload"]["backlog"]["extraBlocks"], 654)
+        for name, report in runs.items():
+            series = zstandard.ZstdDecompressor().decompress((e.ROOT / (name + ".bin.zst")).read_bytes())
+            samples = manifest[name]["samples"]
+            blocks = list(e.sustained.OBS.iter_unpack(series))
+            self.assertEqual(sum(block[3] for block in blocks), 56560)
+            with self.assertRaisesRegex(ValueError, "changed adoption"):
+                e.run.verify_trace(report, series[:-1])
+            with self.assertRaisesRegex(ValueError, "missing progress"):
+                e.check_progress(samples[:-1], blocks, report["perEpoch"])
+            bad = [dict(s) for s in samples]
+            bad[1]["included"] += 1
+            with self.assertRaisesRegex(ValueError, "inconsistent submission"):
+                e.check_progress(bad, blocks, report["perEpoch"])
+        with self.assertRaisesRegex(ValueError, "different summary"):
+            e.verify_series("pilot", manifest["pilot"] | dict(summarySha256="0"*64), None)
+        with self.assertRaisesRegex(ValueError, "wrong candidate"):
+            e.run.verify(runs["candidate"], dict(binary="a"*64, plan="b"*64), e.run.FULL)
+
+    def test_burst_anchor(self):
+        import sustained as s
+        rows, _, offset = s.selection(True)
+        self.assertEqual((offset, len(rows), rows[0][0], rows[-1][0]),
+                         (92709, 1024, 192994075, 193015096))
+        self.assertEqual(s.totals(rows), (52932385, 34545, 52070541, 9891104140121))
+        for i, r in enumerate(s.window()[0][2560:], 2560):
+            if r[3] >= 2 and (r[5] + s.BUDGET[1]//2)//s.BUDGET[1] >= r[3]-1:
+                self.assertEqual(i, s.BURST_START)
+                break
+        self.assertEqual(sum(p.script is not None for p in s.layout(rows)), 15217)
+
+    def test_burst_partition(self):
+        import v2_burst as b
+        import zstandard
+
+        folder = b.sustained.HISTORY.parent / "burst"
+        pilot = b.run.read(folder / "pilot.json")
+        raw = zstandard.ZstdDecompressor().decompress((folder / "pilot.bin.zst").read_bytes())
+        observed = b.run.verify_trace(pilot, raw, burst=True)
+        b.verify(pilot, observed, "partition", b.PILOT, None)
+        self.assertEqual(pilot["rollbackBlocks"], 65)
+        for change in (dict(rollbackBlocks=0), dict(discardedRoots=pilot["roots"]),
+                       dict(signedCommitments=True), dict(postRestartDemand=pilot["workload"]["adopted"])):
+            with self.assertRaises(ValueError):
+                b.verify(pilot | change, observed, "partition", b.PILOT, None)

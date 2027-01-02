@@ -41,7 +41,7 @@ def identity(binary, cli, signed):
 
 
 def trial(binary, cli, work, signed, fault=None, *, rows=None, outputs=MAINNET_OUTPUTS,
-          slot_ms=SLOT_MS, lead=LEAD):
+          slot_ms=SLOT_MS, lead=LEAD, epoch_snapshots=False):
     build = identity(binary, cli, signed)
     producer_binary = binary
     if fault:
@@ -56,17 +56,24 @@ def trial(binary, cli, work, signed, fault=None, *, rows=None, outputs=MAINNET_O
     traffic, probe_count = TRAFFIC, outputs
     if rows:
         import sustained
-        require(not fault, "the sustained profile requires two honest nodes")
-        keys = sustained.fund(seed, rows)
-        probe_count -= len(keys)
+        require(not fault or rows == sustained.selection(True)[0], "wrong rejection trace")
+        prepared = sustained.prepare(seed, details, rows)
+        probe_count -= sum(row[3] for row in rows)
         traffic = sustained.HISTORY
-        model = read(seed / "alonzo-genesis.json")["extraConfig"]["costModels"]["PlutusV2"]
-        prepared = sustained.build(seed, details, model, rows, keys)
-        del keys
 
     network(seed, seed, root, MAGIC, k=K, slot=slot_ms / 1000, start=int(time.time()) + lead)
     template = read(root / "shelley-genesis.json")
     genesis = seed_outputs(root, outputs, stream=True)
+    if epoch_snapshots:
+        require(not signed and not fault and rows and outputs == MAINNET_OUTPUTS
+                and slot_ms == SLOT_MS, "snapshot diagnostic requires the stock full pair")
+        path = root / "config.json"
+        config = read(path)
+        settings = config["LedgerDB"]["Snapshots"]
+        require(settings == dict(SnapshotInterval=40, RateLimit=1, NumOfDiskSnapshots=2,
+                                 MinDelay=0, MaxDelay=0), "unexpected snapshot defaults")
+        settings["SnapshotInterval"] = K * 20
+        write(path, config)
     inputs = root / "funds.json"
     record = dict(**build, cli=digest(cli), traffic=digest(traffic), genesis=genesis,
                   template=template, snapshots={}, fundsBytes=inputs.stat().st_size,
@@ -122,7 +129,7 @@ def trial(binary, cli, work, signed, fault=None, *, rows=None, outputs=MAINNET_O
                 print("Relay socket reopened", outage, flush=True)
 
         if rows:
-            end = sustained.drive(cli, producer, record, lead, observe, prepared)
+            end = sustained.drive(cli, producer, record, lead, None if fault else observe, prepared)
         else:
             end = drive(cli, seed, details, producer, record, lead, None if fault else observe)
         record["link"] = stats
@@ -160,6 +167,10 @@ def trial(binary, cli, work, signed, fault=None, *, rows=None, outputs=MAINNET_O
             require(not trace["InvalidBlock"], "unexpected rejection")
         record[key] = [bytes(b[4]) for b in ordered(root, role) if b[1][1] <= limit]
     record.update(peakKiB=usage["producer"].ru_maxrss, relayPeakKiB=[first["relay"].ru_maxrss])
+    if epoch_snapshots:
+        from snapshot_pressure import extract
+        require(read(path) == config, "changed ledger configuration")
+        record["snapshotTrace"] = extract(root / "producer/events.jsonl", record, settings)
     if fault:
         require(digest(producer_binary) == build["controlBinary"], "changed negative control")
     else:

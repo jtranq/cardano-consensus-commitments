@@ -1,0 +1,237 @@
+{
+  "commit": "9e67babf5b9e405eb0b87858cada2ab1065d1822",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53262583309/job/164944743375",
+  "started": "2027-01-02T06:51:41Z",
+  "completed": "2027-01-02T08:02:21Z",
+  "conclusion": "success",
+  "suiteSha256": "a97616915d155895a227abb2cb2c1b113d4e4a28c3c073b26e368729262a8cea",
+  "archives": [
+    {
+      "digest": "sha256:6594611c5bfd744ca6394d9b1585708eaf70ea06a7bb72a4ce68dad1889f9364",
+      "id": 18451978128,
+      "name": "v2-public-evidence",
+      "size_in_bytes": 2004960
+    },
+    {
+      "digest": "sha256:98c28414b907716182ec528c998f004a68823ac634099fbe77402b3e881b02cd",
+      "id": 18454242104,
+      "name": "v2-sustained",
+      "size_in_bytes": 45593201
+    }
+  ],
+  "pilot": {
+    "summarySha256": "5b06253a224e41b59da2ebe52be5480b7060f6d29b3d2340d318c7cbf90415a0",
+    "samples": [
+      {
+        "height": 0,
+        "sent": 0,
+        "included": 0
+      },
+      {
+        "height": 274,
+        "sent": 847,
+        "included": 847
+      },
+      {
+        "height": 618,
+        "sent": 1797,
+        "included": 1797
+      },
+      {
+        "height": 884,
+        "sent": 2681,
+        "included": 2681
+      },
+      {
+        "height": 1172,
+        "sent": 3698,
+        "included": 3698
+      },
+      {
+        "height": 1541,
+        "sent": 4987,
+        "included": 4987
+      },
+      {
+        "height": 2006,
+        "sent": 7055,
+        "included": 7055
+      },
+      {
+        "height": 2473,
+        "sent": 9222,
+        "included": 9222
+      },
+      {
+        "height": 2912,
+        "sent": 18463,
+        "included": 18394
+      },
+      {
+        "height": 3432,
+        "sent": 31060,
+        "included": 30970
+      },
+      {
+        "height": 3997,
+        "sent": 42838,
+        "included": 42792
+      },
+      {
+        "height": 4104,
+        "sent": 44754,
+        "included": 44750
+      },
+      {
+        "height": 4504,
+        "sent": 51489,
+        "included": 51437
+      }
+    ]
+  },
+  "stock": {
+    "summarySha256": "371b54d441adffde2c6d5e30bdfecd99cddbeccad976aafe4abde0847f72e87d",
+    "samples": [
+      {
+        "height": 0,
+        "sent": 0,
+        "included": 0
+      },
+      {
+        "height": 342,
+        "sent": 1109,
+        "included": 1109
+      },
+      {
+        "height": 657,
+        "sent": 1928,
+        "included": 1928
+      },
+      {
+        "height": 832,
+        "sent": 2449,
+        "included": 2449
+      },
+      {
+        "height": 1056,
+        "sent": 3214,
+        "included": 3214
+      },
+      {
+        "height": 1331,
+        "sent": 4284,
+        "included": 4284
+      },
+      {
+        "height": 1631,
+        "sent": 5358,
+        "included": 5358
+      },
+      {
+        "height": 1996,
+        "sent": 7019,
+        "included": 7019
+      },
+      {
+        "height": 2439,
+        "sent": 9033,
+        "included": 9033
+      },
+      {
+        "height": 2889,
+        "sent": 18371,
+        "included": 18371
+      },
+      {
+        "height": 3346,
+        "sent": 34470,
+        "included": 34381
+      },
+      {
+        "height": 3861,
+        "sent": 52124,
+        "included": 52042
+      },
+      {
+        "height": 4104,
+        "sent": 56560,
+        "included": 56560
+      }
+    ]
+  },
+  "candidate": {
+    "summarySha256": "27769bc4544186c55e3133e07422ea1e89f525338385b89765898dd531a2b76c",
+    "samples": [
+      {
+        "height": 0,
+        "sent": 0,
+        "included": 0
+      },
+      {
+        "height": 328,
+        "sent": 1082,
+        "included": 1082
+      },
+      {
+        "height": 673,
+        "sent": 2012,
+        "included": 2012
+      },
+      {
+        "height": 819,
+        "sent": 2377,
+        "included": 2377
+      },
+      {
+        "height": 1025,
+        "sent": 3106,
+        "included": 3106
+      },
+      {
+        "height": 1246,
+        "sent": 3937,
+        "included": 3937
+      },
+      {
+        "height": 1550,
+        "sent": 5029,
+        "included": 5029
+      },
+      {
+        "height": 1860,
+        "sent": 6347,
+        "included": 6347
+      },
+      {
+        "height": 2259,
+        "sent": 8208,
+        "included": 8208
+      },
+      {
+        "height": 2663,
+        "sent": 10880,
+        "included": 10846
+      },
+      {
+        "height": 3126,
+        "sent": 26228,
+        "included": 26200
+      },
+      {
+        "height": 3547,
+        "sent": 42613,
+        "included": 42574
+      },
+      {
+        "height": 4081,
+        "sent": 56199,
+        "included": 56171
+      },
+      {
+        "height": 4104,
+        "sent": 56560,
+        "included": 56560
+      }
+    ]
+  }
+}

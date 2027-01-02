@@ -20,6 +20,7 @@ MODEL = "e2f68ce3ac876b54e6e344cc09ee2749e1a0b1e12ac35d053e09ffd3547f87b7"
 OBS = Struct(">6Q")
 ROWS = 4096
 STOP, MIN_OFFLINE = 2600, 96
+BURST_START, BURST_ROWS = 2597, 1024
 FUND = 2_000_000
 BUDGET = [1_500_000, 650_000_000]
 # aiken uplc encode --cbor --hex readiness/{variable_sum,hash_chain}.uplc
@@ -57,6 +58,16 @@ def window():
 
     start = ROWS * max(range(count), key=score)
     return tuple(OBS.iter_unpack(raw[start*OBS.size:(start+ROWS)*OBS.size])), baseline, start
+
+
+def selection(burst=False):
+    rows, baseline, offset = window()
+    if burst:
+        # First row from 2560 onward that schedules a script on the second
+        # transaction after reserving the initial collateral-creating transfer.
+        rows = rows[BURST_START:BURST_START+BURST_ROWS]
+        offset += BURST_START
+    return rows, baseline, offset
 
 
 @dataclass(frozen=True)
@@ -203,8 +214,8 @@ def backlog(rows, observed):
                 extraBlocks=len(observed)-cutoff)
 
 
-def reference():
-    rows, baseline, start = window()
+def reference(burst=False):
+    rows, baseline, start = selection(burst)
     return dict(observationsSha256=PIN, offset=start, firstSlot=rows[0][0], lastSlot=rows[-1][0],
                 transactionBytes=totals(rows)[2], **describe(rows),
                 baseline=dict(blocks=638103, blockBytes=baseline[0], transactions=baseline[1],
@@ -214,8 +225,9 @@ def reference():
 class Audit:
     """Reconstruct activity from adopted CBOR, including input ownership and script budgets."""
 
-    def __init__(self):
-        self.rows = window()[0]
+    def __init__(self, *, burst=False):
+        self.burst = burst
+        self.rows = selection(burst)[0]
         self.plan = layout(self.rows)
         self.count = len(self.plan)
         self.target = [i for i, r in enumerate(self.rows) for _ in range(r[3])]
@@ -307,11 +319,17 @@ class Audit:
         require(result["transactions"]["total"] == self.count
                 and abs(result["steps"]["total"] - totals(self.rows)[3]) <= BUDGET[1]//2,
                 "unmatched demand")
-        return dict(workload=dict(mainnet=reference(), adopted=result, freshInputs=self.count,
+        return dict(workload=dict(mainnet=reference(self.burst), adopted=result, freshInputs=self.count,
                     backlog=backlog(self.rows, self.observed),
                     blockBodyBytes=totals(self.observed)[2],
                     scriptCounts={digest(k).hex(): n for k, n in self.scripts.items()},
                     blockLag=distribution(self.lags)))
+
+
+def prepare(seed, details, rows):
+    keys = fund(seed, rows)
+    model = read(seed / "alonzo-genesis.json")["extraConfig"]["costModels"]["PlutusV2"]
+    return build(seed, details, model, rows, keys)
 
 
 def drive(cli, log, record, lead, observe, prepared):
@@ -358,7 +376,8 @@ def drive(cli, log, record, lead, observe, prepared):
                     record["snapshots"][epoch] = snapshot
                     print("Epoch", epoch, "slot", block["slot"], "height", cursor,
                           "sent", sent, "included", adopted, flush=True)
-                observe(cursor, epoch)
+                if observe is not None:
+                    observe(cursor, epoch)
                 if cursor < len(schedule) and schedule[cursor]:
                     pending.append(worker.submit(submit, schedule[cursor]))
                 if cursor == len(schedule) + 8:

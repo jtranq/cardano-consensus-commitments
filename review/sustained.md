@@ -44,3 +44,48 @@ gh workflow run candidate.yml --ref main -f sustained=true
 ```
 
 The workflow uses two processes on one Ubuntu runner and delayed loopback TCP. Production qualification and the public activation rehearsal remain open. A private restart also leaves fork competition, rollback and signed invalid commitments under this exact workload to be tested.
+
+## Reduced stock run with complete inclusion
+
+The second pilot began the relay outage at the burst. Its original report reader still expected the first boundary. It rejected the later outage after the nodes had shut down. The reader at [9e67bab](https://github.com/jtranq/cardano-consensus-commitments/tree/9e67babf5b9e405eb0b87858cada2ab1065d1822) reprocessed the same network archive with the specified outage height and the first subsequent boundary. Both nodes agreed on the 4,759 blocks through slot 159,327 over 12 private epochs. During the 311 blocks from the producer's stop observation through the restart request, the producer included 7,611 transfers. The socket reopened at producer height 3,008. Another 36,105 transfers were included after reopening.
+
+At height 4,104 the chain included 44,750 transactions. Only 44,754 submissions had returned. The serial submission path, including the wait for node responses, accounts for almost the entire outstanding count at that point. The observation cannot separate client CPU, submission protocol, admission checks and node backpressure. The run needed 654 more blocks for full inclusion. No production overhead estimate follows from this run. The local machine was shared with other checks.
+
+## Full-size producer and relay
+
+The [candidate job](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53262583309/job/164944743375) on 2 January 2027 used the [combined private tools](combined.md), including node SHA-256 `63f72fd8d985b9715e25df1820f61bef9cbd94af2bb9b97d5e4dda6eee71ccfd`. It passed the activation rehearsal before starting the workload. Both processes began with 10,734,520 outputs. The validator matched the producer byte for byte through the measured cutoff. After downloading the network archive the workflow regenerated the genesis, rechecked the chains and obtained the same summary SHA-256 `27769bc4544186c55e3133e07422ea1e89f525338385b89765898dd531a2b76c`.
+
+| Observation | [Stock 11.2.4](../results/qualification/sustained/stock.json) | [Signed v2](../results/qualification/sustained/candidate.json) |
+| --- | ---: | ---: |
+| Measured blocks | 4,105 | 4,105 |
+| Epochs represented | 12 | 13 |
+| Last private slot at 10 ms | 159,838 | 169,064 |
+| Transactions and separate genesis inputs spent | 56,560 | 56,560 |
+| Plutus V2 spends | 21,253 | 21,253 |
+| Serialized block bytes | 81,227,377 | 81,368,014 |
+| p99 transactions per block | 70 | 70 |
+| Peak scheduled transactions awaiting inclusion | 1,809 | 1,078 |
+| Lag in blocks, median / p95 / p99 | 7 / 36 / 77 | 2 / 9 / 49 |
+| Transactions during confirmed relay outage | 7,525 | 15,381 |
+| Transactions after socket reopening | 15,246 | 11,927 |
+| One-time slow submission retries | 6 | 5 |
+| Producer peak RSS in KiB | 6,034,404 | 6,092,296 |
+| Initial / restarted relay peak RSS in KiB | 6,050,104 / 6,315,932 | 6,104,616 / 6,372,180 |
+| Bytes across the delayed link | 85,673,334 | 85,988,836 |
+
+The v2 producer confirmed the outage at height 2,670, requested a restart at 3,127 and observed the socket again at 3,603. The relay reached height 4,194. Verification stops at height 4,104. At the first block in each of 13 epochs the two proof implementations agreed on 74,750 pool openings and rejected 523,250 mutations. The signed commitment and the 34-byte encoding increase were checked on each block. The observed p99 execution budget of 19.5 billion steps is close to the historical 19.874 billion. There were 823 empty candidate blocks versus 518 in the source window. Some batches split or combined. The two runs used different hosts, fresh keys, different slot schedules and different block packing. Neither RSS differences nor inclusion lag estimate the cost of the extension. Inclusion lag includes queuing and is distinct from the [forging and validation latency limits](statistics.md).
+
+The [fault exercise](burst.md) tests a higher concentration of script activity. The full-length run establishes private recovery on one host. It does not establish public deployment, independent operators, chain settlement, a sustained service level or performance qualification.
+
+## Inspect the evidence
+
+The [receipts](../results/qualification/sustained/evidence.json) include epoch samples of completed submissions, corresponding counts observed in adopted blocks and hashes of all three summaries. At each sample, the amount of scheduled traffic is fixed by height. The driver records the number of successful submissions after the snapshot query, so a sample can include a response that arrived while the query was in progress.
+
+Each retained `*.bin.zst` contains six unsigned 64-bit big-endian integers per adopted block. They are slot, slot gap from the previous block or origin, encoded block bytes, transaction count, block body bytes and declared steps. The fifth field differs from the stock mainnet ledger series, where it counts transaction bytes. The compact series permit checks of every aggregate, lag, epoch and backlog count. They omit signatures and proof material. The full signed archive is necessary to recompute the commitments.
+
+```sh
+python3 readiness/sustained_evidence.py
+python3 readiness/sustained_evidence.py --restore
+```
+
+The second command uses GitHub CLI with Actions read access. It verifies the original private suite and the `v2-sustained` upload by artifact ID and SHA-256 and rechecks both downloaded chains. Archive retention was requested for 14 days. The compressed block series and summaries stay in this repository after expiration. To generate new evidence run the workflow in [Reproduction](#reproduction). New genesis keys and slot schedules produce different hashes.

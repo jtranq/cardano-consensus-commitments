@@ -1,0 +1,234 @@
+{
+  "tool": "stock",
+  "signedCommitments": false,
+  "networkMagic": 20261228,
+  "heapLimitMiB": 6000,
+  "slotMs": 5,
+  "epochLength": 14000,
+  "leadSeconds": 24,
+  "outputs": 150000,
+  "pools": 2875,
+  "demandRows": 1024,
+  "perEpoch": [
+    {
+      "blocks": 308,
+      "transactions": 7969,
+      "scripts": 3843,
+      "deposits": 303
+    },
+    {
+      "blocks": 333,
+      "transactions": 11520,
+      "scripts": 5068,
+      "deposits": 331
+    },
+    {
+      "blocks": 304,
+      "transactions": 12177,
+      "scripts": 5226,
+      "deposits": 303
+    },
+    {
+      "blocks": 88,
+      "transactions": 2879,
+      "scripts": 1080,
+      "deposits": 80
+    }
+  ],
+  "transactions": 34545,
+  "scripts": 15217,
+  "blocks": 1033,
+  "tip": "947b0dd1c13e36885a58869960847ff0e29fa1e1adc6db563eb2d575fe32a43e",
+  "lastSlot": 44576,
+  "firstStakeChange": 30300000000,
+  "hypotheticalSha256": "6b1041daadcdeeda7e622bbcd30eb6d1f04a06b66f1f093d0132db6b16cac4cd",
+  "roots": [
+    "3078aa9ab1ad4805aa7a4b62362fbdca040561ab52787914175158d29c2d0d44",
+    "3078aa9ab1ad4805aa7a4b62362fbdca040561ab52787914175158d29c2d0d44",
+    "fb209b0a1f78bd423ea2caa486c3dc27a6b668af52fb8ea203ae528e603da622",
+    "f6bb21b369eb9a2cb6b0a999fece4cd06489d253bcce9e8bc8645b52d32361eb",
+    "cf2fc2187fea36ea59a2906c1b51d3093d0716cf36e884d7155a049d74b2b245"
+  ],
+  "workload": {
+    "mainnet": {
+      "observationsSha256": "043aeea93aa9d01ba1f79ec088f1b2f3c814afc8520153a1b71330861132997e",
+      "offset": 92709,
+      "firstSlot": 192994075,
+      "lastSlot": 193015096,
+      "transactionBytes": 52070541,
+      "blocks": 1024,
+      "transactions": {
+        "total": 34545,
+        "zero": 7,
+        "p50": 33,
+        "p95": 65,
+        "p99": 74,
+        "maximum": 97
+      },
+      "blockBytes": {
+        "total": 52932385,
+        "zero": 0,
+        "p50": 52957,
+        "p95": 89273,
+        "p99": 89596,
+        "maximum": 89718
+      },
+      "steps": {
+        "total": 9891104140121,
+        "zero": 21,
+        "p50": 8228086259,
+        "p95": 19813279560,
+        "p99": 19969920215,
+        "maximum": 19999061097
+      },
+      "baseline": {
+        "blocks": 638103,
+        "blockBytes": 5637384934,
+        "transactions": 5570192,
+        "transactionBytes": 5093139576,
+        "steps": 601094529623419
+      }
+    },
+    "adopted": {
+      "blocks": 1033,
+      "transactions": {
+        "total": 34545,
+        "zero": 76,
+        "p50": 33,
+        "p95": 66,
+        "p99": 75,
+        "maximum": 87
+      },
+      "blockBytes": {
+        "total": 52775523,
+        "zero": 0,
+        "p50": 53673,
+        "p95": 89369,
+        "p99": 89706,
+        "maximum": 89780
+      },
+      "steps": {
+        "total": 9891050000000,
+        "zero": 93,
+        "p50": 9100000000,
+        "p95": 19500000000,
+        "p99": 19500000000,
+        "maximum": 19500000000
+      }
+    },
+    "freshInputs": 34545,
+    "backlog": {
+      "peak": 130,
+      "afterDemand": 33,
+      "afterEightMore": 0,
+      "extraBlocks": 0
+    },
+    "blockBodyBytes": 51890983,
+    "scriptCounts": {
+      "bb1f9c3883882693947ee8e57c94ba50105157f2ab5baa62e89a197862f1bf74": 7609,
+      "656394b1fcc52d2d6c5f66cce40c8d3db6dc41c5fe423a72ddbf54704a08615f": 7608
+    },
+    "blockLag": {
+      "total": 59994,
+      "zero": 0,
+      "p50": 2,
+      "p95": 3,
+      "p99": 4,
+      "maximum": 7
+    }
+  },
+  "binary": "811e12bbc9bb035fa8f840d3fdab205abd53a2a46031a4eb05f434451f189ceb",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "traffic": "b5b9b474ae63a6d1f689a730adef47e3fb4dff7a12b0b167a61c2a426815645d",
+  "fundsBytes": 10514084,
+  "fundsSha256": "71d10c103a89326f33a04e83e24ee6e977d653d3b543173e19d31213c68d49d7",
+  "genesis": "bbc9ef7edf76f41e58ce77deb2d1bc33bb8900fc903dc60229730a9218c6c128",
+  "probes": {
+    "f930a501e1335e2d371283adb41f80e2c72f6ebf3b8b4968e579f2464ee49be7#0": 2000000,
+    "a9c24112d51f99e8f36dc3f3ef0d8e4cad96fa74047628a6a56d97e7acb034d0#0": 2000000,
+    "0754aa8a523ecbefb2916c1a02f896e1e36c7bd19ef52a241c53da81dceebd47#0": 2000000
+  },
+  "startupToProbesNs": 22828069497,
+  "peakKiB": 481920,
+  "rejection": "PlutusV2 evaluation failed",
+  "discardedBlocks": 70,
+  "discardedTransactions": 60,
+  "discardedScripts": 15,
+  "discardedRoots": [
+    "3078aa9ab1ad4805aa7a4b62362fbdca040561ab52787914175158d29c2d0d44",
+    "3078aa9ab1ad4805aa7a4b62362fbdca040561ab52787914175158d29c2d0d44",
+    "3078aa9ab1ad4805aa7a4b62362fbdca040561ab52787914175158d29c2d0d44",
+    "dbcca7f01244d14d0822d9cfb506ca863815a8069174357e5f0832d447f19a62"
+  ],
+  "rollbackBlocks": 65,
+  "commonBlocks": 5,
+  "securityParam": 1350,
+  "peerPeakKiB": [
+    303892,
+    443284
+  ],
+  "linkBytes": [
+    9571,
+    53817139
+  ],
+  "plan": null,
+  "split": {
+    "hash": "a97954b9f9bd5f8d910d7e785c5d3ae2a89143f6d4f126432480c60bbe42b63b",
+    "slot": 146,
+    "block": 4
+  },
+  "discard": {
+    "hash": "c7928746d81e353beff4685c41b6fbb30661eea025eca1b98e9533ebbecd109b",
+    "slot": 28766,
+    "block": 69
+  },
+  "beforeRejoin": {
+    "hash": "b225de8fdee4eecb00e1f1923b68d944b3f03657fe8f059e56cbe58ee638bb76",
+    "slot": 29038,
+    "block": 663
+  },
+  "opened": {
+    "hash": "00c3ac87df66b8dad1130b87caf23489eb4e2e6270e7522238efc2ff19f93f83",
+    "slot": 29570,
+    "block": 681
+  },
+  "switched": {
+    "hash": "b68eca28acbb4c3250c777001d292014fe2643a963456f303bde9a2408368f23",
+    "slot": 5138,
+    "block": 114
+  },
+  "peerEnd": {
+    "hash": "5c72bd6707cfe3dd8d6f66f49b3046de36488c6a31046c9165c5db10043d6553",
+    "slot": 44608,
+    "block": 1036
+  },
+  "postRestartDemand": {
+    "blocks": 351,
+    "transactions": {
+      "total": 13503,
+      "zero": 22,
+      "p50": 41,
+      "p95": 70,
+      "p99": 78,
+      "maximum": 87
+    },
+    "blockBytes": {
+      "total": 20115828,
+      "zero": 0,
+      "p50": 61867,
+      "p95": 89492,
+      "p99": 89727,
+      "maximum": 89738
+    },
+    "steps": {
+      "total": 3654950000000,
+      "zero": 25,
+      "p50": 9750000000,
+      "p95": 19500000000,
+      "p99": 19500000000,
+      "maximum": 19500000000
+    }
+  },
+  "archive": "2ea533d785f383b7e4ba6338b639efca5f8e45f25bd68ba006d4dc36da762293",
+  "adoptedSha256": "9f1434f59992927f392df3c495ff0a98f836e6cc9158525ea567624636e45da4"
+}

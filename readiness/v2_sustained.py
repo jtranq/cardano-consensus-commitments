@@ -40,22 +40,26 @@ def report(folder, suite, profile, *, create=False):
     result["offlineDemand"] = sustained.describe(
         audit.observed[outage["stopped"]+1:outage["offline"]+1])
     result["postRestartDemand"] = sustained.describe(audit.observed[outage["opened"]+1:])
+    trace_file(folder, result, audit, create)
+    verify(result, candidate(suite) if signed else None, profile)
+    return result
+
+
+def trace_file(folder, result, audit, create):
     trace = folder / "adopted.bin.zst"
     raw = b"".join(sustained.OBS.pack(*row) for row in audit.observed)
     result["adoptedSha256"] = sha256(raw).hexdigest()
     if create:
         trace.write_bytes(zstandard.ZstdCompressor().compress(raw))
     require(zstandard.ZstdDecompressor().decompress(trace.read_bytes()) == raw, "different block series")
-    verify_trace(result, raw)
-    verify(result, candidate(suite) if signed else None, profile)
-    return result
+    verify_trace(result, raw, burst=audit.burst)
 
 
-def verify_trace(result, raw):
+def verify_trace(result, raw, *, burst=False):
     """Replay demand and script counts from the compact series without the network archive."""
     require(sha256(raw).hexdigest() == result["adoptedSha256"], "changed adoption trace")
     observed = list(sustained.OBS.iter_unpack(raw))
-    rows = sustained.window()[0]
+    rows = sustained.selection(burst)[0]
     plan = sustained.layout(rows)
     targets = [i for i, row in enumerate(rows) for _ in range(row[3])]
     pos = slot = 0
@@ -78,22 +82,25 @@ def verify_trace(result, raw):
         epochs[-1]["deposits"] += sum(t.deposit for t in group)
         lags.extend(height-i for i in targets[pos:pos+n])
         pos += n
-    data, outage = result["workload"], result["outage"]
+    data = result["workload"]
     require(epochs == result["perEpoch"] and slot == result["lastSlot"] and pos == len(plan)
             and min(lags) > 0 and data["blockLag"] == sustained.distribution(lags)
             and data["blockBodyBytes"] == sustained.totals(observed)[2]
             and data["backlog"] == sustained.backlog(rows, observed)
             and data["adopted"] == sustained.describe(observed), "inconsistent adoption metrics")
+    if burst:
+        return observed
+    outage = result["outage"]
     require(result["offlineDemand"] == sustained.describe(observed[outage["stopped"]+1:outage["offline"]+1])
             and result["postRestartDemand"] == sustained.describe(observed[outage["opened"]+1:]),
             "different outage traffic")
 
 
-def verify(result, build, profile):
+def verify_demand(result, profile, *, burst=False):
     """Check the receipt without trusting the run's own choice of profile or reference."""
     demand = result["workload"]
-    require(demand["mainnet"] == sustained.reference(), "wrong mainnet window")
-    rows = sustained.window()[0]
+    require(demand["mainnet"] == sustained.reference(burst), "wrong mainnet window")
+    rows = sustained.selection(burst)[0]
     observed = demand["adopted"]
     plan = sustained.layout(rows)
     counts = {sustained.digest(s).hex(): sum(t.script == s for t in plan)
@@ -113,10 +120,15 @@ def verify(result, build, profile):
             == (profile["outputs"], profile["slot_ms"], profile["lead"])
             and result["heapLimitMiB"] == HEAP and result["cli"] == CLI_SHA256, "wrong profile")
     epochs = result["perEpoch"]
-    require(len(epochs) >= 4 and len(result["roots"]) == len(epochs) + 1
+    require(len(epochs) >= (3 if burst else 4) and len(result["roots"]) == len(epochs) + 1
             and all(e["scripts"] > 0 for e in epochs[:-1])
             and all(sum(e[k] for e in epochs) == result[k] for k in ("transactions", "blocks", "scripts"))
             and sum(e["deposits"] for e in epochs) == sum(r[3] > 0 for r in rows), "wrong epochs")
+    return epochs
+
+
+def verify(result, build, profile):
+    epochs = verify_demand(result, profile)
     outage = result["outage"]
     require(0 < outage["before"] <= outage["stopped"] and outage["stopped"] >= sustained.STOP
             and outage["stopped"] + sustained.MIN_OFFLINE <= outage["offline"]
@@ -126,8 +138,9 @@ def verify(result, build, profile):
     for section, count in (("offlineDemand", outage["offline"] - outage["stopped"]),
                            ("postRestartDemand", result["blocks"] - outage["opened"] - 1)):
         part = result[section]
-        require(part["blocks"] == count and 0 < part["steps"]["total"] <= observed["steps"]["total"]
-                and 0 < part["transactions"]["total"] <= len(plan), "missing traffic around outage")
+        require(part["blocks"] == count
+                and 0 < part["steps"]["total"] <= result["workload"]["adopted"]["steps"]["total"]
+                and 0 < part["transactions"]["total"] <= result["transactions"], "missing traffic around outage")
     if build:
         require(result["signedCommitments"] is True and result["tool"] == "candidate"
                 and {k: result[k] for k in ("binary", "plan")} == build
@@ -169,14 +182,18 @@ def main():
             cbor2.dump(data, stream)
         del data
     summary = report(args.output, args.suite, profile, create=bool(args.run))
-    path = args.output / "summary.json"
-    if args.run:
+    receipt(args.output, summary, bool(args.run))
+
+
+def receipt(folder, summary, create):
+    path = folder / "summary.json"
+    if create:
         write(path, summary)
     require(read(path) == summary, "changed summary")
     print(json.dumps(summary, indent=2))
     print("Sustained summary SHA-256", sha256(path.read_bytes()).hexdigest())
-    if args.run:
-        encoded = b64encode((args.output / "adopted.bin.zst").read_bytes()).decode()
+    if create:
+        encoded = b64encode((folder / "adopted.bin.zst").read_bytes()).decode()
         for i in range(0, len(encoded), 2048):
             print("Adopted blocks", encoded[i:i+2048])
 

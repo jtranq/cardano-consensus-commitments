@@ -55,12 +55,20 @@ def ancestry(root, role, tip):
     return chain[::-1]
 
 
-def trial(binary, cli, work, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS, lead=LEAD):
+def trial(binary, cli, work, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS, lead=LEAD,
+          burst=False):
     build = identity(binary, cli, signed)
     seed, root = work / "seed", work / "network"
     weights = read(DATA / "weights.json")
     generate(cli, seed, pools=2, magic=MAGIC)
     details = allocate(seed, weights)
+    traffic, probe_count = TRAFFIC, outputs
+    if burst:
+        import sustained
+        rows = sustained.selection(True)[0]
+        prepared = sustained.prepare(seed, details, rows)
+        probe_count -= sum(row[3] for row in rows)
+        traffic = sustained.HISTORY
     network(seed, seed, root, MAGIC, k=K, slot=slot_ms / 1000, start=int(time.time()) + lead)
     template = read(root / "shelley-genesis.json")
     # Widen the forecast horizon without changing the number of slots
@@ -69,7 +77,7 @@ def trial(binary, cli, work, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS
     write(root / "shelley-genesis.json", template)
     genesis = seed_outputs(root, outputs, stream=True)
     inputs = root / "funds.json"
-    data = dict(**build, cli=digest(cli), traffic=digest(TRAFFIC), genesis=genesis,
+    data = dict(**build, cli=digest(cli), traffic=digest(traffic), genesis=genesis,
                 template=template, snapshots={}, fundsBytes=inputs.stat().st_size,
                 fundsSha256=digest(inputs))
     p, r = ports(2)
@@ -87,7 +95,7 @@ def trial(binary, cli, work, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS
         return query(cli, log, MAGIC, "stake-snapshot", "--all-stake-pools")
 
     def probe(log):
-        return sample_outputs(cli, log, outputs, weights, magic=MAGIC)
+        return sample_outputs(cli, log, probe_count, weights, magic=MAGIC)
 
     def switches(log):
         return sum(e["data"].get("kind") == "TraceAddBlockEvent.SwitchedToAFork"
@@ -150,7 +158,10 @@ def trial(binary, cli, work, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS
         data["split"] = tip(short)
         print("Link closed", data["split"], flush=True)
         recovering = worker.submit(compete)
-        end = drive(cli, seed, details, producer, data, lead)
+        if burst:
+            end = sustained.drive(cli, producer, data, lead, None, prepared)
+        else:
+            end = drive(cli, seed, details, producer, data, lead)
         final = recovering.result()
         wait_for(lambda: (tip(final)["slot"] or 0) >= end, 300, "relay behind", interval=0.5)
         data["peerEnd"] = tip(final)
@@ -196,12 +207,11 @@ def intersection(a, b):
     return n
 
 
-def first_spend(chain):
+def first_inputs(chain):
     for raw in chain:
         _, bodies, *_ = cbor2.loads(raw)[1]
         if bodies:
-            (prev,) = bodies[0][0]
-            return tuple(prev)
+            return set(map(tuple, bodies[0][0]))
     raise ValueError("empty branch")
 
 
@@ -265,7 +275,7 @@ def discarded_branch(data, rows, common, expected, signed):
                 discardedRoots=[root.hex() for root in roots], rollbackBlocks=len(rows)-common)
 
 
-def audit(data, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS, lead=LEAD):
+def audit(data, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS, lead=LEAD, demand=None):
     from v2_network import distribution
 
     chain, peer, short = data["chain"], data["received"], data["discarded"]
@@ -287,11 +297,13 @@ def audit(data, signed, *, outputs=MAINNET_OUTPUTS, slot_ms=SLOT_MS, lead=LEAD):
             and all(s["bytes"] > 0 and s["targetRttMs"] == 90.84 for s in data["links"])
             and len(data["links"]) == len(data["peerPeakKiB"]) == 2
             and all(p > 0 for p in data["peerPeakKiB"]), "missing peer observations")
-    require(first_spend(short) == first_spend(chain)
+    losing_inputs, winning_inputs = first_inputs(short), first_inputs(chain)
+    require(len(losing_inputs) == 1 and len(winning_inputs) == (2 if demand else 1)
+            and losing_inputs <= winning_inputs
             and not set(data["shortIds"]).intersection(t for row in data["batches"] for t in row),
             "no conflicting spend")
     result = audit_chain(data | dict(chain=chain[:limit]), signed=signed, heap=HEAP, lead=lead,
-                         k=K, slot_ms=slot_ms, outputs=outputs)
+                         k=K, slot_ms=slot_ms, outputs=outputs, demand=demand)
     roots = list(map(bytes.fromhex, result["roots"]))
     registrations = data["template"]["extraConfig"]["stakePools"]["data"]
     e = data["peerEnd"]["slot"] // EPOCH

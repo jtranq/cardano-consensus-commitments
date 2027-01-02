@@ -1,0 +1,279 @@
+{
+  "tool": "stock",
+  "signedCommitments": false,
+  "networkMagic": 20261228,
+  "heapLimitMiB": 6000,
+  "slotMs": 3,
+  "epochLength": 14000,
+  "leadSeconds": 24,
+  "outputs": 150000,
+  "pools": 2875,
+  "demandRows": 4096,
+  "perEpoch": [
+    {
+      "blocks": 274,
+      "transactions": 845,
+      "scripts": 182,
+      "deposits": 219
+    },
+    {
+      "blocks": 344,
+      "transactions": 944,
+      "scripts": 132,
+      "deposits": 252
+    },
+    {
+      "blocks": 266,
+      "transactions": 892,
+      "scripts": 138,
+      "deposits": 201
+    },
+    {
+      "blocks": 288,
+      "transactions": 1014,
+      "scripts": 220,
+      "deposits": 227
+    },
+    {
+      "blocks": 369,
+      "transactions": 1290,
+      "scripts": 194,
+      "deposits": 300
+    },
+    {
+      "blocks": 465,
+      "transactions": 2059,
+      "scripts": 429,
+      "deposits": 392
+    },
+    {
+      "blocks": 467,
+      "transactions": 2177,
+      "scripts": 439,
+      "deposits": 395
+    },
+    {
+      "blocks": 439,
+      "transactions": 9141,
+      "scripts": 4252,
+      "deposits": 401
+    },
+    {
+      "blocks": 520,
+      "transactions": 12559,
+      "scripts": 5596,
+      "deposits": 365
+    },
+    {
+      "blocks": 565,
+      "transactions": 11835,
+      "scripts": 4999,
+      "deposits": 294
+    },
+    {
+      "blocks": 507,
+      "transactions": 8656,
+      "scripts": 3113,
+      "deposits": 279
+    },
+    {
+      "blocks": 255,
+      "transactions": 5148,
+      "scripts": 1559,
+      "deposits": 253
+    }
+  ],
+  "transactions": 56560,
+  "scripts": 21253,
+  "blocks": 4759,
+  "tip": "4ffbb0c18beee7d17c46861fe90678154de3be45410581aaea08591ac3141abd",
+  "lastSlot": 159327,
+  "firstStakeChange": 21900000000,
+  "hypotheticalSha256": "08e8283d7a40f9b7a18ee855ad04c40f57e098698adefedd5c2005440684b8e7",
+  "roots": [
+    "15dfe199cfa46358c93d2de16ae54a1edf5f2de3761da2f057e17d0252406193",
+    "15dfe199cfa46358c93d2de16ae54a1edf5f2de3761da2f057e17d0252406193",
+    "13c72a69bf31a2d1bff73703a68c3101c734c2b8d93f03b53c4ed04247cff76e",
+    "8e0491a1b78ce97444edd7b2f435a5f9c37d697064df64e08631ed199105eb98",
+    "c077fddad1c896fb47e5f827efef3297ccd06fc0d6b8f1eb58241c7a580eb462",
+    "6a71a6477d0f44de35664aa54cebc6210de3ed5fc22259681af055d843adf09b",
+    "f2c6948b165fb4022599a970a2574aa07cbaeb05380df097f9659e02363ea9d4",
+    "405be5ce8dbc5b8e3d63246332050ff2bdbe54aac3a2e3f2a200a52efb78c930",
+    "bde4a95e39a92ed0eff83c0c92c2f3ac311d695c62776219b441a97019dbe5eb",
+    "18c33a2bbf94a52f9987e4c45cb6805d41b6a5f79c6b91e2d470767ccab3f79c",
+    "7a939c3b4eae71d07f534b3b7e913cd98644a91deb8d4784bb8b91f31719f20b",
+    "8012f1aedeb83fd5bcd2c9d962f90208d7608a7b0a62584c1aa6d58e7b7cf87d",
+    "b15e54dc512f5f270df6b31ee072f8838f22ba0dc5f04c561db588afba01e7b5"
+  ],
+  "workload": {
+    "mainnet": {
+      "observationsSha256": "043aeea93aa9d01ba1f79ec088f1b2f3c814afc8520153a1b71330861132997e",
+      "offset": 90112,
+      "firstSlot": 192940973,
+      "lastSlot": 193025577,
+      "transactionBytes": 77973851,
+      "blocks": 4096,
+      "transactions": {
+        "total": 56560,
+        "zero": 518,
+        "p50": 5,
+        "p95": 54,
+        "p99": 68,
+        "maximum": 97
+      },
+      "blockBytes": {
+        "total": 81470353,
+        "zero": 0,
+        "p50": 6134,
+        "p95": 86211,
+        "p99": 89336,
+        "maximum": 89718
+      },
+      "steps": {
+        "total": 13814211779904,
+        "zero": 1164,
+        "p50": 625931385,
+        "p95": 19213493077,
+        "p99": 19873748732,
+        "maximum": 19999061097
+      },
+      "baseline": {
+        "blocks": 638103,
+        "blockBytes": 5637384934,
+        "transactions": 5570192,
+        "transactionBytes": 5093139576,
+        "steps": 601094529623419
+      }
+    },
+    "adopted": {
+      "blocks": 4759,
+      "transactions": {
+        "total": 56560,
+        "zero": 866,
+        "p50": 6,
+        "p95": 47,
+        "p99": 63,
+        "maximum": 89
+      },
+      "blockBytes": {
+        "total": 81783812,
+        "zero": 0,
+        "p50": 7306,
+        "p95": 71470,
+        "p99": 89200,
+        "maximum": 89760
+      },
+      "steps": {
+        "total": 13814450000000,
+        "zero": 1763,
+        "p50": 650000000,
+        "p95": 13650000000,
+        "p99": 19500000000,
+        "maximum": 19500000000
+      }
+    },
+    "freshInputs": 56560,
+    "backlog": {
+      "peak": 12149,
+      "afterDemand": 11936,
+      "afterEightMore": 11810,
+      "extraBlocks": 654
+    },
+    "blockBodyBytes": 77704888,
+    "scriptCounts": {
+      "bb1f9c3883882693947ee8e57c94ba50105157f2ab5baa62e89a197862f1bf74": 10627,
+      "656394b1fcc52d2d6c5f66cce40c8d3db6dc41c5fe423a72ddbf54704a08615f": 10626
+    },
+    "blockLag": {
+      "total": 13554195,
+      "zero": 0,
+      "p50": 155,
+      "p95": 668,
+      "p99": 689,
+      "maximum": 696
+    }
+  },
+  "binary": "811e12bbc9bb035fa8f840d3fdab205abd53a2a46031a4eb05f434451f189ceb",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "traffic": "b5b9b474ae63a6d1f689a730adef47e3fb4dff7a12b0b167a61c2a426815645d",
+  "fundsBytes": 10514084,
+  "fundsSha256": "caaad446e3951ed4d9a63a57fb2b5a244674872f44b6e845457cd2a8120adb66",
+  "genesis": "98c90f8b4e934a2bd12661e3c8984455daf26314784b408a458884f9c817b502",
+  "probes": {
+    "f930a501e1335e2d371283adb41f80e2c72f6ebf3b8b4968e579f2464ee49be7#0": 2000000,
+    "679382c3c8cab3ad5584abf4c5b042914dea46ce760f664a82cd4918d9689b0a#0": 2000000,
+    "5b0bdfd16ea3f62bdc7165224b8dc4bce83c3692aefbf851f7cc0a4528080fdb#0": 2000000
+  },
+  "startupToProbesNs": 22582349028,
+  "peakKiB": 508888,
+  "rejection": "PlutusV2 evaluation failed",
+  "outage": {
+    "before": 2595,
+    "stopped": 2604,
+    "offline": 2915,
+    "opened": 3008,
+    "after": 4775
+  },
+  "relayPeakKiB": [
+    525160,
+    500044
+  ],
+  "linkBytes": 86657108,
+  "archive": "0f710482f8256f39b1e65af4189f6001f9d72f9eeb74ded6fbdac6fe7fc1394e",
+  "plan": null,
+  "offlineDemand": {
+    "blocks": 311,
+    "transactions": {
+      "total": 7611,
+      "zero": 16,
+      "p50": 20,
+      "p95": 58,
+      "p99": 67,
+      "maximum": 76
+    },
+    "blockBytes": {
+      "total": 11812501,
+      "zero": 0,
+      "p50": 31462,
+      "p95": 88815,
+      "p99": 89604,
+      "maximum": 89670
+    },
+    "steps": {
+      "total": 2375100000000,
+      "zero": 20,
+      "p50": 5850000000,
+      "p95": 19500000000,
+      "p99": 19500000000,
+      "maximum": 19500000000
+    }
+  },
+  "postRestartDemand": {
+    "blocks": 1750,
+    "transactions": {
+      "total": 36105,
+      "zero": 4,
+      "p50": 15,
+      "p95": 55,
+      "p99": 67,
+      "maximum": 89
+    },
+    "blockBytes": {
+      "total": 53373317,
+      "zero": 0,
+      "p50": 23173,
+      "p95": 87957,
+      "p99": 89480,
+      "maximum": 89760
+    },
+    "steps": {
+      "total": 9350900000000,
+      "zero": 83,
+      "p50": 3900000000,
+      "p95": 16900000000,
+      "p99": 19500000000,
+      "maximum": 19500000000
+    }
+  },
+  "adoptedSha256": "1cb28a57ee1595632cc8ae30f78532d731257819c3c9474caf8e52ca4e3995f4"
+}
