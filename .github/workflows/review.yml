@@ -84,5 +84,6 @@ jobs:
           python3 -m unittest discover -s readiness -p test_allocation.py -v
           bash -n readiness/qualify.sh
           python3 -m unittest discover -s readiness -p test_qualification.py -v
+          python3 readiness/forecast_archive.py
       - name: Recompute the published reports from the archived inputs
         run: python3 scripts/check_review.py --archives

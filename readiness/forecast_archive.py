@@ -4,12 +4,14 @@ import argparse
 from base64 import b64encode
 import gzip
 from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import zstandard
 
 import forecast_trial as trial
+import clock_analysis as analysis
 from restore_artifact import restore
 from v2_history import require
 from v2_replay import digest
@@ -52,6 +54,7 @@ def check(folder):
     receipt = trial.read(folder/"load-receipt.json")
     require(receipt["source"] == digest(trial.OUT/"evidence.json")
             and receipt["conclusion"] == "success", "different source trial")
+    runs = {}
     for producer, _ in trial.DIRECTIONS:
         name = producer+".cbor.zst"
         pin = receipt["files"][name]
@@ -59,8 +62,21 @@ def check(folder):
         raw = zstandard.ZstdDecompressor().decompress((folder/name).read_bytes())
         require(len(raw) == pin["bytes"] and sha256(raw).hexdigest() == pin["raw"], "changed public CBOR")
         expected = report["load"][producer]
-        require(trial.audit_load(raw, expected["archive"]) == expected, "changed load result")
+        actual, rows = trial.audit_load(raw, expected["archive"])
+        require(actual == expected, "changed load result")
+        runs[producer] = rows
+        profile = analysis.profile(rows, trial.clock.capacity.K)
+        times = trial.clock.intervals(rows, False)["ns"]
+        print(producer, json.dumps(dict(ns=times, boundaryBlocks=[
+            [r["height"], r["transactions"], r["ns"]["utcForge"]] for r in profile["epochTransitions"]],
+            rewardCrossingRanks=[r["rankFromSlowest"]["utcFromLeader"] for r in profile["firstAfterForce"]])))
         print("Verified both chain copies for producer", producer, expected["commitmentsSha256"])
+    # Both sides use v2. Translate the generic comparison's field names to the actual roles.
+    pairs = analysis.matched(runs["honest"], runs["stream"])
+    print("Identical transaction groups", pairs["commonNonempty"], "transactions", pairs["transactions"])
+    for metric, stats in pairs["ns"].items():
+        print(metric, "original producer p99 ns", stats["stockP99"],
+              "streaming producer p99 ns", stats["candidateP99"])
 
 
 if __name__ == "__main__":

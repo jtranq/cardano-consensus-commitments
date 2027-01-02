@@ -134,9 +134,9 @@ def workload(load, ids):
 
 def audit_load(raw, archive):
     record = cbor2.loads(raw)
-    summary, _ = clock.audit(record, "candidate")
+    summary, rows = clock.audit(record, "candidate")
     summary.update(relay=record["relay"], archive=archive)
-    return summary
+    return summary, rows
 
 
 def report(folder, create=False, retained=False):
@@ -151,7 +151,7 @@ def report(folder, create=False, retained=False):
         result["load"] = {}
         for producer, _ in DIRECTIONS:
             archive = folder/(producer+".cbor.gz")
-            result["load"][producer] = audit_load(gzip.decompress(archive.read_bytes()), digest(archive))
+            result["load"][producer], _ = audit_load(gzip.decompress(archive.read_bytes()), digest(archive))
     workload(result["load"], result["tools"])
     if create:
         write(path, result)

@@ -2,7 +2,7 @@ d7f0cc331cabd7e294ebdb013c7fe78217a6301062a419ab08db64cb037e76e5  ../.github/wor
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 acfda8588cdf3074a7d463523e0c808c048bb0ccc54fed50b094c28f07091152  ../.github/workflows/recheck.yml
 888f691d58f2d0710b69a5a894375830e3488f0a008f92efb125622d7f48d58e  ../.github/workflows/replay-evidence.yml
-651628373007b6da89504af6105e3404414f0b3c9ff93477f3c21d8fb7d7440a  ../.github/workflows/review.yml
+b4feba054766cc8f566df9af4adeda2fcc2f5734f75b6cbc76c87dbb62eb7b77  ../.github/workflows/review.yml
 6e3abcf4dc13266b6d541149f08666fccbc167d5daf4eaa556df55de255a6d61  ../.github/workflows/sustained.yml
 484848168a27eafcc956fb3a69aea1d8b5e3eee7841db9812bce631f3e7c8176  ../devnet/benchmark.py
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
@@ -52,9 +52,9 @@ ebc6f8eeb19f42f46f3a0d703a1788e531156a593ee556aea122e3c41ec1684e  ../readiness/f
 5d006846c6fd1e44a49a4b9eccbbd27bc0ccd078a1b0f4c3402395c07aba7a48  ../readiness/forecast/build.sh
 8b06747846481b226bb8b3ecb1c2bae73a13889ce7acd1488bfe4ec85d59b1d5  ../readiness/forecast/forecast-cost.cabal
 3e4e76ac2cf0a97447f8f6b8343fd0d7312964af219b01aacdf716d0631afa70  ../readiness/forecast/stream.sh
-15bf3a3ae9f70b53da8f7fde0f5128c58927e24630b22b806453cfa960a12175  ../readiness/forecast_archive.py
+d4efbd64f3ffb81e9bdf9b904d53758fbf3a6653307a918573b2ad569ac7f3e8  ../readiness/forecast_archive.py
 ae9ecebab1328ddd2be47aeef865a1156247dff8a4dbd3b37e328237a5f85418  ../readiness/forecast_cost.py
-bb1cfa0129471b7a2052c90b53601219f5c3cfd2bab56dacd9802b027ace3d13  ../readiness/forecast_trial.py
+500ea31a8310ea6d09c0a3db38123b8d898dcd2054dfc6087141e299f176e67e  ../readiness/forecast_trial.py
 aef1cca9003f8da952f3cba504336a384f8ef2d8154c8c8c61b509e6d16b29c8  ../readiness/forge_replay.py
 c37e49644564021c866bd28c9ecbe7c6b5ce4211fc8742567273cdf0aa38a862  ../readiness/forge_report.py
 6b59d0a516420edb0c2ea68a032ea240df35c6c4295df7e3ee9897026b06f37a  ../readiness/fork_compare.py
@@ -239,6 +239,9 @@ e9bceea3b2099058fde09c289673d7a19ea9e1cd4f18c717d3088902c9ee9a97  ../results/qua
 883efaa4cd904a236f0d61c4f5c2883850ba134c2a3465d01f12b569d93ffe82  ../results/qualification/forecast/evidence.json
 c715fb45477de00acbc288af838486bd3e864ea1a41a6b3a708f769405593e27  ../results/qualification/forecast/interop/activation.cbor.zst
 43ba64f585e32e7a6aa400ca70093bdc7cc488df7303eeddefe5d4eb2734bc3e  ../results/qualification/forecast/interop/evidence.json
+8448f710873811dae90a4b6c9aa45e6874497d5b7f3d4a97294fb4c24eb692d4  ../results/qualification/forecast/interop/honest.cbor.zst
+878b3ef6db230206e6709d7df936597480ae79757a5b8ca5b89ad9a1c3dad0cd  ../results/qualification/forecast/interop/load-receipt.json
+c5ca61decc7d4a6b5f6e5693adfcfd129610208334f80f9d95b5a6b1217a9938  ../results/qualification/forecast/interop/stream.cbor.zst
 057d76551d215a3024bc29da82d3ba00e430143b79940145fef3572edcb85e6e  ../results/qualification/forecast/interop/summary.json
 108a8d69ec34617247da80dc04bca4740f772a8b970a1570a7620faa3841ca00  ../results/qualification/forecast/summary.json
 e2728278e9b86f503656e2c6366c19f61d0d2c08bbb907786d1995a5ae6150dc  ../results/qualification/forecast/timings.bin.zst
@@ -353,7 +356,7 @@ bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/prao
 f0c9718609f49d5a3f85c11e2fe66729830dfda5746db20d365cd745e1a84e32  ../review/snapshot-pressure.md
 54f69a1f4d5ce7e00087264f3d2974de54e28cad05c72450aa1bfd83afb8a3b4  ../review/statistics.md
 d000c7aa56d133b712b44dfa38e3d7e1afc3ba22a45ec4d55b8aa58a7d216f38  ../review/sustained.md
-7367787a729b691e097e582bc5043be6f0aad25bf2bb4bda00fb6f120b8e6efb  ../review/upstream.md
+e6a798a041db3e4ba39e471be9f10f0d8c73b5a5f0a40602289a1335d017feb4  ../review/upstream.md
 a8c36824bd06bbfce2c08b43e05c6a606ec7e66f375ada20e8942d763e7a6e5d  ../scripts/Allocation.hs
 b49b6128154e02cd45388d78f66f04af52f2ff0fa531b41859c8ba160b451ba1  ../scripts/Conformance.hs
 770b2aa1ead2643194f97647f5cc304f671666e3b33f56c6d64d653d0f8fee86  ../scripts/SiteTiming.hs

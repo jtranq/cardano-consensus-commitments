@@ -1,0 +1,20 @@
+{
+  "commit": "8c26f98b7c00a9b3c9be7c135fd50d7fb922dfaf",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53318274342/job/165120777751",
+  "started": "2027-01-02T15:34:09Z",
+  "completed": "2027-01-02T15:34:52Z",
+  "conclusion": "success",
+  "source": "43ba64f585e32e7a6aa400ca70093bdc7cc488df7303eeddefe5d4eb2734bc3e",
+  "files": {
+    "honest.cbor.zst": {
+      "packed": "8448f710873811dae90a4b6c9aa45e6874497d5b7f3d4a97294fb4c24eb692d4",
+      "raw": "05b76a85d013620ce6dcb9410bca646dca75958a5f92532a1e126d6c95398633",
+      "bytes": 22985310
+    },
+    "stream.cbor.zst": {
+      "packed": "c5ca61decc7d4a6b5f6e5693adfcfd129610208334f80f9d95b5a6b1217a9938",
+      "raw": "3846446a8c8e8174b64a4bf3801769cd8de9a9410bf4eaf8ef2509945b3ea78b",
+      "bytes": 22985354
+    }
+  }
+}
