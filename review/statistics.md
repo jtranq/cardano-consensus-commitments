@@ -2,6 +2,8 @@
 
 **No production observations have been admitted.** [The analysis program](../readiness/v2_bounds.py) checks the arithmetic and experimental records. The [test suite](../readiness/test_qualification.py) exercises synthetic timings and archived host probes. The historical replay and the small loopback trial measure different things. Neither can supply the required network synchronization times.
 
+The [clock calibration](node-clocks.md) checks which parts of block production and ledger application are covered by existing traces and a separate diagnostic overlay.
+
 ## Study design
 
 Freeze one candidate and one upstream executable, their original Cabal plans, the observer patch, the traffic and fault schedules, the measurement definitions and the analysis plan before evaluation. Compare unmodified upstream with the honest v2 node. Use the same optimized toolchain, RTS options, initial state, isolation, network conditions and workload on both sides of each pair. Record an instrumented control separately to estimate measurement bias. Include both orderings on each independently allocated host.

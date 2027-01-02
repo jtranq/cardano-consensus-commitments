@@ -2061,3 +2061,88 @@ class Sustained(unittest.TestCase):
                        dict(postRestartDemand=signed["offlineDemand"])):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 e.run.verify(signed | change, build, e.run.FULL, extended=True)
+
+
+class NodeClocks(unittest.TestCase):
+    @staticmethod
+    def fixture():
+        import v2_clock as c
+        key = "a"*64
+        block = key + "@4"
+        validation = [[c.PUSH, 1100, "4", block, block, block], [c.VALID, 1600, "4", block]]
+        producer = [[c.LEADER, 1, "3", 4], [c.READY, 800, "3", 4], [c.FORGE, 1000, "3", 4, key]]
+        clocks = dict(producer=dict(log=producer+deepcopy(validation), markers=[
+            f"ccclock apply 4 {key} 1210 1400 ok",
+            f"ccclock forge 4 {key} 100 900 1050"]),
+            relay=dict(log=validation, markers=[f"ccclock resolve 4 {key} 1300 1650 ok"]))
+        return [(4, key, 8)], clocks
+
+    def test_block_hash_joins_and_clock_sites(self):
+        import v2_clock as c
+        blocks, logs = self.fixture()
+        data = c.samples(blocks, logs, True)
+        report = c.intervals(data, True)
+        self.assertEqual(report["byReference"], dict(producer=0, relay=1))
+        self.assertEqual({k:v["p99"] for k,v in report["ns"].items()},
+                         dict(utcForge=200, utcFromLeader=999, utcLocalValidation=500,
+                              utcRelayValidation=500, prepare=800, assemble=150, forge=950,
+                              localValidation=190, relayValidation=350, forgeMinusUtc=750,
+                              utcMinusRelay=150))
+        with self.assertRaisesRegex(ValueError, "unexpected clock samples"):
+            c.samples(blocks, logs, False)
+        for column, value in ((3, 801), (10, 901), (13, "reapply"), (14, 10), (17, 120)):
+            with self.subTest(column=column), self.assertRaises(ValueError):
+                changed = deepcopy(data)
+                changed[0][column] = value
+                c.intervals(changed, True)
+
+    def test_bad_joins_batches_and_reapplications(self):
+        import v2_clock as c
+        for case in range(9):
+            blocks, logs = self.fixture()
+            relay = logs["relay"]
+            markers = relay["markers"]
+            if case == 0:
+                markers.clear()
+            elif case == 1:
+                markers += markers
+            elif case == 2:
+                markers[0] = markers[0].replace("a"*64, "b"*64)
+            elif case == 3:
+                markers[0] = markers[0].replace("resolve", "reapply")
+            elif case == 4:
+                markers[0] = markers[0].replace("ok", "rejected")
+            elif case == 5:
+                relay["log"][0][5] = "b"*64+"@5"
+            elif case == 6:
+                relay["log"][1][2] = "7"
+            elif case == 7:
+                relay["log"].append(relay["log"][0])
+            else:
+                logs["producer"]["log"].pop(1)
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                c.samples(blocks, logs, True)
+
+    def test_ns_parser_eventlog_and_tail(self):
+        import v2_clock as c
+        from test_gc_trial import eventlog
+        self.assertEqual(c.utc_ns("2026-12-31T23:59:59.999999999Z")+1,
+                         c.utc_ns("2027-01-01T00:00:00Z"))
+        self.assertEqual(c.utc_ns("1970-01-01T00:00:00.000001002Z"), 1002)
+        with self.assertRaises(ValueError):
+            c.utc_ns("1970-01-01T00:00:00")
+        self.assertEqual(c.distribution(list(range(100)))["p99"], 98)
+        sample = self.fixture()[1]["relay"]["markers"][0]
+        blob = eventlog([(19, 10, b"other"), (19, 11, sample.encode())])
+        markers = []
+        self.assertEqual(list(c.phases.events(blob, node_clocks=markers)), [])
+        self.assertEqual(markers, [sample])
+        with self.assertRaisesRegex(ValueError, "truncated"):
+            list(c.phases.events(blob[:-1], node_clocks=[]))
+
+    def test_original_utc_coverage(self):
+        import v2_clock as c
+        result = c.pilot(c.RETAINED)
+        self.assertEqual([e["blocks"] for e in result["epochs"]], [325, 346, 323, 39])
+        self.assertEqual(result["ns"]["utcFromLeader"]["p99"], 20030011)
+        self.assertEqual(result["ns"]["utcForge"]["p99"], 2008142)

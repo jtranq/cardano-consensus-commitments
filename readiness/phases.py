@@ -4,7 +4,7 @@ from collections import defaultdict
 import struct
 
 
-def events(data, *, wall_clock=None, fork_events=None, replay=False, heap=None):
+def events(data, *, wall_clock=None, fork_events=None, replay=False, heap=None, node_clocks=None):
     """Decode lengths from the event type table, including variable-length records."""
     cursor = 0
 
@@ -61,6 +61,8 @@ def events(data, *, wall_clock=None, fork_events=None, replay=False, heap=None):
                 fork_events.append([when, action, int(slot), int(remaining), int(tid)])
             else:
                 fork_events.append([when, action, int(slot)])
+        elif kind == 19 and node_clocks is not None and body.startswith(b"ccclock "):
+            node_clocks.append(body.decode("ascii"))
         elif kind == 19 and body.startswith(b"cc "):
             _, action, phase, slot = body.decode("ascii").split()
             yield when, phase, int(slot), action

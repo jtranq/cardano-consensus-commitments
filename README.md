@@ -71,7 +71,7 @@ The [earlier signed run](review/sustained.md#full-size-producer-and-relay) cover
 
 In the [signed fault trials](review/burst.md#signed-full-size-trials), each producer processed 34,545 transfers and 15,217 script spends. The validator rejected a missing commitment at height 681 and a false forecast at height 633 on separate networks. A competing producer discarded 77 blocks across two epoch boundaries and recovered the winning distributions. The nodes agreed on all 1,033 measured blocks of that branch.
 
-Production qualification remains open. The [release study](review/qualification.md#run-on-an-admitted-replay-host) requires preparation from genesis on an admitted host. The [multi-node trials](review/combined.md#what-happened) still need representative contracts, independent operators and a [public activation rehearsal](review/public-rehearsal.md). The [production performance bounds](review/statistics.md) require paired measurements on each hardware class.
+Production qualification remains open. The [release study](review/qualification.md#run-on-an-admitted-replay-host) requires preparation from genesis on an admitted host. The [multi-node trials](review/combined.md#what-happened) still need representative contracts, independent operators and a [public activation rehearsal](review/public-rehearsal.md). The [production performance bounds](review/statistics.md) require paired measurements on each hardware class. The [clock study](review/node-clocks.md) shows how the choice of timing events changes the reported p99 on stock.
 
 ## Current evidence
 

@@ -21,6 +21,10 @@ on:
         type: boolean
         default: false
         description: Exercise 4,096 contiguous mainnet demand rows with distinct funded inputs
+      clocks:
+        type: boolean
+        default: false
+        description: Compare UTC trace proxies with separate monotonic diagnostic builds
       extended:
         type: boolean
         default: false
@@ -55,6 +59,7 @@ jobs:
     name: Full node, codecs and private network (${{ matrix.profile }})
     env:
       PROFILE: ${{ matrix.profile }}
+      V2_CLOCKS: ${{ matrix.profile == 'v2' && (inputs.clocks || (github.event_name == 'push' && contains(github.event.head_commit.message, '[node-clocks]'))) }}
       V2_BURST: ${{ matrix.profile == 'v2' && (inputs.burst_faults || (github.event_name == 'push' && contains(github.event.head_commit.message, '[burst-faults]'))) }}
       V2_SUSTAINED: ${{ matrix.profile == 'v2' && (inputs.sustained || (github.event_name == 'push' && contains(github.event.head_commit.message, '[sustained]'))) }}
       V2_EXTENDED: ${{ matrix.profile == 'v2' && (inputs.extended || (github.event_name == 'push' && contains(github.event.head_commit.message, '[extended]'))) }}
@@ -104,7 +109,7 @@ jobs:
       - name: Build the pinned node, run codec tests and compile the lifecycle checker
         run: |
           # Reproduce the combined run's build sequence before linking the observer.
-          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_EXTENDED == true || $V2_BURST == true ]]; then
+          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_EXTENDED == true || $V2_BURST == true || $V2_CLOCKS == true ]]; then
             export V2_LATE_CONTROLS=true
           fi
           bash devnet/build.sh "$RUNNER_TEMP/$PROFILE" "$PROFILE" --negative
@@ -243,6 +248,41 @@ jobs:
             "${{ steps.load_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/load-copy"
           cmp "$RUNNER_TEMP/load/summary.json" "$RUNNER_TEMP/load-copy/summary.json"
           python3 readiness/v2_sustained.py "$RUNNER_TEMP/load-copy" --suite "$RUNNER_TEMP/elections/suite.json"
+      - name: Build separate monotonic clocks for the pinned upstream and v2 nodes
+        if: env.V2_CLOCKS == 'true'
+        run: |
+          bash readiness/node-clock.sh "$RUNNER_TEMP/v2" v2
+          bash devnet/build.sh "$RUNNER_TEMP/upstream" upstream
+          bash readiness/node-clock.sh "$RUNNER_TEMP/upstream" upstream
+      - name: Match per-block clock samples in four producer and relay trials
+        if: env.V2_CLOCKS == 'true'
+        id: clocks
+        timeout-minutes: 60
+        run: |
+          python3 -u readiness/v2_clock.py "$RUNNER_TEMP/clocks" --run \
+            "$RUNNER_TEMP/upstream" "$RUNNER_TEMP/v2" "$RUNNER_TEMP/tools/bin/cardano-cli"
+      - name: Retain only public network observations and timing records
+        if: "!cancelled() && env.V2_CLOCKS == 'true' && steps.clocks.outcome != 'skipped'"
+        id: clock_zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-node-clocks
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/clocks/*.cbor.gz
+            ${{ runner.temp }}/clocks/*.json
+            ${{ runner.temp }}/clocks/clocks.cbor.zst
+      - name: Reconstruct the clocks from all four chains
+        if: steps.clocks.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.clock_zip.outputs.artifact-id }}" \
+            "${{ steps.clock_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/clock-copy"
+          python3 -u readiness/v2_clock.py "$RUNNER_TEMP/clock-copy" --recheck
+          cmp "$RUNNER_TEMP/clocks/summary.json" "$RUNNER_TEMP/clock-copy/summary.json"
       - name: Repeat the extended snapshot exercise with signed commitments
         id: extended
         if: env.V2_EXTENDED == 'true'
