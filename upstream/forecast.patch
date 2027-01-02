@@ -1,0 +1,74 @@
+--- a/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
++++ b/ouroboros-consensus-cardano/src/shelley/Ouroboros/Consensus/Shelley/Ledger/Commitment.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE BangPatterns #-}
+ {-# LANGUAGE DataKinds #-}
+ {-# LANGUAGE DeriveAnyClass #-}
+ {-# LANGUAGE DeriveGeneric #-}
+@@ -25,13 +26,14 @@
+ import Cardano.Ledger.TxIn (TxId (..))
+ import Cardano.Protocol.Praos.BlockHeader (CommitmentRoot)
+ import Cardano.Slotting.Slot (EpochNo (..), SlotNo (..))
++import Data.Bits (shiftR)
+ import qualified Data.ByteString as B
+ import Data.Foldable (toList)
+ import qualified Data.Map.Strict as Map
+ import Data.Maybe (fromMaybe)
+ import Data.Proxy (Proxy (..))
+ import Data.Typeable (typeRep)
+-import Data.Word (Word32)
++import Data.Word (Word32, Word64)
+ import GHC.Generics (Generic)
+ import Lens.Micro ((^.))
+ import NoThunks.Class (NoThunks)
+@@ -48,25 +50,34 @@
+   magic == 20261228 &&
+   (typeRep era == typeRep (Proxy @ConwayEra) || typeRep era == typeRep (Proxy @DijkstraEra))
+
++-- The low bits of the prefix count encode the occupied heights.
++-- Keep the smallest complete subtree first. No changes to Cache.
++data Peaks = Empty | Peak !C.Digest !Peaks
++data Prefix = Prefix !Word64 !Word64 !Peaks
++
+ distribution :: PoolDistr -> C.Digest
+-distribution pd = C.hashBytes $ B.concat
+-  [ "\x12", C.u64 (fromIntegral (Map.size pools)), C.u64 total, C.u64 denominator
+-  , reduce (zipWith leaf [0..] (Map.toAscList pools))
+-  ]
++distribution pd =
++  case Map.foldlWithKey' step (Prefix 0 0 Empty) (unPoolDistr pd) of
++    Prefix n total peaks -> C.hashBytes $ B.concat
++      ["\x12", C.u64 n, C.u64 total, C.u64 denominator, finish peaks]
+  where
+-  pools = unPoolDistr pd
+-  amount = unCompactCoin . individualTotalPoolStake
+-  total = Map.foldl' (\n p -> n + amount p) 0 pools
+   denominator = fromInteger (unCoin (unNonZero (pdTotalActiveStake pd)))
+-  leaf i (KeyHash pool, info) = C.hashBytes $ B.concat
+-    [ "\x10", C.u64 i, hashToBytes pool, C.u64 (amount info)
+-    , hashToBytes (unVRFVerKeyHash (individualPoolStakeVrf info))
+-    ]
+-  reduce [] = B.empty
+-  reduce [root] = root
+-  reduce layer = reduce (pairs layer)
+-  pairs (l:r:rest) = C.hashBytes ("\x11" <> l <> r) : pairs rest
+-  pairs rest = rest
++  step (Prefix n total peaks) (KeyHash pool) info =
++    let amount = unCompactCoin (individualTotalPoolStake info)
++        leaf = C.hashBytes $ B.concat
++          [ "\x10", C.u64 n, hashToBytes pool, C.u64 amount
++          , hashToBytes (unVRFVerKeyHash (individualPoolStakeVrf info))
++          ]
++    in Prefix (n + 1) (total + amount) (push n leaf peaks)
++  push !n !right (Peak left more)
++    | odd n = push (n `shiftR` 1) (parent left right) more
++  push _ !right rest = Peak right rest
++  parent left right = C.hashBytes ("\x11" <> left <> right)
++  -- The right edge is promoted unchanged across missing heights.
++  finish Empty = B.empty
++  finish (Peak right rest) = join right rest
++  join !right Empty = right
++  join !right (Peak left more) = join (parent left right) more
+
+ -- Only the next distribution on the same branch can be promoted. The new
+ -- mark is available after the tick, so compute it when a block needs it.

@@ -78,3 +78,24 @@ python3 readiness/forecast_cost.py
 python3 readiness/forecast_cost.py new-controls --controls --run "$V2"
 python3 readiness/forecast_cost.py new-controls --controls
 ```
+
+### Control results
+
+The [control job](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53307956228/job/165088384190) used the same diagnostic and candidate binary hashes and plans on another Azure runner reporting AMD EPYC 7763. Both checks of all four processes passed. All **76,800** timed digests matched. Run `python3 readiness/forecast_cost.py --controls` to regenerate the results from the [eight retained files](../results/qualification/forecast/controls/evidence.json). Each cell below shows median and p99 milliseconds across 3,840 calls with collections included.
+
+| Order and nursery | reference | concatOnly | carry | concatParents | packed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Same map, 4 MiB | 2.198 / 2.395 | 2.222 / 2.420 | 2.077 / 2.273 | 2.085 / 2.289 | 2.071 / 2.282 |
+| Rotate, 4 MiB | 2.236 / 2.422 | 2.263 / 2.416 | 2.175 / 2.291 | 2.181 / 2.315 | 2.154 / 2.272 |
+| Rotate, 32 MiB | 2.435 / 2.754 | 2.479 / 2.810 | 2.296 / 2.488 | 2.304 / 2.479 | 2.225 / 2.396 |
+| Same map, 32 MiB | 2.363 / 2.654 | 2.406 / 2.724 | 2.223 / 2.430 | 2.233 / 2.437 | 2.163 / 2.352 |
+
+* The single parent change was slower by median on **every** map in these four runs. The direction reversed between machines. Do not recommend it as an isolated speed change.
+* The ordinary streaming fold was faster by median on every map in all four configurations. Its advantage over the reference on paired calls fell from 118.2 to 60.8 µs with rotation at 4 MiB. At 32 MiB it went from 143.4 to 138.9 µs. At 4 MiB with rotation the paired effect was −62.4 µs when the fold ran earlier and −59.2 µs when it ran later. Its maximum in that process was **30.866 ms**, with two major collections across all its calls.
+* Packed encoding had the lowest overall median in each control. It allocated 3,120,192 bytes at the median against about 5,201,000 for the reference. Its maximum reached 31.572 ms under immediate reuse at 4 MiB. Fewer collections did not guarantee shorter calls. With rotation the reference had a collection in 3,840 calls at 4 MiB and only 588 calls at 32 MiB, yet its median increased.
+
+### Recommendation for Consensus review
+
+Trial the ordinary fold first. It keeps the existing field encoders and avoids duplicating field offsets in consensus code. The [optional patch](../upstream/forecast.patch) specializes the ordinary fold to the v2 leaf and parent, inlines the leaf assembly and uses a guarded nonempty pattern for the carry. The unreachable missing-subtree case has no partial function. The [tree proof](#equivalence-for-every-list-length) shows why that case is unreachable in the model. The diagnostic and the new node are separate builds. The timings above apply only to the diagnostic. Check standalone and whole-node allocation, full replay, branch switching, peak RSS and boundary latency before considering a replacement.
+
+There is no evidence here for relaxing the CIP timing limit or changing the header format. Preserve the 34-byte field. Do not subtract a microbenchmark time from the clock study or assume recurrent pressure from a root normally computed once per epoch. The first post-transition block should remain a separate operational measurement.

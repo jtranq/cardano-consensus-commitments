@@ -1,0 +1,373 @@
+{
+  "build": {
+    "candidate": {
+      "binary": "63f72fd8d985b9715e25df1820f61bef9cbd94af2bb9b97d5e4dda6eee71ccfd",
+      "plan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c"
+    },
+    "binary": "44bf3030f2e0d3fed0a54eece20744324bdb5e859900692f4be5e981a9420e2c",
+    "plan": "68f0bedc0ad82429a051a3ccabd345bd6d20550908e9fc1e2ed6bc7ca094b3ba",
+    "libraries": [
+      [
+        "base",
+        "4.18.3.0",
+        "",
+        [],
+        []
+      ],
+      [
+        "bytestring",
+        "0.11.5.4",
+        "",
+        [],
+        []
+      ],
+      [
+        "cardano-commitment-poc",
+        "0.1.0.0",
+        "lib",
+        [],
+        []
+      ],
+      [
+        "cardano-crypto-class",
+        "2.6.0.1",
+        "lib",
+        [
+          "secp256k1-support"
+        ],
+        []
+      ],
+      [
+        "cardano-ledger-binary",
+        "1.10.1.0",
+        "lib",
+        [],
+        []
+      ],
+      [
+        "cardano-ledger-core",
+        "1.23.0.0",
+        "lib",
+        [],
+        [
+          "asserts"
+        ]
+      ],
+      [
+        "containers",
+        "0.6.7",
+        "",
+        [],
+        []
+      ]
+    ],
+    "toolchain": {
+      "compiler-id": "ghc-9.6.7",
+      "cabal-version": "3.12.1.0",
+      "cabal-lib-version": "3.12.1.0",
+      "os": "linux",
+      "arch": "x86_64"
+    }
+  },
+  "source": "f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad",
+  "benchmark": {
+    "Main.hs": "ebc6f8eeb19f42f46f3a0d703a1788e531156a593ee556aea122e3c41ec1684e",
+    "Carry.hs": "868819439d95e5ff9b5b88807ee440e1a2dbb5f0f9ca0d35165b896c7bda9cda",
+    "forecast-cost.cabal": "8b06747846481b226bb8b3ecb1c2bae73a13889ce7acd1488bfe4ec85d59b1d5",
+    "Reference.hs": "1ce13d92df11e6cf2b2221f637564585324acaf21c5d14419e8f1b14c09cde67"
+  },
+  "rts": [
+    "+RTS",
+    "-N1",
+    "-T",
+    "-A4m",
+    "-RTS"
+  ],
+  "rejectedWrongRoot": true,
+  "host": {
+    "kernel": "7.0.0-1020-azure",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "arch": "x86_64"
+  },
+  "inputs": {
+    "historical": 32,
+    "altered": 4,
+    "generated": 146,
+    "historicalRows": 90680,
+    "comparisons": 910,
+    "measurements": 19200,
+    "inputSha256": "0418f4b08e42b203dd458c978baeadcbe244efe738c0ea8f701dd077f80b590b"
+  },
+  "seriesSha256": "611c1cd2d99e678aa746224e9689c2aea908611e704f0748da9241c74ebf1d09",
+  "results": {
+    "reference": {
+      "count": 3840,
+      "ns": {
+        "median": 2236059.5,
+        "p99": 2422087,
+        "maximum": 3481902
+      },
+      "allocatedBytes": {
+        "median": 5200960.0,
+        "p99": 5289320,
+        "maximum": 5289392
+      },
+      "callsWithGc": 3840,
+      "collections": 4814,
+      "major": 0,
+      "gcElapsedNs": 359439618,
+      "noCollectionNs": null,
+      "epochMedianDeltaNs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fasterMaps": 0
+    },
+    "concatOnly": {
+      "count": 3840,
+      "ns": {
+        "median": 2263060.0,
+        "p99": 2416035,
+        "maximum": 3489639
+      },
+      "allocatedBytes": {
+        "median": 5178360.0,
+        "p99": 5266304,
+        "maximum": 5266392
+      },
+      "callsWithGc": 3840,
+      "collections": 4786,
+      "major": 0,
+      "gcElapsedNs": 361053743,
+      "noCollectionNs": null,
+      "epochMedianDeltaNs": [
+        26373.0,
+        20033.0,
+        34179.0,
+        22843.0,
+        30587.5,
+        27646.0,
+        30545.0,
+        18727.0,
+        20721.0,
+        31789.0,
+        32409.5,
+        30311.5,
+        14032.0,
+        25235.0,
+        14061.5,
+        29729.0,
+        25848.5,
+        31999.5,
+        25423.5,
+        31630.5,
+        23633.5,
+        42074.0,
+        31709.5,
+        26702.0,
+        26475.0,
+        29214.5,
+        30751.5,
+        22813.0,
+        28130.0,
+        24223.0,
+        23295.5,
+        21062.5
+      ],
+      "fasterMaps": 0
+    },
+    "carry": {
+      "count": 3840,
+      "ns": {
+        "median": 2175230.0,
+        "p99": 2290688,
+        "maximum": 30866488
+      },
+      "allocatedBytes": {
+        "median": 4658288.0,
+        "p99": 4737416,
+        "maximum": 4737480
+      },
+      "callsWithGc": 3840,
+      "collections": 4261,
+      "major": 2,
+      "gcElapsedNs": 125282090,
+      "noCollectionNs": null,
+      "epochMedianDeltaNs": [
+        -74363.5,
+        -62498.0,
+        -59716.0,
+        -64405.0,
+        -59284.0,
+        -61195.5,
+        -59847.5,
+        -59538.5,
+        -58415.0,
+        -64045.5,
+        -63195.0,
+        -58766.5,
+        -69756.5,
+        -60438.5,
+        -69626.0,
+        -62361.0,
+        -63753.5,
+        -64304.0,
+        -61657.5,
+        -67390.0,
+        -58775.5,
+        -41902.5,
+        -56015.0,
+        -60400.0,
+        -58114.0,
+        -62397.5,
+        -55924.0,
+        -57697.0,
+        -57530.0,
+        -62499.0,
+        -57381.0,
+        -67127.5
+      ],
+      "fasterMaps": 32
+    },
+    "concatParents": {
+      "count": 3840,
+      "ns": {
+        "median": 2181412.0,
+        "p99": 2314507,
+        "maximum": 3401401
+      },
+      "allocatedBytes": {
+        "median": 4635664.0,
+        "p99": 4714408,
+        "maximum": 4714440
+      },
+      "callsWithGc": 3840,
+      "collections": 4320,
+      "major": 0,
+      "gcElapsedNs": 78624993,
+      "noCollectionNs": null,
+      "epochMedianDeltaNs": [
+        -69184.5,
+        -54911.5,
+        -48506.5,
+        -60958.5,
+        -55974.0,
+        -51272.0,
+        -55451.0,
+        -55616.0,
+        -55132.0,
+        -59543.0,
+        -54619.5,
+        -52745.0,
+        -63057.0,
+        -55198.5,
+        -65047.0,
+        -54206.0,
+        -58564.5,
+        -55759.0,
+        -63380.0,
+        -60724.0,
+        -50906.5,
+        -42555.0,
+        -47273.5,
+        -53077.0,
+        -52056.5,
+        -53611.0,
+        -52458.0,
+        -52271.5,
+        -54111.5,
+        -57235.0,
+        -54616.5,
+        -54738.5
+      ],
+      "fasterMaps": 32
+    },
+    "packed": {
+      "count": 3840,
+      "ns": {
+        "median": 2154296.5,
+        "p99": 2272128,
+        "maximum": 3676052
+      },
+      "allocatedBytes": {
+        "median": 3120192.0,
+        "p99": 3173192,
+        "maximum": 3174520
+      },
+      "callsWithGc": 2916,
+      "collections": 2916,
+      "major": 0,
+      "gcElapsedNs": 53218320,
+      "noCollectionNs": {
+        "median": 2135595.5,
+        "p99": 2239857,
+        "maximum": 3251510
+      },
+      "epochMedianDeltaNs": [
+        -90966.0,
+        -85038.0,
+        -75169.0,
+        -86802.0,
+        -79988.0,
+        -83054.5,
+        -81680.0,
+        -85751.5,
+        -80729.5,
+        -83501.0,
+        -79189.0,
+        -79305.0,
+        -89446.5,
+        -80778.0,
+        -88226.0,
+        -80785.5,
+        -89321.5,
+        -83486.0,
+        -88926.5,
+        -83331.0,
+        -77055.5,
+        -68730.0,
+        -79238.5,
+        -81547.0,
+        -80769.5,
+        -84027.5,
+        -73172.0,
+        -77855.0,
+        -74716.0,
+        -85837.5,
+        -79679.0,
+        -80146.0
+      ],
+      "fasterMaps": 32
+    }
+  }
+}

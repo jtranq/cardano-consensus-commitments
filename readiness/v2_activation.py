@@ -76,7 +76,8 @@ def blocks(folder, role, count):
     return [found[i] for i in range(count)]
 
 
-def positive(binary, cli, work, stock):
+def positive(binary, cli, work, stock, *, relay_binary=None):
+    relay_binary = relay_binary or binary
     base, root = work / "keys", work / "network"
     genesis = setup(cli, base, root)
     (payment, txid), (additional, second) = prepare_payments(cli, base, 2, dijkstra_from=1)
@@ -94,7 +95,7 @@ def positive(binary, cli, work, stock):
         producer = stack.enter_context(node(binary, base, root, "producer", p, [], 1, ipc=True))
         if stock:
             legacy = stack.enter_context(node(stock, base, root, "legacy", old, [p], ipc=True))
-        with node(binary, base, root, "relay", r, [p], ipc=True) as relay:
+        with node(relay_binary, base, root, "relay", r, [p], ipc=True) as relay:
             sample(producer, 0)
             wait_for(lambda: find_event(relay, "TookSnapshot"), 12, "Babbage snapshot")
             record["stopped"] = point(cli, relay, 36)
@@ -102,7 +103,7 @@ def positive(binary, cli, work, stock):
                 record["legacyBefore"] = point(cli, legacy, 24)
         sample(producer, 1)
         submit(cli, producer, MAGIC, payment)
-        with node(binary, base, root, "relay", r, [p], ipc=True) as relay:
+        with node(relay_binary, base, root, "relay", r, [p], ipc=True) as relay:
             record["restored"] = wait_for(lambda: find_event(relay, "ReplayFromSnapshot"),
                                            12, "Babbage restore")
             record["resumed"] = point(cli, relay, EPOCH + 24)

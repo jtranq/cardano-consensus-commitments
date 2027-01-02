@@ -1,0 +1,25 @@
+{
+  "commit": "9545bd99e91579dd9d65b7e4ebf29760533ddca8",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53307956228/job/165088384190",
+  "started": "2027-01-02T14:05:20Z",
+  "completed": "2027-01-02T14:40:08Z",
+  "conclusion": "success",
+  "archives": [
+    {
+      "digest": "sha256:7c1ad460d751f0eb6e41978d5f86d31a3946cc80e8757dfb2a476fa349f7ab5d",
+      "id": 18470888106,
+      "name": "v2-forecast-controls",
+      "size_in_bytes": 692399
+    }
+  ],
+  "files": {
+    "same-4/summary.json": "70aafe4b8d227a522b2fd98398599809d5c310bbb0869c79216448bf88e6e6fc",
+    "same-4/timings.bin.zst": "31e94ebedef79732e052e4b9157f72e8bd062bd2f4b3b7f2556cf780763d3110",
+    "rotate-4/summary.json": "fbfbfbb33682d7a565a0fa19b448e02412888c70b460a87d3251e3a47220295c",
+    "rotate-4/timings.bin.zst": "f94f43229e2b694f415726fa96b800dcec97e635e35bed86621030682cba1356",
+    "rotate-32/summary.json": "98782ad256ce919b132ad881d3929714c1c26bbda668d6e988cd7392cbe9b6a1",
+    "rotate-32/timings.bin.zst": "1077b9cf0d84c9a38390b76502b313947e00fb8fad98460030b5028e71218dbd",
+    "same-32/summary.json": "cf2805b2f563ccac75810bd986cf45db51d4facf6e7cef191281cbd5508fe17b",
+    "same-32/timings.bin.zst": "e9bceea3b2099058fde09c289673d7a19ea9e1cd4f18c717d3088902c9ee9a97"
+  }
+}

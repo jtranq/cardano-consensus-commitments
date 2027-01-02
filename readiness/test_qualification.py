@@ -2327,3 +2327,21 @@ class ForecastCost(unittest.TestCase):
         self.assertEqual(delta["pairedMedianNs"], -90962.5)
         self.assertEqual(delta["positionMedianDeltaNs"][0], 18207)
         self.assertTrue(all(x < 0 for x in delta["positionMedianDeltaNs"][1:]))
+
+    def test_forecast_controls(self):
+        import forecast_cost as f
+        from contextlib import redirect_stdout
+        import io
+        with redirect_stdout(io.StringIO()):
+            reports = f.controls(f.OUT/"controls")
+        self.assertEqual(len(reports), 4)
+        for name, report in reports.items():
+            r = report["results"]
+            self.assertEqual(r["concatOnly"]["fasterMaps"], 0)
+            self.assertEqual(r["carry"]["fasterMaps"], 32)
+            self.assertEqual(r["packed"]["fasterMaps"], 32)
+            self.assertEqual(r["packed"]["allocatedBytes"]["median"], 3120192)
+            self.assertEqual(r["reference"]["callsWithGc"] == 3840, name.endswith("-4"))
+            self.assertEqual(report["inputs"]["measurements"], 19200)
+        self.assertNotEqual(reports["same-4"]["inputs"], reports["rotate-4"]["inputs"])
+        self.assertEqual(reports["rotate-32"]["inputs"], reports["rotate-4"]["inputs"])

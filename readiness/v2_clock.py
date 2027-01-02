@@ -63,7 +63,7 @@ def public_events(folder):
     return dict(log=trace, markers=markers)
 
 
-def trial(binary, cli, seed, details, root, *, security=capacity.K):
+def trial(binary, cli, seed, details, root, *, security=capacity.K, relay_binary=None):
     require(security in (500, capacity.K), "unregistered clock experiment")
     weights = read(DATA / "weights.json")
     network(seed, seed, root, MAGIC, k=security, slot=SLOT_MS / 1000, start=int(time.time())+LEAD)
@@ -86,7 +86,8 @@ def trial(binary, cli, seed, details, root, *, security=capacity.K):
     start = time.monotonic_ns()
     with ExitStack() as stack:
         def launch(role, port, peers, pool=None):
-            return stack.enter_context(node(binary, seed, root, role, port, peers, pool, ipc=True,
+            tool = relay_binary if role == "relay" and relay_binary else binary
+            return stack.enter_context(node(tool, seed, root, role, port, peers, pool, ipc=True,
                                             usage=usage, eventlog=True, heap_mib=HEAP, shutdown_timeout=120))
         peer = launch("relay", relay, [producer])
         log = launch("producer", producer, [], 1)

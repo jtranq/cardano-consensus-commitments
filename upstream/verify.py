@@ -87,6 +87,18 @@ def verify(role, pin, tmp, build, export):
     if role == "consensus":
         expected = run("hash-object", "--stdin", data=(ROOT / "devnet/v2/Commitment.hs").read_bytes())
         require(run("rev-parse", ":" + pin["overlay"]) == expected, "v2 module differs")
+        # Check the optional follow-up in isolation. Exports stay on the original tree.
+        variant = json.loads((HERE / "forecast.json").read_bytes())
+        extra = (HERE / "forecast.patch").read_bytes()
+        require(variant["sourceTree"] == pin["candidateTree"]
+                and sha256(extra).hexdigest() == variant["sha256"], "unexpected forecast patch")
+        run("apply", "--cached", "--whitespace=error", "-", data=extra)
+        require(run("write-tree") == variant["resultTree"]
+                and run("diff", "--cached", "--name-only", pin["candidateTree"]) == pin["overlay"]
+                and sha256((run("show", ":" + pin["overlay"]) + "\n").encode()).hexdigest()
+                == variant["moduleSha256"], "different streaming module")
+        run("apply", "--reverse", "--cached", "--whitespace=error", "-", data=extra)
+        require(run("write-tree") == pin["candidateTree"], "failed to restore original candidate")
     else:
         run("apply", "--reverse", "--cached", "--whitespace=error", "-", data=overlay)
         require(run("write-tree") == pin["referenceTree"], "wrong pre-overlay ledger")

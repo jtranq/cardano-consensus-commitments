@@ -34,3 +34,22 @@ Both upstream archives matched the complete Git trees on 1 January 2027. The Led
 * **Operations** should retain the pinned CLI, Cabal plans, build flags, protocol configuration, chain identity and trial records. The patches exclude the replay observer, incompatible producers and performance instrumentation. They are review inputs for the pinned revisions. No upstream submission, public activation or endorsement is implied.
 
 The [qualification report](qualification.md) tracks outstanding testing. Any rebase, activation change or modification to the deployed code requires a fresh comparison and a qualification set tied to that release candidate.
+
+## Optional streaming fold
+
+The [follow-up patch](../upstream/forecast.patch) changes a single Consensus module on top of the original review patches. It keeps the existing cache, wire format, validation rule and private activation predicate. [Native measurements and a proof of tree equivalence](forecast-cost.md) motivate this trial. The optional build has its own identity. The original release evidence cannot qualify it.
+
+The [checker](../upstream/verify.py) verifies the [extra tree and module digests](../upstream/forecast.json) and reverses this additional patch **before** exporting the original candidate. For independent inspection, use a fresh export as above and apply the follow-up explicitly.
+
+```sh
+git -C "$EXPORT/consensus" apply --check "$PWD/upstream/forecast.patch"
+git -C "$EXPORT/consensus" apply "$PWD/upstream/forecast.patch"
+```
+
+For an executable trial, start with the full [combined candidate build](combined.md) using `V2_LATE_CONTROLS=true` and `--negative`. The [builder](../readiness/forecast/stream.sh) links `stream` and `stream-check`, checks plan equality and restores both upstream trees. The [mixed trial](../readiness/forecast_trial.py) runs a historical comparison, two private activations with the producer and relay swapped, three signed controls against the patched validator and two private traffic runs. Each traffic run uses 150,000 outputs and 2,875 pool registrations. The candidate workflow includes this trial with the `forecast_cost` input.
+
+```sh
+bash readiness/forecast/stream.sh "$V2"
+python3 readiness/forecast_trial.py new-interop --run "$V2" "$CLI" "$STOCK_NODE"
+python3 readiness/forecast_trial.py new-interop
+```
