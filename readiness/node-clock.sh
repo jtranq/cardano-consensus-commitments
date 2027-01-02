@@ -60,5 +60,5 @@ if cmp -s honest "$target"; then
 fi
 if [[ $mode == v2 ]]; then
   sha256sum "ledger/$codec" "consensus/$module" "consensus/$forge" "consensus/$apply" \
-    "$target" "$target.plan.json" > "$target.inputs"
+    "$target" "$target.plan.json" | tee "$target.inputs"
 fi

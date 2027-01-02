@@ -2489,3 +2489,20 @@ class FixedReplay(unittest.TestCase):
                             [first.replace(self.points[0][1],"f"*64)]):
             with self.assertRaises(ValueError):
                 check(row | dict(markers=replacement+rest))
+
+    def test_opposite_order_preserves_difference_and_rejects_shorter_suffix(self):
+        import fixed_analysis as a
+        cold, warm = a.replay.stock_control()
+        run = dict(cold, index=0, fromSnapshot=None, exe=a.replay.METER,
+                   validationNs=dict(p50=42,p99=62,maximum=82), sumNs=3000,
+                   boundaries=[dict(height=44,slot=14002,transactions=3,durationNs=73)],
+                   firstAfterForce=[dict(height=3,slot=5660,transactions=2,durationNs=82)])
+        other = run | dict(index=1, exe=a.replay.ALT, validationNs=dict(p50=41,p99=57,maximum=84),
+                           boundaries=[run["boundaries"][0] | dict(durationNs=71)])
+        for x,y in ((run,other),(other,run)):
+            row = a.difference(x | dict(index=0), y | dict(index=1), True)
+            self.assertEqual((row["p99Ns"],row["boundaries"]), (-5,[-2]))
+        with self.assertRaisesRegex(ValueError, "not a cold"):
+            a.difference(run, other | warm, True)
+        with patch.dict(other["boundaries"][0], slot=14011), self.assertRaisesRegex(ValueError,"misaligned"):
+            a.difference(run, other, True)

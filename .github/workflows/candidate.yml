@@ -228,6 +228,9 @@ jobs:
         run: |
           cmp "$RUNNER_TEMP/activation/summary.json" "$RUNNER_TEMP/activation-copy/summary.json"
           python3 readiness/v2_activation.py "$RUNNER_TEMP/activation-copy" --suite "$RUNNER_TEMP/elections/suite.json" --vectors
+      - name: Reproduce the original calibration binary before streaming changes
+        if: env.V2_FIXED == 'true'
+        run: bash readiness/fixed-observer.sh "$RUNNER_TEMP/v2"
       - name: Compare native forecast implementations on identical pool maps
         if: env.V2_FORECAST_COST == 'true'
         timeout-minutes: 15
@@ -292,7 +295,6 @@ jobs:
           df -h "$RUNNER_TEMP"
           free -h
           python3 readiness/fixed_inputs.py
-          bash readiness/node-clock.sh "$RUNNER_TEMP/v2" v2
           bash readiness/node-clock.sh "$RUNNER_TEMP/v2" v2 stream
           python3 -u readiness/fixed_replay.py "$RUNNER_TEMP/fixed" --run \
             "$RUNNER_TEMP/v2" "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"
@@ -350,7 +352,9 @@ jobs:
       - name: Build separate monotonic clocks for the pinned upstream and v2 nodes
         if: env.V2_CLOCKS == 'true'
         run: |
-          bash readiness/node-clock.sh "$RUNNER_TEMP/v2" v2
+          if [[ $V2_FIXED != true ]]; then
+            bash readiness/node-clock.sh "$RUNNER_TEMP/v2" v2
+          fi
           bash devnet/build.sh "$RUNNER_TEMP/upstream" upstream
           bash readiness/node-clock.sh "$RUNNER_TEMP/upstream" upstream
       - name: Match per-block clock samples in four producer and relay trials

@@ -48,12 +48,14 @@ Use the [candidate workflow](../.github/workflows/candidate.yml) with `fixed_rep
 python3 readiness/fixed_replay.py --stock-control
 python3 readiness/fixed_replay.py --repeat-control "$CLI" "$STOCK_NODE"
 V2_LATE_CONTROLS=true bash devnet/build.sh "$V2" v2 --negative
+bash readiness/fixed-observer.sh "$V2"
 bash readiness/forecast/stream.sh "$V2"
-bash readiness/node-clock.sh "$V2" v2
 bash readiness/node-clock.sh "$V2" v2 stream
 python3 readiness/fixed_replay.py new-replay --run "$V2" "$CLI" "$STOCK_NODE"
 python3 readiness/fixed_replay.py new-replay
 ```
+
+The [first attempt](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53328079239/job/165151989297) matched both uninstrumented builds, then failed the original calibration binary digest check before collecting a single sample. The build had relinked the streaming producer and lifecycle checker in the same Cabal directory before applying the timing patch. The [revised builder](../readiness/fixed-observer.sh) links the original instrumented node directly after the initial build and restores the saved Cabal tree for the ordinary streaming build. Both paths retain the previous binary and plan requirements. The first attempt did not log the differing binary digest, so its exact cause remains unconfirmed.
 
 Each cold process sees an empty ledger directory, no peers and one volatile file containing the original signed blocks in order. The node runs with two capabilities and a 10,000 MiB heap limit. The two implementations use the same files. The trial checks the starting point, every push reference, selected tip, shutdown and all fields of the final stake snapshot. A database transfer includes the immutable and volatile stores and ledger directory. The second process must restore the recorded snapshot on the exact chain, with matching state, tables and metadata file digests at handoff. Selecting the same tip after falling back to genesis would fail.
 

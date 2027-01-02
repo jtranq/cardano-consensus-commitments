@@ -1,4 +1,4 @@
-da8b817271c804699717448baa7883418d607e64d47111e6439fb20630d856e7  ../.github/workflows/candidate.yml
+4ecc7a9161b86705be2923eee03bb1ae615b9143143e7efa3da1ff572cf07296  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 acfda8588cdf3074a7d463523e0c808c048bb0ccc54fed50b094c28f07091152  ../.github/workflows/recheck.yml
 888f691d58f2d0710b69a5a894375830e3488f0a008f92efb125622d7f48d58e  ../.github/workflows/replay-evidence.yml
@@ -45,10 +45,12 @@ fae39a49986419f0f28149535a3c84822da28c545544bb4ebdbf712cb2b47a48  ../readiness/e
 e136ff72aed8496d368e71372e50b8cab1f3116f82c9275b62bd541ec76ad823  ../readiness/fetch_driver.py
 87f4a1a0c333d468c219750e8d820454ace371a91de3844fb45c5656398a13dd  ../readiness/fetch_report.py
 0cbd8882b93d24de1f610a837c13000b2829aab0c6184b06e2b7770eea3d8a84  ../readiness/fetch_trace.py
+f5a37e3634029412b4c3716bd491e6953d6e0662f4541554973e249e5a9d00d1  ../readiness/fixed-observer.sh
 4291b3e5fbcdd1f1daed9ab8f78e4d0181eb7eac4506e34c8aa0fecab6051f3b  ../readiness/fixed/alonzo-genesis.json
 b1ec811dcec576bf712a4a9dd7e38b7b8f86b7bd1b2ac8b40758f793fb81b9de  ../readiness/fixed/byron-genesis.json
 234cfee468f82b513c2012697a8c327189e6a0ae9ce78f1f996eaea6e2ebc020  ../readiness/fixed/conway-genesis.json
 c5373c48a29266ed718ec5fec157233210a6708794b44bb76b08e67ad4a4e12e  ../readiness/fixed/dijkstra-genesis.json
+12f2019da704ca1630f90a64b92635d32777365bc69c945f90185bfcf9205d36  ../readiness/fixed_analysis.py
 023d415ce512882e44c10246cdd217555398c78d16288ad1f96458b17a4c08b8  ../readiness/fixed_inputs.py
 3f05bd691f100b1d7b942a2a6d61929a862d623617cf0ab34898f1e669007d64  ../readiness/fixed_replay.py
 087c11396d1cbd32492b3e50006c5ec2e3c95163bc3ff426daab871bab29f899  ../readiness/fixtures.py
@@ -89,7 +91,7 @@ e2ad26b71bda504e231f0d681313ba0236a6712ed8aa30619e12c26daf03ebfa  ../readiness/l
 cc4089ef2aafba322d3d6cb71e3854c1f925fd1eebaef566960ed6d85f2790db  ../readiness/native_proofs.py
 5556fa604dbc5e8912e998a29a194c8e67c41b081d1fda9a22b74d9aca1fb016  ../readiness/network_report.py
 37848deec4b54b49d6d44037028e8379cf841ef793624fe38f031dc4c4093886  ../readiness/node-clock.patch
-94c791ec04b2aad6226bf0d93d90d81fa3431c2d7915391b14cfda824fa593f5  ../readiness/node-clock.sh
+276a11ff340ad47dd0ddacc89bb82ff0882f0a4f90147a21930bd991bea1b173  ../readiness/node-clock.sh
 9c0ffac2d8d07a7c5bdd94324277c850b9de22c9967afaa92104ef502b4d6eea  ../readiness/partial_epoch.py
 5564467894099a5478a38080720aab88b6b9c59de93c013c7d920ceef351fbee  ../readiness/phases.py
 3d795655ad8f94a9ba4f518d8fa25c6f6133284d4a4243782ca02e7cf0176079  ../readiness/pilot.py
@@ -147,7 +149,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-21622e00aeb846532a94afba7f80aebdd513af6ddddd71d93495d3e73395d76b  ../readiness/test_qualification.py
+fa4f1c0ff7ea369f00555ebefed0ca93f547d502618be28b9078f1b5dbaf49d7  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -353,7 +355,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 2545461baaa30a11f6b23f5673d65af500daa2d560f3c7e2244a43b069e269e3  ../review/burst.md
 13d435ecdf0d4a056052d4f4ee6d45870b7230ba99028a6b99978f80b9cb1714  ../review/cache.md
 83d4c4452f83ddaab383c6a979a9bf25bdc783d0abde970927cc7fd01053d6dc  ../review/combined.md
-3cd4c90f3eaf6161dbb3b34abb3847549e2ea76c14acd8831f29349fb7f7e966  ../review/fixed-replay.md
+e880e17e06ff45ae2112267e37b2bd8a57cfa412955cb053f4a047093233e96e  ../review/fixed-replay.md
 0e3e9b2d3c4c2723e7a14662243f9931b659ce078c6e62f7ccee322802b478fc  ../review/forecast-cost.md
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 6be2367b184b40be083f0318a570c202ad868b0c45e9ccbe684ed80973382d4a  ../review/mainnet-window.md
