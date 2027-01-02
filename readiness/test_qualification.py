@@ -2345,3 +2345,27 @@ class ForecastCost(unittest.TestCase):
             self.assertEqual(report["inputs"]["measurements"], 19200)
         self.assertNotEqual(reports["same-4"]["inputs"], reports["rotate-4"]["inputs"])
         self.assertEqual(reports["rotate-32"]["inputs"], reports["rotate-4"]["inputs"])
+
+
+class StreamingInterop(unittest.TestCase):
+    def test_mixed_activations_and_controls(self):
+        import forecast_trial as t
+        r = t.report(t.OUT, retained=True)
+        self.assertEqual([v["blocks"] for v in r["transitions"].values()], [362, 364])
+        self.assertEqual([v["accepted"] for v in r["faults"].values()], [0, 130, 112])
+        for v in r["transitions"].values():
+            self.assertEqual([e["fields"] for e in v["epochs"]], [10, 11, 11, 11])
+            self.assertEqual(v["legacyBlocks"], v["epochs"][0]["blocks"])
+        for k in ("stream", "stream.inputs", "stream.plan.json", "binary"):
+            with patch.dict(r["tools"], {k:"0"*64}), self.assertRaises(ValueError):
+                t.check_tools(r["tools"])
+
+    def test_reject_wrong_roles_counts_and_boundary_reports(self):
+        import forecast_trial as t
+        r = t.read(t.OUT/"summary.json")
+        t.workload(r["load"], r["tools"])
+        for changes in ({"relay":r["tools"]["stream"]}, {"transactions":0}, {"firstStakeChange":1},
+                        {"fundsSha256":"0"*64}, {"tip":r["load"]["honest"]["tip"]},
+                        {"boundaryProofs":r["load"]["honest"]["boundaryProofs"]}):
+            with patch.dict(r["load"]["stream"], changes), self.assertRaises(ValueError):
+                t.workload(r["load"], r["tools"])

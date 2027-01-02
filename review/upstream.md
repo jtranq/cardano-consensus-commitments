@@ -53,3 +53,20 @@ bash readiness/forecast/stream.sh "$V2"
 python3 readiness/forecast_trial.py new-interop --run "$V2" "$CLI" "$STOCK_NODE"
 python3 readiness/forecast_trial.py new-interop
 ```
+
+### Results with both implementations on one network
+
+The [mixed trial](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53312686344/job/165103205447) on 2 January 2027 linked a separate producer `97b85cde…` and a new lifecycle checker after applying the optional patch. The original `63f72fd8…` producer stayed intact. Both nodes used Cabal plan `d8703891…`. The patched checker reproduced 31 historical election pairs, including eight changes under premature VRF substitutions, and rejected a premature replacement presented as the correct epoch 655 forecast.
+
+| Producer → relay | Babbage | Conway | Dijkstra, first epoch | Dijkstra, next epoch | Legacy prefix | Restored slot |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original → streaming | 128 | 114 | 111 | 9 | 128 | 1 |
+| Streaming → original | 124 | 126 | 106 | 8 | 124 | 1 |
+
+Each relay reopened its Babbage snapshot after Conway began, caught up and matched every producer block through Dijkstra. The unmodified 11.2.4 peer selected exactly the Babbage prefix. The two payments in each run exercised the Conway ledger and a Dijkstra spend of its output. Both relays matched the final changed stake. The patched validator rejected an early field at slot 12 with zero accepted blocks. It rejected a missing field and a false forecast at slot 240 after exactly 130 and 112 accepted blocks, respectively.
+
+The two additional private traffic runs each began with 150,000 outputs and 2,875 pools. Each producer and relay agreed byte for byte on 1,033 blocks across four epochs with 8,919 transactions including 2,230 Plutus V2 spends. Both runs rejected the deliberate script failure. Across the eight first blocks the auditors accepted 46,000 pool openings and rejected 322,000 altered cases. These are repeated checks of two views across eight boundaries. The runs shared initial funds and transaction order. Their leader slots and block packing differed, giving first promoted stake changes of 27,800 and 30,900 ada respectively.
+
+The [receipt](../results/qualification/forecast/interop/evidence.json) links the [summary](../results/qualification/forecast/interop/summary.json) and [signed activation chains](../results/qualification/forecast/interop/activation.cbor.zst) to the archived job. The runner downloaded the original ZIP by ID, verified the SHA-256 digest and repeated both reports. Direct artifact download from the development environment returned HTTP 403. The retained files were recovered against both matching job log receipts. Recompute the activation and rejection checks and cross-check the load summary with `python3 readiness/forecast_trial.py`. While the 14-day archive exists, `python3 readiness/forecast_archive.py --restore new-records` also verifies the original load chains with GitHub CLI.
+
+This is evidence of compatibility between **two implementations of the pool traversal** sharing the rest of the node. The single-pool activation networks do not exercise multi-leaf pairing. The historical comparison and separate traffic runs cover that case. These private, single-host runs give no release confidence bounds. The streaming node needs its own full replay, competing branches, full-scale stress, independent operator deployments and performance qualification before adoption.

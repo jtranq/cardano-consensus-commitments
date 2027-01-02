@@ -13,6 +13,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  retain:
+    name: Verify both public workload archives on a fresh runner
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-archive]')
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install -r requirements.txt
+      - name: Recompute both reports from the original ZIP and preserve public CBOR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u readiness/forecast_archive.py --restore "$RUNNER_TEMP/mixed" --emit
   forecast:
     name: Check tree equivalence and peak count for every list length
     runs-on: ubuntu-24.04

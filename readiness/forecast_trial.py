@@ -123,6 +123,20 @@ def workload(load, ids):
                 and r["transactions"] == 8919 and r["scripts"] == 2230
                 and r["rejection"] == "PlutusV2 evaluation failed" and len(r["perEpoch"]) >= 3
                 and len(r["boundaryProofs"]) == len(r["perEpoch"]), "different trial roles or load")
+        require(len(r["roots"]) == len(r["perEpoch"])+1
+                and all(p["roots"] == r["roots"][i:i+2] and p["valid"] == 2*r["pools"]
+                        and p["rejected"] == 7*p["valid"] for i,p in enumerate(r["boundaryProofs"])),
+                "unlinked proof reports")
+        require(all(sum(e[k] for e in r["perEpoch"]) == r[k] for k in ("blocks","transactions","scripts"))
+                and r["firstStakeChange"] == activation.PAYMENT*r["perEpoch"][0]["deposits"] > 0,
+                "inconsistent stake change or epoch counts")
+
+
+def audit_load(raw, archive):
+    record = cbor2.loads(raw)
+    summary, _ = clock.audit(record, "candidate")
+    summary.update(relay=record["relay"], archive=archive)
+    return summary
 
 
 def report(folder, create=False, retained=False):
@@ -137,11 +151,7 @@ def report(folder, create=False, retained=False):
         result["load"] = {}
         for producer, _ in DIRECTIONS:
             archive = folder/(producer+".cbor.gz")
-            record = cbor2.loads(gzip.decompress(archive.read_bytes()))
-            summary, _ = clock.audit(record, "candidate")
-            summary.update(relay=record["relay"], archive=digest(archive))
-            result["load"][producer] = summary
-            del record
+            result["load"][producer] = audit_load(gzip.decompress(archive.read_bytes()), digest(archive))
     workload(result["load"], result["tools"])
     if create:
         write(path, result)

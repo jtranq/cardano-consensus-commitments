@@ -1,0 +1,19 @@
+{
+  "commit": "6a2f085ba3bd7517c704e530c2500faaef4ac616",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53312686344/job/165103205447",
+  "started": "2027-01-02T14:46:21Z",
+  "completed": "2027-01-02T15:30:53Z",
+  "conclusion": "success",
+  "archives": [
+    {
+      "digest": "sha256:ebd879f6ef24e46d6c2d7f033c062d32c45923d1d4a989488e79a00ca89805f1",
+      "id": 18474286029,
+      "name": "v2-forecast-interop",
+      "size_in_bytes": 10414971
+    }
+  ],
+  "files": {
+    "activation.cbor.zst": "c715fb45477de00acbc288af838486bd3e864ea1a41a6b3a708f769405593e27",
+    "summary.json": "057d76551d215a3024bc29da82d3ba00e430143b79940145fef3572edcb85e6e"
+  }
+}
