@@ -27,6 +27,9 @@ NAMES = ("reference", "concatOnly", "carry", "concatParents", "packed")
 ORDERS = tuple(permutations(range(len(NAMES))))
 EPOCHS = tuple(range(639, 671))
 RTS = ["+RTS", "-N1", "-T", "-A4m", "-RTS"]
+LARGE = ["+RTS", "-N1", "-T", "-A32m", "-RTS"]
+CONTROLS = {"same-4": (False, RTS), "rotate-4": (True, RTS),
+            "rotate-32": (True, LARGE), "same-32": (False, LARGE)}
 RECORD = Struct(">IIQQIIQ32s")
 
 
@@ -65,16 +68,18 @@ def generated():
         yield raw, history.root(table)
 
 
-def schedule():
+def schedule(rotate=False):
     """All 120 orders on each map. Rotate both table order and starting treatment."""
     for rnd in range(len(ORDERS)):
+        groups = []
         for j in range(len(EPOCHS)):
             index = (j + rnd) % len(EPOCHS)
-            for arm in ORDERS[(rnd + 7*index) % len(ORDERS)]:
-                yield index, arm
+            groups.append([(index, arm) for arm in ORDERS[(rnd + 7*index) % len(ORDERS)]])
+        for group in (zip(*groups, strict=True) if rotate else groups):
+            yield from group
 
 
-def corpus():
+def corpus(rotate=False):
     pairs, _, _, report = history.prepare()
     require(report == json.loads(history.RESULT.read_bytes()) and report["maps"] == len(EPOCHS),
             "changed historical maps")
@@ -85,7 +90,7 @@ def corpus():
     body = bytearray(pack(">I", len(tables)))
     for raw, root in tables:
         body.extend(root + pack(">I", len(raw)) + raw)
-    plan = list(schedule())
+    plan = list(schedule(rotate))
     body.extend(pack(">I", len(plan)))
     for index, arm in plan:
         body.extend(pack(">II", index, arm))
@@ -129,7 +134,12 @@ def comparisons(raw):
     """Compare methods on the same epoch in the same round after summarize has checked the data."""
     rounds = []
     positions = defaultdict(lambda: defaultdict(list))
-    rows = iter(RECORD.iter_unpack(raw))
+    # Within each epoch the five calls remain in the same order, even
+    # when other epochs intervene. The exact schedule is checked separately.
+    by_epoch = defaultdict(list)
+    for row in RECORD.iter_unpack(raw):
+        by_epoch[row[0]].append(row)
+    rows = (row for epoch in by_epoch.values() for row in epoch)
     for group in zip(*[rows]*len(NAMES), strict=True):
         require(len({r[0] for r in group}) == 1 and sorted(r[1] for r in group) == list(range(len(NAMES))),
                 "unmatched methods")
@@ -186,9 +196,10 @@ def identities(build):
                 plan=digest(build / "forecast-cost.plan.json"), libraries=deps, toolchain=original["toolchain"])
 
 
-def record(build, folder, body, roots, inputs):
+def record(build, folder, body, roots, inputs, label=""):
+    rotate, rts = CONTROLS[label] if label else (False, RTS)
     identity = identities(build)
-    command = [str((build / "forecast-cost").resolve()), *RTS]
+    command = [str((build / "forecast-cost").resolve()), *rts]
     damaged = bytearray(body)
     damaged[4] ^= 1
     bad = subprocess.run(command, input=damaged, capture_output=True, timeout=120)
@@ -196,12 +207,12 @@ def record(build, folder, body, roots, inputs):
             "expected rejection of a changed root: " + bad.stderr[-480:].decode(errors="replace"))
     raw = subprocess.check_output(command, input=body, timeout=300)
     require(identities(build) == identity, "diagnostic changed")
-    results = summarize(raw, roots)
+    results = summarize(raw, roots, schedule(rotate))
     folder.mkdir()
     (folder/"timings.bin.zst").write_bytes(zstandard.ZstdCompressor(level=6).compress(raw))
     cpu = next((s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines()
                 if s.startswith("model name")), None)
-    summary = dict(build=identity, source=PIN, benchmark=hashes(), rts=RTS, rejectedWrongRoot=True,
+    summary = dict(build=identity, source=PIN, benchmark=hashes(), rts=rts, rejectedWrongRoot=True,
                    host=dict(kernel=platform.release(), cpu=cpu, arch=platform.machine()),
                    inputs=inputs, seriesSha256=sha256(raw).hexdigest(), results=results)
     (folder/"summary.json").write_text(json.dumps(summary, indent=2)+"\n")
@@ -209,24 +220,25 @@ def record(build, folder, body, roots, inputs):
     for name in ("timings.bin.zst", "summary.json"):
         value = b64encode((folder/name).read_bytes()).decode()
         for i in range(0,len(value),2048):
-            print("Forecast data", name, i, value[i:i+2048])
+            print("Forecast data", str(Path(label)/name), i, value[i:i+2048])
 
 
-def check(folder, roots, inputs):
+def check(folder, roots, inputs, label=""):
+    rotate, rts = CONTROLS[label] if label else (False, RTS)
     summary = json.loads((folder/"summary.json").read_bytes())
     raw = zstandard.ZstdDecompressor().decompress((folder/"timings.bin.zst").read_bytes())
     require(summary["source"] == PIN and summary["benchmark"] == hashes()
-            and summary["rts"] == RTS and summary["rejectedWrongRoot"] is True
+            and summary["rts"] == rts and summary["rejectedWrongRoot"] is True
             and summary["build"]["candidate"] == release() and summary["inputs"] == inputs
             and summary["seriesSha256"] == sha256(raw).hexdigest(), "changed experiment")
-    require(summary["results"] == summarize(raw, roots), "changed timing result")
+    require(summary["results"] == summarize(raw, roots, schedule(rotate)), "changed timing result")
     if folder.resolve() == OUT.resolve():
         receipt = json.loads((OUT/"evidence.json").read_bytes())
         require(receipt["conclusion"] == "success"
                 and receipt["summarySha256"] == digest(folder/"summary.json")
                 and receipt["seriesSha256"] == digest(folder/"timings.bin.zst"),
                 "different measurement files")
-    print("Forecast receipts", digest(folder/"summary.json"), digest(folder/"timings.bin.zst"))
+    print("Forecast receipts", label or "original", digest(folder/"summary.json"), digest(folder/"timings.bin.zst"))
     for name, r in summary["results"].items():
         print(name, "median ns", r["ns"]["median"], "p99 ns", r["ns"]["p99"],
               "median bytes", r["allocatedBytes"]["median"], "faster maps", r["fasterMaps"])
@@ -235,16 +247,44 @@ def check(folder, roots, inputs):
     return summary
 
 
+def controls(folder, build=None):
+    if build:
+        folder.mkdir()
+    baseline = json.loads((OUT/"summary.json").read_bytes())
+    cases = {rotate: corpus(rotate) for rotate in (False, True)}
+    reports = {}
+    for label, (rotate, _) in CONTROLS.items():
+        body, roots, inputs = cases[rotate]
+        path = folder/label
+        if build:
+            record(build, path, body, roots, inputs, label)
+        report = check(path, roots, inputs, label)
+        require(report["build"] == baseline["build"], "diagnostic build differs from first study")
+        require(not reports or report["host"] == reports["same-4"]["host"], "different control host")
+        reports[label] = report
+    if folder.resolve() == (OUT/"controls").resolve():
+        receipt = json.loads((folder/"evidence.json").read_bytes())
+        files = {label+"/"+name: digest(folder/label/name) for label in CONTROLS
+                 for name in ("summary.json", "timings.bin.zst")}
+        require(receipt["conclusion"] == "success" and receipt["files"] == files,
+                "different control files")
+    return reports
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, nargs="?", default=OUT)
+    parser.add_argument("folder", type=Path, nargs="?")
+    parser.add_argument("--controls", action="store_true", help="cross map reuse with nursery size")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--sources", type=Path, help="generate package in a dedicated v2 build")
     mode.add_argument("--run", type=Path, help="run forecast-cost from that build")
     args = parser.parse_args()
     if args.sources:
         materialize(args.sources)
+    elif args.controls:
+        controls(args.folder or OUT/"controls", args.run)
     else:
+        args.folder = args.folder or OUT
         data, expected, metadata = corpus()
         if args.run:
             record(args.run, args.folder, data, expected, metadata)

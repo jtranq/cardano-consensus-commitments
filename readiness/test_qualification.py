@@ -2290,3 +2290,40 @@ class ForecastCost(unittest.TestCase):
         for invalid in (raw[:-f.RECORD.size], raw[f.RECORD.size*5:], row(0, 0, 1)+raw[f.RECORD.size:]):
             with self.assertRaises(ValueError):
                 f.comparisons(invalid)
+
+    def test_rotation_changes_only_interleaving(self):
+        import forecast_cost as f
+        def series(rotated):
+            rounds = [[] for _ in f.EPOCHS]
+            last = {}
+            raw = bytearray()
+            for t, (i, arm) in enumerate(f.schedule(rotated)):
+                if rotated and i in last:
+                    self.assertGreaterEqual(t-last[i], len(f.EPOCHS)-1)
+                last[i] = t
+                rounds[i].append(arm)
+                raw.extend(f.RECORD.pack(i, arm, 90+arm+i, 200, 1, 0, 17, bytes(32)))
+            return rounds, raw
+        same, a = series(False)
+        rotated, b = series(True)
+        self.assertEqual(same, rotated)
+        self.assertNotEqual(a, b)
+        self.assertEqual(f.comparisons(a), f.comparisons(b))
+        with self.assertRaises(ValueError):
+            f.summarize(b, [bytes(32)]*len(f.EPOCHS))
+
+    def test_forecast_observations(self):
+        import forecast_cost as f
+        from contextlib import redirect_stdout
+        import io
+        _, roots, metadata = f.corpus()
+        with redirect_stdout(io.StringIO()):
+            report = f.check(f.OUT, roots, metadata)
+        self.assertEqual(report["inputs"]["measurements"], 19200)
+        self.assertEqual(report["results"]["reference"]["ns"]["median"], 1337618)
+        self.assertEqual(report["results"]["packed"]["allocatedBytes"]["median"], 3120192)
+        raw = f.zstandard.ZstdDecompressor().decompress((f.OUT/"timings.bin.zst").read_bytes())
+        delta = f.comparisons(raw)["carry minus reference"]
+        self.assertEqual(delta["pairedMedianNs"], -90962.5)
+        self.assertEqual(delta["positionMedianDeltaNs"][0], 18207)
+        self.assertTrue(all(x < 0 for x in delta["positionMedianDeltaNs"][1:]))

@@ -1,0 +1,17 @@
+{
+  "commit": "ec58ce95be2c5f38cda8257dfd9e690ecb698f55",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53304796686/job/165078469489",
+  "started": "2027-01-02T13:36:30Z",
+  "completed": "2027-01-02T14:02:36Z",
+  "conclusion": "success",
+  "archives": [
+    {
+      "digest": "sha256:55a3b4e7928b8f2be3eb86fc8a15d771ea0b2089d1d8e143077591aa4040585d",
+      "id": 18468633717,
+      "name": "v2-forecast-cost",
+      "size_in_bytes": 196807
+    }
+  ],
+  "summarySha256": "108a8d69ec34617247da80dc04bca4740f772a8b970a1570a7620faa3841ca00",
+  "seriesSha256": "e2728278e9b86f503656e2c6366c19f61d0d2c08bbb907786d1995a5ae6150dc"
+}

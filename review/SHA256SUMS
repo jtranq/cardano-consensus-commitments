@@ -1,4 +1,4 @@
-2b0b53212b51fe250f031818433968e3c02036bc81cf52d7933a37452f2ffd0d  ../.github/workflows/candidate.yml
+d3037ee4938735c9223faa12a3ac0ac55a1a5e0497d3097ecc99bee80d965ea1  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 acfda8588cdf3074a7d463523e0c808c048bb0ccc54fed50b094c28f07091152  ../.github/workflows/recheck.yml
 888f691d58f2d0710b69a5a894375830e3488f0a008f92efb125622d7f48d58e  ../.github/workflows/replay-evidence.yml
@@ -51,7 +51,7 @@ ebc6f8eeb19f42f46f3a0d703a1788e531156a593ee556aea122e3c41ec1684e  ../readiness/f
 979d5e50c915829e4804cf3c0543ad744429d82cb5970ad4969389aa794d5513  ../readiness/forecast/Reference.in
 5d006846c6fd1e44a49a4b9eccbbd27bc0ccd078a1b0f4c3402395c07aba7a48  ../readiness/forecast/build.sh
 8b06747846481b226bb8b3ecb1c2bae73a13889ce7acd1488bfe4ec85d59b1d5  ../readiness/forecast/forecast-cost.cabal
-b0616f0ff3820ab85292e62508e9483398353fe7c5180e5f81d7f0b28dbc7aa7  ../readiness/forecast_cost.py
+ae9ecebab1328ddd2be47aeef865a1156247dff8a4dbd3b37e328237a5f85418  ../readiness/forecast_cost.py
 aef1cca9003f8da952f3cba504336a384f8ef2d8154c8c8c61b509e6d16b29c8  ../readiness/forge_replay.py
 c37e49644564021c866bd28c9ecbe7c6b5ce4211fc8742567273cdf0aa38a862  ../readiness/forge_report.py
 6b59d0a516420edb0c2ea68a032ea240df35c6c4295df7e3ee9897026b06f37a  ../readiness/fork_compare.py
@@ -138,7 +138,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-7543f2ced23aba223664d5c1a31439d7cabd3844e5b315c86b9a649a16d61ea4  ../readiness/test_qualification.py
+5a4cb1f092ffa05e78e94a2b81996d95677e8e1fa98aa85b5ffce5e3cd1e5ccb  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -224,6 +224,9 @@ d638d48a5f9a19abee73a06cda20133e3431068736607e132dae720e8dca073a  ../results/qua
 4f881908a7e57632578443fd2874ae69051e6bcd0bd242855f480977d5ccc0f5  ../results/qualification/delayed-timeout.json
 046abab9bc8cc76222be9b9fcf9ef9d7cbb45f26c9779aa3ab4fe8e258e47df6  ../results/qualification/distributions.json
 3df785c62e6898c35ab9781822b75c1ca4ab51ac213c1d6106a79c69aadcb528  ../results/qualification/forecast-stop.json.gz
+883efaa4cd904a236f0d61c4f5c2883850ba134c2a3465d01f12b569d93ffe82  ../results/qualification/forecast/evidence.json
+108a8d69ec34617247da80dc04bca4740f772a8b970a1570a7620faa3841ca00  ../results/qualification/forecast/summary.json
+e2728278e9b86f503656e2c6366c19f61d0d2c08bbb907786d1995a5ae6150dc  ../results/qualification/forecast/timings.bin.zst
 7aa35e91f6f89657507f4931f0ef03e043ca6b59241173087a84da3dd4c7f954  ../results/qualification/full-size-fork.json
 a7eed51ef1642a8ee4e07e1b01cd575ab74631ac5aede1bcd8f20abcfc4ff8d0  ../results/qualification/full-size-pair.json
 a4916bceb71523ec5ee662c295d62d52785c3aa894fa37707ff5f262da87d4c2  ../results/qualification/handoffs.json
@@ -321,7 +324,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 2545461baaa30a11f6b23f5673d65af500daa2d560f3c7e2244a43b069e269e3  ../review/burst.md
 13d435ecdf0d4a056052d4f4ee6d45870b7230ba99028a6b99978f80b9cb1714  ../review/cache.md
 83d4c4452f83ddaab383c6a979a9bf25bdc783d0abde970927cc7fd01053d6dc  ../review/combined.md
-c17b556bdbb7a841230a0a25a066d387027746b039cbc2bb4f4b1c0e96627b54  ../review/forecast-cost.md
+ff59edca37d228f9d1ff03b44042d35dfcccf02519090c418a2ab6cda958baf5  ../review/forecast-cost.md
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 6be2367b184b40be083f0318a570c202ad868b0c45e9ccbe684ed80973382d4a  ../review/mainnet-window.md
 e4b6921ef4b019e5d74207f4de150e24ccd32ad40bad9f8b8087dbd105e2abe6  ../review/manifest.json

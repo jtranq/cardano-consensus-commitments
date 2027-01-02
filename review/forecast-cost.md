@@ -50,3 +50,31 @@ Repeated calls in one process share CPU, heap and warmed maps. They do not provi
 The [first build](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53301861725/job/165069284618) passed the private and activation checks before failing in the new diagnostic. The pinned Ledger declares `type data KeyRole`, so the leaf signature needs `KeyHash StakePool`. GHC 9.6.7 rejected a promotion tick on that type. No measurements were made.
 
 For each comparison, also group calls on the same map in the same round. Check the median paired difference separately when the alternative ran earlier and later, with 1,920 comparisons per order. Compare the five positions separately by subtracting each arm's median at the same position. This can expose scheduling effects hidden by an overall median.
+
+## First native result
+
+The [second job](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53304796686/job/165078469489) on 2 January 2027 used an x86-64 Azure runner reporting AMD EPYC 9V45, GHC 9.6.7 and Cabal 3.12.1.0. The original producer and plan matched [the combined job](combined.md). A separate executable `44bf3030…` rejected the altered digest and passed the 910 preflight checks. All 19,200 timed calls returned the expected roots. The runner downloaded the two files and rechecked them. The [receipt](../results/qualification/forecast/evidence.json) records the archive digest and both file hashes. The [summary](../results/qualification/forecast/summary.json) and [compressed rows](../results/qualification/forecast/timings.bin.zst) were recovered from the job log against both sets of hashes.
+
+| Method | Median, ms | p99, ms | Maximum, ms | Median allocated bytes | Calls with GC / 3,840 | Major GCs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| reference | 1.338 | 1.560 | 22.728 | 5,200,976 | 3,840 | 1 |
+| concatOnly | 1.326 | 1.514 | 2.734 | 5,178,368 | 3,840 | 0 |
+| carry | 1.244 | 1.515 | 13.375 | 4,658,296 | 3,840 | 1 |
+| concatParents | 1.251 | 1.534 | 3.140 | 4,635,664 | 3,840 | 0 |
+| packed | 1.265 | 1.486 | 2.645 | 3,120,192 | 2,876 | 0 |
+
+All four alternatives had lower medians on all 32 maps. For the single expression change the smallest difference was only 46 ns. Its paired median was **20.6 µs slower** when run before the reference and **40.7 µs faster** when run after it. Treat that speed advantage as uncertain.
+
+The ordinary streaming fold saved 7.0% of the overall median time and 10.4% of median allocation. It beat the reference in 3,065 of 3,840 paired calls. But its median in **first position** on a map was 18.2 µs slower than the reference in first position. At each of the next four positions it was 89.9–94.3 µs faster. A boundary normally evaluates a new map once. Repeated access may favor a different implementation. The packed encoder saved 40.0% of the reference's median allocation but was slower overall than the ordinary fold. Only the packed method produced calls without a collection in this configuration.
+
+## Reuse and nursery controls
+
+Cross immediate map reuse with two nursery sizes in four fresh processes using the identical diagnostic binary and plan. Run the immediate schedule with a 4 MiB nursery, the rotated schedule at 4 MiB, the rotated schedule at 32 MiB, then immediate reuse at 32 MiB. This fixed order leaves potential process drift. The 32 MiB setting also appears in the [replay command](../readiness/v2_window.py). Keep one capability and all other runtime options fixed. Rotation interleaves the 32 maps between methods, preserving the full sequence of methods for each epoch. At least 30 other calls separate visits to the same map. This does not force a hardware cache miss or reproduce the first evaluation of a lazy ledger snapshot.
+
+The current workflow runs all four controls with `forecast_cost` selected. The first experiment alone can still be reproduced with the original commands above. Run the first command below to check the retained first measurement offline. The following commands create and check a fresh set of controls.
+
+```sh
+python3 readiness/forecast_cost.py
+python3 readiness/forecast_cost.py new-controls --controls --run "$V2"
+python3 readiness/forecast_cost.py new-controls --controls
+```
