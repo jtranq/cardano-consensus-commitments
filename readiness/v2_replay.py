@@ -27,6 +27,7 @@ ROW = Struct(">28sQ32s")
 COUNT = 638103
 ORDER = "91afd4df5bcb302e90922c71b8a130aa5d7902b868388fc31c6e4097a50a5c3e"
 PIN = "f6713f56e39358573961ee1f349ac0863e3b05a014a2775679fd3f4e12a21dad"
+OBSERVER_PIN = "e6cfca861f76a5c8c8a8f982458e5a06a0187a4fa09beb25137c7d20dfcae878"
 CODEC = "4131957b2b84a669abecb1fdd56250b53cae422851726d82b25844359e6d27a4"
 CODEC_PATH = "ledger/libs/cardano-protocol/src/Cardano/Protocol/Praos/BlockHeader.hs"
 MODULE_PATH = ("consensus/ouroboros-consensus-cardano/src/shelley/"
@@ -42,11 +43,13 @@ def input_record(identities, *, analyser=True):
     receipts = {}
     for name in (("honest", "v2-analyser") if analyser else ("honest",)):
         plan = name + ".plan.json"
-        expected = [(CODEC, CODEC_PATH), (PIN, MODULE_PATH),
+        module = PIN if name == "honest" else OBSERVER_PIN
+        expected = [(CODEC, CODEC_PATH), (module, MODULE_PATH),
                     (identities[name], name), (identities[plan], plan)]
         data = "".join(f"{key}  {path}\n" for key, path in expected).encode()
         receipts[name] = sha256(data).hexdigest()
-    return dict(codec=CODEC, commitment=PIN, receipts=receipts)
+    return dict(codec=CODEC, commitment=PIN, observerModule=OBSERVER_PIN if analyser else None,
+                receipts=receipts)
 
 
 def build_inputs(build, *, analyser=True):
@@ -58,7 +61,7 @@ def build_inputs(build, *, analyser=True):
     report = input_record(ids, analyser=analyser)
     for name in tools:
         require(digest(build / (name + ".inputs")) == report["receipts"][name],
-                "different decoder, commitment, executable or plan")
+                f"{name}: different decoder, commitment, executable or plan")
     return report
 
 

@@ -1208,23 +1208,38 @@ class V2Replay(unittest.TestCase):
 
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
+            module = root / v.MODULE_PATH
+            module.parent.mkdir(parents=True)
+            module.write_bytes((v.ROOT / "devnet/v2/Commitment.hs").read_bytes())
             for tool in ("honest", "v2-analyser"):
+                if tool == "v2-analyser":
+                    subprocess.run(["git", "apply", "--include=" + str(module.relative_to(root / "consensus")),
+                                    v.ROOT / "readiness/v2-replay.patch"], cwd=root / "consensus", check=True)
+                    self.assertEqual(v.digest(module), v.OBSERVER_PIN)
                 plan = tool + ".plan.json"
                 (root / tool).write_bytes(tool.encode())
                 (root / plan).write_bytes(plan.encode())
                 (root / (tool + ".inputs")).write_text(
-                    f"{v.CODEC}  {v.CODEC_PATH}\n{v.PIN}  {v.MODULE_PATH}\n"
+                    f"{v.CODEC}  {v.CODEC_PATH}\n{v.digest(module)}  {v.MODULE_PATH}\n"
                     f"{v.digest(root / tool)}  {tool}\n{v.digest(root / plan)}  {plan}\n")
             full = v.build_inputs(root)
             self.assertEqual(full["codec"], v.CODEC)
             self.assertEqual(set(v.build_inputs(root, analyser=False)["receipts"]), {"honest"})
-            for path in root.iterdir():
+            for path in filter(Path.is_file, root.iterdir()):
                 original = path.read_bytes()
                 path.write_bytes(original.replace(v.CODEC.encode(), b"0"*64)
                                  if path.suffix == ".inputs" else original + b"!")
                 with self.subTest(path=path.name), self.assertRaisesRegex(ValueError, "decoder"):
                     v.build_inputs(root)
                 path.write_bytes(original)
+            for name, old, replacement in (("honest", v.PIN, v.OBSERVER_PIN),
+                                            ("v2-analyser", v.OBSERVER_PIN, v.PIN)):
+                path = root / (name + ".inputs")
+                original = path.read_text()
+                path.write_text(original.replace(old, replacement))
+                with self.assertRaisesRegex(ValueError, name):
+                    v.build_inputs(root)
+                path.write_text(original)
 
     def test_ledger_csv_and_disk_order(self):
         from io import StringIO
