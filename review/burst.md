@@ -50,6 +50,8 @@ The [receipts](../results/qualification/burst/evidence.json) pin both ZIPs and t
 
 ## Reproduce
 
+A [fresh runner](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53279537619/job/164998821309) reproduced the evidence after retrieving both original ZIPs. A second pass used those files locally with the workflow token removed.
+
 Use the [same dependencies and node build](sustained.md#reproduction). Keep node and CLI paths absolute. Each new run requires a fresh output directory. The workflow retains the public data from the three signed cases, downloads it by archive ID, checks the upload hash and repeats the audits against its private suite.
 
 ```sh

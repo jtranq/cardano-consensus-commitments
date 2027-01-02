@@ -1,0 +1,159 @@
+{
+  "commit": "157eb2662be6e131cfec8d2d4a08a064236358ee",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53279537664/job/164998821924",
+  "started": "2027-01-02T09:38:43Z",
+  "completed": "2027-01-02T10:38:08Z",
+  "conclusion": "success",
+  "suiteSha256": "6259338b2a4c27d6ed4962865b61e7667d37d45232db388050b4f6e1b45487bf",
+  "archives": [
+    {
+      "digest": "sha256:4bcd2f05bb05af63c6aff289664c6c3e71c0e175e82a5d0f6c9ccb8f18453f49",
+      "id": 18458069433,
+      "name": "v2-public-evidence",
+      "size_in_bytes": 1871829
+    },
+    {
+      "digest": "sha256:17499f61b003a4b725b742e170c89c7e874b637e9cf2ecafaaf63d986ebcfae2",
+      "id": 18459953241,
+      "name": "v2-extended",
+      "size_in_bytes": 79051891
+    }
+  ],
+  "extended": {
+    "summarySha256": "ed53af8a5f48d74c0200f5cf04dbcf49ad5ed0f789d54f78c956ab8b91b53cd5",
+    "snapshotsSha256": "429d76cc27ba112a6f41b3715f6dfc67ee427b6b190f250440cd3cc84f545571",
+    "samples": [
+      {
+        "height": 0,
+        "sent": 0,
+        "included": 0
+      },
+      {
+        "height": 319,
+        "sent": 1049,
+        "included": 1049
+      },
+      {
+        "height": 661,
+        "sent": 1945,
+        "included": 1945
+      },
+      {
+        "height": 986,
+        "sent": 3005,
+        "included": 3005
+      },
+      {
+        "height": 1366,
+        "sent": 4369,
+        "included": 4369
+      },
+      {
+        "height": 1810,
+        "sent": 6162,
+        "included": 6162
+      },
+      {
+        "height": 2518,
+        "sent": 9448,
+        "included": 9448
+      },
+      {
+        "height": 3176,
+        "sent": 28092,
+        "included": 27980
+      },
+      {
+        "height": 3905,
+        "sent": 52959,
+        "included": 52959
+      },
+      {
+        "height": 4698,
+        "sent": 66267,
+        "included": 66267
+      },
+      {
+        "height": 5726,
+        "sent": 77931,
+        "included": 77931
+      },
+      {
+        "height": 6924,
+        "sent": 91792,
+        "included": 91792
+      },
+      {
+        "height": 8200,
+        "sent": 101369,
+        "included": 101369
+      }
+    ]
+  },
+  "signed-extended": {
+    "summarySha256": "9e5126492be12c2c9099064e79377bb14f7d80c023ac8ece548aa0989a1ffbfd",
+    "snapshotsSha256": "60c1f485d016e41126cffa31396c80f6b08ba1909a8feb898a09cbacf5caf83d",
+    "samples": [
+      {
+        "height": 0,
+        "sent": 0,
+        "included": 0
+      },
+      {
+        "height": 331,
+        "sent": 1085,
+        "included": 1085
+      },
+      {
+        "height": 677,
+        "sent": 2023,
+        "included": 2023
+      },
+      {
+        "height": 1006,
+        "sent": 3059,
+        "included": 3059
+      },
+      {
+        "height": 1406,
+        "sent": 4476,
+        "included": 4476
+      },
+      {
+        "height": 1923,
+        "sent": 6615,
+        "included": 6615
+      },
+      {
+        "height": 2625,
+        "sent": 10886,
+        "included": 10847
+      },
+      {
+        "height": 3383,
+        "sent": 36290,
+        "included": 36201
+      },
+      {
+        "height": 4338,
+        "sent": 60421,
+        "included": 60408
+      },
+      {
+        "height": 5551,
+        "sent": 75938,
+        "included": 75938
+      },
+      {
+        "height": 6893,
+        "sent": 91567,
+        "included": 91567
+      },
+      {
+        "height": 8200,
+        "sent": 101369,
+        "included": 101369
+      }
+    ]
+  }
+}

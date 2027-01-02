@@ -65,6 +65,7 @@ def check(sample, summary, raw, settings, *, binary=pair.NODE_SHA256):
     policy = sample["policy"]
     pair.require(policy and policy["intervalSlots"] == settings["SnapshotInterval"]
                  and policy["slotLengthSeconds"] == 0.01 and policy["rateLimitSeconds"] == 1
+                 and policy["securityParam"] == run.K and policy["offsetSlots"] == 0
                  and policy["numOfDiskSnapshots"] == settings["NumOfDiskSnapshots"]
                  and policy["writeDelayMinSeconds"] == policy["writeDelayMaxSeconds"] == 0
                  and policy["intervalSeconds"] == settings["SnapshotInterval"] / 100,
@@ -75,7 +76,7 @@ def check(sample, summary, raw, settings, *, binary=pair.NODE_SHA256):
         pair.require(settings == EPOCH and not policy["mismatches"], "unexpected warning")
     first, last = seconds(sample["first"]), seconds(sample["last"])
     closing = False
-    previous, durations = first, []
+    previous, durations, writes = first, [], []
     for event in sample["edges"]:
         when = seconds(event["time"])
         pair.require(previous <= when <= last, "out-of-order snapshot event")
@@ -83,6 +84,7 @@ def check(sample, summary, raw, settings, *, binary=pair.NODE_SHA256):
         if closing:
             pair.require(type(edge) in (int, float) and edge > 0, "expected snapshot completion")
             durations.append(edge)
+            writes.append((previous, when))
         else:
             pair.require(edge == "Starting", "expected snapshot start")
         previous = when
@@ -93,9 +95,14 @@ def check(sample, summary, raw, settings, *, binary=pair.NODE_SHA256):
         and series[r["height"]][3] > 0 for r in recovered)
         and [r["tx"] for r in recovered] == [r["tx"] for r in summary.get("slowSubmissions", [])],
         "missing completed snapshot or retry")
+    # The adoption timestamp describes successful inclusion, not the rejected attempt.
+    # Keep incomplete writes out of both the duration sum and this overlap calculation.
+    overlaps = [i for row in recovered for i, (start, end) in enumerate(writes, 1)
+                if start <= seconds(row["time"]) < end]
     return dict(completed=len(durations), outstanding=closing, elapsedSeconds=round(last-first, 3),
                 completedSeconds=round(sum(durations), 3), medianSeconds=round(median(durations), 3),
                 maxSeconds=round(max(durations), 3), slowRetries=len(recovered),
+                completedWritesAtRetryAdoption=overlaps,
                 gapsAtLeastFiveSeconds=sum(r[1] >= 500 for r in series[1:]))
 
 
@@ -162,7 +169,7 @@ def diagnostic(folder, *, create=False, extended=False, suite=None):
 def compare():
     folder = sustained.HISTORY.parent / "sustained"
     reports = {}
-    for name in ("stock", "sensitivity", "extended"):
+    for name in ("stock", "sensitivity", "extended", "signed-extended"):
         sample = read(folder / (name + "-snapshots.json"))
         summary = read(folder / (name + ".json"))
         raw = zstandard.ZstdDecompressor().decompress((folder / (name + ".bin.zst")).read_bytes())
@@ -171,7 +178,8 @@ def compare():
             run.verify_trace(summary, raw)
             reports[name] = check(sample, summary, raw, DEFAULT)
         else:
-            reports[name] = verify(summary, raw, sample, extended=name == "extended")
+            build = read(run.COMBINED)["manifest"]["tools"]["build"]["candidate"] if name == "signed-extended" else None
+            reports[name] = verify(summary, raw, sample, extended=name != "sensitivity", build=build)
         reports[name].update(blocks=summary["blocks"], demand=summary["transactions"],
                              scriptsAfterRestart=summary.get("trafficAfterReopening", True))
     return reports
@@ -180,7 +188,7 @@ def compare():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, nargs="?")
-    parser.add_argument("--compare", action="store_true", help="recompute the retained stock diagnostics")
+    parser.add_argument("--compare", action="store_true", help="recompute retained stock and signed observations")
     parser.add_argument("--extended", action="store_true", help="select an 8,192-row window")
     parser.add_argument("--suite", type=Path, help="require a signed extended run on the combined build")
     parser.add_argument("--run", type=Path, nargs=2, metavar=("NODE", "CLI"))

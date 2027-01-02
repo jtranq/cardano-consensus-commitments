@@ -40,9 +40,39 @@ The [extended stock pair](../results/qualification/sustained/extended.json) matc
 
 The [producer log extract](../results/qualification/sustained/extended-snapshots.json) records 11 completed writes totaling 462.674 seconds over 1,676.855 seconds between observed endpoints, with 19 slot gaps of at least five seconds. One submission received a `MempoolTxTooSlow` rejection after 14.841 seconds and succeeded on the one allowed retry. The longer interval eliminated the configuration warning. The slow retry means interval choice alone is insufficient. For future runs, retain separate submission, admission, GC, snapshot and device timing before diagnosing pauses. This longer run uses stock headers. The successful longer observation leaves the shorter missed restart in the record.
 
+## Signed restart under continuing demand
+
+The [candidate run](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53279537664/job/164998821924) used the same node binary and Cabal plan as the [30-epoch replay](replay-evidence.md). The producer and relay agreed byte for byte on **8,201 signed blocks**, ending at private slot 152,708. All 11 observed epochs included Plutus V2 spends. The independent checker verified 63,250 current and forecast pool openings and rejected 442,750 mutations. The runner downloaded the archive by ID, verified the upload digest and reproduced the original summary and producer events.
+
+| Observation | [Stock](../results/qualification/sustained/extended.json) | [Signed candidate](../results/qualification/sustained/signed-extended.json) |
+| --- | ---: | ---: |
+| Transactions included | 101,369 | 101,369 |
+| Script spends | 32,925 | 32,925 |
+| Producer height at confirmed stop | 2,649 | 2,624 |
+| Producer height at restart request | 3,176 | 2,720 |
+| Transactions during confirmed outage | 17,134 | 2,269 |
+| Script spends during confirmed outage | 7,858 | 939 |
+| Producer height at socket reopening | 4,324 | 3,374 |
+| Transactions after socket reopening | 41,312 | 65,522 |
+| Script spends after socket reopening | 10,731 | 19,136 |
+| Final relay height | 8,205 | 8,204 |
+| Maximum scheduled backlog | 671 | 422 |
+| p99 inclusion lag in producer blocks | 8 | 6 |
+| Slow submissions retried | 1 | 2 |
+
+The signed producer crossed from epoch five to six during the confirmed outage. We exclude the time between the restart request and socket reopening from both activity counts. Opening the socket precedes the end of catch-up. The relay's reproduced chain establishes recovery. The backlog reached zero by the end of demand in both runs.
+
+The [signed event record](../results/qualification/sustained/signed-extended-snapshots.json) contains ten completed snapshot writes totaling 274.098 seconds during 1,526.560 seconds between observed endpoints. The maximum write duration was 31.522 seconds. Two transactions received explicit slow-submission rejections after 5.575 and 5.626 seconds. Both succeeded on retry and appeared at heights 3,331 and 5,059.
+
+### When retries appeared on chain
+
+Across the four runs with producer event records, all nine retried transactions appeared in adopted blocks during completed snapshot writes. To reproduce this observation, number completed writes from one and compare each retry's adoption timestamp with every write's half-open interval from start to completion. The original stock run yielded writes 32, 32, 33, 34, 35 and 36. The shorter sensitivity trial had no retries. Extended stock yielded write 7 and extended v2 yielded writes 6 and 8.
+
+This observation concerns **successful inclusion**. It cannot locate the start of admission or identify the cause of a previous timeout. We lack equivalent timestamps for the complete population of successful transactions. Hosts, leader schedules and outage lengths differ. The observations support collecting synchronized admission, runtime, disk and snapshot traces in a controlled pilot. They cannot measure incremental v2 overhead, establish that changing snapshot frequency fixes slow submissions or justify a wire-format change.
+
 ## Recheck or run
 
-Install the repository dependencies and use the stock Linux 11.2.4 executables. The first command verifies the retained timing and adoption series. It checks the producer policy, event ordering, slot and transaction counts, retry identities, and whether script traffic followed the cold restart. A fresh run uses newly generated keys and an empty output directory. An empty post-restart interval is recorded as a failed coverage condition. The diagnostic reports it even when every transaction was included.
+Install the repository dependencies. The first command verifies all four retained timing and adoption series. It checks the producer policy, event ordering, slot and transaction counts, retry identities, and whether script traffic followed the cold restart. For a fresh stock run use the Linux 11.2.4 executables, newly generated keys and an empty output directory. An empty post-restart interval is recorded as a failed coverage condition. The diagnostic reports it even when every transaction was included.
 
 ```sh
 python3 readiness/snapshot_pressure.py --compare
@@ -57,4 +87,12 @@ The signed exercise uses the [candidate workflow](../.github/workflows/candidate
 ```sh
 gh workflow run candidate.yml --ref main -f extended=true
 python3 readiness/snapshot_pressure.py "$EXTENDED" --extended --suite "$SUITE"
+```
+
+The [receipts](../results/qualification/sustained/evidence-extended.json) bind the extended summaries, epoch progress, timing records and original signed archives. Check the compact records directly or [save the original ZIPs](sustained.md#preserve-the-original-archives) for independent reprocessing.
+
+```sh
+python3 readiness/sustained_evidence.py --extended
+python3 readiness/sustained_evidence.py --extended --save-zips extended-zips
+python3 readiness/sustained_evidence.py --extended --zips extended-zips
 ```

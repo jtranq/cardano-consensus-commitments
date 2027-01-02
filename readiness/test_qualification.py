@@ -2023,6 +2023,10 @@ class Sustained(unittest.TestCase):
         self.assertFalse(observed["sensitivity"]["scriptsAfterRestart"])
         self.assertTrue(observed["extended"]["scriptsAfterRestart"])
         self.assertEqual(observed["extended"]["demand"], 101369)
+        self.assertEqual(observed["signed-extended"]["completed"], 10)
+        self.assertEqual(observed["signed-extended"]["demand"], 101369)
+        self.assertEqual([r["completedWritesAtRetryAdoption"] for r in observed.values()],
+                         [[32, 32, 33, 34, 35, 36], [], [7], [6, 8]])
         raw = p.zstandard.ZstdDecompressor().decompress((root / "sensitivity.bin.zst").read_bytes())
         sample = p.read(root / "sensitivity-snapshots.json")
         report = p.read(root / "sensitivity.json")
@@ -2039,3 +2043,21 @@ class Sustained(unittest.TestCase):
                        dict(traffic="f"*64), dict(linkBytes=0), dict(relayPeakKiB=[1])):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 p.run.verify_demand(longer | change, p.run.FULL, extended=True)
+
+    def test_signed_restart_proofs_and_trace(self):
+        import sustained_evidence as e
+        evidence = e.run.read(e.ROOT / "evidence-extended.json")
+        reports = e.check(evidence, extended=True)
+        signed = reports["signed-extended"]
+        self.assertEqual(signed["postRestartDemand"]["transactions"]["total"], 65522)
+        self.assertEqual(signed["offlineDemand"]["transactions"]["total"], 2269)
+        self.assertEqual(sum(p["valid"] for p in signed["boundaryProofs"]), 63250)
+        self.assertEqual(sum(p["rejected"] for p in signed["boundaryProofs"]), 442750)
+        build = e.run.read(e.run.COMBINED)["manifest"]["tools"]["build"]["candidate"]
+        with self.assertRaisesRegex(ValueError, "different extended receipt"):
+            e.verify_extended("signed-extended", evidence["signed-extended"] |
+                              dict(snapshotsSha256=evidence["extended"]["snapshotsSha256"]), build)
+        for change in (dict(plan="f"*64), dict(boundaryProofs=signed["boundaryProofs"][:-1]),
+                       dict(postRestartDemand=signed["offlineDemand"])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                e.run.verify(signed | change, build, e.run.FULL, extended=True)

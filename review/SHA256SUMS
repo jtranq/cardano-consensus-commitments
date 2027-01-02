@@ -104,7 +104,7 @@ bbded33ad3a5cb4ca7aceeeae00a9c9d66327df0a4c6a41cc442aaf7d3285e12  ../readiness/s
 c44e77eb993f6daf07c8548f0cea604a9fa0dade8b6548cc67a441297855cf46  ../readiness/site_latency.py
 a7e717f6d07cc549c4cb6429fc4ac2d85f08ba5f6a590d4dc08bcbf055f1c71e  ../readiness/site_timing.py
 a6920842935773cc4f8a862b156bca242594efc47fa2e0f96f7fc0cfc07b6bf8  ../readiness/sites_report.py
-1159957032ff63854d1cb9c6e97f2e041e0c84fd5de91495af98de388075226c  ../readiness/snapshot_pressure.py
+571a49c304e54ed720d95ae8602d8d31bc250729283ce5b78c241b2a24e388a8  ../readiness/snapshot_pressure.py
 54caee02fa046dd531761cdb51ec83e2a7c4db4f3bdfa825f9f74da8057b27e7  ../readiness/sum.uplc
 1df0e53af30248d98d3bb2365ca0ec9dec4c366c40c9dcdc09349de972890cc0  ../readiness/sustained.py
 26a885715d8ca31659d078b2f5339f4b2e187b72004d07a84572de52af923d46  ../readiness/sustained_evidence.py
@@ -127,7 +127,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-a023c1562aa9680a0699f9167a494537313a2bdec41164905673a7bc0f9ca653  ../readiness/test_qualification.py
+bfe0fbe722be6e3d32ee5dda3a77cf43877e7cdf39290ab78c4a8fd9707ecdaa  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -245,6 +245,7 @@ bedb7581b82bad2043adbca6deb5b5e1b9409535b49a2e1aadf390757bf7c38e  ../results/qua
 eee44f8d7a90c85b1028aaaba1e2cbb5da074c8be8e34fdf7fac8d3b97b66e91  ../results/qualification/sustained-cutoff.bin
 7f1f825cb5048142766931a91d4867b2b6fae7936d119264b010331fd98e1ce6  ../results/qualification/sustained/candidate.bin.zst
 27769bc4544186c55e3133e07422ea1e89f525338385b89765898dd531a2b76c  ../results/qualification/sustained/candidate.json
+62154a45755e2d9e7d9976ac7d437d6cb6e98a0e08d17599afce21161176b90b  ../results/qualification/sustained/evidence-extended.json
 f13ce7f652d0a1a20bfc8e3bacd9bfb9f04ddd2dfa890e348fcc45fe83863d6d  ../results/qualification/sustained/evidence.json
 429d76cc27ba112a6f41b3715f6dfc67ee427b6b190f250440cd3cc84f545571  ../results/qualification/sustained/extended-snapshots.json
 d5776eb60bb4d068948242214a5b32d6876787d6edf2959be0046d6ffbe29a26  ../results/qualification/sustained/extended.bin.zst
@@ -254,6 +255,9 @@ ed53af8a5f48d74c0200f5cf04dbcf49ad5ed0f789d54f78c956ab8b91b53cd5  ../results/qua
 9133f4f76faf7d3bc9405a0982006188dc99a5a8822ba79ba5251115eba64195  ../results/qualification/sustained/sensitivity-snapshots.json
 b6d6ac8650dc4183e3c3bb5bdf9399721f16d7892be5703b02cf6e8ba8a622e0  ../results/qualification/sustained/sensitivity.bin.zst
 34a1c68fa967ec232f9be53e91383c360be7845ed8ec60ccbd2a29dcc1003fd9  ../results/qualification/sustained/sensitivity.json
+60c1f485d016e41126cffa31396c80f6b08ba1909a8feb898a09cbacf5caf83d  ../results/qualification/sustained/signed-extended-snapshots.json
+fdb2c1a68be18ec81a73588578960ed7547a0e05ecc210c3143e13c4af59acda  ../results/qualification/sustained/signed-extended.bin.zst
+9e5126492be12c2c9099064e79377bb14f7d80c023ac8ece548aa0989a1ffbfd  ../results/qualification/sustained/signed-extended.json
 7415efe683f552613b7f9a08cd55b21bf5862db46fa988db2b5cd0a677fe4c95  ../results/qualification/sustained/stock-snapshots.json
 cb18cb70b34d28db0f9dda52f640cd3e01e52602596eeed45d68409fe5d675fc  ../results/qualification/sustained/stock.bin.zst
 371b54d441adffde2c6d5e30bdfecd99cddbeccad976aafe4abde0847f72e87d  ../results/qualification/sustained/stock.json
@@ -296,7 +300,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 75f9e49fb3288834ffaa6c6737fbf62ce0d4f7404ae47fb744bb0299ec7631e7  ../results/readiness/wan/SHA256SUMS
 208e94d0e9b09ed05ad7229bd6d52803c3bc4fc932fbd1e35682da1b999dba4e  ../results/readiness/window/SHA256SUMS
 80a06be6420b78406997034873707d48007826e8752242eea520df8da8b74b47  ../review/activation.md
-d9796f9470702e3529d97f639379f8fad7aca326d5850be5c2d124517bd2b455  ../review/burst.md
+2545461baaa30a11f6b23f5673d65af500daa2d560f3c7e2244a43b069e269e3  ../review/burst.md
 13d435ecdf0d4a056052d4f4ee6d45870b7230ba99028a6b99978f80b9cb1714  ../review/cache.md
 83d4c4452f83ddaab383c6a979a9bf25bdc783d0abde970927cc7fd01053d6dc  ../review/combined.md
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
@@ -305,10 +309,10 @@ e4b6921ef4b019e5d74207f4de150e24ccd32ad40bad9f8b8087dbd105e2abe6  ../review/mani
 bf29be253c7ca4b460664889c1568a28bf0152be63e0af21177dfb59ea44b741  ../review/praos.md
 9b50f1bc60e56822a7098f4c92d879865f5c22f2c0cacbca45b5cdbb5a46c1d6  ../review/predecessor.md
 01bc3f08e12c35e843e19ad9c11719eefc637f7ff765ea4781990f1f49c686d8  ../review/public-rehearsal.md
-674fda250bb5377d3262c15d2d029eff1a235bf4e634b6db2c836f388ce6bc01  ../review/qualification.md
+93d1423595e0324e927c7081eac6dc242e9eea420e3894d648fc3638211cf6e7  ../review/qualification.md
 4b2c17b8062f56815fa1047853108ed767fb525aa7236f4e80b94cb2e9a30adf  ../review/replay-evidence.md
 55facad889d3ee78073210cb61d36942ec48b182ac787d77a335b398ea876b34  ../review/reproduction.md
-9842e3c286f1d632236db31efaaa33d09b9dacd67d8db7bcc0a73dc768dfd8c8  ../review/snapshot-pressure.md
+f0c9718609f49d5a3f85c11e2fe66729830dfda5746db20d365cd745e1a84e32  ../review/snapshot-pressure.md
 aca57bc40be7a333f69b7c9b8d0be9edb12e54ea02fb099335be439e8111829d  ../review/statistics.md
 d000c7aa56d133b712b44dfa38e3d7e1afc3ba22a45ec4d55b8aa58a7d216f38  ../review/sustained.md
 81d78fc212c38c6daf02e61ecf40e93f1d84f491e0036c6c8c0260f66643ac60  ../review/upstream.md
