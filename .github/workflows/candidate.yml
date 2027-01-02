@@ -21,6 +21,10 @@ on:
         type: boolean
         default: false
         description: Exercise 4,096 contiguous mainnet demand rows with distinct funded inputs
+      extended:
+        type: boolean
+        default: false
+        description: Require restart during 8,192 demand rows with a 14,000-slot snapshot interval
       burst_faults:
         type: boolean
         default: false
@@ -53,6 +57,7 @@ jobs:
       PROFILE: ${{ matrix.profile }}
       V2_BURST: ${{ matrix.profile == 'v2' && (inputs.burst_faults || (github.event_name == 'push' && contains(github.event.head_commit.message, '[burst-faults]'))) }}
       V2_SUSTAINED: ${{ matrix.profile == 'v2' && (inputs.sustained || (github.event_name == 'push' && contains(github.event.head_commit.message, '[sustained]'))) }}
+      V2_EXTENDED: ${{ matrix.profile == 'v2' && (inputs.extended || (github.event_name == 'push' && contains(github.event.head_commit.message, '[extended]'))) }}
       V2_HISTORY: ${{ matrix.profile == 'v2' && (inputs.mainnet_window || inputs.import_replay || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[mainnet-window]') || contains(github.event.head_commit.message, '[mainnet-30]')))) }}
       V2_LATE_CONTROLS: ${{ matrix.profile == 'v2' && (inputs.late_controls || (github.event_name == 'push' && contains(github.event.head_commit.message, '[late-controls]'))) }}
     runs-on: ubuntu-24.04
@@ -99,7 +104,7 @@ jobs:
       - name: Build the pinned node, run codec tests and compile the lifecycle checker
         run: |
           # Reproduce the combined run's build sequence before linking the observer.
-          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_BURST == true ]]; then
+          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_EXTENDED == true || $V2_BURST == true ]]; then
             export V2_LATE_CONTROLS=true
           fi
           bash devnet/build.sh "$RUNNER_TEMP/$PROFILE" "$PROFILE" --negative
@@ -238,6 +243,38 @@ jobs:
             "${{ steps.load_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/load-copy"
           cmp "$RUNNER_TEMP/load/summary.json" "$RUNNER_TEMP/load-copy/summary.json"
           python3 readiness/v2_sustained.py "$RUNNER_TEMP/load-copy" --suite "$RUNNER_TEMP/elections/suite.json"
+      - name: Repeat the extended snapshot exercise with signed commitments
+        id: extended
+        if: env.V2_EXTENDED == 'true'
+        timeout-minutes: 120
+        run: |
+          free -h
+          df -h "$RUNNER_TEMP"
+          python3 -u readiness/snapshot_pressure.py --extended "$RUNNER_TEMP/extended" --suite "$RUNNER_TEMP/elections/suite.json" \
+            --run "$RUNNER_TEMP/v2/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
+      - name: Retain the public extended trace and producer snapshot events
+        if: "!cancelled() && env.V2_EXTENDED == 'true' && steps.extended.outcome != 'skipped'"
+        id: extended_zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-extended
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/extended/network.cbor.gz
+            ${{ runner.temp }}/extended/adopted.bin.zst
+            ${{ runner.temp }}/extended/summary.json
+            ${{ runner.temp }}/extended/snapshots.json
+      - name: Reprocess the extended signed chain and snapshot events
+        if: steps.extended.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.extended_zip.outputs.artifact-id }}" \
+            "${{ steps.extended_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/extended-copy"
+          cmp "$RUNNER_TEMP/extended/summary.json" "$RUNNER_TEMP/extended-copy/summary.json"
+          python3 readiness/snapshot_pressure.py --extended "$RUNNER_TEMP/extended-copy" --suite "$RUNNER_TEMP/elections/suite.json"
       - name: Test signed invalid commitments and competing branches during the burst
         if: env.V2_BURST == 'true'
         id: burst

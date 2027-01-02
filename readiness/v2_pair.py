@@ -65,8 +65,9 @@ def trial(binary, cli, work, signed, fault=None, *, rows=None, outputs=MAINNET_O
     template = read(root / "shelley-genesis.json")
     genesis = seed_outputs(root, outputs, stream=True)
     if epoch_snapshots:
-        require(not signed and not fault and rows and outputs == MAINNET_OUTPUTS
-                and slot_ms == SLOT_MS, "snapshot diagnostic requires the stock full pair")
+        require(not fault and rows and outputs == MAINNET_OUTPUTS and slot_ms == SLOT_MS
+                and (not signed or rows == sustained.selection(extended=True)[0]),
+                "snapshot diagnostic requires the full pair and a registered workload")
         path = root / "config.json"
         config = read(path)
         settings = config["LedgerDB"]["Snapshots"]

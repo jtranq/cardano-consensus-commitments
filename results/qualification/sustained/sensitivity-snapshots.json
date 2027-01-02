@@ -1,0 +1,80 @@
+{
+  "settings": {
+    "SnapshotInterval": 14000,
+    "RateLimit": 1,
+    "NumOfDiskSnapshots": 2,
+    "MinDelay": 0,
+    "MaxDelay": 0
+  },
+  "policy": {
+    "intervalSeconds": 140,
+    "intervalSlots": 14000,
+    "kind": "ConfiguredSnapshotPolicy",
+    "mismatches": [],
+    "numOfDiskSnapshots": 2,
+    "offsetSlots": 0,
+    "rateLimitSeconds": 1,
+    "securityParam": 700,
+    "slotLengthSeconds": 0.01,
+    "writeDelayMaxSeconds": 0,
+    "writeDelayMinSeconds": 0
+  },
+  "edges": [
+    {
+      "time": "2027-01-02T07:52:25.87711794Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T07:52:53.241852531Z",
+      "edge": 27.364741185
+    },
+    {
+      "time": "2027-01-02T07:54:21.838954111Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T07:54:49.692962822Z",
+      "edge": 27.85400665
+    },
+    {
+      "time": "2027-01-02T07:56:09.107299701Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T07:56:38.817244333Z",
+      "edge": 29.709934802
+    },
+    {
+      "time": "2027-01-02T07:57:45.837750687Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T07:58:11.210114497Z",
+      "edge": 25.372350235
+    },
+    {
+      "time": "2027-01-02T07:59:24.574689922Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T07:59:53.789082739Z",
+      "edge": 29.214388821
+    },
+    {
+      "time": "2027-01-02T08:01:46.405940289Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:02:57.80984628Z",
+      "edge": 71.403909906
+    },
+    {
+      "time": "2027-01-02T08:04:17.356000072Z",
+      "edge": "Starting"
+    }
+  ],
+  "first": "2027-01-02T07:45:27.155390762Z",
+  "last": "2027-01-02T08:04:48.327161238Z",
+  "countsSha256": "9cf9e17f86228650aeecfad40dfa0c2770b9f1326ca4e4936e911e7cf39c8ba0",
+  "retries": []
+}

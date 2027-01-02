@@ -1,0 +1,122 @@
+{
+  "settings": {
+    "SnapshotInterval": 14000,
+    "RateLimit": 1,
+    "NumOfDiskSnapshots": 2,
+    "MinDelay": 0,
+    "MaxDelay": 0
+  },
+  "policy": {
+    "intervalSeconds": 140,
+    "intervalSlots": 14000,
+    "kind": "ConfiguredSnapshotPolicy",
+    "mismatches": [],
+    "numOfDiskSnapshots": 2,
+    "offsetSlots": 0,
+    "rateLimitSeconds": 1,
+    "securityParam": 700,
+    "slotLengthSeconds": 0.01,
+    "writeDelayMaxSeconds": 0,
+    "writeDelayMinSeconds": 0
+  },
+  "edges": [
+    {
+      "time": "2027-01-02T08:25:43.271780007Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:26:19.163968898Z",
+      "edge": 35.892342754
+    },
+    {
+      "time": "2027-01-02T08:27:42.495894035Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:28:21.699236708Z",
+      "edge": 39.203333081
+    },
+    {
+      "time": "2027-01-02T08:29:18.366502796Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:30:00.441264709Z",
+      "edge": 42.074757254
+    },
+    {
+      "time": "2027-01-02T08:30:56.575710479Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:31:21.036384477Z",
+      "edge": 24.460667108
+    },
+    {
+      "time": "2027-01-02T08:32:28.544280154Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:33:12.397118041Z",
+      "edge": 43.852796325
+    },
+    {
+      "time": "2027-01-02T08:34:59.446020864Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:35:43.830900189Z",
+      "edge": 44.384874353
+    },
+    {
+      "time": "2027-01-02T08:37:03.128088282Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:37:54.033123377Z",
+      "edge": 50.905027381
+    },
+    {
+      "time": "2027-01-02T08:39:07.024819558Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:39:49.317645377Z",
+      "edge": 42.292823624
+    },
+    {
+      "time": "2027-01-02T08:41:00.568041729Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:41:36.978348652Z",
+      "edge": 36.410299768
+    },
+    {
+      "time": "2027-01-02T08:42:55.662339009Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:43:46.826874758Z",
+      "edge": 51.164527233
+    },
+    {
+      "time": "2027-01-02T08:45:08.069257767Z",
+      "edge": "Starting"
+    },
+    {
+      "time": "2027-01-02T08:46:00.10195416Z",
+      "edge": 52.032653652
+    }
+  ],
+  "first": "2027-01-02T08:18:32.247623044Z",
+  "last": "2027-01-02T08:46:29.102844148Z",
+  "countsSha256": "f9c9be9f2c7bb04720740a1a5b02f46795d196c7c69cc8a96fa3537b652e6c19",
+  "retries": [
+    {
+      "tx": "c8f0843220fabaf2ba8f39dfacca4bab7d6e6c39e97ec99a09da0c15db6145e7",
+      "height": 3905,
+      "time": "2027-01-02T08:37:25.379933279Z"
+    }
+  ]
+}

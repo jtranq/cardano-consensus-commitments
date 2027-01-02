@@ -1284,6 +1284,15 @@ class V2Replay(unittest.TestCase):
             self.assertEqual((path / "network/ledger.csv").read_bytes(), b"verified")
             with self.assertRaises(FileExistsError):
                 archive.restore("org/repo", "11", expected, path)
+            original = Path(tmp) / "original.zip"
+            answers = [b"", b""]
+            with self.assertRaisesRegex(ValueError, "differs"):
+                archive.retrieve("org/repo", "11", "b"*64, original)
+            self.assertFalse(original.exists())
+            archive.retrieve("org/repo", "11", expected, original)
+            self.assertEqual(original.read_bytes(), raw)
+            with self.assertRaises(FileExistsError):
+                archive.retrieve("org/repo", "11", expected, original)
 
     def test_untouched_checkpoint_control(self):
         import v2_stock_replay as stock
@@ -1930,6 +1939,30 @@ class Sustained(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong candidate"):
             e.run.verify(runs["candidate"], dict(binary="a"*64, plan="b"*64), e.run.FULL)
 
+    def test_sustained_archives_require_original_zips(self):
+        import sustained_evidence as e
+        manifest = e.run.read(e.ROOT / "evidence.json")
+        with TemporaryDirectory() as tmp, patch.object(e, "retrieve") as online:
+            folder = Path(tmp)
+            for item in manifest["archives"]:
+                (folder / (item["name"] + ".zip")).write_text(item["name"])
+            with self.assertRaisesRegex(ValueError, "changed archive"):
+                e.check(manifest, zips=folder)
+            with self.assertRaisesRegex(ValueError, "one archive source"):
+                e.check(manifest, True, zips=folder)
+            online.assert_not_called()
+
+    def test_boundary_at_demand_cutoff(self):
+        import sustained_evidence as e
+        rows = e.sustained.selection(True)[0]
+        height = len(rows) + 8
+        observed = [(i, 1, 900, 0) for i in range(height+1)]
+        epochs = [dict(blocks=height), dict(blocks=1)]
+        samples = [dict(height=i, sent=0, included=0) for i in (0, height, height)]
+        e.check_progress(samples, observed, epochs, burst=True)
+        with self.assertRaisesRegex(ValueError, "missing progress"):
+            e.check_progress(samples[:-1], observed, epochs, burst=True)
+
     def test_burst_anchor(self):
         import sustained as s
         rows, _, offset = s.selection(True)
@@ -1956,3 +1989,53 @@ class Sustained(unittest.TestCase):
                        dict(signedCommitments=True), dict(postRestartDemand=pilot["workload"]["adopted"])):
             with self.assertRaises(ValueError):
                 b.verify(pilot | change, observed, "partition", b.PILOT, None)
+
+    def test_burst_rejections_and_signed_partition(self):
+        import sustained_evidence as e
+        folder = e.ROOT.with_name("burst")
+        trials = e.check(e.run.read(folder / "evidence.json"), burst=True)
+        build = e.run.read(e.run.COMBINED)["manifest"]["tools"]["build"]["candidate"]
+        for name, height in (("missing", 681), ("incorrect", 633)):
+            summary = trials[name]
+            self.assertEqual(summary["validatedBlocks"], height)
+            trace = e.zstandard.ZstdDecompressor().decompress((folder / (name+".bin.zst")).read_bytes())
+            observed = list(e.sustained.OBS.iter_unpack(trace))
+            bad = summary["firstInvalid"]
+            for change in (dict(validatedBlocks=height+1), dict(validatedScripts=summary["scripts"]),
+                           dict(firstInvalid=bad | dict(supplied=bad["expected"])),
+                           dict(relayTip=summary["relayTip"] | dict(hash=bad["hash"])),
+                           dict(controlBinary=build["binary"]), dict(expectedBoundaryProofs=[])):
+                with self.subTest(mode=name, change=change), self.assertRaises(ValueError):
+                    e.v2_burst.verify(summary | change, observed, name, e.run.FULL, build)
+        signed = trials["partition"]
+        self.assertEqual((signed["rollbackBlocks"], signed["postRestartDemand"]["transactions"]["total"]),
+                         (77, 7874))
+
+    def test_snapshot_policy_and_late_reopening(self):
+        import snapshot_pressure as p
+
+        root = p.sustained.HISTORY.parent / "sustained"
+        observed = p.compare()
+        self.assertEqual([observed[key]["completed"] for key in ("stock", "sensitivity", "extended")],
+                         [37, 6, 11])
+        self.assertEqual([observed[key]["slowRetries"] for key in ("stock", "sensitivity", "extended")],
+                         [6, 0, 1])
+        self.assertFalse(observed["sensitivity"]["scriptsAfterRestart"])
+        self.assertTrue(observed["extended"]["scriptsAfterRestart"])
+        self.assertEqual(observed["extended"]["demand"], 101369)
+        raw = p.zstandard.ZstdDecompressor().decompress((root / "sensitivity.bin.zst").read_bytes())
+        sample = p.read(root / "sensitivity-snapshots.json")
+        report = p.read(root / "sensitivity.json")
+        with self.assertRaisesRegex(ValueError, "no observed traffic"):
+            p.run.verify_trace(report, raw)
+        for change in (dict(edges=sample["edges"][1:]), dict(policy=None),
+                       dict(settings=p.DEFAULT), dict(retries=[dict(tx="fake", height=0, time=sample["first"])])):
+            with self.assertRaises(ValueError):
+                p.check(sample | change, report, raw, p.EPOCH)
+        with self.assertRaisesRegex(ValueError, "incorrect restart coverage"):
+            p.verify(report | dict(trafficAfterReopening=True), raw, sample)
+        longer = p.read(root / "extended.json")
+        for change in (dict(networkMagic=1), dict(pools=1), dict(firstStakeChange=0),
+                       dict(traffic="f"*64), dict(linkBytes=0), dict(relayPeakKiB=[1])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                p.run.verify_demand(longer | change, p.run.FULL, extended=True)

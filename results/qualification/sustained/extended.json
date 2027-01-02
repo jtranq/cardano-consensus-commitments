@@ -1,0 +1,286 @@
+{
+  "tool": "stock",
+  "signedCommitments": false,
+  "networkMagic": 20261228,
+  "heapLimitMiB": 6000,
+  "slotMs": 10,
+  "epochLength": 14000,
+  "leadSeconds": 360,
+  "outputs": 10734520,
+  "pools": 2875,
+  "demandRows": 8192,
+  "perEpoch": [
+    {
+      "blocks": 319,
+      "transactions": 1043,
+      "scripts": 219,
+      "deposits": 259
+    },
+    {
+      "blocks": 342,
+      "transactions": 895,
+      "scripts": 110,
+      "deposits": 248
+    },
+    {
+      "blocks": 325,
+      "transactions": 1054,
+      "scripts": 188,
+      "deposits": 241
+    },
+    {
+      "blocks": 380,
+      "transactions": 1375,
+      "scripts": 262,
+      "deposits": 315
+    },
+    {
+      "blocks": 444,
+      "transactions": 1795,
+      "scripts": 339,
+      "deposits": 366
+    },
+    {
+      "blocks": 708,
+      "transactions": 3272,
+      "scripts": 659,
+      "deposits": 598
+    },
+    {
+      "blocks": 658,
+      "transactions": 18489,
+      "scripts": 8410,
+      "deposits": 642
+    },
+    {
+      "blocks": 729,
+      "transactions": 25024,
+      "scripts": 9999,
+      "deposits": 725
+    },
+    {
+      "blocks": 793,
+      "transactions": 13319,
+      "scripts": 3758,
+      "deposits": 770
+    },
+    {
+      "blocks": 1028,
+      "transactions": 11620,
+      "scripts": 2531,
+      "deposits": 972
+    },
+    {
+      "blocks": 1198,
+      "transactions": 13897,
+      "scripts": 4161,
+      "deposits": 1125
+    },
+    {
+      "blocks": 1277,
+      "transactions": 9586,
+      "scripts": 2289,
+      "deposits": 1159
+    }
+  ],
+  "transactions": 101369,
+  "scripts": 32925,
+  "blocks": 8201,
+  "tip": "fb663818c97ec3a9c99167118f48447bbccec2ef2a4267e5bcf6cc21140de3d1",
+  "lastSlot": 167710,
+  "firstStakeChange": 25900000000,
+  "hypotheticalSha256": "c036be0e9fb9bac31f18b8145190672f3d869e60a0beaf44384140fecc69ead8",
+  "slowSubmissions": [
+    {
+      "tx": "c8f0843220fabaf2ba8f39dfacca4bab7d6e6c39e97ec99a09da0c15db6145e7",
+      "reason": "MempoolTxTooSlow (14.840583935s) HardForkGenTxId {getHardForkGenTxId = S (S (S (S (S (S (Z (WrapGenTxId {unwrapGenTxId = txid: TxId {unTxId = SafeHash \"c8f0843220fabaf2ba8f39dfacca4bab7d6e6c39e97ec99a09da0c15db6145e7\"}})))))))}"
+    }
+  ],
+  "roots": [
+    "3054d0b0af8f94dc43393e401333b22c1bc908e5471988f43a0d0481072dfce6",
+    "3054d0b0af8f94dc43393e401333b22c1bc908e5471988f43a0d0481072dfce6",
+    "f697c49954290ded5dc7c727e7e25332053af182e9f49755fe8fa79e372740ae",
+    "d2839572c612fed4c71ed92ac3b62f5fd8fd27cb78f9935029459146fe33602a",
+    "e6a40601b648adc3cac5468c009f63434dcc227ca5fe861b5cf69517c5e1a63e",
+    "bfa723faa06b1a1e0e471275e90fd6a31e9256b2c4a1c42550785ecec234ff5c",
+    "ac8038ba48d0969964b1b87f016f3c28200c021c497b6aeb54ebf9d6a11940e1",
+    "9f9b3b59f0e1de2f1697371c5c8c56f8517227ad6b8554fad3ad9c37564c09a5",
+    "a5b76e3cc2ab3074d614b47d991b6f93614ba8348f97b69fb3562808f57fef98",
+    "56581abc9f3b83c1b8ef3d24e6ce49ab61bf592dfd177dc5ac61fadf7d31bfff",
+    "f04d56152c2d1bf72b9dd895bc3ec99e29ca15ee5009e701a1b710b57bba0675",
+    "69673632db456466cee747b2144ae6253fb9b57e6f8327c7d29365fef7f05d28",
+    "e1a46c3fdc64333b9396ca836ccb349f4be435c26e0e540f53f8385da9a976e8"
+  ],
+  "workload": {
+    "mainnet": {
+      "observationsSha256": "043aeea93aa9d01ba1f79ec088f1b2f3c814afc8520153a1b71330861132997e",
+      "offset": 90112,
+      "firstSlot": 192940973,
+      "lastSlot": 193110812,
+      "transactionBytes": 133628946,
+      "blocks": 8192,
+      "transactions": {
+        "total": 101369,
+        "zero": 772,
+        "p50": 7,
+        "p95": 46,
+        "p99": 64,
+        "maximum": 102
+      },
+      "blockBytes": {
+        "total": 140621078,
+        "zero": 0,
+        "p50": 7877,
+        "p95": 71186,
+        "p99": 89178,
+        "maximum": 89748
+      },
+      "steps": {
+        "total": 21400943704212,
+        "zero": 1812,
+        "p50": 865895115,
+        "p95": 14274029111,
+        "p99": 19774392025,
+        "maximum": 19999061097
+      },
+      "baseline": {
+        "blocks": 638103,
+        "blockBytes": 5637384934,
+        "transactions": 5570192,
+        "transactionBytes": 5093139576,
+        "steps": 601094529623419
+      }
+    },
+    "adopted": {
+      "blocks": 8201,
+      "transactions": {
+        "total": 101369,
+        "zero": 1778,
+        "p50": 5,
+        "p95": 52,
+        "p99": 68,
+        "maximum": 96
+      },
+      "blockBytes": {
+        "total": 140179213,
+        "zero": 0,
+        "p50": 6439,
+        "p95": 82911,
+        "p99": 89386,
+        "maximum": 89768
+      },
+      "steps": {
+        "total": 21401250000000,
+        "zero": 3345,
+        "p50": 650000000,
+        "p95": 14300000000,
+        "p99": 19500000000,
+        "maximum": 19500000000
+      }
+    },
+    "freshInputs": 101369,
+    "backlog": {
+      "peak": 671,
+      "afterDemand": 0,
+      "afterEightMore": 0,
+      "extraBlocks": 0
+    },
+    "blockBodyBytes": 133148859,
+    "scriptCounts": {
+      "bb1f9c3883882693947ee8e57c94ba50105157f2ab5baa62e89a197862f1bf74": 16463,
+      "656394b1fcc52d2d6c5f66cce40c8d3db6dc41c5fe423a72ddbf54704a08615f": 16462
+    },
+    "blockLag": {
+      "total": 230538,
+      "zero": 0,
+      "p50": 2,
+      "p95": 5,
+      "p99": 8,
+      "maximum": 50
+    }
+  },
+  "binary": "811e12bbc9bb035fa8f840d3fdab205abd53a2a46031a4eb05f434451f189ceb",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "traffic": "b5b9b474ae63a6d1f689a730adef47e3fb4dff7a12b0b167a61c2a426815645d",
+  "fundsBytes": 740845964,
+  "fundsSha256": "0321784aafca28121d0efe6fa10eaf632a0cae07d017a28e36790ba34f9942ac",
+  "genesis": "845a9cffc7902f4193a6c5e3363715cf2856d450637e7bf3c9b2dce9f98b3ca5",
+  "probes": {
+    "f930a501e1335e2d371283adb41f80e2c72f6ebf3b8b4968e579f2464ee49be7#0": 2000000,
+    "2b592bd9dad838fa001c4c9a68b78b4502b3620bee4dd624a862331bec221cfd#0": 2000000,
+    "96447ceefb75702d303e00df22195d2247c3d81f2bb1e56614bc7514e841b315#0": 2000000
+  },
+  "startupToProbesNs": 343630541213,
+  "peakKiB": 5790960,
+  "rejection": "PlutusV2 evaluation failed",
+  "outage": {
+    "before": 2598,
+    "stopped": 2649,
+    "offline": 3176,
+    "opened": 4324,
+    "after": 8205
+  },
+  "relayPeakKiB": [
+    5784680,
+    6314244
+  ],
+  "linkBytes": 148440587,
+  "archive": "28db5f536a4eec54a50b6bd076e18f3ee6258e8813ed65643762c92695f3d3ef",
+  "plan": null,
+  "offlineDemand": {
+    "blocks": 527,
+    "transactions": {
+      "total": 17134,
+      "zero": 40,
+      "p50": 31,
+      "p95": 66,
+      "p99": 77,
+      "maximum": 86
+    },
+    "blockBytes": {
+      "total": 26303948,
+      "zero": 0,
+      "p50": 49410,
+      "p95": 89421,
+      "p99": 89678,
+      "maximum": 89737
+    },
+    "steps": {
+      "total": 5107700000000,
+      "zero": 50,
+      "p50": 8450000000,
+      "p95": 19500000000,
+      "p99": 19500000000,
+      "maximum": 19500000000
+    }
+  },
+  "postRestartDemand": {
+    "blocks": 3876,
+    "transactions": {
+      "total": 41312,
+      "zero": 887,
+      "p50": 6,
+      "p95": 39,
+      "p99": 60,
+      "maximum": 96
+    },
+    "blockBytes": {
+      "total": 54060707,
+      "zero": 0,
+      "p50": 7548,
+      "p95": 51952,
+      "p99": 88411,
+      "maximum": 89729
+    },
+    "steps": {
+      "total": 6975150000000,
+      "zero": 1470,
+      "p50": 650000000,
+      "p95": 7150000000,
+      "p99": 14950000000,
+      "maximum": 19500000000
+    }
+  },
+  "trafficAfterReopening": true,
+  "adoptedSha256": "29440e052c7703223801c8bfa7f8ee0cbe17036e6109dba01e4c2b15e98b1113"
+}

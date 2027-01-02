@@ -89,3 +89,16 @@ python3 readiness/sustained_evidence.py --restore
 ```
 
 The second command uses GitHub CLI with Actions read access. It verifies the original private suite and the `v2-sustained` upload by artifact ID and SHA-256 and rechecks both downloaded chains. Archive retention was requested for 14 days. The compressed block series and summaries stay in this repository after expiration. To generate new evidence run the workflow in [Reproduction](#reproduction). New genesis keys and slot schedules produce different hashes.
+
+A [separate runner](https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53269919637/job/164967884093) retrieved and verified both original archives. The [snapshot study](snapshot-pressure.md) examines slow submissions on stock and includes a longer 8,192-row recovery exercise.
+
+### Preserve the original archives
+
+Use a new directory for each pair. The first command downloads both ZIPs through GitHub CLI and rechecks the run. The second uses only the local files and repository inputs. It needs no GitHub credentials. The reader checks file count, size and SHA-256 before extraction, then rebuilds the observations from the private suite and signed chain. Extra files and recompressed ZIPs fail the check. Keep the matching repository revision with the archives.
+
+```sh
+python3 readiness/sustained_evidence.py --save-zips sustained-zips
+python3 readiness/sustained_evidence.py --zips sustained-zips
+```
+
+Use the corresponding workload selector on both commands for any other published run. A local copy preserves the original evidence after GitHub expires the artifacts. It does not authenticate the chain outside the private fixture or prove independent operation.

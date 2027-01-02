@@ -13,7 +13,8 @@ import cbor2
 import zstandard
 
 import sustained
-from v2_capacity import CLI_SHA256, NODE_SHA256, SLOT_MS, audit_chain
+from election_trial import MAGIC
+from v2_capacity import CLI_SHA256, K, NODE_SHA256, SLOT_MS, audit_chain
 from v2_pair import (HEAP, LEAD, MAINNET_OUTPUTS, check_peer, identity, load_trial, read,
                      require, trial, write)
 
@@ -39,6 +40,7 @@ def report(folder, suite, profile, *, create=False):
     result.update(peer, archive=archive, plan=data.get("plan"))
     result["offlineDemand"] = sustained.describe(
         audit.observed[outage["stopped"]+1:outage["offline"]+1])
+    require(outage["opened"] < len(audit.observed)-1, "no observed traffic after restart")
     result["postRestartDemand"] = sustained.describe(audit.observed[outage["opened"]+1:])
     trace_file(folder, result, audit, create)
     verify(result, candidate(suite) if signed else None, profile)
@@ -55,11 +57,11 @@ def trace_file(folder, result, audit, create):
     verify_trace(result, raw, burst=audit.burst)
 
 
-def verify_trace(result, raw, *, burst=False):
+def verify_adoptions(result, raw, *, burst=False, extended=False):
     """Replay demand and script counts from the compact series without the network archive."""
     require(sha256(raw).hexdigest() == result["adoptedSha256"], "changed adoption trace")
     observed = list(sustained.OBS.iter_unpack(raw))
-    rows = sustained.selection(burst)[0]
+    rows = sustained.selection(burst, extended=extended)[0]
     plan = sustained.layout(rows)
     targets = [i for i, row in enumerate(rows) for _ in range(row[3])]
     pos = slot = 0
@@ -88,19 +90,25 @@ def verify_trace(result, raw, *, burst=False):
             and data["blockBodyBytes"] == sustained.totals(observed)[2]
             and data["backlog"] == sustained.backlog(rows, observed)
             and data["adopted"] == sustained.describe(observed), "inconsistent adoption metrics")
+    return observed
+
+
+def verify_trace(result, raw, *, burst=False):
+    observed = verify_adoptions(result, raw, burst=burst)
     if burst:
         return observed
     outage = result["outage"]
+    require(outage["opened"] < len(observed)-1, "no observed traffic after restart")
     require(result["offlineDemand"] == sustained.describe(observed[outage["stopped"]+1:outage["offline"]+1])
             and result["postRestartDemand"] == sustained.describe(observed[outage["opened"]+1:]),
             "different outage traffic")
 
 
-def verify_demand(result, profile, *, burst=False):
+def verify_demand(result, profile, *, burst=False, extended=False):
     """Check the receipt without trusting the run's own choice of profile or reference."""
     demand = result["workload"]
-    require(demand["mainnet"] == sustained.reference(burst), "wrong mainnet window")
-    rows = sustained.selection(burst)[0]
+    require(demand["mainnet"] == sustained.reference(burst, extended=extended), "wrong mainnet window")
+    rows = sustained.selection(burst, extended=extended)[0]
     observed = demand["adopted"]
     plan = sustained.layout(rows)
     counts = {sustained.digest(s).hex(): sum(t.script == s for t in plan)
@@ -124,11 +132,21 @@ def verify_demand(result, profile, *, burst=False):
             and all(e["scripts"] > 0 for e in epochs[:-1])
             and all(sum(e[k] for e in epochs) == result[k] for k in ("transactions", "blocks", "scripts"))
             and sum(e["deposits"] for e in epochs) == sum(r[3] > 0 for r in rows), "wrong epochs")
+    require(result["pools"] == 2875 and result["epochLength"] == 20 * K
+            and result["networkMagic"] == MAGIC and len(result["probes"]) == 3
+            and result["firstStakeChange"] == epochs[0]["deposits"] * sustained.PAYMENT > 0
+            and result["traffic"] == sha256(sustained.HISTORY.read_bytes()).hexdigest()
+            and result["roots"][0] == result["roots"][1] != result["roots"][2],
+            "wrong workload configuration or promotion")
+    if not burst:
+        require(result["linkBytes"] > 0 and len(result["relayPeakKiB"]) == 2
+                and all(type(n) is int and n > 0 for n in [result["peakKiB"], *result["relayPeakKiB"]]),
+                "incomplete process record")
     return epochs
 
 
-def verify(result, build, profile):
-    epochs = verify_demand(result, profile)
+def verify(result, build, profile, *, extended=False):
+    epochs = verify_demand(result, profile, extended=extended)
     outage = result["outage"]
     require(0 < outage["before"] <= outage["stopped"] and outage["stopped"] >= sustained.STOP
             and outage["stopped"] + sustained.MIN_OFFLINE <= outage["offline"]

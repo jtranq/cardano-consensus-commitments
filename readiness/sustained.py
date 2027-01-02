@@ -41,27 +41,33 @@ def totals(rows):
     return tuple(sum(col) for col in list(zip(*rows))[2:])
 
 
-@lru_cache(maxsize=1)
-def window():
+@lru_cache(maxsize=2)
+def window(length=ROWS):
     """Maximize the lowest of four ratios to the full-sample means. Ties go to the first."""
+    require(length in (ROWS, 2*ROWS), "unregistered demand length")
     raw = zstandard.ZstdDecompressor().decompress(HISTORY.read_bytes())
     require(len(raw) == 638103 * OBS.size and sha256(raw).hexdigest() == PIN, "different history")
     chunks = []
-    for offset in range(0, len(raw), ROWS * OBS.size):
-        chunk = raw[offset:offset+ROWS * OBS.size]
+    for offset in range(0, len(raw), length * OBS.size):
+        chunk = raw[offset:offset+length * OBS.size]
         chunks.append(totals(OBS.iter_unpack(chunk)))
     baseline = tuple(map(sum, zip(*chunks)))
-    count = len(raw) // (ROWS * OBS.size)
+    count = len(raw) // (length * OBS.size)
 
     def score(i):
         return min(Fraction(x, y) for x, y in zip(chunks[i], baseline, strict=True))
 
-    start = ROWS * max(range(count), key=score)
-    return tuple(OBS.iter_unpack(raw[start*OBS.size:(start+ROWS)*OBS.size])), baseline, start
+    start = length * max(range(count), key=score)
+    return tuple(OBS.iter_unpack(raw[start*OBS.size:(start+length)*OBS.size])), baseline, start
 
 
-def selection(burst=False):
+def selection(burst=False, *, extended=False):
     rows, baseline, offset = window()
+    if extended:
+        longer = window(2 * ROWS)
+        require(not burst and longer[0][:ROWS] == rows and longer[2] == offset,
+                "extended window lost its original prefix")
+        return longer
     if burst:
         # First row from 2560 onward that schedules a script on the second
         # transaction after reserving the initial collateral-creating transfer.
@@ -214,8 +220,8 @@ def backlog(rows, observed):
                 extraBlocks=len(observed)-cutoff)
 
 
-def reference(burst=False):
-    rows, baseline, start = selection(burst)
+def reference(burst=False, *, extended=False):
+    rows, baseline, start = selection(burst, extended=extended)
     return dict(observationsSha256=PIN, offset=start, firstSlot=rows[0][0], lastSlot=rows[-1][0],
                 transactionBytes=totals(rows)[2], **describe(rows),
                 baseline=dict(blocks=638103, blockBytes=baseline[0], transactions=baseline[1],
@@ -225,9 +231,10 @@ def reference(burst=False):
 class Audit:
     """Reconstruct activity from adopted CBOR, including input ownership and script budgets."""
 
-    def __init__(self, *, burst=False):
+    def __init__(self, *, burst=False, extended=False):
         self.burst = burst
-        self.rows = selection(burst)[0]
+        self.extended = extended
+        self.rows = selection(burst, extended=extended)[0]
         self.plan = layout(self.rows)
         self.count = len(self.plan)
         self.target = [i for i, r in enumerate(self.rows) for _ in range(r[3])]
@@ -319,7 +326,8 @@ class Audit:
         require(result["transactions"]["total"] == self.count
                 and abs(result["steps"]["total"] - totals(self.rows)[3]) <= BUDGET[1]//2,
                 "unmatched demand")
-        return dict(workload=dict(mainnet=reference(self.burst), adopted=result, freshInputs=self.count,
+        return dict(workload=dict(mainnet=reference(self.burst, extended=self.extended),
+                    adopted=result, freshInputs=self.count,
                     backlog=backlog(self.rows, self.observed),
                     blockBodyBytes=totals(self.observed)[2],
                     scriptCounts={digest(k).hex(): n for k, n in self.scripts.items()},

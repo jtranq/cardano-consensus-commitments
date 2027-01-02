@@ -11,7 +11,8 @@ import time
 from zipfile import ZipFile
 
 
-def restore(repo, artifact, expected, target):
+def retrieve(repo, artifact, expected, target):
+    """Publish the original ZIP only after its bytes match the upload receipt."""
     expected = expected.removeprefix("sha256:")
     if not re.fullmatch(r"[0-9a-f]{64}", expected) or not re.fullmatch(r"[1-9][0-9]*", artifact):
         raise ValueError("missing or invalid upload receipt")
@@ -36,6 +37,16 @@ def restore(repo, artifact, expected, target):
         with path.open("rb") as stream:
             if file_digest(stream, "sha256").hexdigest() != expected:
                 raise ValueError("downloaded zip differs from upload receipt")
+        path.rename(target)
+    print("Verified artifact", artifact, expected, flush=True)
+
+
+def restore(repo, artifact, expected, target):
+    if target.exists():
+        raise FileExistsError(target)
+    with TemporaryDirectory(dir=target.parent) as tmp:
+        path = Path(tmp) / "evidence.zip"
+        retrieve(repo, artifact, expected, path)
         dest = Path(tmp) / "verified"
         with ZipFile(path) as source:
             names = source.namelist()
@@ -44,7 +55,6 @@ def restore(repo, artifact, expected, target):
                 raise ValueError("unexpected archive members")
             source.extractall(dest)
         dest.rename(target)
-    print("Verified artifact", artifact, expected, flush=True)
 
 
 if __name__ == "__main__":

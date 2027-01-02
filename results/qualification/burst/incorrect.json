@@ -1,0 +1,236 @@
+{
+  "tool": "control",
+  "signedCommitments": false,
+  "networkMagic": 20261228,
+  "heapLimitMiB": 6000,
+  "slotMs": 10,
+  "epochLength": 14000,
+  "leadSeconds": 360,
+  "outputs": 10734520,
+  "pools": 2875,
+  "demandRows": 1024,
+  "perEpoch": [
+    {
+      "blocks": 318,
+      "transactions": 8307,
+      "scripts": 3976,
+      "deposits": 313
+    },
+    {
+      "blocks": 315,
+      "transactions": 10975,
+      "scripts": 4827,
+      "deposits": 313
+    },
+    {
+      "blocks": 174,
+      "transactions": 7327,
+      "scripts": 3225,
+      "deposits": 174
+    },
+    {
+      "blocks": 192,
+      "transactions": 7101,
+      "scripts": 2847,
+      "deposits": 191
+    },
+    {
+      "blocks": 34,
+      "transactions": 835,
+      "scripts": 342,
+      "deposits": 26
+    }
+  ],
+  "transactions": 34545,
+  "scripts": 15217,
+  "blocks": 1033,
+  "tip": "b9edf881f9cdf99419b0399b339858a8dcb14baf3110fa3b7f2eafc2da3379a3",
+  "lastSlot": 57483,
+  "firstStakeChange": 31300000000,
+  "control": "incorrect",
+  "firstInvalid": {
+    "height": 633,
+    "slot": 28018,
+    "hash": "a12ea4c23be8e1ec85cf696c6207644c0334ef32f335fee36760903fb94526ba",
+    "parent": "96efa10185867053ddb9b8cb487af1e95f468e8db0581d1fd4387ccef1545996",
+    "transactions": 27,
+    "expected": "6006011c976fbf876de78e9c10112ee6f57f9df8e383e826444e96135767b20b",
+    "supplied": "65d4ee0c781f785acb791a1a4a5fae6b0203b9c19ba51e86ad4c2b6a21f8aad6"
+  },
+  "invalidBlocks": 171,
+  "expectedSha256": "454c318a30ba13b7c9949eff54ad3f724773e42541a13e667e7070838937f524",
+  "expectedBoundaryProofs": [
+    {
+      "roots": [
+        "c1ef7d6b82fdc3c1e8f0713ff3d0873ffcd26d3c11ad11d189bf060982382903",
+        "c1ef7d6b82fdc3c1e8f0713ff3d0873ffcd26d3c11ad11d189bf060982382903"
+      ],
+      "valid": 5750,
+      "rejected": 40250,
+      "transcript": "2ab7382a779e8a4f015184f079181f0f6e604ce3e45da41d04806acbdd7830df"
+    },
+    {
+      "roots": [
+        "c1ef7d6b82fdc3c1e8f0713ff3d0873ffcd26d3c11ad11d189bf060982382903",
+        "4e4b5550cf049965ee1de631ee30019e2e15bef1ac16ed5a46a917425e288a31"
+      ],
+      "valid": 5750,
+      "rejected": 40250,
+      "transcript": "653af0b336ad3c088c92740031c7d802615dc44ab96408775a154eaacdfa7acb"
+    },
+    {
+      "roots": [
+        "4e4b5550cf049965ee1de631ee30019e2e15bef1ac16ed5a46a917425e288a31",
+        "240b81c89a6ae54055a7b28a3669893b7371292041d4bc938c3646c9a1d08061"
+      ],
+      "valid": 5750,
+      "rejected": 40250,
+      "transcript": "8cfabec379ceb9a7617a5c2d85e43bbaa509becbc995ee89ae6b7e8d044c51f0"
+    },
+    {
+      "roots": [
+        "240b81c89a6ae54055a7b28a3669893b7371292041d4bc938c3646c9a1d08061",
+        "37818f39374e0ed6a0f38ca39677badb348d7d84009b6999334c4871d8f3023f"
+      ],
+      "valid": 5750,
+      "rejected": 40250,
+      "transcript": "f2fd2033db83f770e8a4ecb0fbd1047f9411bd83f2c09a6009021aa5f4b1b719"
+    },
+    {
+      "roots": [
+        "37818f39374e0ed6a0f38ca39677badb348d7d84009b6999334c4871d8f3023f",
+        "9587b692b2cb19b5a0928073d368af094f3a716f78889312a38f2723e96dbb7a"
+      ],
+      "valid": 5750,
+      "rejected": 40250,
+      "transcript": "60f4d192e558221351dd2958af4070399c9a345a170b141ad8b2dbd17a4cf4e5"
+    }
+  ],
+  "roots": [
+    "c1ef7d6b82fdc3c1e8f0713ff3d0873ffcd26d3c11ad11d189bf060982382903",
+    "c1ef7d6b82fdc3c1e8f0713ff3d0873ffcd26d3c11ad11d189bf060982382903",
+    "4e4b5550cf049965ee1de631ee30019e2e15bef1ac16ed5a46a917425e288a31",
+    "240b81c89a6ae54055a7b28a3669893b7371292041d4bc938c3646c9a1d08061",
+    "37818f39374e0ed6a0f38ca39677badb348d7d84009b6999334c4871d8f3023f",
+    "9587b692b2cb19b5a0928073d368af094f3a716f78889312a38f2723e96dbb7a"
+  ],
+  "workload": {
+    "mainnet": {
+      "observationsSha256": "043aeea93aa9d01ba1f79ec088f1b2f3c814afc8520153a1b71330861132997e",
+      "offset": 92709,
+      "firstSlot": 192994075,
+      "lastSlot": 193015096,
+      "transactionBytes": 52070541,
+      "blocks": 1024,
+      "transactions": {
+        "total": 34545,
+        "zero": 7,
+        "p50": 33,
+        "p95": 65,
+        "p99": 74,
+        "maximum": 97
+      },
+      "blockBytes": {
+        "total": 52932385,
+        "zero": 0,
+        "p50": 52957,
+        "p95": 89273,
+        "p99": 89596,
+        "maximum": 89718
+      },
+      "steps": {
+        "total": 9891104140121,
+        "zero": 21,
+        "p50": 8228086259,
+        "p95": 19813279560,
+        "p99": 19969920215,
+        "maximum": 19999061097
+      },
+      "baseline": {
+        "blocks": 638103,
+        "blockBytes": 5637384934,
+        "transactions": 5570192,
+        "transactionBytes": 5093139576,
+        "steps": 601094529623419
+      }
+    },
+    "adopted": {
+      "blocks": 1033,
+      "transactions": {
+        "total": 34545,
+        "zero": 63,
+        "p50": 34,
+        "p95": 66,
+        "p99": 75,
+        "maximum": 87
+      },
+      "blockBytes": {
+        "total": 52810471,
+        "zero": 0,
+        "p50": 53765,
+        "p95": 89372,
+        "p99": 89717,
+        "maximum": 89794
+      },
+      "steps": {
+        "total": 9891050000000,
+        "zero": 88,
+        "p50": 8450000000,
+        "p95": 19500000000,
+        "p99": 19500000000,
+        "maximum": 19500000000
+      }
+    },
+    "freshInputs": 34545,
+    "backlog": {
+      "peak": 115,
+      "afterDemand": 0,
+      "afterEightMore": 0,
+      "extraBlocks": 0
+    },
+    "blockBodyBytes": 51890795,
+    "scriptCounts": {
+      "bb1f9c3883882693947ee8e57c94ba50105157f2ab5baa62e89a197862f1bf74": 7609,
+      "656394b1fcc52d2d6c5f66cce40c8d3db6dc41c5fe423a72ddbf54704a08615f": 7608
+    },
+    "blockLag": {
+      "total": 48994,
+      "zero": 0,
+      "p50": 1,
+      "p95": 2,
+      "p99": 3,
+      "maximum": 4
+    }
+  },
+  "binary": "63f72fd8d985b9715e25df1820f61bef9cbd94af2bb9b97d5e4dda6eee71ccfd",
+  "cli": "0771f329071435929266996d774da21c085e58cdbd24c0da43aaae047e0a81fb",
+  "traffic": "b5b9b474ae63a6d1f689a730adef47e3fb4dff7a12b0b167a61c2a426815645d",
+  "fundsBytes": 740845964,
+  "fundsSha256": "7a6eafe24825fb099d8df041fee7fceaab9dcb2540f8f72448dcaf4a058f2463",
+  "genesis": "4dc8b53ac60a2ac53b35da26b190e2ac1154c55873ef2e0f93d2f826094ab3eb",
+  "probes": {
+    "f930a501e1335e2d371283adb41f80e2c72f6ebf3b8b4968e579f2464ee49be7#0": 2000000,
+    "de8743390973128024a610a9e623463098d1f4b0114722097d9a7ef7b0779a06#0": 2000000,
+    "21a77a52358f39aadad6b32019254ccfaeebec91f30d4807756ea25bde972888#0": 2000000
+  },
+  "startupToProbesNs": 346521835217,
+  "peakKiB": 6168236,
+  "rejection": "PlutusV2 evaluation failed",
+  "controlBinary": "0ecca3581eb703ca27bf20aed51e379fad49c79ad5623e82f2616b714f108ba9",
+  "validatedBlocks": 633,
+  "validatedTransactions": 19282,
+  "validatedScripts": 8803,
+  "relayTip": {
+    "hash": "96efa10185867053ddb9b8cb487af1e95f468e8db0581d1fd4387ccef1545996",
+    "block": 632,
+    "slot": 27983
+  },
+  "relayPeakKiB": [
+    5010412
+  ],
+  "rejectionReason": "InvalidCommitment",
+  "linkBytes": 31191590,
+  "plan": "d87038913c0d313a54ca6a9024e034da1fa2794f76d156e92c254acb22390d8c",
+  "archive": "dfae6eafe157238c26fc6c3eecfd3510c80b004b2d097a86519765f508d08a12",
+  "adoptedSha256": "184d15e48023f8f00cd89c48acc0f27a522b714f60461c4edc0082e2643dd8c7"
+}

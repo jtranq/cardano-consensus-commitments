@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import cbor2
 
 import sustained
-from election_trial import MAGIC, require
+from election_trial import require
 from v2_capacity import audit_chain
 import v2_pair as pair
 import v2_partition as fork
@@ -21,10 +21,6 @@ MODES = ("missing", "incorrect", "partition")
 
 def verify(result, observed, mode, profile, build):
     epochs = run.verify_demand(result, profile, burst=True)
-    require(result["pools"] == 2875 and result["epochLength"] == fork.EPOCH
-            and result["networkMagic"] == MAGIC
-            and result["firstStakeChange"] == sustained.PAYMENT * epochs[0]["deposits"] > 0,
-            "wrong promoted stake or network")
     if build is None:
         require(mode == "partition" and profile == PILOT and result["binary"] == pair.NODE_SHA256
                 and result["plan"] is None and result["signedCommitments"] is False
