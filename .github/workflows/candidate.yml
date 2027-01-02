@@ -17,6 +17,10 @@ on:
         type: boolean
         default: false
         description: Run the 10,734,520-output producer and relay trial
+      sustained:
+        type: boolean
+        default: false
+        description: Exercise 4,096 contiguous mainnet demand rows with distinct funded inputs
       late_controls:
         type: boolean
         default: false
@@ -43,6 +47,7 @@ jobs:
     name: Full node, codecs and private network (${{ matrix.profile }})
     env:
       PROFILE: ${{ matrix.profile }}
+      V2_SUSTAINED: ${{ matrix.profile == 'v2' && (inputs.sustained || (github.event_name == 'push' && contains(github.event.head_commit.message, '[sustained]'))) }}
       V2_HISTORY: ${{ matrix.profile == 'v2' && (inputs.mainnet_window || inputs.import_replay || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[mainnet-window]') || contains(github.event.head_commit.message, '[mainnet-30]')))) }}
       V2_LATE_CONTROLS: ${{ matrix.profile == 'v2' && (inputs.late_controls || (github.event_name == 'push' && contains(github.event.head_commit.message, '[late-controls]'))) }}
     runs-on: ubuntu-24.04
@@ -89,7 +94,7 @@ jobs:
       - name: Build the pinned node, run codec tests and compile the lifecycle checker
         run: |
           # Reproduce the combined run's build sequence before linking the observer.
-          if [[ $V2_HISTORY == true ]]; then
+          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true ]]; then
             export V2_LATE_CONTROLS=true
           fi
           bash devnet/build.sh "$RUNNER_TEMP/$PROFILE" "$PROFILE" --negative
@@ -197,6 +202,37 @@ jobs:
         run: |
           cmp "$RUNNER_TEMP/activation/summary.json" "$RUNNER_TEMP/activation-copy/summary.json"
           python3 readiness/v2_activation.py "$RUNNER_TEMP/activation-copy" --suite "$RUNNER_TEMP/elections/suite.json" --vectors
+      - name: Sustain contiguous mainnet demand on a full-size private pair
+        id: sustained
+        if: env.V2_SUSTAINED == 'true'
+        timeout-minutes: 120
+        run: |
+          free -h
+          df -h "$RUNNER_TEMP"
+          python3 -u readiness/v2_sustained.py "$RUNNER_TEMP/load" --suite "$RUNNER_TEMP/elections/suite.json" \
+            --run "$RUNNER_TEMP/v2/honest" "$RUNNER_TEMP/tools/bin/cardano-cli"
+      - name: Retain the public network evidence and load receipt
+        if: steps.sustained.outcome == 'success'
+        id: load_zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-sustained
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/load/network.cbor.gz
+            ${{ runner.temp }}/load/adopted.bin.zst
+            ${{ runner.temp }}/load/summary.json
+      - name: Recompute input spends, script budgets and commitments from the downloaded chains
+        if: steps.sustained.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.load_zip.outputs.artifact-id }}" \
+            "${{ steps.load_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/load-copy"
+          cmp "$RUNNER_TEMP/load/summary.json" "$RUNNER_TEMP/load-copy/summary.json"
+          python3 readiness/v2_sustained.py "$RUNNER_TEMP/load-copy" --suite "$RUNNER_TEMP/elections/suite.json"
       - name: Replay mainnet through two complete epochs and three transitions
         id: window
         if: matrix.profile == 'v2' && (inputs.mainnet_window || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mainnet-window]')))

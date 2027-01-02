@@ -40,7 +40,8 @@ def identity(binary, cli, signed):
     return dict(binary=candidate)
 
 
-def trial(binary, cli, work, signed, fault=None):
+def trial(binary, cli, work, signed, fault=None, *, rows=None, outputs=MAINNET_OUTPUTS,
+          slot_ms=SLOT_MS, lead=LEAD):
     build = identity(binary, cli, signed)
     producer_binary = binary
     if fault:
@@ -52,11 +53,22 @@ def trial(binary, cli, work, signed, fault=None):
     seed, root = work / "seed", work / "network"
     generate(cli, seed, magic=MAGIC)
     details = populate(seed, weights)
-    network(seed, seed, root, MAGIC, k=K, slot=SLOT_MS / 1000, start=int(time.time()) + LEAD)
+    traffic, probe_count = TRAFFIC, outputs
+    if rows:
+        import sustained
+        require(not fault, "the sustained profile requires two honest nodes")
+        keys = sustained.fund(seed, rows)
+        probe_count -= len(keys)
+        traffic = sustained.HISTORY
+        model = read(seed / "alonzo-genesis.json")["extraConfig"]["costModels"]["PlutusV2"]
+        prepared = sustained.build(seed, details, model, rows, keys)
+        del keys
+
+    network(seed, seed, root, MAGIC, k=K, slot=slot_ms / 1000, start=int(time.time()) + lead)
     template = read(root / "shelley-genesis.json")
-    genesis = seed_outputs(root, MAINNET_OUTPUTS, stream=True)
+    genesis = seed_outputs(root, outputs, stream=True)
     inputs = root / "funds.json"
-    record = dict(**build, cli=digest(cli), traffic=digest(TRAFFIC), genesis=genesis,
+    record = dict(**build, cli=digest(cli), traffic=digest(traffic), genesis=genesis,
                   template=template, snapshots={}, fundsBytes=inputs.stat().st_size,
                   fundsSha256=digest(inputs))
     p, r = ports(2)
@@ -81,20 +93,26 @@ def trial(binary, cli, work, signed, fault=None):
         relay = worker.submit(peer.enter_context, launch("relay", r, [proxy], first))
         producer = stack.enter_context(launch("producer", p, [], usage, 1))
         relay_log = relay.result()
-        record["probes"] = sample_outputs(cli, producer, MAINNET_OUTPUTS, weights, magic=MAGIC)
-        record["relayProbes"] = sample_outputs(cli, relay_log, MAINNET_OUTPUTS, weights, magic=MAGIC)
+        record["probes"] = sample_outputs(cli, producer, probe_count, weights, magic=MAGIC)
+        record["relayProbes"] = sample_outputs(cli, relay_log, probe_count, weights, magic=MAGIC)
         record["startupToProbesNs"] = time.monotonic_ns() - began
         print("Verified dormant outputs on both nodes", flush=True)
         resumed = None
+        stop = sustained.STOP if rows else STOP
+        resume_epoch = 1
 
         def observe(i, epoch):
-            nonlocal resumed
-            if i == STOP:
+            nonlocal resumed, resume_epoch
+            if i == stop:
                 outage["before"] = wait_for(lambda: tip(relay_log).get("block"), 90, "relay tip")
                 peer.close()
-                outage["stopped"] = tip(producer)["block"]
+                point = tip(producer)
+                outage["stopped"] = point["block"]
+                if rows:
+                    resume_epoch = point["slot"] // (K * 20) + 1
                 print("Relay down", outage, flush=True)
-            if epoch >= 1 and resumed is None and "stopped" in outage:
+            if (epoch >= resume_epoch and resumed is None and "stopped" in outage
+                    and (not rows or i >= outage["stopped"] + sustained.MIN_OFFLINE)):
                 outage["offline"] = tip(producer)["block"]
                 resumed = worker.submit(peer.enter_context, launch("relay", r, [proxy], usage))
                 print("Restart requested", outage, flush=True)
@@ -103,7 +121,10 @@ def trial(binary, cli, work, signed, fault=None):
                 outage["opened"] = tip(producer)["block"]
                 print("Relay socket reopened", outage, flush=True)
 
-        end = drive(cli, seed, details, producer, record, LEAD, None if fault else observe)
+        if rows:
+            end = sustained.drive(cli, producer, record, lead, observe, prepared)
+        else:
+            end = drive(cli, seed, details, producer, record, lead, None if fault else observe)
         record["link"] = stats
         if fault:
             rejection = wait_for(lambda: find_event(relay_log, "InvalidBlock"), 120,
@@ -146,12 +167,17 @@ def trial(binary, cli, work, signed, fault=None):
     return record
 
 
-def check_peer(record, epochs):
+def check_peer(record, epochs, *, stop=None):
     require(record["chain"] == record["received"] and len(record["chain"]) >= 1033,
             "different or incomplete relay chain")
     require(record["relayProbes"] == record["probes"], "different relay genesis")
     first = epochs[0]["blocks"]
     outage = record["outage"]
+    if stop is not None:
+        from itertools import accumulate
+        require(outage["stopped"] >= stop, "outage before burst")
+        first = next((n for n in accumulate(row["blocks"] for row in epochs)
+                      if n > outage["stopped"]), 0)
     require(0 < outage["before"] <= outage["stopped"] < first <= outage["offline"]
             <= outage["opened"] and outage["offline"] < len(record["chain"])
             <= outage["after"] + 1, "relay did not miss and recover the boundary")

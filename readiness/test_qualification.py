@@ -1800,3 +1800,108 @@ class V2Bounds(unittest.TestCase):
         for bad in (rows[:-1], rows + rows[:1], rows[::-1]):
             with self.assertRaises(ValueError):
                 v.evaluate(plan, bad)
+
+
+class Sustained(unittest.TestCase):
+    def test_selection_and_budget(self):
+        import sustained as s
+        rows, _, offset = s.window()
+        self.assertEqual((offset, len(rows), rows[0][0], rows[-1][0]),
+                         (90112, 4096, 192940973, 193025577))
+        self.assertEqual(s.totals(rows), (81470353, 56560, 77973851, 13814211779904))
+        self.assertEqual(s.reference()["steps"]["p99"], 19873748732)
+        plan = s.layout(rows)
+        self.assertEqual([sum(tx.script == k for tx in plan) for k in (s.SUM, s.HASH)],
+                         [10627, 10626])
+        self.assertEqual(sum(p.deposit for p in plan), 3578)
+        self.assertLessEqual(abs(sum(p.script is not None for p in plan)*s.BUDGET[1]
+                                 - s.totals(rows)[3]), s.BUDGET[1]//2)
+        self.assertEqual(len({t.datum for t in plan if t.script == s.HASH}), 10626)
+        with self.assertRaisesRegex(ValueError, "cost model"):
+            s.check_model([])
+
+    def test_signed_spends_and_corruption(self):
+        import sustained as s
+        import cbor2
+        from cryptography.exceptions import InvalidSignature
+        from cryptography.hazmat.primitives import serialization
+
+        # Test the codec and checks without installing cardano-cli. The live trial pins
+        # the whole cost model and requires node evaluation of both compiled programs.
+        rows = s.window()[0][:12]
+        model = [7]
+        key = s.Ed25519PrivateKey.generate()
+        secret = key.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw,
+                                   serialization.NoEncryption())
+        source = (b"\x60" + s.digest(key.public_key().public_bytes_raw(), 28)).hex()
+        base = bytes(57).hex()
+        amount = 10**12
+        with TemporaryDirectory() as tmp, patch.object(s, "window", return_value=(rows, s.totals(rows), 0)), \
+                patch.object(s, "MODEL", s.sha256(cbor2.dumps(model)).hexdigest()):
+            root = Path(tmp)
+            path = root / "utxo-keys/utxo1/utxo.skey"
+            path.parent.mkdir(parents=True)
+            s.write(path, dict(cborHex=cbor2.dumps(secret).hex()))
+            template = root / "shelley-genesis.json"
+            s.write(template, dict(extraConfig=dict(initialFunds=dict(data={source: amount}),
+                                                   stakeCredentials=dict(data={base[-56:]: "pool"}))))
+            keys = s.fund(root, rows)
+            batches, bad = s.build(root, (source, base, amount), model, rows, keys)
+            record = dict(traffic=s.sha256(s.HISTORY.read_bytes()).hexdigest(), model=model,
+                          template=s.read(template), batches=[[t.txid for t in b] for b in batches])
+
+            def replay(change=None):
+                audit = s.Audit()
+                audit.check_batches(record)
+                audit.observed.append((0, 0, 900, 0, 4, 0))
+                for i, batch in enumerate(batches):
+                    parsed = [cbor2.loads(t.tx) for t in batch]
+                    if i == 0 and change:
+                        change(parsed)
+                    audit.block(b"test", [i+1, i+1, 0, 0, 0, 0, 100], [t[0] for t in parsed],
+                                [t[1] for t in parsed], {j:t[3] for j,t in enumerate(parsed) if t[3]},
+                                record["batches"][i])
+                audit.observed.extend((i, 1, 900, 0, 4, 0) for i in range(len(batches)+1, len(batches)+9))
+                return audit.finish()["workload"]
+
+            result = replay()
+            self.assertEqual(result["freshInputs"], len(keys))
+            self.assertEqual(result["blockLag"]["maximum"], 1)
+            self.assertTrue(all(result["scriptCounts"].values()))
+
+            def different_budget(parsed):
+                (redeemer,) = parsed[1][1][5].values()
+                redeemer[1][1] -= 1
+
+            def different_input(parsed):
+                parsed[1][0][0] = parsed[0][0][0]
+
+            def different_datum(parsed):
+                parsed[0][0][1][0][2][1] = cbor2.CBORTag(24, b"\x00")
+
+            def different_script(parsed):
+                parsed[1][1][6] = {s.HASH}
+
+            def invalid_signature(parsed):
+                parsed[1] = cbor2.loads(bad.tx)
+
+            for mutate in (different_budget, different_input, different_datum, different_script):
+                with self.subTest(change=mutate.__name__), self.assertRaises(ValueError):
+                    replay(mutate)
+            with self.assertRaises(InvalidSignature):
+                replay(invalid_signature)
+            record["batches"][0].pop()
+            with self.assertRaisesRegex(ValueError, "historical demand"):
+                replay()
+
+    def test_cutoff_undercount(self):
+        from struct import iter_unpack
+        import sustained as s
+        raw = s.HISTORY.with_name("sustained-cutoff.bin").read_bytes()
+        observed = [(slot, 0, width, n, 0, 0) for slot, width, n in iter_unpack(">3I", raw)]
+        self.assertEqual((len(observed), observed[-1][0], sum(r[3] for r in observed)),
+                         (4105, 135661, 44870))
+        self.assertEqual(s.backlog(s.window()[0], observed),
+                         dict(peak=12557, afterDemand=11937, afterEightMore=11690, extraBlocks=0))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            s.backlog(s.window()[0], observed[:-1])

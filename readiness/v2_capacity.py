@@ -130,7 +130,7 @@ def audit(record):
 
 
 def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
-                outputs=MAINNET_OUTPUTS):
+                outputs=MAINNET_OUTPUTS, demand=None):
     """The caller selects the wire format and any explicitly requested negative fixture."""
     from check_independent import pools, tx_cases
     from election import combine, consensus, h
@@ -140,7 +140,8 @@ def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
 
     require(fault is None or (signed and fault in ("missing", "incorrect")), "unknown control")
     weights = read(DATA / "weights.json")
-    markers = dict.fromkeys(probes(outputs, weights), 2_000_000)
+    added = demand.count if demand else 0
+    markers = dict.fromkeys(probes(outputs - added, weights), 2_000_000)
     require(record["probes"] == markers, "dormant output probes")
     snapshots = record["snapshots"]
     require(sorted((r["stakeSet"] for r in snapshots[0]["pools"].values()), reverse=True) == weights,
@@ -156,10 +157,13 @@ def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
     registrations = genesis["extraConfig"]["stakePools"]["data"]
     roots = linked_roots(snapshots, registrations)
     batches = record["batches"]
-    with TRAFFIC.open() as stream:
-        expected = [int(row["transactions"]) for row in csv.DictReader(stream)]
-    require(record["traffic"] == digest(TRAFFIC) and len(batches) == BATCHES
-            and list(map(len, batches)) == expected, "demand differs from fixture")
+    if demand:
+        demand.check_batches(record)
+    else:
+        with TRAFFIC.open() as stream:
+            expected = [int(row["transactions"]) for row in csv.DictReader(stream)]
+        require(record["traffic"] == digest(TRAFFIC) and len(batches) == BATCHES
+                and list(map(len, batches)) == expected, "demand differs from fixture")
     schedule = [tx for batch in batches for tx in batch]
     require(len(set(schedule)) == len(schedule), "duplicate payment")
     deposits = {batch[0] for batch in batches if batch}
@@ -169,7 +173,7 @@ def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
     openings = []
     failures = []
     for i, raw in enumerate(record["chain"]):
-        header, bodies, witnesses, _, invalid = cbor2.loads(raw)[1]
+        header, bodies, witnesses, auxiliary, invalid = cbor2.loads(raw)[1]
         control = fault if header[0][1] // (K * 20) == 2 and bodies else None
         omitted = not signed or control == "missing"
         body, key, ids = decode_block(raw, missing=omitted)
@@ -198,12 +202,15 @@ def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
                             "unexpected base-address deposit")
                     pool = bytes.fromhex(delegates[address[-28:].hex()])
                     predicted[pool] += PAYMENT
-        for index, witness in enumerate(witnesses, len(seen)):
-            scripted_tx = index % 4 == 1
-            require((5 in witness) == scripted_tx, "wrong redeemer position")
-            if scripted_tx:
-                require(set(witness[6]) == {SCRIPT}, "unexpected Plutus V2 script")
-                row["scripts"] += 1
+        if demand:
+            row["scripts"] += demand.block(raw, body, bodies, witnesses, auxiliary, ids)
+        else:
+            for index, witness in enumerate(witnesses, len(seen)):
+                scripted_tx = index % 4 == 1
+                require((5 in witness) == scripted_tx, "wrong redeemer position")
+                if scripted_tx:
+                    require(set(witness[6]) == {SCRIPT}, "unexpected Plutus V2 script")
+                    row["scripts"] += 1
         seen.extend(ids)
         pair = consensus(e, *roots[e:e+2])
         tx = trie(ids)
@@ -248,6 +255,7 @@ def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
                         and f'SafeHash "{s["tx"]}"' in s["reason"] for s in slow),
                 "wrong submission retry")
         details["slowSubmissions"] = slow
+    scripts = demand.finish() if demand else dict(scriptBlake2b256=h(SCRIPT).hex())
     return dict(tool="control" if fault else ("candidate" if signed else "stock"),
                 signedCommitments=signed and fault is None,
                 networkMagic=MAGIC, heapLimitMiB=heap,
@@ -256,7 +264,7 @@ def audit_chain(record, *, signed, heap, lead, fault=None, k=K, slot_ms=SLOT_MS,
                 transactions=len(seen), scripts=sum(r["scripts"] for r in per_epoch),
                 blocks=len(record["chain"]), tip=parent.hex(), lastSlot=last,
                 firstStakeChange=delta, **details,
-                roots=[r.hex() for r in roots], scriptBlake2b256=h(SCRIPT).hex(),
+                roots=[r.hex() for r in roots], **scripts,
                 **{k: record[k] for k in ("binary", "cli", "traffic", "fundsBytes", "fundsSha256",
                                           "genesis", "probes", "startupToProbesNs", "peakKiB", "rejection")})
 

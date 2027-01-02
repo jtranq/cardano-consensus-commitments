@@ -65,6 +65,8 @@ In the [extended private trial](review/qualification.md#four-epochs-with-a-relay
 
 With [10,734,520 initial outputs](review/qualification.md#two-nodes-at-full-utxo-count), the earlier v2 producer and a restarting relay agreed on 1,033 signed blocks across four private epochs. They processed 8,919 transactions including 2,230 Plutus V2 spends. In a [separate partition](review/qualification.md#partition-under-script-traffic), the same build rolled back 63 blocks, recovered both winning distributions and matched the winning chain through height 1,032. Independent checks matched 23,000 pool openings and rejected 161,000 mutations in each trial. The validator also [rejected a missing commitment and a false forecast](review/qualification.md#signed-rejection-during-script-traffic). Each rejection trial needed one retry after a slow mempool submission.
 
+The [sustained workload](review/sustained.md) uses 4,096 contiguous mainnet demand rows, two Plutus V2 programs and 56,560 distinct funded inputs. Its first reduced stock pilot left 11,690 transactions outside the measured prefix. The driver now tracks the backlog until complete inclusion.
+
 Production qualification remains open. The [release study](review/qualification.md#run-on-an-admitted-replay-host) requires preparation from genesis on an admitted host. The [multi-node trials](review/combined.md#what-happened) still need sustained production traffic, varied scripts and representative UTxO activity. The [production performance bounds](review/statistics.md) require paired measurements on each hardware class.
 
 ## Current evidence
