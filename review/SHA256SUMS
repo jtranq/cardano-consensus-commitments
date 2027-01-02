@@ -1,4 +1,4 @@
-d7f0cc331cabd7e294ebdb013c7fe78217a6301062a419ab08db64cb037e76e5  ../.github/workflows/candidate.yml
+da8b817271c804699717448baa7883418d607e64d47111e6439fb20630d856e7  ../.github/workflows/candidate.yml
 e20ef01a35d53e8ae166c90a7902f23a038a7eea064258ebf91544b66ffc364d  ../.github/workflows/conformance.yml
 acfda8588cdf3074a7d463523e0c808c048bb0ccc54fed50b094c28f07091152  ../.github/workflows/recheck.yml
 888f691d58f2d0710b69a5a894375830e3488f0a008f92efb125622d7f48d58e  ../.github/workflows/replay-evidence.yml
@@ -8,7 +8,7 @@ acfda8588cdf3074a7d463523e0c808c048bb0ccc54fed50b094c28f07091152  ../.github/wor
 af15dff6289dca1f62ee686380d9cf523cf3146495ae2a04eedab71d2d44d0fe  ../devnet/boundary.py
 96de0af9dba1cd672a6218bdb4b20b4fc8076449f4e919ccb6bdada8bb601292  ../devnet/build.sh
 fa1f4fb83c7f60cca7dc54074df65f46fe6001644d44032957f985ef0b75c495  ../devnet/cabal.project
-8290a56db62b8fb9ff9cf1a165aa05314c8740e290ea6e8e00e221d91e3a41b2  ../devnet/cluster.py
+a296c1ad68dd6251d4fb0aaf95ad59cf1e4734e9414b144642538fd63535a1dd  ../devnet/cluster.py
 074020a6cf480bd6b4beb5fdf1aafdc030909aebc7d122e000ec1a23cae123ea  ../devnet/lifecycle/Main.hs
 8fa347985afdf6ecc472bd65a8fd7421d296058ab83f799daeccf5a3423522ec  ../devnet/lifecycle/PraosOracle.hs
 217958fdec2756dc532785e1a9a11f17916d74f89860439b9fcba91add8baf8e  ../devnet/lifecycle/ZeroStake.hs
@@ -50,6 +50,7 @@ b1ec811dcec576bf712a4a9dd7e38b7b8f86b7bd1b2ac8b40758f793fb81b9de  ../readiness/f
 234cfee468f82b513c2012697a8c327189e6a0ae9ce78f1f996eaea6e2ebc020  ../readiness/fixed/conway-genesis.json
 c5373c48a29266ed718ec5fec157233210a6708794b44bb76b08e67ad4a4e12e  ../readiness/fixed/dijkstra-genesis.json
 023d415ce512882e44c10246cdd217555398c78d16288ad1f96458b17a4c08b8  ../readiness/fixed_inputs.py
+3f05bd691f100b1d7b942a2a6d61929a862d623617cf0ab34898f1e669007d64  ../readiness/fixed_replay.py
 087c11396d1cbd32492b3e50006c5ec2e3c95163bc3ff426daab871bab29f899  ../readiness/fixtures.py
 868819439d95e5ff9b5b88807ee440e1a2dbb5f0f9ca0d35165b896c7bda9cda  ../readiness/forecast/Carry.hs
 ebc6f8eeb19f42f46f3a0d703a1788e531156a593ee556aea122e3c41ec1684e  ../readiness/forecast/Main.hs
@@ -88,7 +89,7 @@ e2ad26b71bda504e231f0d681313ba0236a6712ed8aa30619e12c26daf03ebfa  ../readiness/l
 cc4089ef2aafba322d3d6cb71e3854c1f925fd1eebaef566960ed6d85f2790db  ../readiness/native_proofs.py
 5556fa604dbc5e8912e998a29a194c8e67c41b081d1fda9a22b74d9aca1fb016  ../readiness/network_report.py
 37848deec4b54b49d6d44037028e8379cf841ef793624fe38f031dc4c4093886  ../readiness/node-clock.patch
-954b5fc6df5e85fa2fabac41265a7ccae464a62818a161f512aa91fb37153084  ../readiness/node-clock.sh
+94c791ec04b2aad6226bf0d93d90d81fa3431c2d7915391b14cfda824fa593f5  ../readiness/node-clock.sh
 9c0ffac2d8d07a7c5bdd94324277c850b9de22c9967afaa92104ef502b4d6eea  ../readiness/partial_epoch.py
 5564467894099a5478a38080720aab88b6b9c59de93c013c7d920ceef351fbee  ../readiness/phases.py
 3d795655ad8f94a9ba4f518d8fa25c6f6133284d4a4243782ca02e7cf0176079  ../readiness/pilot.py
@@ -146,7 +147,7 @@ af623bdc7cb92fbb7e9f3f6adb4eac8780c3c83410ebdadef2c8f8cc424376a4  ../readiness/t
 f0af1f03e2c464faeec0da30df2596f99d371491f9565d65bd3ab2908751dc58  ../readiness/test_pilot.py
 c4fc932ed8cb1fbbfb244c370ed78b39f969800085734c1514c938406b3eb311  ../readiness/test_pilot_timings.py
 4f8e85362374ad666fc9b47de3159754e7f1d036a81d6077ecd0e51f6bcec1fc  ../readiness/test_primed.py
-2ad37360cf6ac46dda25391c2c1e0064bacdbc26f3cdbb2c9c9ff02cdb493b07  ../readiness/test_qualification.py
+21622e00aeb846532a94afba7f80aebdd513af6ddddd71d93495d3e73395d76b  ../readiness/test_qualification.py
 c753a2031dc09f430c15ac660ca83eb7e482123a04385ef9a514931c0ae2b4c0  ../readiness/test_readiness.py
 fadd2510a3fc2320328ac8308d93920e67bc5a67c5593d562b8da829d8ebddad  ../readiness/test_recovery_boundary.py
 55a4b3c60874d7c1b48508976a2d2ce5f72fe9d0f32d682304d169810f0517fd  ../readiness/test_relay.py
@@ -231,6 +232,11 @@ d638d48a5f9a19abee73a06cda20133e3431068736607e132dae720e8dca073a  ../results/qua
 3cd70f74de34204cc67e4d9ecf77ac7ca9439c7b2c61826ded9e85131eb0f6b1  ../results/qualification/delayed-controls.json
 4f881908a7e57632578443fd2874ae69051e6bcd0bd242855f480977d5ccc0f5  ../results/qualification/delayed-timeout.json
 046abab9bc8cc76222be9b9fcf9ef9d7cbb45f26c9779aa3ab4fe8e258e47df6  ../results/qualification/distributions.json
+ff3eae338f29d01b9a14e1cd8c7b9bf7724c24bef541304107cbcaa2639a157b  ../results/qualification/fixed/full.cbor.zst
+abe1ac0de00315cd7c703a4bc2a2e781dcc7d276bbd58d50774f8f28aa0ff9d6  ../results/qualification/fixed/source.json
+91992e85412f8705ba6cd0da7e818c296a5e5485f7712dd50684c961e090f848  ../results/qualification/fixed/stock-incomplete.cbor.zst
+529fc2e86aac1ec3f54466a011bf1e274a45f6262bfcbd4d59d62b50180dc60b  ../results/qualification/fixed/stock-retry.cbor.zst
+4c3b609e9fbcd2dc3099ae1b8c7630a4c2cfab3768abf932b6e3ae21ea1f0f96  ../results/qualification/fixed/stock.cbor.zst
 3df785c62e6898c35ab9781822b75c1ca4ab51ac213c1d6106a79c69aadcb528  ../results/qualification/forecast-stop.json.gz
 47131875a36588eb23167086b549696fe6946449bb1227ab6bd0a0f22bb9198b  ../results/qualification/forecast/controls/evidence.json
 98782ad256ce919b132ad881d3929714c1c26bbda668d6e988cd7392cbe9b6a1  ../results/qualification/forecast/controls/rotate-32/summary.json
@@ -347,7 +353,7 @@ b5902f20cd4d3f875af0ccaef368a199cb2de08d354b6784fc271c446fdbe5dc  ../results/rea
 2545461baaa30a11f6b23f5673d65af500daa2d560f3c7e2244a43b069e269e3  ../review/burst.md
 13d435ecdf0d4a056052d4f4ee6d45870b7230ba99028a6b99978f80b9cb1714  ../review/cache.md
 83d4c4452f83ddaab383c6a979a9bf25bdc783d0abde970927cc7fd01053d6dc  ../review/combined.md
-4a30236c4c13aa8681f11019c8c6cff791df970d28f93b689ebe01ee6b99281f  ../review/fixed-replay.md
+3cd4c90f3eaf6161dbb3b34abb3847549e2ea76c14acd8831f29349fb7f7e966  ../review/fixed-replay.md
 0e3e9b2d3c4c2723e7a14662243f9931b659ce078c6e62f7ccee322802b478fc  ../review/forecast-cost.md
 26490b3648a77a026624945396afa43fa22b922ed2d02ddcf3999e83fa7cb0d6  ../review/implementation.md
 6be2367b184b40be083f0318a570c202ad868b0c45e9ccbe684ed80973382d4a  ../review/mainnet-window.md

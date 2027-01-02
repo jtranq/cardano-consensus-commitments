@@ -1,0 +1,11 @@
+{
+  "commit": "b10a012bedcf6000868d34b2a900e75c6a0f4214",
+  "job": "https://github.com/jtranq/cardano-consensus-commitments/actions/runs/53324599873/job/165140945234",
+  "started": "2027-01-02T16:27:08Z",
+  "completed": "2027-01-02T16:27:58Z",
+  "conclusion": "success",
+  "source": "146de548f939faa13aaa154e176fdd67ef5731bc0db70ace7d0954d60b8c8e67",
+  "raw": "25d578a4a3438952a81a261aea0865dd16f8f152c441f4f3f957e2b41bf01b7e",
+  "bytes": 22000572,
+  "packed": "ff3eae338f29d01b9a14e1cd8c7b9bf7724c24bef541304107cbcaa2639a157b"
+}

@@ -5,6 +5,12 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(cd "$1" && pwd)
 mode=$2
 [[ $mode == v2 || $mode == upstream ]] || exit 2
+target=clocked
+if [[ ${3:-} == stream && $mode == v2 ]]; then
+  target=stream-clocked
+elif [[ $# != 2 ]]; then
+  exit 2
+fi
 cd "$work"
 bash "$here/../devnet/build.sh" "$work" "$mode" --print-revisions > clock.sources
 while read -r directory repo revision; do
@@ -29,6 +35,10 @@ if [[ $mode == v2 ]]; then
   git -C ledger apply --whitespace=error "$here/../devnet/v2/ledger.patch"
   cp "$here/../devnet/v2/Commitment.hs" "consensus/$module"
   sha256sum -c honest.inputs
+  if [[ $target == stream-clocked ]]; then
+    git -C consensus apply --whitespace=error "$here/../upstream/forecast.patch"
+    sha256sum -c stream.inputs
+  fi
   sed 's|^  commitments$|  ledger/experimental/commitments|' "$here/../devnet/cabal.project" | cmp - cabal.project
 else
   sed '/^  commitments$/d' "$here/../devnet/cabal.project" | cmp - cabal.project
@@ -41,10 +51,14 @@ if [[ -n ${VRF_ARCHIVE:-} ]]; then
   opts+=("--ghc-option=-optl$VRF_ARCHIVE")
 fi
 cabal build -j"${JOBS:-4}" exe:cardano-node "${opts[@]}"
-cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" clocked
-cp dist-newstyle/cache/plan.json clocked.plan.json
+cp "$(cabal list-bin exe:cardano-node "${opts[@]}")" "$target"
+cp dist-newstyle/cache/plan.json "$target.plan.json"
 sha256sum -c clock.original clock.sites
-if cmp -s honest clocked; then
+if cmp -s honest "$target"; then
   echo 'Clock overlay produced the original binary' >&2
   exit 1
+fi
+if [[ $mode == v2 ]]; then
+  sha256sum "ledger/$codec" "consensus/$module" "consensus/$forge" "consensus/$apply" \
+    "$target" "$target.plan.json" > "$target.inputs"
 fi

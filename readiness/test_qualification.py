@@ -2374,7 +2374,7 @@ class StreamingInterop(unittest.TestCase):
 class FixedInputs(unittest.TestCase):
     def test_frozen_networks_and_slot_order(self):
         import fixed_inputs as f
-        for name in (*f.SMALL, f.STOCK):
+        for name in (*f.SMALL, f.FULL, f.STOCK):
             record = f.unpack(name)
             points, info = f.identify(name, record)
             self.assertEqual(points[-1][1], info["tip"])
@@ -2397,3 +2397,95 @@ class FixedInputs(unittest.TestCase):
             self.assertEqual(actual["ShelleyGenesisHash"], record["genesis"])
             with patch.dict(saved, AlonzoGenesisHash="0"*64), self.assertRaisesRegex(ValueError, "Alonzo"):
                 f.prepare(name, record, Path(tmp)/"other")
+
+
+class FixedReplay(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import fixed_replay as f
+        c = f.inputs
+        cls.points, cls.expected = c.identify(c.STOCK, c.unpack(c.STOCK))
+        raw = f.zstandard.ZstdDecompressor().decompress((c.OUT/"stock.cbor.zst").read_bytes())
+        cls.fresh, cls.reopen = f.cbor2.loads(raw)
+
+    def test_configuration_must_reproduce(self):
+        import fixed_replay as f
+        name = f.TARGETS[0]
+        _, info = f.inputs.identify(name, f.inputs.unpack(name))
+        case = dict(name=name, input=info, config=dict.fromkeys(
+            ["config.json", *[k+"-genesis.json" for k in f.inputs.GENESIS]], "0"*64))
+        with self.assertRaisesRegex(ValueError, "different genesis or configuration"):
+            f.checked_network(case, {}, name)
+
+    def test_control_with_real_push_and_snapshot_events(self):
+        import fixed_replay as f
+        cold, warm = f.stock_control()
+        self.assertEqual((cold["count"], cold["selectionNs"]), (1033,5732420376))
+        self.assertEqual((warm["count"], warm["selectionNs"]), (700,3036047403))
+        for name in f.TARGETS:
+            runs = list(f.schedule(name))
+            self.assertEqual(f.Counter(k for _,k,reopen in runs if not reopen), dict.fromkeys(f.ORDER, 2))
+            self.assertEqual([(k,r) for _,k,r in runs if r],
+                             [("stream","honest"), ("honest","stream")] if name == "full" else [])
+
+    def test_control_rejects_wrong_branch_and_unmatched_snapshot(self):
+        import fixed_replay as f
+        def check(row):
+            return f.summary(row,self.points,self.expected,333,False,stock=True)
+        with patch.dict(self.reopen["incoming"], {"slot":self.points[0][0]}), self.assertRaises(ValueError):
+            check(self.reopen)
+        for key in ("startingBlock","currentBlock","targetBlock"):
+            changed = deepcopy(self.reopen)
+            first = next(d for _,_,d in changed["events"] if d["kind"] == f.clock.PUSH)
+            first[key] = f.point(self.points[0])
+            with self.assertRaisesRegex(ValueError, "wrong ledger push"):
+                check(changed)
+        altered = deepcopy(self.reopen)
+        altered["events"] = [e for e in altered["events"] if e[2]["kind"] != "ReplayFromSnapshot"]
+        with self.assertRaisesRegex(ValueError, "failed handoff"):
+            check(altered)
+
+    def test_incomplete_stock_shutdown_is_unusable(self):
+        import fixed_replay as f
+        path = f.inputs.OUT/"stock-incomplete.cbor.zst"
+        row = f.cbor2.loads(f.zstandard.ZstdDecompressor().decompress(path.read_bytes()))
+        self.assertEqual([d["kind"] for _,_,d in row["events"][-2:]], ["ShutdownRequested","DBClosed"])
+        self.assertEqual(sum(d["kind"] == f.clock.PUSH for _,_,d in row["events"]), 700)
+        with self.assertRaisesRegex(ValueError, "incomplete shutdown"):
+            f.summary(row,self.points,self.expected,333,False)
+        path = f.inputs.OUT/"stock-retry.cbor.zst"
+        retry = f.cbor2.loads(f.zstandard.ZstdDecompressor().decompress(path.read_bytes()))
+        self.assertEqual(retry["incoming"], row["incoming"])
+        self.assertTrue(f.summary(retry,self.points,self.expected,333,False)["closedEvent"])
+
+    def test_marker_identity_order_and_validation_mode(self):
+        import fixed_replay as f
+        # Synthetic monotonic readings over the known control trace for parser tests.
+        row = self.fresh | dict(readyNs=1, tipNs=2, beforeExit=self.fresh["tip"],
+                                clean=[False,False,True], exitCode=0, markers=[
+            f"ccclock resolve {s} {k} {i*5+1} {i*5+3} ok" for i,(s,k,_) in enumerate(self.points)])
+        def check(data):
+            return f.summary(data,self.points,self.expected,0,True)
+        result = check(row)
+        self.assertEqual(result["sumNs"], 2066)
+        self.assertEqual(len(result["tail"]), 11)
+        self.assertEqual([p["height"] for p in result["firstAfterForce"]], [128,456,741,932])
+        self.assertEqual(result["tail"][-1]["durationNs"], result["validationNs"]["p99"])
+        for change in (dict(exitCode=1),dict(clean=[False,False,False]),dict(beforeExit={})):
+            with self.assertRaisesRegex(ValueError,"incomplete shutdown"):
+                check(row | change)
+        open_trace = [e for e in row["events"] if e[2]["kind"] != "TraceOpenEvent.ClosedDB"]
+        self.assertFalse(check(row | dict(events=open_trace))["closedEvent"])
+        with self.assertRaisesRegex(ValueError,"incomplete shutdown"):
+            check(row | dict(events=open_trace, exitCode=1))
+        with self.assertRaisesRegex(ValueError,"wrong closed tip"):
+            check(row | dict(events=open_trace+[[0,"1",dict(kind="TraceOpenEvent.ClosedDB",tip={})]]))
+        # RTS capability buffers may be flushed out of order.
+        self.assertEqual(check(row | dict(markers=row["markers"][::-1])), check(row))
+        rest = row["markers"][1:]
+        first = row["markers"][0]
+        for replacement in ([], [first]*2, [first.replace("resolve","reapply")],
+                            [first.replace(" 1 3 "," 1 9 ")], [first.replace("ok","rejected")],
+                            [first.replace(self.points[0][1],"f"*64)]):
+            with self.assertRaises(ValueError):
+                check(row | dict(markers=replacement+rest))

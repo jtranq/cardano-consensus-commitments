@@ -172,7 +172,7 @@ def check_cpus(pid, cpus):
 def node(
     binary, seed, root, name, port, peers, pool=None, *,
     heap_mib=128, usage=None, ipc=None, eventlog=False, cpus=None, startup_timeout=30,
-    shutdown_timeout=20,
+    shutdown_timeout=20, exit_codes=None,
 ):
     # SIGINT can leave a macOS node running past the next snapshot or fork.
     # Closing the node's shutdown pipe requests an orderly database close.
@@ -266,6 +266,8 @@ def node(
                     process.kill()
                     process.wait()
                     raise
+            if exit_codes is not None:
+                exit_codes[name] = process.returncode
 
 
 def prepare_payments(cli, seed, count, *, dijkstra_from=None):

@@ -29,6 +29,10 @@ on:
         type: boolean
         default: false
         description: Measure native pool roots and test the streaming patch with the original producer
+      fixed_replay:
+        type: boolean
+        default: false
+        description: Replay fixed signed histories and hand off full-size databases in both directions
       extended:
         type: boolean
         default: false
@@ -63,6 +67,7 @@ jobs:
     name: Full node, codecs and private network (${{ matrix.profile }})
     env:
       PROFILE: ${{ matrix.profile }}
+      V2_FIXED: ${{ matrix.profile == 'v2' && (inputs.fixed_replay || (github.event_name == 'push' && contains(github.event.head_commit.message, '[fixed-replay]'))) }}
       V2_STREAM: ${{ matrix.profile == 'v2' && (inputs.forecast_cost || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-trial]'))) }}
       V2_FORECAST_COST: ${{ matrix.profile == 'v2' && (inputs.forecast_cost || (github.event_name == 'push' && contains(github.event.head_commit.message, '[forecast-cost]'))) }}
       V2_CLOCKS: ${{ matrix.profile == 'v2' && (inputs.clocks || (github.event_name == 'push' && contains(github.event.head_commit.message, '[node-clocks]'))) }}
@@ -115,7 +120,7 @@ jobs:
       - name: Build the pinned node, run codec tests and compile the lifecycle checker
         run: |
           # Reproduce the combined run's build sequence before linking the observer.
-          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_EXTENDED == true || $V2_BURST == true || $V2_CLOCKS == true || $V2_FORECAST_COST == true || $V2_STREAM == true ]]; then
+          if [[ $V2_HISTORY == true || $V2_SUSTAINED == true || $V2_EXTENDED == true || $V2_BURST == true || $V2_CLOCKS == true || $V2_FORECAST_COST == true || $V2_STREAM == true || $V2_FIXED == true ]]; then
             export V2_LATE_CONTROLS=true
           fi
           bash devnet/build.sh "$RUNNER_TEMP/$PROFILE" "$PROFILE" --negative
@@ -249,11 +254,13 @@ jobs:
             "${{ steps.forecast_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/forecast-copy"
           diff -r "$RUNNER_TEMP/forecast" "$RUNNER_TEMP/forecast-copy"
           python3 readiness/forecast_cost.py "$RUNNER_TEMP/forecast-copy" --controls
+      - name: Build the optional streaming node and lifecycle checker
+        if: env.V2_STREAM == 'true' || env.V2_FIXED == 'true'
+        run: bash readiness/forecast/stream.sh "$RUNNER_TEMP/v2"
       - name: Mix streaming and original producers and relays across activation and script load
         if: env.V2_STREAM == 'true'
         timeout-minutes: 35
         run: |
-          bash readiness/forecast/stream.sh "$RUNNER_TEMP/v2"
           python3 -u readiness/forecast_trial.py "$RUNNER_TEMP/interop" --run \
             "$RUNNER_TEMP/v2" "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"
       - name: Retain the streaming patch trial
@@ -278,6 +285,37 @@ jobs:
             "${{ steps.interop_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/interop-copy"
           diff -r "$RUNNER_TEMP/interop" "$RUNNER_TEMP/interop-copy"
           python3 readiness/forecast_trial.py "$RUNNER_TEMP/interop-copy"
+      - name: Reopen fixed block files and migrate snapshots in both directions
+        if: env.V2_FIXED == 'true'
+        timeout-minutes: 165
+        run: |
+          df -h "$RUNNER_TEMP"
+          free -h
+          python3 readiness/fixed_inputs.py
+          bash readiness/node-clock.sh "$RUNNER_TEMP/v2" v2
+          bash readiness/node-clock.sh "$RUNNER_TEMP/v2" v2 stream
+          python3 -u readiness/fixed_replay.py "$RUNNER_TEMP/fixed" --run \
+            "$RUNNER_TEMP/v2" "$RUNNER_TEMP/tools/bin/cardano-cli" "$RUNNER_TEMP/tools/bin/cardano-node"
+      - name: Retain the fixed replay observations
+        if: env.V2_FIXED == 'true'
+        id: fixed_zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v2-fixed-replay
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/fixed/runs.cbor.zst
+            ${{ runner.temp }}/fixed/summary.json
+      - name: Recheck fixed validation clocks and the two database transfers
+        if: env.V2_FIXED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S readiness/restore_artifact.py "${{ steps.fixed_zip.outputs.artifact-id }}" \
+            "${{ steps.fixed_zip.outputs.artifact-digest }}" "$RUNNER_TEMP/fixed-copy"
+          diff -r "$RUNNER_TEMP/fixed" "$RUNNER_TEMP/fixed-copy"
+          python3 readiness/fixed_replay.py "$RUNNER_TEMP/fixed-copy"
       - name: Sustain contiguous mainnet demand on a full-size private pair
         id: sustained
         if: env.V2_SUSTAINED == 'true'
